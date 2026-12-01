@@ -29,6 +29,18 @@ INDEX = ROOT / "web" / "src" / "art.json"
 # file name (without the _<size>[-version] ending) -> (kind, game key)
 NAMES: dict[str, tuple[str, str]] = {
     # monsters
+    "ember_imp": ("monsters", "ember_imp"),
+    "magma_hound": ("monsters", "magma_hound"),
+    "forge_golem": ("monsters", "forge_golem"),
+    "forge_overlord": ("monsters", "forge_overlord"),
+    "crystal_spider": ("monsters", "crystal_spider"),
+    "shard_wisp": ("monsters", "shard_wisp"),
+    "geode_crab": ("monsters", "geode_crab"),
+    "crystal_queen": ("monsters", "crystal_queen"),
+    "void_walker": ("monsters", "void_walker"),
+    "comet_wisp": ("monsters", "comet_wisp"),
+    "astral_knight": ("monsters", "astral_knight"),
+    "void_sovereign": ("monsters", "void_sovereign"),
     "abyssal_bishop": ("monsters", "abyssal_bishop"), "barnacle_crawler": ("monsters", "barnacle_crawler"),
     "book_mimic": ("monsters", "book_mimic"), "dire_wolf": ("monsters", "wolf"),
     "drowned_acolyte": ("monsters", "drowned_acolyte"), "drowned_knight": ("monsters", "drowned_knight"),
@@ -75,7 +87,8 @@ HEROES: dict[str, tuple[str, str]] = {
 # dungeon backgrounds (file name -> dungeon key) and the screen furniture
 BACKGROUNDS = {"cellar_of_words": "cellar", "whispering_forest": "forest", "library_of_sentences": "library",
                "frozen_citadel": "citadel", "sunken_cathedral": "cathedral", "review_guru": "review",
-               "endless_tower": "tower",
+               "endless_tower": "tower", "ember_forge": "ember_forge", "crystal_caverns": "crystal_caverns",
+               "void_observatory": "void_observatory",
                # rest and treasure scenes, indoors and outdoors
                "firecamp": "rest_outdoor", "firecamp_indoor": "rest_indoor",
                "treasure_indoor": "treasure_indoor", "treasure_outdoor": "treasure_outdoor"}

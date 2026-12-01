@@ -22,21 +22,28 @@ local/                   your progress on THIS computer (levels, dungeon save). 
 * **Words come from the repository.** Edit `users/<name>/pl-en/words.json`, commit, push. The phone shows the new
   version after the next publish: *More -> Update words from the repository*; levels are kept.
 
+## Keep added words online (Firebase)
+
+Words added on a phone are saved on the phone and, once this is set up, also online, so they follow the name to every
+device. Nothing to press: it happens by itself when the app opens and after adding words, and waits for a connection
+when offline. Until it is set up, words simply stay on the phone.
+
+1. Go to <https://console.firebase.google.com>, **Add project** (no Analytics needed).
+2. **Build -> Firestore Database -> Create database** (production mode, any region).
+3. **Rules** tab: paste the content of `firestore.rules` and **Publish**.
+4. **Project settings -> General -> Your apps -> Web app (</>)**: register an app, copy `projectId` and `apiKey`.
+5. Put them in `web/public/firebase-config.json`: `{ "projectId": "...", "apiKey": "..." }`, rebuild, deploy.
+
+The apiKey of a web app is not a secret (the rules are what protect the data), so it can live in the site. Anyone who
+knows a name can read and change that name's added words; for a group of friends that is the trade-off for having no
+sign-in. The PC app is unchanged: it still writes the words straight into the files of `users/`.
+
 ## Adding words with an AI
 
 > **In the apps:** phone → More → *Add words*; PC → File → *Add words…*. Type the words, copy the prompt (built from
 > `languages/<deck>/prompt.txt`, the same file the blocks below show), paste the AI's answer and press *Check and add*.
 > Problems are listed and can be copied back to the AI. The prompt blocks below are generated:
 > edit `languages/<deck>/prompt.txt`, then run `python tools/sync_readme_prompts.py`.
-
-**Send for review (pull request).** After *Check and add*, a *Send for review* button appears. It opens a pull request
-on GitHub with your new cards and tables, so you can look at them and merge. Anyone without a token can use
-*Copy what I added instead* and send you the text.
-- The token is typed into the app once and stays on that device only (phone: private app storage; PC:
-  `local/github_token.txt`, which git ignores). It is never in the code, the repository, the published site or a backup.
-- Make a fine-grained token at GitHub -> Settings -> Developer settings -> Personal access tokens: only the
-  `WordsNSwords` repository, an expiry date, permissions **Contents: read & write** and **Pull requests: read & write**.
-- If the token is lost or leaked, delete it on GitHub; nothing else needs to change.
 
 
 The cards, the sentences and the grammar tables are JSON files in `users/<name>/<deck>/`. An AI chat (any
@@ -59,7 +66,7 @@ composé, imparfait, futur simple, conditionnel) and plain noun / adjective form
 <!-- prompt:pl-en -->
 ````text
 You are helping me build a Polish -> English vocabulary deck. For the words at the end, write ONE JSON object
-and nothing else: no explanation, no markdown fence. Leave out a key that has no entries.
+and nothing else: no explanation, no markdown fence.
 
 "words": one entry per word:
   {"word": "<Polish card text>", "translation": "<short English meaning>",
@@ -96,6 +103,19 @@ nouns or adjectives.
 
 "sentences": 5 to 10 short practice sentences that combine several of the words:
   [{"pl": "...", "en": "...", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+  The list inside an entry (its own "verbs" / "nouns" / "adjectives") is an array too, even with one item.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \].
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
 
 Rules: valid JSON (double quotes, no trailing commas, no comments, Polish letters as normal UTF-8 text). Every
 "card" and every item in "words" lists must be written exactly like the "word" of an entry in "words". Do not
@@ -139,10 +159,23 @@ and nothing else: no explanation, no markdown fence.
 "adjectives": for every adjective in "words":
   [{"card": "<card text exactly>", "adjectives": [{"lemma": "<masculine singular>",
      "forms": {"ms": "<masculine singular>", "fs": "<feminine singular>", "mp": "<masculine plural>", "fp": "<feminine plural>"}}]}]
-"examples": {"<card text exactly>": [two more sentences {"pl": "<French>", "en": "<English>"}]}
-  (the key is called "pl" for every language; it holds the French sentence)
+"examples": {"<card text exactly>": [two more sentences {"fr": "<French>", "en": "<English>"}]}
+  (the keys are "fr" for the French sentence and "en" for its English translation)
 "sentences": 5 to 10 short practice sentences combining several of the words:
-  [{"pl": "<French>", "en": "<English>", "words": ["<card text of each word used>"]}]
+  [{"fr": "<French>", "en": "<English>", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+  The list inside an entry (its own "verbs" / "nouns" / "adjectives") is an array too, even with one item.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \].
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
 
 Rules: valid JSON (double quotes, no trailing commas, no comments, accents as normal UTF-8 text). Every "card"
 and every item in a "words" list must be written exactly like the "word" of an entry in "words".
@@ -154,6 +187,84 @@ WORDS:
 - manger
 ````
 <!-- /prompt:fr-en -->
+
+### Latvian → Lithuanian
+
+The starter deck has grammar tables in a Latvian-specific format (`desktop/latvian.py`): verbs with the conjugation group and 5 persons (the 3rd person is one form), nouns with 7 cases and the declension number, adjectives with normal and definite endings. The prompt below asks the AI for exactly this.
+
+<!-- prompt:lv-lt -->
+````text
+You are helping me build a Latvian -> Lithuanian vocabulary deck. For the words at the end, write ONE JSON object
+and nothing else: no explanation, no markdown fence.
+
+"words": one entry per word:
+  {"word": "<Latvian card text>", "translation": "<short Lithuanian meaning>",
+   "sentence": "<one natural Latvian sentence using the word, level A2-B1>",
+   "sentence_translation": "<its Lithuanian translation>"}
+  - The card text is the dictionary form: verbs in the infinitive (reflexive verbs keep "-ties", e.g. "mazgāties"),
+    nouns in the nominative singular, adjectives in the masculine nominative singular. If I wrote alternatives
+    with " / " (for example "labs / labi"), keep them exactly.
+  - translation: concise; alternatives separated by " / "; write verbs as a Lithuanian infinitive (e.g. "būti").
+
+"verbs": for every verb card:
+  {"card": "<the card text exactly>", "verbs": [{"infinitive": "...", "group": "1" or "2" or "3" or "irregular",
+   "tenses": {"present": [5 strings], "past": [5 strings], "future": [5 strings]},
+   "imperative": [3 strings: tu, mēs, jūs]}]}
+  The 5 forms of a tense are: es, tu, 3rd person, mēs, jūs. The 3rd person is ONE form (it is the same for viņš,
+  viņa, viņi and viņas). "group" is the conjugation: "1" (direct, e.g. nest), "2" (-āt, -ot, e.g. domāt),
+  "3" (-ēt, -īt with 3rd person without ending, e.g. mīlēt), "irregular" for būt, iet, dot, etc.
+  Reflexive verbs (-ties) keep "-ties" in the infinitive and the reflexive ending in every form (mazgājos).
+
+"nouns": for every noun and pronoun card:
+  {"card": "<exactly>", "nouns": [{"lemma": "...", "gender": "m" or "f" or "pron", "declension": 1 to 6,
+   "singular": [7 strings], "plural": [7 strings]}]}
+  Case order: nominatīvs, ģenitīvs, datīvs, akuzatīvs, instrumentālis, lokatīvs, vokatīvs. Write the
+  instrumental WITHOUT "ar" (the form after "ar", e.g. "maizi"). The vocative is the usual form (often the same as
+  the nominative). "declension" is the Latvian noun declension number (1: -s/-š masculine, 2: -is/-s, 3: -us,
+  4: -a/-e feminine, 5: -s feminine, 6: -s as in ūdens, or -us); leave it out for pronouns. A pronoun gets gender
+  "pron". A noun without a singular (or plural) gets 7 x null for it. Where two forms are correct, write
+  "form1 / form2".
+
+"adjectives": for every adjective card:
+  {"card": "<exactly>", "adjectives": [{"lemma": "...",
+   "forms": {"m": [7], "f": [7], "mp": [7], "fp": [7]},
+   "definite": {"m": [7], "f": [7], "mp": [7], "fp": [7]}}]}
+  "forms" are the normal (indefinite) endings (labs, laba, labi, labas); "definite" are the definite forms
+  (labais, labā, labie, labās). Same case order as nouns, instrumental without "ar". Give "definite" for every
+  adjective that has it; leave it out otherwise. Where two forms are correct, write "form1 / form2".
+
+Adverbs, fixed phrases, conjunctions, prepositions and other words that do not change get NO entry in verbs,
+nouns or adjectives.
+
+"examples": {"<card text exactly>": [two more natural sentences {"lv": "<Latvian>", "lt": "<Lithuanian>"} using the word in
+  different situations]}
+
+"sentences": 5 to 10 short practice sentences that combine several of the words:
+  [{"lv": "<Latvian>", "lt": "<Lithuanian>", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+  The list inside an entry (its own "verbs" / "nouns" / "adjectives") is an array too, even with one item.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \].
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
+
+Rules: valid JSON (double quotes, no trailing commas, no comments, Latvian letters (ā č ē ģ ī ķ ļ ņ š ū ž) as normal UTF-8 text). Every
+"card" and every item in "words" lists must be written exactly like the "word" of an entry in "words". Do not
+invent forms; if unsure, give the most standard form.
+
+WORDS:
+- sveiki
+- mīlēt
+- labs
+````
+<!-- /prompt:lv-lt -->
 
 ## Publishing the phone app (GitHub Pages)
 
@@ -217,3 +328,19 @@ pronouns may be typed or not. Rules: `desktop/grammar.py` (copied in `web/src/co
 Each hero (`m`, `f`) has four full pictures: bare, `_sword`, `_armour`, `_armour_sword`; the game shows the one
 that matches the gear worn. Armour and weapon pictures (`items/`) are only used for inventory icons.
 Import with `python3 tools/import_art.py <folder>`.
+
+## More dungeons and the gate
+
+Eight story dungeons now run in a chain: Cellar → Forest, Library → Citadel → Cathedral → **Ember Forge** (level 16) →
+**Crystal Caverns** (level 21) → **Void Observatory** (level 26). A dungeon with `requires="..."` in `desktop/dungeon/dungeons.py`
+stays locked (🔒) until that one has been cleared once. The three new ones wait for their pictures
+(`ember_forge`, `crystal_caverns`, `void_observatory` backgrounds and 12 monsters: see `tools/import_art.py`); until then a
+stand-in is shown. Remove a monster from `AWAITING_ART` in `desktop/tests/test_art.py` once its picture is in.
+
+Balance: `python tools/simulate_dungeons.py` prints, for every story fight, how many words you answer and the share of
+your HP you lose (at 80 % accuracy). Bosses aim at about 50-60 %, ordinary fights at 5-25 %.
+
+## Version number
+
+`VERSION` (x.y.z: x major, y big, z small) is the one place to change it; the history is in `CHANGELOG.md`. It shows in the
+PC window title and in the phone under **More → About**. Raise it with every change and add a line to the changelog.

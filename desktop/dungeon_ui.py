@@ -7,6 +7,8 @@ import sys
 from html import escape
 from pathlib import Path
 
+from version import VERSION
+
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor, QGuiApplication, QImage, QLinearGradient, QPainter, QPixmap
 from PySide6.QtWidgets import (
@@ -352,7 +354,7 @@ class DungeonWindow(QDialog):
                  hero_gender=None):
         super().__init__(parent)
         self.hero_gender = hero_gender
-        self.setWindowTitle("Vocabulary Dungeon")
+        self.setWindowTitle(f"Vocabulary Dungeon · WordsNSwords v{VERSION}")
         self.setStyleSheet(STYLE)
         screen = QGuiApplication.primaryScreen().availableGeometry()      # roomier, but never bigger than the screen
         self.resize(min(1100, screen.width() - 60), min(960, screen.height() - 80))
@@ -1083,7 +1085,7 @@ class DungeonWindow(QDialog):
             self._message("No words to ask", "No usable cards are left in the deck.", None,
                           button="Back to the map")
             return
-        lang = language.name() if question.reverse else "English"
+        lang = language.name() if question.reverse else language.translation()
         if question.is_cloze:
             self.prompt_caption.setText(f"Fill in the blank (meaning of the missing word: {question.gloss})")
             self.answer_edit.setPlaceholderText(f"Type the missing {language.name()} word and press Enter")

@@ -12,6 +12,7 @@ import unicodedata
 from dataclasses import dataclass
 
 import french
+import latvian
 
 CATEGORIES = ("verbs", "nouns", "adjectives")
 CATEGORY_NAMES = {"verbs": "Verbs", "nouns": "Nouns", "adjectives": "Adjectives"}
@@ -161,8 +162,63 @@ def _fr_adjectives(adjs: dict) -> list[Question]:
     return out
 
 
+# ----------------------------------------------------------------------------- Latvian
+def _lv_verbs(verbs: dict) -> list[Question]:
+    out = []
+    for card, entries in verbs.items():
+        for v in entries:
+            inf = v.get("infinitive", card)
+            for tense in latvian.TENSES:
+                forms = v["tenses"].get(tense)
+                if not (isinstance(forms, list) and len(forms) == 5):
+                    continue
+                for person, form in zip(latvian.PERSONS, forms):
+                    if form:
+                        shown = "viņš / viņa" if person.startswith("viņš") else person
+                        out.append(Question("verbs", card, f"{shown} ___", f"{inf} · {latvian.TENSE_LABELS[tense].lower()}", "", _answers(_slashes(form))))
+            imp = v.get("imperative")
+            if isinstance(imp, list) and len(imp) == 3:
+                for person, form in zip(latvian.IMPERATIVE_LABELS, imp):
+                    if form:
+                        out.append(Question("verbs", card, f"{person} ___", f"{inf} · imperative", "", _answers(_slashes(form))))
+    return out
+
+
+def _lv_nouns(nouns: dict) -> list[Question]:
+    out = []
+    for card, entries in nouns.items():
+        for n in entries:
+            lemma = n.get("lemma", card)
+            for number in ("singular", "plural"):
+                for i, form in enumerate(n.get(number) or []):
+                    if not form or (number == "singular" and i == 0) or i == 6:
+                        continue
+                    if i == 0 and number == "plural" and form == n["singular"][0]:
+                        continue
+                    case, ask = latvian.CASE_NAMES[i], latvian.CASES[i][1]
+                    out.append(Question("nouns", card, f"{lemma} → ___", f"{case} {number}", ask, _answers(_slashes(form))))
+    return out
+
+
+def _lv_adjectives(adjs: dict) -> list[Question]:
+    out = []
+    for card, entries in adjs.items():
+        for a in entries:
+            lemma = a.get("lemma", card)
+            for kind, block in (("", a["forms"]), ("definite ", a.get("definite") or {})):
+                for key, name in latvian.ADJ_KEYS:
+                    for i, form in enumerate(block.get(key) or []):
+                        if not form or i == 6 or (key == "m" and i == 0 and not kind):
+                            continue
+                        out.append(Question("adjectives", card, f"{lemma} → ___", f"{kind}{name} {latvian.CASE_NAMES[i]}",
+                                            latvian.CASES[i][1], _answers(_slashes(form))))
+    return out
+
+
 def build_pool(language: str, verbs: dict, nouns: dict, adjectives: dict) -> dict[str, list[Question]]:
-    """Every question the tables can make, by category. `language` is "pl" or "fr"."""
+    """Every question the tables can make, by category. `language` is "pl", "fr" or "lv"."""
+    if language == "lv":
+        return {"verbs": _lv_verbs(verbs), "nouns": _lv_nouns(nouns), "adjectives": _lv_adjectives(adjectives)}
     if language == "fr":
         return {"verbs": _fr_verbs(verbs), "nouns": _fr_nouns(nouns), "adjectives": _fr_adjectives(adjectives)}
     return {"verbs": _pl_verbs(verbs), "nouns": _pl_nouns(nouns), "adjectives": _pl_adjectives(adjectives)}

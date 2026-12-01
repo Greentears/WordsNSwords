@@ -44,6 +44,7 @@ CITADEL = Dungeon(
     name="The Frozen Citadel",
     description="Armoured golems, draining wraiths and a dragon at the top. Bring potions.",
     min_level=8,
+    requires="forest",
     complete_xp=300,
     complete_coins=250,
     rooms=(
@@ -64,6 +65,7 @@ LIBRARY = Dungeon(
     name="The Library of Sentences",
     description="Sentence battles: the monsters speak in full sentences and you fill in the missing word.",
     min_level=6,
+    requires="cellar",
     complete_xp=250,
     complete_coins=200,
     rooms=(
@@ -84,6 +86,7 @@ CATHEDRAL = Dungeon(
     description="A drowned cathedral: sirens, knights and a bishop in the deep. "
                 "Every monster here has nasty abilities: read them before you fight.",
     min_level=12,
+    requires="citadel",
     complete_xp=500,
     complete_coins=400,
     rooms=(
@@ -96,6 +99,72 @@ CATHEDRAL = Dungeon(
         Room(REST, "Air Pocket", heal_fraction=0.5),
         Room(MONSTER, "Knights' Hall", monster="drowned_knight"),
         Room(BOSS, "The Drowned Altar", monster="abyssal_bishop"),
+    ),
+)
+
+EMBER_FORGE = Dungeon(
+    key="ember_forge",
+    name="The Ember Forge",
+    description="A volcano forge where imps, hounds and golems guard a burning overlord. "
+                "Fire can't be dodged here: bring armour and healing.",
+    min_level=16,
+    requires="cathedral",
+    complete_xp=700,
+    complete_coins=550,
+    rooms=(
+        Room(MONSTER, "Cinder Gate", monster="ember_imp"),
+        Room(MONSTER, "Lava Bridge", monster="magma_hound"),
+        Room(REST, "Cooling Pool", heal_fraction=0.4),
+        Room(TREASURE, "Smith's Hoard", coins=350, xp=160),
+        Room(MONSTER, "Anvil Hall", monster="forge_golem"),
+        Room(MONSTER, "Slag Pits", monster="magma_hound"),
+        Room(REST, "Ash Terrace", heal_fraction=0.5),
+        Room(MONSTER, "Furnace Stairs", monster="forge_golem"),
+        Room(BOSS, "The Heart Forge", monster="forge_overlord"),
+    ),
+)
+
+CRYSTAL_CAVERNS = Dungeon(
+    key="crystal_caverns",
+    name="The Crystal Caverns",
+    description="Glittering tunnels full of spiders, wisps and armoured crabs, ruled by a queen "
+                "of living crystal. Hard shells and thieving lights.",
+    min_level=21,
+    requires="ember_forge",
+    complete_xp=950,
+    complete_coins=750,
+    rooms=(
+        Room(MONSTER, "Glowing Tunnel", monster="shard_wisp"),
+        Room(MONSTER, "Web Gallery", monster="crystal_spider"),
+        Room(REST, "Quiet Grotto", heal_fraction=0.4),
+        Room(TREASURE, "Gem Vault", coins=450, xp=200),
+        Room(MONSTER, "Geode Hollow", monster="geode_crab"),
+        Room(MONSTER, "Prism Hall", monster="crystal_spider"),
+        Room(REST, "Moonlit Pool", heal_fraction=0.5),
+        Room(MONSTER, "Shard Fields", monster="geode_crab"),
+        Room(BOSS, "The Crystal Throne", monster="crystal_queen"),
+    ),
+)
+
+VOID_OBSERVATORY = Dungeon(
+    key="void_observatory",
+    name="The Void Observatory",
+    description="A ruined observatory at the edge of the stars. Everything here has nasty abilities "
+                "and the sovereign has all of them.",
+    min_level=26,
+    requires="crystal_caverns",
+    complete_xp=1300,
+    complete_coins=1000,
+    rooms=(
+        Room(MONSTER, "Broken Dome", monster="void_walker"),
+        Room(MONSTER, "Star Chart Room", monster="comet_wisp"),
+        Room(REST, "Quiet Lens", heal_fraction=0.4),
+        Room(TREASURE, "Astronomer's Vault", coins=600, xp=260),
+        Room(MONSTER, "Orrery Hall", monster="astral_knight"),
+        Room(MONSTER, "Falling Stairs", monster="comet_wisp"),
+        Room(REST, "Starlit Balcony", heal_fraction=0.5),
+        Room(MONSTER, "Gravity Well", monster="void_walker"),
+        Room(BOSS, "The Black Telescope", monster="void_sovereign"),
     ),
 )
 
@@ -126,4 +195,5 @@ TOWER = Dungeon(
 )
 
 # Order on the map screen.
-DUNGEONS: dict[str, Dungeon] = {d.key: d for d in (CELLAR, FOREST, LIBRARY, CITADEL, CATHEDRAL, REVIEW, TOWER)}
+DUNGEONS: dict[str, Dungeon] = {d.key: d for d in (CELLAR, FOREST, LIBRARY, CITADEL, CATHEDRAL, EMBER_FORGE, CRYSTAL_CAVERNS,
+                                                VOID_OBSERVATORY, REVIEW, TOWER)}

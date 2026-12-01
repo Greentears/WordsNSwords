@@ -47,7 +47,7 @@ def build():
         },
         "dungeons": [{
             "key": d.key, "name": d.name, "description": d.description, "rooms": [room(r) for r in d.rooms],
-            "min_level": d.min_level, "complete_xp": d.complete_xp, "complete_coins": d.complete_coins,
+            "min_level": d.min_level, "requires": d.requires, "complete_xp": d.complete_xp, "complete_coins": d.complete_coins,
             "kind": d.kind, "reward_scale": d.reward_scale, "hp_scale": d.hp_scale,
             "damage_scale": d.damage_scale, "endless": d.room_factory is not None,
         } for d in dungeons.DUNGEONS.values()],

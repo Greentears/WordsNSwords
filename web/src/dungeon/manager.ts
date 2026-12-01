@@ -180,11 +180,15 @@ export class GameManager {
   get missed_count(): number { return this.missed.size; }
   get has_words(): boolean { return this.selector.candidates().length > 0; }
 
+  /** True while the dungeon that must be cleared first is not cleared. */
+  private gated(d: Dungeon): boolean { return !!d.requires && !this.progress[d.requires]?.completed; }
+
   /** Why a dungeon can't be entered right now (null = it can). */
   unavailable_reason(key: string): string | null {
     this.refreshDaily();
     const d = this.defs[key];
     if (this.player.level < d.min_level) return `Requires level ${d.min_level}`;
+    if (this.gated(d)) return `Clear ${this.defs[d.requires!].name} first`;
     const p = this.progress[key];
     if (d.kind === "daily" && p.completed) return "Done today. Come back tomorrow!";
     const inProgress = 0 < p.room && p.room < (dungeonRoomCount(d) ?? 0);
@@ -199,7 +203,7 @@ export class GameManager {
       const count = dungeonRoomCount(d);
       const started = p.room > 0 && (count === null || p.room < count);
       return { key, name: d.name, description: d.description, room: p.room, total_rooms: count ?? 0, completed: p.completed,
-        times: p.times, in_progress: started, min_level: d.min_level, locked: this.player.level < d.min_level, kind: d.kind,
+        times: p.times, in_progress: started, min_level: d.min_level, locked: this.player.level < d.min_level || this.gated(d), kind: d.kind,
         endless: dungeonEndless(d), best: p.best, unavailable: this.unavailable_reason(key),
         note: d.kind === "daily" ? this.dailyNote() : "" };
     });

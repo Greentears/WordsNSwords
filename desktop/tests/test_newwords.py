@@ -96,3 +96,38 @@ class PromptTests(unittest.TestCase):
             text = (self.ROOT / "languages" / deck / "prompt.txt").read_text(encoding="utf-8")
             self.assertEqual(text.count("{WORDS}"), 1, deck)
             self.assertIn(text.replace("{WORDS}", sample).rstrip(), readme, deck)
+
+
+class MangledAnswerTests(unittest.TestCase):
+    def test_a_mangled_answer_is_repaired(self):
+        from newwords import parse_answer, validate
+        bad = ('```json\n{“words”: {"word": "le brouhaha", "translation": "uproar", "sentence": "Quel bruit.",'
+               ' "sentence_translation": "What noise."}, "verbs": [], "nouns": {"card": "le brouhaha", "nouns":'
+               ' {"lemma": "brouhaha", "gender": "m", "singular": "le brouhaha", "plural": null}},\n "adjectives": ,\n'
+               ' "examples": {"le brouhaha": {"fr": "Un brouhaha.", "en": "A din."}},\n'
+               ' "sentences": \\[{"fr": "Quel brouhaha.", "en": "What a din.", "words": ["le brouhaha"]}\\]}\n```')
+        data, error = parse_answer(bad)
+        self.assertIsNone(error)
+        self.assertEqual(validate(data, [], "fr"), [])
+        self.assertEqual(data["adjectives"], [])
+        self.assertIsInstance(data["examples"]["le brouhaha"], list)
+
+
+class PasteTests(unittest.TestCase):
+    def test_text_around_a_code_block_is_ignored(self):
+        from newwords import parse_answer
+        data, error = parse_answer('Here you go:\n```json\n{"words": []}\n```\nHope it helps!')
+        self.assertIsNone(error)
+        self.assertEqual(data["words"], [])
+
+    def test_escaped_brackets_without_a_fence(self):
+        from newwords import parse_answer
+        data, error = parse_answer('{ "words": \\[ {"word": "a", "sentence\\_translation": "b"} \\] }')
+        self.assertIsNone(error)
+        self.assertEqual(data["words"][0]["sentence_translation"], "b")
+
+    def test_a_cut_off_answer_says_so(self):
+        from newwords import parse_answer
+        data, error = parse_answer('{ "words": [ {"word": "a", "translation": "b", "sentence": "c')
+        self.assertIsNone(data)
+        self.assertIn("cut off", error)

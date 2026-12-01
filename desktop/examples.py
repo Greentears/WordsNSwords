@@ -1,9 +1,19 @@
-"""Extra example sentences (examples.json): {card word: [{"pl", "en"}, ...]}."""
+"""Extra example sentences (examples.json): {card word: [{"<learned>", "<translation>"}, ...]}, the keys being the
+language codes of the deck ("lv" / "lt", "fr" / "en", "pl" / "en"). The old keys "pl" / "en" are still read."""
 from __future__ import annotations
 
 import json
 from html import escape
 from pathlib import Path
+
+from language import text_keys
+
+
+def _text(item: dict, key: str, legacy: str) -> str:
+    value = item.get(key)
+    if not isinstance(value, str):
+        value = item.get(legacy)
+    return value if isinstance(value, str) else ""
 
 
 def load_examples(path: Path) -> dict[str, list[tuple[str, str]]]:
@@ -16,11 +26,12 @@ def load_examples(path: Path) -> dict[str, list[tuple[str, str]]]:
     result: dict[str, list[tuple[str, str]]] = {}
     if not isinstance(data, dict):
         return result
+    learned, meant = text_keys(Path(path).resolve().parent.name)
     for word, items in data.items():
         pairs = [
-            (e["pl"], e.get("en", ""))
+            (_text(e, learned, "pl"), _text(e, meant, "en"))
             for e in items
-            if isinstance(e, dict) and isinstance(e.get("pl"), str) and e["pl"].strip()
+            if isinstance(e, dict) and _text(e, learned, "pl").strip()
         ] if isinstance(items, list) else []
         if pairs:
             result[word] = pairs

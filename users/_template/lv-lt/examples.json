@@ -1,0 +1,122 @@
+{
+    "sveiki": [
+        {
+            "lv": "Sveiki, kā jums klājas?",
+            "lt": "Labas, kaip jums sekasi?"
+        }
+    ],
+    "paldies": [
+        {
+            "lv": "Liels paldies!",
+            "lt": "Labai ačiū!"
+        }
+    ],
+    "lūdzu": [
+        {
+            "lv": "Kafiju, lūdzu.",
+            "lt": "Kavos, prašau."
+        }
+    ],
+    "jā": [
+        {
+            "lv": "Jā, protams!",
+            "lt": "Taip, žinoma!"
+        }
+    ],
+    "nē": [
+        {
+            "lv": "Nē, tā nav taisnība.",
+            "lt": "Ne, tai netiesa."
+        }
+    ],
+    "atvainojiet": [
+        {
+            "lv": "Atvainojiet par kavēšanos.",
+            "lt": "Atsiprašau už vėlavimą."
+        }
+    ],
+    "uz redzēšanos": [
+        {
+            "lv": "Uz redzēšanos, draugs!",
+            "lt": "Iki pasimatymo, drauge!"
+        }
+    ],
+    "labrīt": [
+        {
+            "lv": "Labrīt, mamma!",
+            "lt": "Labas rytas, mama!"
+        }
+    ],
+    "ūdens": [
+        {
+            "lv": "Ūdens ir ļoti auksts.",
+            "lt": "Vanduo labai šaltas."
+        }
+    ],
+    "maize": [
+        {
+            "lv": "Mēs pērkam maizi veikalā.",
+            "lt": "Mes perkame duoną parduotuvėje."
+        }
+    ],
+    "māja": [
+        {
+            "lv": "Es dzīvoju mājā pie jūras.",
+            "lt": "Aš gyvenu name prie jūros."
+        }
+    ],
+    "mamma": [
+        {
+            "lv": "Mamma gatavo vakariņas.",
+            "lt": "Mama ruošia vakarienę."
+        }
+    ],
+    "tētis": [
+        {
+            "lv": "Tētis brauc uz darbu.",
+            "lt": "Tėtis važiuoja į darbą."
+        }
+    ],
+    "draugs": [
+        {
+            "lv": "Mans draugs dzīvo Rīgā.",
+            "lt": "Mano draugas gyvena Rygoje."
+        }
+    ],
+    "diena": [
+        {
+            "lv": "Laba diena!",
+            "lt": "Laba diena!"
+        }
+    ],
+    "es": [
+        {
+            "lv": "Es dzīvoju Latvijā.",
+            "lt": "Aš gyvenu Latvijoje."
+        }
+    ],
+    "būt": [
+        {
+            "lv": "Rīt es būšu darbā.",
+            "lt": "Rytoj būsiu darbe."
+        }
+    ],
+    "mīlēt": [
+        {
+            "lv": "Viņa mīl mūziku.",
+            "lt": "Ji myli muziką."
+        }
+    ],
+    "gribēt": [
+        {
+            "lv": "Mēs gribam iet uz kino.",
+            "lt": "Mes norime eiti į kiną."
+        }
+    ],
+    "labs": [
+        {
+            "lv": "Šī zupa ir ļoti laba.",
+            "lt": "Ši sriuba labai gera."
+        }
+    ]
+}

@@ -1,0 +1,225 @@
+[
+  {
+    "card": "ūdens",
+    "nouns": [
+      {
+        "lemma": "ūdens",
+        "gender": "m",
+        "declension": 6,
+        "singular": [
+          "ūdens",
+          "ūdens",
+          "ūdenim",
+          "ūdeni",
+          "ūdeni",
+          "ūdenī",
+          "ūdens"
+        ],
+        "plural": [
+          "ūdeņi",
+          "ūdeņu",
+          "ūdeņiem",
+          "ūdeņus",
+          "ūdeņiem",
+          "ūdeņos",
+          "ūdeņi"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "maize",
+    "nouns": [
+      {
+        "lemma": "maize",
+        "gender": "f",
+        "declension": 4,
+        "singular": [
+          "maize",
+          "maizes",
+          "maizei",
+          "maizi",
+          "maizi",
+          "maizē",
+          "maize"
+        ],
+        "plural": [
+          "maizes",
+          "maižu",
+          "maizēm",
+          "maizes",
+          "maizēm",
+          "maizēs",
+          "maizes"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "māja",
+    "nouns": [
+      {
+        "lemma": "māja",
+        "gender": "f",
+        "declension": 4,
+        "singular": [
+          "māja",
+          "mājas",
+          "mājai",
+          "māju",
+          "māju",
+          "mājā",
+          "māja"
+        ],
+        "plural": [
+          "mājas",
+          "māju",
+          "mājām",
+          "mājas",
+          "mājām",
+          "mājās",
+          "mājas"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "mamma",
+    "nouns": [
+      {
+        "lemma": "mamma",
+        "gender": "f",
+        "declension": 4,
+        "singular": [
+          "mamma",
+          "mammas",
+          "mammai",
+          "mammu",
+          "mammu",
+          "mammā",
+          "mamma"
+        ],
+        "plural": [
+          "mammas",
+          "mammu",
+          "mammām",
+          "mammas",
+          "mammām",
+          "mammās",
+          "mammas"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "tētis",
+    "nouns": [
+      {
+        "lemma": "tētis",
+        "gender": "m",
+        "declension": 2,
+        "singular": [
+          "tētis",
+          "tēta",
+          "tētim",
+          "tēti",
+          "tēti",
+          "tētī",
+          "tēt"
+        ],
+        "plural": [
+          "tēti",
+          "tētu",
+          "tētiem",
+          "tētus",
+          "tētiem",
+          "tētos",
+          "tēti"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "draugs",
+    "nouns": [
+      {
+        "lemma": "draugs",
+        "gender": "m",
+        "declension": 1,
+        "singular": [
+          "draugs",
+          "drauga",
+          "draugam",
+          "draugu",
+          "draugu",
+          "draugā",
+          "draug"
+        ],
+        "plural": [
+          "draugi",
+          "draugu",
+          "draugiem",
+          "draugus",
+          "draugiem",
+          "draugos",
+          "draugi"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "diena",
+    "nouns": [
+      {
+        "lemma": "diena",
+        "gender": "f",
+        "declension": 4,
+        "singular": [
+          "diena",
+          "dienas",
+          "dienai",
+          "dienu",
+          "dienu",
+          "dienā",
+          "diena"
+        ],
+        "plural": [
+          "dienas",
+          "dienu",
+          "dienām",
+          "dienas",
+          "dienām",
+          "dienās",
+          "dienas"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "es",
+    "nouns": [
+      {
+        "lemma": "es",
+        "gender": "pron",
+        "singular": [
+          "es",
+          "manis",
+          "man",
+          "mani",
+          "mani",
+          "manī",
+          null
+        ],
+        "plural": [
+          "mēs",
+          "mūsu",
+          "mums",
+          "mūs",
+          "mums",
+          "mūsos",
+          null
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "card": "būt",
+    "verbs": [
+      {
+        "infinitive": "būt",
+        "group": "irregular",
+        "tenses": {
+          "present": [
+            "esmu",
+            "esi",
+            "ir",
+            "esam",
+            "esat"
+          ],
+          "past": [
+            "biju",
+            "biji",
+            "bija",
+            "bijām",
+            "bijāt"
+          ],
+          "future": [
+            "būšu",
+            "būsi",
+            "būs",
+            "būsim",
+            "būsiet"
+          ]
+        },
+        "imperative": [
+          "esi",
+          "būsim",
+          "esiet"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "mīlēt",
+    "verbs": [
+      {
+        "infinitive": "mīlēt",
+        "group": "3",
+        "tenses": {
+          "present": [
+            "mīlu",
+            "mīli",
+            "mīl",
+            "mīlam",
+            "mīlat"
+          ],
+          "past": [
+            "mīlēju",
+            "mīlēji",
+            "mīlēja",
+            "mīlējām",
+            "mīlējāt"
+          ],
+          "future": [
+            "mīlēšu",
+            "mīlēsi",
+            "mīlēs",
+            "mīlēsim",
+            "mīlēsiet"
+          ]
+        },
+        "imperative": [
+          "mīli",
+          "mīlēsim",
+          "mīliet"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "gribēt",
+    "verbs": [
+      {
+        "infinitive": "gribēt",
+        "group": "3",
+        "tenses": {
+          "present": [
+            "gribu",
+            "gribi",
+            "grib",
+            "gribam",
+            "gribat"
+          ],
+          "past": [
+            "gribēju",
+            "gribēji",
+            "gribēja",
+            "gribējām",
+            "gribējāt"
+          ],
+          "future": [
+            "gribēšu",
+            "gribēsi",
+            "gribēs",
+            "gribēsim",
+            "gribēsiet"
+          ]
+        },
+        "imperative": [
+          "gribi",
+          "gribēsim",
+          "gribiet"
+        ]
+      }
+    ]
+  }
+]

@@ -3,24 +3,29 @@ import { FlashcardDeck, parseWords, wordToJson } from "./core/deck";
 import { updateSession, type Stats } from "./core/stats";
 import {
   knownForms, loadAdjectives, loadConjugations, loadDeclensions, loadExamples, loadSentences,
-  loadFrAdjectives, loadFrNouns, loadFrVerbs, frKnownForms, type FrAdjective, type FrNoun, type FrVerb, type Adjective, type Example, type Noun, type SentenceItem, type Verb,
+  loadFrAdjectives, loadFrNouns, loadFrVerbs, frKnownForms, loadLvAdjectives, loadLvNouns, loadLvVerbs, lvKnownForms, type LvAdjective, type LvNoun, type LvVerb, type FrAdjective, type FrNoun, type FrVerb, type Adjective, type Example, type Noun, type SentenceItem, type Verb,
 } from "./core/tables";
 import { GameManager, type Repository } from "./dungeon";
 import { kvGet, kvSet } from "./store";
 import { isHeroGender, type HeroGender } from "./art";
 import { mergeWords } from "./core/backup";
-import { checkAndMerge, emptyDeck, languageOf, merge as mergeNewWords, type Counts, type DeckData, type Json } from "./core/newwords";
+import { cloudLoad, cloudSave, docId, loadConfig, unionAdditions, type CloudConfig } from "./core/cloud";
+import { checkAndMerge, emptyDeck, languageOf, textKeys, merge as mergeNewWords, type Counts, type DeckData, type Json } from "./core/newwords";
 
 export interface Settings { theme: "system" | "light" | "dark"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string }
 export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "" };
 
 export const DEFAULT_DECK = "pl-en";
-const DECK_NAMES: Record<string, string> = { "pl-en": "Polish → English", "fr-en": "French → English" };
-/** The language you learn in a deck: its name, its code and the special letters for the answer box. */
-export function languageInfo(deckId: string): { name: string; code: string; letters: string[] } {
-  const code = deckId.split("-")[0];
-  if (code === "fr") return { name: "French", code: "fr", letters: ["é", "è", "ê", "à", "â", "ç", "î", "ï", "ô", "ù", "û", "ë", "œ"] };
-  return { name: "Polish", code: "pl", letters: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"] };
+const DECK_NAMES: Record<string, string> = { "pl-en": "Polish → English", "fr-en": "French → English", "lv-lt": "Latvian → Lithuanian" };
+const TRANSLATION_NAMES: Record<string, string> = { en: "English", lt: "Lithuanian" };
+/** The language you learn in a deck (its name, code and the special letters for the answer box) and the language
+ *  its meanings are written in: a deck id is "<learned>-<meanings>", e.g. "pl-en" or "lv-lt". */
+export function languageInfo(deckId: string): { name: string; code: string; letters: string[]; translation: string; translationCode: string } {
+  const [code, meant = "en"] = deckId.split("-");
+  const translation = TRANSLATION_NAMES[meant] ?? meant.toUpperCase();
+  if (code === "fr") return { name: "French", code: "fr", letters: ["é", "è", "ê", "à", "â", "ç", "î", "ï", "ô", "ù", "û", "ë", "œ"], translation, translationCode: meant };
+  if (code === "lv") return { name: "Latvian", code: "lv", letters: ["ā", "č", "ē", "ģ", "ī", "ķ", "ļ", "ņ", "š", "ū", "ž"], translation, translationCode: meant };
+  return { name: "Polish", code: "pl", letters: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], translation, translationCode: meant };
 }
 /** Readable name of a deck id such as "fr-en". */
 export const deckLabel = (id: string): string => DECK_NAMES[id] ?? id;
@@ -44,6 +49,9 @@ export class App {
   frConj: Record<string, FrVerb[]> = {};
   frDecl: Record<string, FrNoun[]> = {};
   frAdj: Record<string, FrAdjective[]> = {};
+  lvConj: Record<string, LvVerb[]> = {};
+  lvDecl: Record<string, LvNoun[]> = {};
+  lvAdj: Record<string, LvAdjective[]> = {};
   examples: Record<string, Example[]> = {};
   sentences: SentenceItem[] = [];
   forms: Record<string, string[]> = {};
@@ -63,7 +71,6 @@ export class App {
   /** Answers added with "Add words" on this phone (checked and merged); replayed over the repo tables. */
   additions: Json[] = [];
   /** The part of `additions` that has not been sent for review yet. */
-  unsent: Json[] = [];
   /** The tables exactly as the site delivers them (without the additions). */
   private repoTables: DeckData = emptyDeck();
   private gameInstance: GameManager | null = null;
@@ -114,7 +121,7 @@ export class App {
 
   private async loadTables(base: string): Promise<void> {
     // Grammar tables exist for Polish and French; other languages show cards, examples and sentences only.
-    const grammar = this.deckId === DEFAULT_DECK || languageOf(this.deckId) === "fr";
+    const grammar = this.deckId === DEFAULT_DECK || ["fr", "lv"].includes(languageOf(this.deckId));
     const [verbs, nouns, adjs, ex, sents] = await Promise.all(["verbs", "nouns", "adjectives", "examples", "sentences"].map((n) => (!grammar && ["verbs", "nouns", "adjectives"].includes(n) ? null : this.fetchJson(`${base}/${n}.json`))));
     const list = (v: unknown) => (Array.isArray(v) ? (v as Json[]) : []);
     this.repoTables = {
@@ -126,27 +133,57 @@ export class App {
   }
 
   private saveAdditions(): void {
-    const adds = JSON.parse(JSON.stringify(this.additions)), pend = JSON.parse(JSON.stringify(this.unsent));
-    this.chain(async () => { await kvSet(this.ns("additions"), adds); await kvSet(this.ns("pending"), pend); });
+    const adds = JSON.parse(JSON.stringify(this.additions));
+    this.chain(async () => { await kvSet(this.ns("additions"), adds); });
   }
 
-  /** Forget what was sent for review (the cards stay on this phone). */
-  clearPending(): void { this.unsent = []; this.saveAdditions(); }
+  /** "off": no online storage set up; "saved"; "waiting": could not reach it, tried again later. */
+  cloudStatus: "off" | "saved" | "waiting" = "off";
+  private cloud: CloudConfig | null = null;
+
+  /** Make the additions online and on this phone the same: take what is online, send what is only here. */
+  async syncCloud(): Promise<void> {
+    this.cloud ??= await loadConfig();
+    if (!this.cloud) { this.cloudStatus = "off"; return; }
+    const id = docId(this.userSlug, this.deckId);
+    const online = await cloudLoad(this.cloud, id);
+    if (!online) { this.cloudStatus = "waiting"; return; }
+    const all = unionAdditions(online, this.additions);
+    if (all.length > this.additions.length) this.adoptAdditions(all);
+    this.cloudStatus = all.length === online.length || (await cloudSave(this.cloud, id, all)) ? "saved" : "waiting";
+  }
+
+  /** Use this list of additions: cards and tables that are new on this phone are added. */
+  private adoptAdditions(list: Json[]): void {
+    const keys = textKeys(this.deckId);
+    let t: DeckData = { ...this.repoTables, words: this.deck.words.map((w) => wordToJson(w)) };
+    for (const a of list) t = mergeNewWords(t, a, keys).deck;
+    const have = new Set(this.deck.words.map((w) => w.word));
+    const fresh = t.words.filter((w) => !have.has(w.word as string));
+    this.additions = list;
+    this.saveAdditions();
+    this.applyTables();
+    this.replaceWords([...this.deck.words, ...(fresh.length ? parseWords(fresh) : [])]);
+  }
 
   /** Repo tables + the additions made on this phone. */
   private applyTables(): void {
     let t = this.repoTables;
-    for (const a of this.additions) t = mergeNewWords(t, a).deck;
+    for (const a of this.additions) t = mergeNewWords(t, a, textKeys(this.deckId)).deck;
     const french = languageOf(this.deckId) === "fr";
-    this.conj = french ? {} : loadConjugations(t.verbs.length ? t.verbs : null);
-    this.decl = french ? {} : loadDeclensions(t.nouns.length ? t.nouns : null);
-    this.adj = french ? {} : loadAdjectives(t.adjectives.length ? t.adjectives : null);
+    const lv = languageOf(this.deckId) === "lv";
+    this.lvConj = lv ? loadLvVerbs(t.verbs) : {};
+    this.lvDecl = lv ? loadLvNouns(t.nouns) : {};
+    this.lvAdj = lv ? loadLvAdjectives(t.adjectives) : {};
+    this.conj = french || lv ? {} : loadConjugations(t.verbs.length ? t.verbs : null);
+    this.decl = french || lv ? {} : loadDeclensions(t.nouns.length ? t.nouns : null);
+    this.adj = french || lv ? {} : loadAdjectives(t.adjectives.length ? t.adjectives : null);
     this.frConj = french ? loadFrVerbs(t.verbs) : {};
     this.frDecl = french ? loadFrNouns(t.nouns) : {};
     this.frAdj = french ? loadFrAdjectives(t.adjectives) : {};
-    this.examples = loadExamples(t.examples);
-    try { this.sentences = loadSentences(t.sentences); } catch { this.sentences = []; }
-    this.forms = french ? frKnownForms(this.frConj, this.frDecl, this.frAdj) : knownForms(this.conj, this.decl, this.adj);
+    this.examples = loadExamples(t.examples, textKeys(this.deckId));
+    try { this.sentences = loadSentences(t.sentences, textKeys(this.deckId)); } catch { this.sentences = []; }
+    this.forms = lv ? lvKnownForms(this.lvConj, this.lvDecl, this.lvAdj) : french ? frKnownForms(this.frConj, this.frDecl, this.frAdj) : knownForms(this.conj, this.decl, this.adj);
     this.gameInstance = null;
   }
 
@@ -154,14 +191,13 @@ export class App {
   async addWords(text: string): Promise<{ errors: string[] } | { errors: []; counts: Counts }> {
     const current: DeckData = { ...this.repoTables, words: this.deck.words.map((w) => wordToJson(w)) };
     let t = current;
-    for (const a of this.additions) t = mergeNewWords(t, a).deck;
-    const r = checkAndMerge({ ...t, words: current.words }, text, languageOf(this.deckId));
+    for (const a of this.additions) t = mergeNewWords(t, a, textKeys(this.deckId)).deck;
+    const r = checkAndMerge({ ...t, words: current.words }, text, languageOf(this.deckId), textKeys(this.deckId));
     if (r.errors.length || !r.data || !r.counts) return { errors: r.errors };
     const have = new Set(this.deck.words.map((w) => w.word));
     const freshJson = r.deck!.words.filter((w) => !have.has(w.word as string));
     const fresh = freshJson.length ? parseWords(freshJson) : [];
     this.additions = [...this.additions, r.data];
-    this.unsent = [...this.unsent, r.data];
     this.saveAdditions();
     this.applyTables();
     this.replaceWords([...this.deck.words, ...fresh]);
@@ -231,7 +267,6 @@ export class App {
     const hero = await kvGet<unknown>(`u/${slug}/hero`);
     this.hero = isHeroGender(hero) ? hero : null;
     this.additions = (await kvGet<Json[]>(this.ns("additions"))) ?? [];
-    this.unsent = (await kvGet<Json[]>(this.ns("pending"))) ?? [];
     await this.loadTables(base);
     return "ok";
   }

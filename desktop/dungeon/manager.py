@@ -42,7 +42,7 @@ class DungeonStatus:
     times: int           # how many times it was finished
     in_progress: bool    # started and not finished
     min_level: int = 1
-    locked: bool = False  # player level is too low
+    locked: bool = False  # level too low, or the dungeon before it is not cleared yet
     kind: str = "story"   # "story", "review" or "tower"
     endless: bool = False
     best: int = 0         # tower: highest floor cleared
@@ -220,12 +220,18 @@ class GameManager:
     def has_words(self) -> bool:
         return bool(self.selector.candidates())
 
+    def _gated(self, d: Dungeon) -> bool:
+        """True while the dungeon that must be cleared first is not cleared."""
+        return bool(d.requires) and not self.progress[d.requires]["completed"]
+
     def unavailable_reason(self, key: str) -> str | None:
         """Why a dungeon can't be entered right now (None = it can)."""
         self._refresh_daily()
         d = self.defs[key]
         if self.player.level < d.min_level:
             return f"Requires level {d.min_level}"
+        if self._gated(d):
+            return f"Clear {self.defs[d.requires].name} first"
         p = self.progress[key]
         if d.kind == "daily" and p["completed"]:
             return "Done today. Come back tomorrow!"
@@ -243,7 +249,7 @@ class GameManager:
             started = p["room"] > 0 and (count is None or p["room"] < count)
             out.append(DungeonStatus(key, d.name, d.description, p["room"], count or 0,
                                      p["completed"], p["times"], started, d.min_level,
-                                     self.player.level < d.min_level, d.kind, d.endless,
+                                     self.player.level < d.min_level or self._gated(d), d.kind, d.endless,
                                      p["best"], self.unavailable_reason(key),
                                      self._daily_note() if d.kind == "daily" else ""))
         return out

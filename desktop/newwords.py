@@ -6,8 +6,8 @@ The input is ONE JSON object; every key is optional:
      "verbs":      [{"card", "verbs": [{"infinitive", "aspect", "forms": [6], "past": [5], "imperative": [3]}]}],
      "nouns":      [{"card", "nouns": [{"lemma", "gender", "singular": [7], "plural": [7]}]}],
      "adjectives": [{"card", "adjectives": [{"lemma", "forms": {"m": [7], "f": [7], "n": [7], "pl": [7]}}]}],
-     "examples":   {"card word": [{"pl", "en"}]},
-     "sentences":  [{"pl", "en", "words": ["card word"]}]}
+     "examples":   {"card word": [{"<learned>", "<translation>"}]},     (keys: the deck's language codes, e.g. "lv", "lt")
+     "sentences":  [{"<learned>", "<translation>", "words": ["card word"]}]}
 
 validate() lists every problem in plain words; merge() writes the deck's JSON files and never overwrites what
 is already there (a card that exists is skipped, so your levels and edits are safe).
@@ -15,6 +15,7 @@ is already there (a card that exists is skipped, so your levels and edits are sa
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -26,9 +27,15 @@ FR_ADJ_FORMS = ("ms", "fs", "mp", "fp")
 
 
 def language_of(deck: str) -> str:
-    """"fr" for French decks ("fr-en"), "pl" (the original table format) for everything else."""
-    return "fr" if str(deck).split("-")[0] == "fr" else "pl"
+    """"fr" for French decks, "lv" for Latvian decks, "pl" (the original table format) for everything else."""
+    code = str(deck).split("-")[0]
+    return code if code in ("fr", "lv") else "pl"
 GENDERS = ("m", "f", "n", "pl", "num")
+# Latvian (language "lv"): tenses of 5 persons, nouns with 7 cases (+ declension number), adjectives with a definite set.
+LV_TENSES = ("present", "past", "future")
+LV_GROUPS = ("1", "2", "3", "irregular")
+LV_GENDERS = ("m", "f", "pron")
+LV_ADJ = ("m", "f", "mp", "fp")
 PARTS = ("words", "verbs", "nouns", "adjectives", "examples", "sentences")
 
 
@@ -41,9 +48,38 @@ def _forms(value: Any, count: int, allow_none: bool = False) -> bool:
             and all(_is_text(v) or (allow_none and v is None) for v in value))
 
 
-def validate(data: Any, existing_cards: set[str] | None = None, language: str = "pl") -> list[str]:
+def text_keys(deck: str) -> tuple[str, str]:
+    """("lv", "lt") for "lv-lt": the keys of the sentences in examples.json and sentences.json."""
+    parts = str(deck).split("-")
+    if len(parts) != 2 or not all(re.fullmatch(r"[a-z]{2,3}", p) for p in parts):     # not a deck id
+        return ("pl", "en")
+    return (parts[0], parts[1])
+
+
+def normalise_keys(data: Any, keys: tuple[str, str]) -> Any:
+    """Rename the old sentence keys "pl" / "en" to the deck's own (an answer made with an older prompt)."""
+    if not isinstance(data, dict) or keys == ("pl", "en"):
+        return data
+    def fix(item):
+        if not isinstance(item, dict):
+            return item
+        out = dict(item)
+        for old, new in (("pl", keys[0]), ("en", keys[1])):
+            if old in out and new not in out:
+                out[new] = out.pop(old)
+        return out
+    if isinstance(data.get("examples"), dict):
+        data["examples"] = {c: [fix(x) for x in v] if isinstance(v, list) else v for c, v in data["examples"].items()}
+    if isinstance(data.get("sentences"), list):
+        data["sentences"] = [fix(x) for x in data["sentences"]]
+    return data
+
+
+def validate(data: Any, existing_cards: set[str] | None = None, language: str = "pl", keys: tuple[str, str] | None = None) -> list[str]:
     """Every problem found in `data`; an empty list means it can be merged. `language` picks the table format."""
     french = language == "fr"
+    latvian = language == "lv"
+    a, b = keys or (language, "lt" if language == "lv" else "en")
     if not isinstance(data, dict):
         return ["The answer must be one JSON object with the keys words, verbs, nouns, adjectives, examples, sentences."]
     errors: list[str] = []
@@ -77,6 +113,34 @@ def validate(data: Any, existing_cards: set[str] | None = None, language: str = 
             for item in e[part]:
                 if not isinstance(item, dict):
                     errors.append(f'{where}: every item must be an object.')
+                elif part == "verbs" and latvian:
+                    if not _is_text(item.get("infinitive")):
+                        errors.append(f'{where}: needs an "infinitive".')
+                    if str(item.get("group", "")) not in LV_GROUPS:
+                        errors.append(f'{where}: "group" must be "1", "2", "3" or "irregular" (the conjugation).')
+                    tenses = item.get("tenses")
+                    if not isinstance(tenses, dict):
+                        errors.append(f'{where}: needs "tenses" with present, past, future (5 forms each: es, tu, 3rd person, mēs, jūs).')
+                    else:
+                        for tense in LV_TENSES:
+                            if not _forms(tenses.get(tense), 5):
+                                errors.append(f'{where}: "tenses.{tense}" must be 5 forms (es, tu, 3rd person, mēs, jūs).')
+                    if "imperative" in item and not _forms(item["imperative"], 3):
+                        errors.append(f'{where}: "imperative" must be 3 forms (tu, mēs, jūs).')
+                elif part == "nouns" and latvian:
+                    if not _is_text(item.get("lemma")) or item.get("gender") not in LV_GENDERS:
+                        errors.append(f'{where}: needs "lemma" and "gender" (m, f or pron).')
+                    if not _forms(item.get("singular"), 7, allow_none=True) or not _forms(item.get("plural"), 7, allow_none=True):
+                        errors.append(f'{where}: "singular" and "plural" must each have 7 cases (null where none).')
+                    if "declension" in item and item["declension"] not in (1, 2, 3, 4, 5, 6):
+                        errors.append(f'{where}: "declension" must be a number from 1 to 6.')
+                elif part == "adjectives" and latvian:
+                    forms = item.get("forms")
+                    if not _is_text(item.get("lemma")) or not isinstance(forms, dict) or not all(_forms(forms.get(k), 7) for k in LV_ADJ):
+                        errors.append(f'{where}: needs "lemma" and "forms" with m, f, mp, fp of 7 cases each.')
+                    definite = item.get("definite")
+                    if definite is not None and (not isinstance(definite, dict) or not all(_forms(definite.get(k), 7) for k in LV_ADJ)):
+                        errors.append(f'{where}: "definite" must have m, f, mp, fp of 7 cases each.')
                 elif part == "verbs" and french:
                     if not _is_text(item.get("infinitive")):
                         errors.append(f'{where}: needs an "infinitive".')
@@ -117,21 +181,21 @@ def validate(data: Any, existing_cards: set[str] | None = None, language: str = 
                         errors.append(f'{where}: needs "lemma" and "forms" with m, f, n, pl of 7 cases each.')
     examples = data.get("examples", {})
     if not isinstance(examples, dict):
-        errors.append('"examples" must be an object {card: [{"pl", "en"}]}.')
+        errors.append(f'"examples" must be an object {{card: [{{"{a}", "{b}"}}]}}.')
     else:
         for card, items in examples.items():
             if card not in known:
                 errors.append(f'examples: card "{card}" is not in words.')
-            if not isinstance(items, list) or not all(isinstance(x, dict) and _is_text(x.get("pl")) and _is_text(x.get("en")) for x in items):
-                errors.append(f'examples "{card}": must be a list of {{"pl", "en"}}.')
+            if not isinstance(items, list) or not all(isinstance(x, dict) and _is_text(x.get(a)) and _is_text(x.get(b)) for x in items):
+                errors.append(f'examples "{card}": must be a list of {{"{a}", "{b}"}}.')
     sentences = data.get("sentences", [])
     if not isinstance(sentences, list):
         errors.append('"sentences" must be a list.')
     else:
         for i, s in enumerate(sentences, 1):
-            if not isinstance(s, dict) or not _is_text(s.get("pl")) or not _is_text(s.get("en")) \
+            if not isinstance(s, dict) or not _is_text(s.get(a)) or not _is_text(s.get(b)) \
                     or not isinstance(s.get("words"), list) or not s["words"]:
-                errors.append(f'sentences #{i}: needs "pl", "en" and a non-empty "words" list.')
+                errors.append(f'sentences #{i}: needs "{a}", "{b}" and a non-empty "words" list.')
             elif not all(w in known for w in s["words"]):
                 errors.append(f'sentences #{i}: "words" must be cards of the deck (missing: '
                               f'{", ".join(w for w in s["words"] if w not in known)}).')
@@ -197,26 +261,96 @@ def merge(folder: str | Path, data: dict) -> dict[str, int]:
 
     if data.get("sentences"):
         sentences = _read(folder / "sentences.json", [])
-        seen = {s["pl"] for s in sentences}
+        a = text_keys(folder.name)[0]
+        seen = {s.get(a) or s.get("pl") for s in sentences}
         for s in data["sentences"]:
-            if s["pl"] not in seen:
+            if s[a] not in seen:
                 sentences.append(s)
-                seen.add(s["pl"])
+                seen.add(s[a])
                 added["sentences"] += 1
         _write(folder / "sentences.json", sentences, 2)
     return added
 
 
-def parse_answer(text: str) -> tuple[Any, str | None]:
-    """Parse the AI's answer (it may be wrapped in a ```json fence). Returns (data, error)."""
+def _unbalanced(text: str) -> bool:
+    """True when brackets are opened but never closed: the answer was cut off."""
+    depth, in_str, esc = 0, False, False
+    for ch in text:
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch in "[{":
+            depth += 1
+        elif ch in "]}":
+            depth -= 1
+    return in_str or depth > 0
+
+
+def extract_json(text: str) -> str:
+    """The JSON part of a chat answer: inside a code fence if there is one, else from the first { to the last }."""
     text = text.strip()
-    if text.startswith("```"):
-        text = text.split("\n", 1)[1] if "\n" in text else ""
-        text = text.rsplit("```", 1)[0]
+    if "```" in text:
+        fenced = re.search(r"```[A-Za-z]*\s*(.*?)```", text, re.S)
+        if fenced:
+            return fenced.group(1).strip()
+        return text.split("```", 1)[1].split("\n", 1)[-1].strip()      # a fence that was never closed
+    start, end = text.find("{"), text.rfind("}")
+    return text[start:end + 1] if 0 <= start < end else text
+
+
+def parse_answer(text: str) -> tuple[Any, str | None]:
+    """Parse the AI's answer (it may sit in a ```json fence or have words around it). Returns (data, error)."""
+    text = extract_json(text)
     try:
-        return json.loads(text), None
+        return repair(json.loads(text)), None
     except ValueError as exc:
-        return None, f"The answer is not valid JSON: {exc}"
+        first = exc
+    cleaned = clean_text(text)            # chat apps often mangle the text: straighten it and try once more
+    try:
+        return repair(json.loads(cleaned)), None
+    except ValueError as exc:
+        if _unbalanced(cleaned):
+            return None, ("The answer is cut off: it ends before the JSON is complete. Copy the whole answer again, "
+                          "or ask the AI for fewer words at a time.")
+        return None, f"The answer is not valid JSON: {exc if cleaned != text else first}"
+
+
+def clean_text(text: str) -> str:
+    """Undo what chat apps do to JSON: curly quotes, backslash-escaped brackets, keys left without a value."""
+    for bad, good in (("\u201c", '"'), ("\u201d", '"'), ("\u201e", '"'), ("\u2018", "'"), ("\u2019", "'")):
+        text = text.replace(bad, good)
+    text = re.sub(r"\\([\[\]_#*])", r"\1", text)
+    text = re.sub(r'("[A-Za-z_]+"\s*:)\s*(?=[,}])', r"\1 []", text)       # "adjectives": ,  ->  "adjectives": [],
+    return text
+
+
+def repair(data: Any) -> Any:
+    """Fix the usual shape slips: a single object where a list is wanted."""
+    if not isinstance(data, dict):
+        return data
+    for key in ("words", "verbs", "nouns", "adjectives", "sentences"):
+        if isinstance(data.get(key), dict):
+            data[key] = [data[key]]
+        elif data.get(key) is None and key in data:
+            data[key] = []
+    for key in ("verbs", "nouns", "adjectives"):
+        for entry in data.get(key) or []:
+            if isinstance(entry, dict) and isinstance(entry.get(key), dict):
+                entry[key] = [entry[key]]
+    ex = data.get("examples")
+    if isinstance(ex, list) and not ex:
+        data["examples"] = {}
+    if isinstance(ex, dict):
+        for card, value in ex.items():
+            if isinstance(value, dict):
+                ex[card] = [value]
+    return data
 
 
 def check_and_merge(folder: str | Path, text: str) -> tuple[list[str], dict[str, int]]:
@@ -225,5 +359,7 @@ def check_and_merge(folder: str | Path, text: str) -> tuple[list[str], dict[str,
     if error:
         return [error], {}
     existing = {w["word"] for w in _read(Path(folder) / "words.json", [])}
-    errors = validate(data, existing, language_of(Path(folder).name))
+    keys = text_keys(Path(folder).name)
+    data = normalise_keys(data, keys)
+    errors = validate(data, existing, language_of(Path(folder).name), keys)
     return (errors, {}) if errors else ([], merge(folder, data))

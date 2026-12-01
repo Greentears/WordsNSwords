@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from version import VERSION
+
 from PySide6.QtCore import Qt, QPropertyAnimation, QEasingCurve, QSettings
 from PySide6.QtGui import QAction, QActionGroup, QFont, QKeySequence
 from PySide6.QtWidgets import (
@@ -44,6 +46,7 @@ from examples import examples_html, load_examples
 from nouns import declension_html, load_declensions
 from verbs import conjugation_html, load_conjugations
 import french
+import latvian
 import language
 from speech import Speaker, language_code
 from quiz import ClozeDialog, QuizDialog, QuizSetupDialog
@@ -82,7 +85,7 @@ class FlashcardWindow(QMainWindow):
         super().__init__()
         self.workspace = workspace      # a workspace.Workspace, or None for a plain words file
 
-        self.setWindowTitle("Flashcards")
+        self.setWindowTitle(f"WordsNSwords v{VERSION}")
         self.resize(1000, 860)
         self.setMinimumSize(640, 520)
 
@@ -95,6 +98,7 @@ class FlashcardWindow(QMainWindow):
         self.english_first = self.settings.value("english_first", False, type=bool)
         self.show_examples = self.settings.value("show_examples", True, type=bool)
         self.show_grammar = self.settings.value("show_grammar", True, type=bool)
+        self.latvian = False            # True for a Latvian deck (its own table shape)
         self.french = False             # True for a French deck: its grammar tables have another shape
         self.conjugations: dict[str, list[dict]] = {}
         self.declensions: dict[str, list[dict]] = {}
@@ -535,10 +539,12 @@ class FlashcardWindow(QMainWindow):
             self.deck = FlashcardDeck.from_json(path, ws.progress_path if ws and path == ws.words_path else None)
             # Grammar tables have a shape per language (Polish: cases, French: tenses); other languages show none.
             self.french = bool(ws) and ws.deck.split("-")[0] == "fr"
+            self.latvian = bool(ws) and ws.deck.split("-")[0] == "lv"
             language.set_deck(ws.deck if ws else "pl-en")
-            self.direction_action.setText(f"Show &English first (reveal shows {language.name()})")
-            grammar = not ws or ws.deck == "pl-en" or self.french
-            verbs, nouns, adjs = (french.load_verbs, french.load_nouns, french.load_adjectives) if self.french \
+            self.direction_action.setText(f"Show &{language.translation()} first (reveal shows {language.name()})")
+            grammar = not ws or ws.deck == "pl-en" or self.french or self.latvian
+            module = latvian if self.latvian else french if self.french else None
+            verbs, nouns, adjs = (module.load_verbs, module.load_nouns, module.load_adjectives) if module \
                 else (load_conjugations, load_declensions, load_adjectives)
             self.conjugations = verbs(path.with_name("verbs.json")) if grammar else {}
             self.declensions = nouns(path.with_name("nouns.json")) if grammar else {}
@@ -903,11 +909,11 @@ class FlashcardWindow(QMainWindow):
         tables = []
         if self.show_grammar:
             if self.conjugations.get(word):
-                tables.append((french.verb_html if self.french else conjugation_html)(self.conjugations[word], muted))
+                tables.append(((latvian if self.latvian else french).verb_html if (self.french or self.latvian) else conjugation_html)(self.conjugations[word], muted))
             if self.declensions.get(word):
-                tables.append((french.noun_html if self.french else declension_html)(self.declensions[word], muted))
+                tables.append(((latvian if self.latvian else french).noun_html if (self.french or self.latvian) else declension_html)(self.declensions[word], muted))
             if self.adjectives.get(word):
-                tables.append((french.adjective_html if self.french else adjective_html)(self.adjectives[word], muted))
+                tables.append(((latvian if self.latvian else french).adjective_html if (self.french or self.latvian) else adjective_html)(self.adjectives[word], muted))
         examples = self.examples.get(word) if self.show_examples else None
         if not show or not (tables or examples):
             self.extras_box.hide()
@@ -942,6 +948,8 @@ class FlashcardWindow(QMainWindow):
 
     def _known_forms(self) -> dict[str, list[str]]:
         """Every inflected form from verbs.json / nouns.json, per card word."""
+        if self.latvian:
+            return latvian.known_forms(self.conjugations, self.declensions, self.adjectives)
         if self.french:
             return french.known_forms(self.conjugations, self.declensions, self.adjectives)
         forms: dict[str, list[str]] = {}
@@ -1027,7 +1035,7 @@ class FlashcardWindow(QMainWindow):
         self._update_ui()
 
     def start_grammar(self):
-        lang = "fr" if self.french else "pl"
+        lang = "lv" if self.latvian else "fr" if self.french else "pl"
         pool = grammar.build_pool(lang, self.conjugations, self.declensions, self.adjectives)
         if not any(pool.values()):
             QMessageBox.information(self, "No grammar tables",

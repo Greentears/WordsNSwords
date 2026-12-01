@@ -1,4 +1,5 @@
 // Sentence practice: tap to reveal the translation and the cards that were used (port of sentences.py).
+import { languageInfo } from "../state";
 import { h, clear } from "./h";
 import { levelName } from "../core/deck";
 import { pickSentences } from "../core/sentences";
@@ -22,7 +23,7 @@ export function sentencesScreen(shell: Shell, host: ReviewHost): HTMLElement {
       seg<ReviewMode>(REVIEW_TABS, "sentences", (v) => { if (v !== "sentences") host.setMode(v); }),
       h("p", { class: "muted" }, `Practise with new sentences built from your words: mostly Almost there, plus Learning and To verify. ${app.sentences.length} sentences available.`),
       h("div", { class: "group" }, h("div", { class: "row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, "Number of sentences")), countIn)),
-      seg<"en" | "pl">([["en", "English → Polish"], ["pl", "Polish → English"]], english ? "en" : "pl", (v) => { english = v === "en"; }),
+      seg<"en" | "pl">([["en", `${languageInfo(app.deckId).translation} → ${languageInfo(app.deckId).name}`], ["pl", `${languageInfo(app.deckId).name} → ${languageInfo(app.deckId).translation}`]], english ? "en" : "pl", (v) => { english = v === "en"; }),
       h("button", { class: "btn primary wide sticky", disabled: !app.sentences.length, onclick: () => {
         const items = pickSentences(app.deck, app.sentences, count);
         if (items.length) run(items, english); else shell.toast("No sentences available.");
@@ -43,7 +44,7 @@ export function sentencesScreen(shell: Shell, host: ReviewHost): HTMLElement {
       const reveal = () => { revealed = true; render(); };
       const advance = () => { if (!revealed) { reveal(); return; } if (last) { setup(); return; } pos++; revealed = false; render(); };
       const card = h("div", { class: "qcard", style: { alignItems: "stretch", textAlign: "left", cursor: revealed ? "default" : "pointer" } },
-        h("span", { class: "pill" }, english ? "English" : "Polish"),
+        h("span", { class: "pill" }, english ? languageInfo(app.deckId).translation : languageInfo(app.deckId).name),
         h("p", { class: "sentence-big" }, prompt),
         revealed ? h("div", { class: "revealed-block", style: { boxShadow: "none", padding: "12px 0 0", borderTop: "1px solid var(--line)", borderRadius: 0 } },
           h("p", { class: "sentence-big", style: { color: "var(--accent)" } }, answer),

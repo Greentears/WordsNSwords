@@ -1,9 +1,11 @@
 import sys
 from pathlib import Path
 
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QInputDialog, QMessageBox
 
 from ui import FlashcardWindow
+from version import VERSION
 import language
 from workspace import (Workspace, choose_deck, decks_of, find_root, is_new_name, save_deck, save_user, saved_deck,
                        saved_user, slug, template_decks)
@@ -40,8 +42,7 @@ def _workspace(root: Path) -> Workspace | None:
 
 
 def _language_label(deck: str) -> str:
-    code = deck.split("-")[0]
-    return language.NAMES.get(code, code.upper())
+    return language.deck_label(deck)
 
 
 def _new_user(root: Path, name: str) -> Workspace | None:
@@ -68,7 +69,9 @@ def _new_user(root: Path, name: str) -> Workspace | None:
 
 def main():
     app = QApplication(sys.argv)
+    app.setWindowIcon(QIcon(str(Path(__file__).with_name("app_icon.png"))))
     app.setApplicationName("WordsNSwords")
+    app.setApplicationVersion(VERSION)
 
     # When packaged as an .exe, look next to the executable; otherwise next to this file.
     base = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).parent

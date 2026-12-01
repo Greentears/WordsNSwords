@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = {"pl-en": "- bać się\n- biletomat\n- kwaśny / kwaśno", "fr-en": "- la maison\n- manger"}
+SAMPLE = {"pl-en": "- bać się\n- biletomat\n- kwaśny / kwaśno", "fr-en": "- la maison\n- manger", "lv-lt": "- sveiki\n- mīlēt\n- labs"}
 
 
 def expected_block(deck: str) -> str:

@@ -1,7 +1,7 @@
 // Reading a word aloud with the device's built-in voice (the browser's speech synthesis).
 // Nothing is downloaded or sent anywhere; which languages work depends on the voices installed on the phone.
 
-const LANGUAGE_TAGS: Record<string, string> = { pl: "pl-PL", fr: "fr-FR", en: "en-GB", de: "de-DE", es: "es-ES", it: "it-IT", nl: "nl-NL" };
+const LANGUAGE_TAGS: Record<string, string> = { pl: "pl-PL", fr: "fr-FR", en: "en-GB", de: "de-DE", es: "es-ES", it: "it-IT", nl: "nl-NL", lv: "lv-LV", lt: "lt-LT" };
 
 /** BCP-47 tag for a deck id like "pl-en": the language being learned (the first part). */
 export const languageTag = (deckId: string): string => LANGUAGE_TAGS[deckId.split("-")[0]] ?? deckId.split("-")[0];

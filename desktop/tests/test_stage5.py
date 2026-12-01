@@ -510,11 +510,23 @@ class DungeonUnlockTests(Base):
         gm.select_dungeon("cellar")
         self.assertEqual(gm.room_index, 1)
 
+    def test_gate_needs_the_previous_dungeon_cleared(self):
+        gm = self.gm(state={"player": {"level": 30, "max_hp": 900, "hp": 900}})
+        self.assertEqual(gm.unavailable_reason("ember_forge"), "Clear The Sunken Cathedral first")
+        self.assertTrue(next(s for s in gm.dungeons() if s.key == "ember_forge").locked)
+        with self.assertRaises(ValueError):
+            gm.select_dungeon("ember_forge")
+        gm = self.gm(state={"player": {"level": 30, "max_hp": 900, "hp": 900},
+                            "dungeons": {"cathedral": {"completed": True}}})
+        self.assertIsNone(gm.unavailable_reason("ember_forge"))
+        self.assertEqual(gm.unavailable_reason("crystal_caverns"), "Clear The Ember Forge first")
+
     def test_every_finite_dungeon_can_be_completed(self):
         for key, d in DUNGEONS.items():
             if d.endless:
                 continue
-            gm = self.gm(state={"player": {"level": 20, "max_hp": 500, "hp": 500},
+            gm = self.gm(state={"player": {"level": 30, "max_hp": 900, "hp": 900},
+                                "dungeons": {k: {"completed": True} for k in DUNGEONS},
                                 "missed": {"p1": 0, "p2": 0}})
             gm.select_dungeon(key, restart=True)
             last = None

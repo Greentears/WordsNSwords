@@ -2,10 +2,14 @@
 import { h, clear } from "./h";
 import { ARCHIVED, LEVELS } from "../core/deck";
 import { makeBackup, mergeWords, parseImport, type MergeStrategy } from "../core/backup";
-import { DEFAULT_SETTINGS, deckLabel, type Settings } from "../state";
+import { DEFAULT_SETTINGS, deckLabel, languageInfo, type Settings } from "../state";
 import { kvClearAll } from "../store";
 import type { Shell } from "./shell";
 import { seg, toggleRow } from "./shell";
+
+declare const __APP_VERSION__: string;
+/** The release number from the VERSION file (x.y.z), put in by the build; "dev" when run from source. */
+export const APP_VERSION = typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : "dev";
 import { addWordsSheet } from "./addwords";
 
 const fmtDate = (t: number | null) => (t ? new Date(t).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "never");
@@ -118,7 +122,7 @@ export function moreScreen(shell: Shell): HTMLElement {
 
       h("p", { class: "section-title" }, "Study"),
       h("div", { class: "group" },
-        toggleRow("English first", "Show the English side first", app.settings.englishFirst, (v) => { app.settings.englishFirst = v; app.saveSettings(); }),
+        toggleRow(`${languageInfo(app.deckId).translation} first`, `Show the ${languageInfo(app.deckId).translation} side first`, app.settings.englishFirst, (v) => { app.settings.englishFirst = v; app.saveSettings(); }),
         toggleRow("Show extra sentences", "Under a revealed card and in the blank quiz", app.settings.showExamples, (v) => { app.settings.showExamples = v; app.saveSettings(); }),
         toggleRow("Show grammar tables", "Verbs, nouns, adjectives", app.settings.showGrammar, (v) => { app.settings.showGrammar = v; app.saveSettings(); })),
 
@@ -140,7 +144,7 @@ export function moreScreen(shell: Shell): HTMLElement {
         h("div", { class: "row" }, h("button", { class: "btn", style: { flex: "1" }, onclick: async () => { if (await shell.confirm("Start the dungeon over?", "Your adventurer, gear, coins and dungeon progress are deleted. Your cards are not touched.", "Start over", true)) { app.resetGame(); shell.toast("Dungeon reset."); } } }, "Reset dungeon progress")),
         h("div", { class: "row" }, h("button", { class: "btn danger", style: { flex: "1" }, onclick: async () => { if (await shell.confirm("Erase all data?", "Cards, progress, settings and statistics on this device are deleted and the original word list is loaded again. Export a backup first.", "Erase", true)) { await app.pending; await kvClearAll(); location.reload(); } } }, "Erase all data"))),
       h("p", { class: "section-title" }, "About"),
-      h("p", { class: "muted", style: { fontSize: "13px", padding: "0 4px 24px" } }, `WordsNSwords · ${d.overallTotal} cards · works offline. Add it to your home screen: Android Chrome → menu → Install app; iPhone Safari → Share → Add to Home Screen.`));
+      h("p", { class: "muted", style: { fontSize: "13px", padding: "0 4px 24px" } }, `WordsNSwords v${APP_VERSION} · ${d.overallTotal} cards · works offline. Add it to your home screen: Android Chrome → menu → Install app; iPhone Safari → Share → Add to Home Screen.`));
   }
 
   const fileIn = h("input", { type: "file", accept: ".json,application/json", hidden: true }) as HTMLInputElement;

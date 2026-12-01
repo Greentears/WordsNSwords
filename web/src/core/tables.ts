@@ -28,22 +28,24 @@ export const loadAdjectives = (data: unknown) =>
   byCard<Adjective>(data, "adjectives", (a) =>
     isObj(a) && isObj(a.forms) && (["m", "f", "n", "pl"] as const).every((k) => Array.isArray(a.forms[k]) && a.forms[k].length === 7));
 
-export function loadExamples(data: unknown): Record<string, Example[]> {
+export function loadExamples(data: unknown, keys: [string, string] = ["pl", "en"]): Record<string, Example[]> {
   const result: Record<string, Example[]> = {};
   if (!isObj(data)) return result;
   for (const [word, items] of Object.entries(data)) {
     if (!Array.isArray(items)) continue;
     const pairs: Example[] = items
-      .filter((e) => isObj(e) && isStr(e.pl) && e.pl.trim())
-      .map((e) => [e.pl, e.en ?? ""] as Example);
+      .map((e) => (isObj(e) ? [e[keys[0]] ?? e.pl, e[keys[1]] ?? e.en ?? ""] : null))
+      .filter((e): e is Example => !!e && isStr(e[0]) && e[0].trim() !== "")
+      .map((e) => [e[0], isStr(e[1]) ? e[1] : ""] as Example);
     if (pairs.length) result[word] = pairs;
   }
   return result;
 }
 
-export function loadSentences(data: unknown): SentenceItem[] {
+/** The result always uses pl (the learned language) and en (the translation) as keys, whatever the deck's own keys are. */
+export function loadSentences(data: unknown, keys: [string, string] = ["pl", "en"]): SentenceItem[] {
   if (!Array.isArray(data)) throw new Error("sentences.json must be a list.");
-  return data.filter((s) => isObj(s) && s.pl && s.en) as SentenceItem[];
+  return data.filter(isObj).map((s) => ({ ...s, pl: s[keys[0]] || s.pl, en: s[keys[1]] || s.en })).filter((s) => s.pl && s.en) as SentenceItem[];
 }
 
 /** Every inflected form per card word (port of ui._known_forms). */
@@ -57,6 +59,47 @@ export function knownForms(
   for (const [w, verbs] of Object.entries(conj)) for (const v of verbs) add(w, [...v.forms, ...(v.past ?? []), ...(v.imperative ?? [])]);
   for (const [w, nouns] of Object.entries(decl)) for (const n of nouns) add(w, [...n.singular, ...n.plural]);
   for (const [w, adjs] of Object.entries(adj)) for (const a of adjs) for (const col of Object.values(a.forms)) add(w, col);
+  return forms;
+}
+
+// ------------------------------------------------------------------ Latvian (ports of desktop/latvian.py)
+export const LV_PERSONS = ["es", "tu", "viņš / viņa / viņi / viņas", "mēs", "jūs"];
+export const LV_TENSES = ["present", "past", "future"] as const;
+export const LV_TENSE_LABELS: Record<string, string> = { present: "Present", past: "Past", future: "Future" };
+export const LV_IMPERATIVE = ["tu", "mēs", "jūs"];
+export const LV_GROUPS: Record<string, string> = { "1": "1st conjugation", "2": "2nd conjugation", "3": "3rd conjugation", irregular: "irregular" };
+export const LV_CASES: [string, string][] = [["Nominatīvs", "kas?"], ["Ģenitīvs", "kā?"], ["Datīvs", "kam?"], ["Akuzatīvs", "ko?"],
+  ["Instrumentālis", "ar ko?"], ["Lokatīvs", "kur? kā?"], ["Vokatīvs", "!"]];
+export const LV_CASE_NAMES = ["nominative", "genitive", "dative", "accusative", "instrumental", "locative", "vocative"];
+export const LV_GENDERS: Record<string, string> = { m: "masculine", f: "feminine", pron: "pronoun" };
+export type LvAdjKey = "m" | "f" | "mp" | "fp";
+export const LV_ADJ_KEYS: [LvAdjKey, string][] = [["m", "masculine"], ["f", "feminine"], ["mp", "masc. plural"], ["fp", "fem. plural"]];
+export type LvColumns = Record<LvAdjKey, (string | null)[]>;
+export interface LvVerb { infinitive?: string; group?: string | number; tenses: Record<string, string[]>; imperative?: string[] }
+export interface LvNoun { lemma?: string; gender?: string; declension?: number; singular: (string | null)[]; plural: (string | null)[] }
+export interface LvAdjective { lemma?: string; forms: LvColumns; definite?: LvColumns }
+
+const n5 = (v: unknown): v is string[] => Array.isArray(v) && v.length === 5;
+const n7 = (v: unknown): boolean => Array.isArray(v) && v.length === 7;
+const lvColumns = (f: unknown): f is LvColumns => isObj(f) && LV_ADJ_KEYS.every(([k]) => n7(f[k]));
+export const loadLvVerbs = (data: unknown) => byCard<LvVerb>(data, "verbs", (v) => isObj(v) && isObj(v.tenses) && LV_TENSES.some((t) => n5(v.tenses[t])));
+export const loadLvNouns = (data: unknown) => byCard<LvNoun>(data, "nouns", (n) => isObj(n) && n7(n.singular) && n7(n.plural));
+export const loadLvAdjectives = (data: unknown) => byCard<LvAdjective>(data, "adjectives", (a) => isObj(a) && lvColumns(a.forms));
+
+export function lvKnownForms(conj: Record<string, LvVerb[]>, decl: Record<string, LvNoun[]>, adj: Record<string, LvAdjective[]>): Record<string, string[]> {
+  const forms: Record<string, string[]> = {};
+  const add = (w: string, fs: (string | null | undefined)[]) => {
+    for (const f of fs) for (const part of f ? f.split(" / ").map((p) => p.trim()) : []) {
+      const list = (forms[w] ??= []);
+      if (part && !list.includes(part)) list.push(part);
+    }
+  };
+  for (const [w, verbs] of Object.entries(conj)) for (const v of verbs) {
+    add(w, LV_TENSES.flatMap((t) => v.tenses[t] ?? []));
+    add(w, v.imperative ?? []);
+  }
+  for (const [w, nouns] of Object.entries(decl)) for (const n of nouns) add(w, [...n.singular, ...n.plural]);
+  for (const [w, adjs] of Object.entries(adj)) for (const a of adjs) for (const block of [a.forms, a.definite]) for (const [k] of LV_ADJ_KEYS) add(w, block?.[k] ?? []);
   return forms;
 }
 

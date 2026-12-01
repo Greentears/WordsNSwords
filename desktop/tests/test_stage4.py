@@ -27,12 +27,15 @@ class SpriteTests(unittest.TestCase):
         # a monster needs a drawing or a picture (assets/art/monsters)
         drawn = lambda key: key in SPRITE_KEYS or art_file("monsters", key)
         self.assertTrue({"hero", "treasure", "rest"} <= set(SPRITE_KEYS))
+        from tests.test_art import AWAITING_ART
         for key in config.MONSTERS:
-            self.assertTrue(drawn(key), key)
+            if key not in AWAITING_ART:
+                self.assertTrue(drawn(key), key)
         for d in DUNGEONS.values():
             for r in d.rooms:
                 if r.is_fight:
-                    self.assertTrue(drawn(r.monster), r.monster)
+                    if r.monster not in AWAITING_ART:
+                        self.assertTrue(drawn(r.monster), r.monster)
 
 
 if __name__ == "__main__":

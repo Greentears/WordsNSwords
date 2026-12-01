@@ -3228,5 +3228,175 @@
       "pl": "Musimy chronić środowisko.",
       "en": "We have to protect the environment."
     }
+  ],
+  "puszysty": [
+    {
+      "pl": "Kupiłam puszysty koc na zimę.",
+      "en": "I bought a fluffy blanket for the winter."
+    },
+    {
+      "pl": "Ten chleb jest miękki i puszysty.",
+      "en": "This bread is soft and fluffy."
+    }
+  ],
+  "robione na bieżąco": [
+    {
+      "pl": "W tej kawiarni kanapki są robione na bieżąco.",
+      "en": "In this café, sandwiches are made fresh."
+    },
+    {
+      "pl": "Wolę jedzenie robione na bieżąco niż gotowe produkty.",
+      "en": "I prefer freshly made food to ready-made products."
+    }
+  ],
+  "przepotężny": [
+    {
+      "pl": "Przepotężny dźwięk obudził wszystkich mieszkańców.",
+      "en": "An extremely loud sound woke up all the residents."
+    },
+    {
+      "pl": "To była przepotężna burza.",
+      "en": "It was an extremely powerful storm."
+    }
+  ],
+  "posypka": [
+    {
+      "pl": "Moje dzieci uwielbiają lody z czekoladową posypką.",
+      "en": "My children love ice cream with chocolate sprinkles."
+    },
+    {
+      "pl": "Dodaj trochę posypki do ciastek.",
+      "en": "Add some sprinkles to the cookies."
+    }
+  ],
+  "przesadnie": [
+    {
+      "pl": "Nie ubieraj się przesadnie elegancko na to spotkanie.",
+      "en": "Don't dress excessively elegantly for this meeting."
+    },
+    {
+      "pl": "On przesadnie reaguje na małe problemy.",
+      "en": "He overreacts to small problems."
+    }
+  ],
+  "dość": [
+    {
+      "pl": "Wczoraj było dość zimno.",
+      "en": "It was quite cold yesterday."
+    },
+    {
+      "pl": "Mam dość czasu, żeby skończyć projekt.",
+      "en": "I have enough time to finish the project."
+    }
+  ],
+  "zazwyczaj": [
+    {
+      "pl": "Zazwyczaj robię zakupy w sobotę.",
+      "en": "I usually go shopping on Saturdays."
+    },
+    {
+      "pl": "Zazwyczaj nie jem śniadania w pracy.",
+      "en": "I usually don't eat breakfast at work."
+    }
+  ],
+  "słynąć": [
+    {
+      "pl": "Włochy słyną z pysznego jedzenia.",
+      "en": "Italy is famous for its delicious food."
+    },
+    {
+      "pl": "Ta restauracja słynie z domowych deserów.",
+      "en": "This restaurant is famous for its homemade desserts."
+    }
+  ],
+  "zróżnicowany": [
+    {
+      "pl": "Mamy bardzo zróżnicowaną grupę pracowników.",
+      "en": "We have a very diverse group of employees."
+    },
+    {
+      "pl": "Program wycieczki jest ciekawy i zróżnicowany.",
+      "en": "The tour program is interesting and varied."
+    }
+  ],
+  "proszek": [
+    {
+      "pl": "Do przygotowania ciasta potrzebujesz proszku do pieczenia.",
+      "en": "You need baking powder to prepare the cake."
+    },
+    {
+      "pl": "Rozpuść ten proszek w szklance wody.",
+      "en": "Dissolve this powder in a glass of water."
+    }
+  ],
+  "liść": [
+    {
+      "pl": "Na moim ramieniu usiadł mały zielony liść.",
+      "en": "A small green leaf landed on my shoulder."
+    },
+    {
+      "pl": "Jesienią każdy liść zmienia kolor.",
+      "en": "In autumn, every leaf changes color."
+    }
+  ],
+  "głęboki": [
+    {
+      "pl": "Potrzebuję chwili, żeby wziąć głęboki oddech.",
+      "en": "I need a moment to take a deep breath."
+    },
+    {
+      "pl": "W lesie znajduje się głęboka rzeka.",
+      "en": "There is a deep river in the forest."
+    }
+  ],
+  "bezużyteczny": [
+    {
+      "pl": "Ten dokument jest już bezużyteczny.",
+      "en": "This document is already useless."
+    },
+    {
+      "pl": "Bez internetu ta aplikacja jest bezużyteczna.",
+      "en": "Without the internet, this app is useless."
+    }
+  ],
+  "pianka": [
+    {
+      "pl": "Barista przygotował kawę z mleczną pianką.",
+      "en": "The barista prepared coffee with milk foam."
+    },
+    {
+      "pl": "Dzieci bawiły się kolorową pianką.",
+      "en": "The children played with colorful foam."
+    }
+  ],
+  "właściciel": [
+    {
+      "pl": "Właściciel mieszkania mieszka na drugim piętrze.",
+      "en": "The apartment owner lives on the second floor."
+    },
+    {
+      "pl": "Zadzwoniłam do właściciela sklepu.",
+      "en": "I called the shop owner."
+    }
+  ],
+  "winny": [
+    {
+      "pl": "Kto jest winny tej sytuacji?",
+      "en": "Who is responsible for this situation?"
+    },
+    {
+      "pl": "Policja znalazła osobę winną kradzieży.",
+      "en": "The police found the person guilty of the theft."
+    }
+  ],
+  "świadomość": [
+    {
+      "pl": "Musimy zwiększyć świadomość na temat zdrowego odżywiania.",
+      "en": "We need to raise awareness about healthy eating."
+    },
+    {
+      "pl": "Nie miałem świadomości, że jest już tak późno.",
+      "en": "I wasn't aware that it was already so late."
+    }
   ]
 }

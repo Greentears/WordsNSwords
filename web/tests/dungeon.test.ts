@@ -205,3 +205,14 @@ test("daily challenge: needs level 3, the strength is fixed once the run starts"
   m.player.level += 5; m.dungeons();
   assert.equal(m.progress.daily.tier, tier);
 });
+
+test("gate: a dungeon opens only after the one before it is cleared", () => {
+  const day = { v: "2026-11-11" };
+  const { m } = dailyGame(day, new MemoryRepository({ player: { level: 30, max_hp: 900, hp: 900 } }));
+  assert.equal(m.unavailable_reason("ember_forge"), "Clear The Sunken Cathedral first");
+  assert.equal(m.dungeons().find((s) => s.key === "ember_forge")!.locked, true);
+  assert.throws(() => m.select_dungeon("ember_forge"));
+  const open = dailyGame(day, new MemoryRepository({ player: { level: 30, max_hp: 900, hp: 900 }, dungeons: { cathedral: { completed: true } } })).m;
+  assert.equal(open.unavailable_reason("ember_forge"), null);
+  assert.equal(open.unavailable_reason("crystal_caverns"), "Clear The Ember Forge first");
+});

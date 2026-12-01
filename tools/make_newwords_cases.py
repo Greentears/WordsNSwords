@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "desktop"))
 import newwords  # noqa: E402
 
-FIXES = {deck: ROOT / "tests" / "fixtures" / deck for deck in ("pl-en", "fr-en")}
+FIXES = {deck: ROOT / "tests" / "fixtures" / deck for deck in ("pl-en", "fr-en", "lv-lt")}
 FIX = FIXES["pl-en"]
 PARTS = ("words", "verbs", "nouns", "adjectives", "examples", "sentences")
 Q7 = ["a", "b", "c", "d", "e", "f", "g"]
@@ -48,8 +48,8 @@ fr_good = {
     "verbs": [{"card": "manger", "verbs": [{"infinitive": "manger", "tenses": {t: T6() for t in ("present", "passe_compose", "imparfait", "futur", "conditionnel")}}]}],
     "nouns": [{"card": "maison", "nouns": [{"lemma": "maison", "gender": "f", "singular": "la maison", "plural": "les maisons"}]}],
     "adjectives": [{"card": "grand", "adjectives": [{"lemma": "grand", "forms": {"ms": "grand", "fs": "grande", "mp": "grands", "fp": "grandes"}}]}],
-    "examples": {"manger": [{"pl": "Je mange.", "en": "I eat."}]},
-    "sentences": [{"pl": "Je mange à la maison.", "en": "I eat at home.", "words": ["manger", "maison"]}],
+    "examples": {"manger": [{"fr": "Je mange.", "en": "I eat."}]},
+    "sentences": [{"fr": "Je mange à la maison.", "en": "I eat at home.", "words": ["manger", "maison"]}],
 }
 import copy
 fr_bad = copy.deepcopy(fr_good)
@@ -62,10 +62,35 @@ fr_cases = {
     "fr polish format": json.dumps({"verbs": [{"card": "manger", "verbs": [{"infinitive": "manger", "aspect": "imperfective", "forms": list("123456")}]}]}),
     "fr bad tables": json.dumps(fr_bad, ensure_ascii=False),
     "fr null plural": json.dumps({"nouns": [{"card": "maison", "nouns": [{"lemma": "maison", "gender": "f", "singular": "la maison", "plural": None}]}]}),
+    "fr old keys": json.dumps({"sentences": [{"pl": "Je mange.", "en": "I eat.", "words": ["manger"]}]}),
     "fr existing skipped": json.dumps({"words": [{"word": "manger", "translation": "x"}]}),
 }
+L5 = lambda: ["a", "b", "c", "d", "e"]
+lv_good = {
+    "words": [{"word": "māja", "translation": "namas"}],
+    "verbs": [{"card": "būt", "verbs": [{"infinitive": "būt", "group": "irregular", "tenses": {t: L5() for t in ("present", "past", "future")}, "imperative": list("abc")}]}],
+    "nouns": [{"card": "māja", "nouns": [{"lemma": "māja", "gender": "f", "declension": 4, "singular": Q7, "plural": Q7[:6] + [None]}]}],
+    "adjectives": [{"card": "draugs", "adjectives": [{"lemma": "labs", "forms": {k: Q7 for k in ("m", "f", "mp", "fp")}, "definite": {k: Q7 for k in ("m", "f", "mp", "fp")}}]}],
+    "examples": {"māja": [{"lv": "Māja ir liela.", "lt": "Namas didelis."}]},
+    "sentences": [{"lv": "Draugs ir mājā.", "lt": "Draugas namie.", "words": ["draugs", "māja"]}],
+}
+lv_bad = copy.deepcopy(lv_good)
+del lv_bad["verbs"][0]["verbs"][0]["tenses"]["future"]
+lv_bad["verbs"][0]["verbs"][0]["group"] = "4"
+lv_bad["nouns"][0]["nouns"][0]["gender"] = "n"
+lv_bad["nouns"][0]["nouns"][0]["declension"] = 7
+lv_bad["adjectives"][0]["adjectives"][0]["forms"].pop("fp")
+lv_bad["adjectives"][0]["adjectives"][0]["definite"] = {"m": Q7}
+lv_cases = {
+    "lv good": json.dumps(lv_good, ensure_ascii=False),
+    "lv polish format": json.dumps({"verbs": [{"card": "būt", "verbs": [{"infinitive": "būt", "aspect": "imperfective", "forms": list("123456")}]}]}),
+    "lv bad tables": json.dumps(lv_bad, ensure_ascii=False),
+    "lv old keys": json.dumps({"examples": {"draugs": [{"pl": "Draugs.", "en": "Draugas."}]}, "sentences": [{"pl": "Draugs ir.", "en": "Draugas yra.", "words": ["draugs"]}]}, ensure_ascii=False),
+    "lv wrong keys": json.dumps({"examples": {"draugs": [{"lv": "Draugs."}]}, "sentences": [{"lv": "x", "words": ["draugs"]}]}),
+    "lv existing skipped": json.dumps({"words": [{"word": "draugs", "translation": "x"}]}),
+}
 out = []
-for name, text, deck in [*[(n, t, "pl-en") for n, t in cases.items()], *[(n, t, "fr-en") for n, t in fr_cases.items()]]:
+for name, text, deck in [*[(n, t, "pl-en") for n, t in cases.items()], *[(n, t, "fr-en") for n, t in fr_cases.items()], *[(n, t, "lv-lt") for n, t in lv_cases.items()]]:
     tmp = Path(tempfile.mkdtemp())
     folder = tmp / deck
     shutil.copytree(FIXES[deck], folder)

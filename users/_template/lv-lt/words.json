@@ -1,0 +1,122 @@
+[
+    {
+        "word": "sveiki",
+        "translation": "labas",
+        "sentence": "Sveiki! Mani sauc Anna.",
+        "sentence_translation": "Labas! Mano vardas Anna."
+    },
+    {
+        "word": "paldies",
+        "translation": "ačiū",
+        "sentence": "Paldies par palīdzību.",
+        "sentence_translation": "Ačiū už pagalbą."
+    },
+    {
+        "word": "lūdzu",
+        "translation": "prašau / prašom",
+        "sentence": "Lūdzu, atnesiet man ūdeni.",
+        "sentence_translation": "Prašau, atneškite man vandens."
+    },
+    {
+        "word": "jā",
+        "translation": "taip",
+        "sentence": "Jā, es to zinu.",
+        "sentence_translation": "Taip, aš tai žinau."
+    },
+    {
+        "word": "nē",
+        "translation": "ne",
+        "sentence": "Nē, es negribu.",
+        "sentence_translation": "Ne, aš nenoriu."
+    },
+    {
+        "word": "atvainojiet",
+        "translation": "atsiprašau",
+        "sentence": "Atvainojiet, kur ir stacija?",
+        "sentence_translation": "Atsiprašau, kur yra stotis?"
+    },
+    {
+        "word": "uz redzēšanos",
+        "translation": "iki pasimatymo",
+        "sentence": "Uz redzēšanos rīt!",
+        "sentence_translation": "Iki pasimatymo rytoj!"
+    },
+    {
+        "word": "labrīt",
+        "translation": "labas rytas",
+        "sentence": "Labrīt! Vai labi gulēji?",
+        "sentence_translation": "Labas rytas! Ar gerai miegojai?"
+    },
+    {
+        "word": "ūdens",
+        "translation": "vanduo",
+        "sentence": "Es dzeru aukstu ūdeni.",
+        "sentence_translation": "Aš geriu šaltą vandenį."
+    },
+    {
+        "word": "maize",
+        "translation": "duona",
+        "sentence": "Man garšo svaiga maize.",
+        "sentence_translation": "Man skanu šviežia duona."
+    },
+    {
+        "word": "māja",
+        "translation": "namas",
+        "sentence": "Mana māja ir liela.",
+        "sentence_translation": "Mano namas didelis."
+    },
+    {
+        "word": "mamma",
+        "translation": "mama",
+        "sentence": "Mana mamma strādā skolā.",
+        "sentence_translation": "Mano mama dirba mokykloje."
+    },
+    {
+        "word": "tētis",
+        "translation": "tėtis",
+        "sentence": "Mans tētis lasa avīzi.",
+        "sentence_translation": "Mano tėtis skaito laikraštį."
+    },
+    {
+        "word": "draugs",
+        "translation": "draugas",
+        "sentence": "Viņš ir mans labākais draugs.",
+        "sentence_translation": "Jis yra mano geriausias draugas."
+    },
+    {
+        "word": "diena",
+        "translation": "diena",
+        "sentence": "Šodien ir skaista diena.",
+        "sentence_translation": "Šiandien graži diena."
+    },
+    {
+        "word": "es",
+        "translation": "aš",
+        "sentence": "Es esmu students.",
+        "sentence_translation": "Aš esu studentas."
+    },
+    {
+        "word": "būt",
+        "translation": "būti",
+        "sentence": "Es gribu būt mājās.",
+        "sentence_translation": "Noriu būti namie."
+    },
+    {
+        "word": "mīlēt",
+        "translation": "mylėti",
+        "sentence": "Es mīlu savu ģimeni.",
+        "sentence_translation": "Aš myliu savo šeimą."
+    },
+    {
+        "word": "gribēt",
+        "translation": "norėti",
+        "sentence": "Es gribu kafiju.",
+        "sentence_translation": "Aš noriu kavos."
+    },
+    {
+        "word": "labs",
+        "translation": "geras",
+        "sentence": "Tā ir laba grāmata.",
+        "sentence_translation": "Tai gera knyga."
+    }
+]

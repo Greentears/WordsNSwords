@@ -1,11 +1,7 @@
-// Add words: type a word list -> copy the prompt for an AI -> paste its answer -> check -> add on this phone.
+// Add words: type a word list -> copy the prompt for an AI -> paste its answer -> check -> add (and keep it online).
 import { h, clear } from "./h";
 import type { Shell } from "./shell";
-import { kvGet, kvSet } from "../store";
-import { combineAdditions } from "../core/newwords";
-import { sendForReview, GITHUB_REPO } from "../core/github";
-
-const TOKEN_KEY = "github-token";   // this phone only: never part of a backup, the repository or the site
+import { fileNote } from "../core/newwords";
 
 /** Word list lines as the prompt wants them: "- word". Accepts "- x", "* x", "1. x" or plain lines. */
 export function wordLines(text: string): string {
@@ -38,7 +34,7 @@ export function addWordsSheet(shell: Shell): void {
     let prompt = "";
     try { const res = await fetch(`languages/${app.deckId}/prompt.txt`); if (res.ok) prompt = await res.text(); } catch { /* offline */ }
     if (!prompt) { shell.toast("The prompt could not be loaded (no connection and not cached yet)."); return; }
-    const text = prompt.replace("{WORDS}", lines);
+    const text = prompt.replace("{WORDS}", lines) + fileNote(lines.split("\n").length);
     shell.toast((await copyText(text)) ? "Prompt copied. Paste it into your AI." : "Could not copy automatically.");
   }
 
@@ -50,7 +46,7 @@ export function addWordsSheet(shell: Shell): void {
     checkBtn.disabled = false;
     clear(result);
     if (!("counts" in r)) {
-      const message = `Your answer has problems. Fix them and send the complete JSON again, with nothing else:\n${r.errors.map((e) => `- ${e}`).join("\n")}`;
+      const message = `Your answer has problems. Fix them and send the complete JSON again (as the text file again if it was a file), with nothing else:\n${r.errors.map((e) => `- ${e}`).join("\n")}`;
       result.append(
         h("p", { class: "aw-bad" }, `${r.errors.length} problem${r.errors.length > 1 ? "s" : ""} found. Nothing was added.`),
         h("ul", { class: "plain" }, r.errors.slice(0, 12).map((e) => h("li", null, e)), r.errors.length > 12 ? h("li", null, `… and ${r.errors.length - 12} more`) : null),
@@ -70,48 +66,34 @@ export function addWordsSheet(shell: Shell): void {
     void renderSend();
   }
 
-  // ------------------------------------------------------------ send for review
+  // ------------------------------------------------------------ online copy
   const send = h("div", { class: "aw-send" });
   async function renderSend() {
     clear(send);
-    const n = app.unsent.length;
-    if (!n) return;
-    const token = (await kvGet<string>(TOKEN_KEY)) ?? "";
-    const out = h("div", { class: "aw-result" });
-    const sendBtn = h("button", { class: "btn primary", type: "button" }, "Send for review");
-    sendBtn.addEventListener("click", async () => {
-      sendBtn.disabled = true; clear(out); out.append(h("p", { class: "muted" }, "Sending…"));
-      const r = await sendForReview({ token, slug: app.userSlug, deck: app.deckId, additions: app.unsent });
-      sendBtn.disabled = false; clear(out);
-      if (r.ok) {
-        app.clearPending();
-        out.append(h("p", { class: "aw-ok" }, "Sent! A pull request is open on GitHub."), h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.url));
-        send.querySelector(".aw-pending")?.remove(); sendBtn.hidden = true;
-      } else {
-        if (r.nothingNew) app.clearPending();
-        out.append(h("p", { class: "aw-bad" }, r.error));
-      }
-    });
-    send.append(
-      h("p", { class: "section-title aw-pending" }, `${n} answer${n > 1 ? "s" : ""} added here, not sent yet`),
-      token ? h("div", { class: "btn-row" }, sendBtn, h("button", { class: "btn", type: "button", onclick: async () => { await kvSet(TOKEN_KEY, ""); void renderSend(); shell.toast("Token removed from this phone."); } }, "Remove token")) : tokenBox(),
-      h("button", { class: "btn ghost", type: "button", onclick: async () => shell.toast((await copyText(JSON.stringify(combineAdditions(app.unsent), null, 2))) ? "Copied. Send it to the owner of the repository." : "Could not copy automatically.") }, "Copy what I added instead"),
-      out);
-    function tokenBox() {
-      const input = h("input", { class: "field", type: "password", placeholder: "GitHub token (kept on this phone only)", autocomplete: "off", spellcheck: false, style: { width: "100%", minHeight: "44px", padding: "0 12px", borderRadius: "12px", border: "1px solid var(--line)", background: "var(--surface)" } });
-      return h("div", { class: "aw-result" },
-        h("p", { class: "muted" }, `Needs a fine-grained token for ${GITHUB_REPO} with Contents and Pull requests read & write. It is stored only on this phone.`),
-        input,
-        h("button", { class: "btn", type: "button", onclick: async () => { const v = input.value.trim(); if (!v) return; await kvSet(TOKEN_KEY, v); void renderSend(); } }, "Save token"));
-    }
+    await app.syncCloud();
+    clear(send);
+    if (app.cloudStatus === "off") return;
+    send.append(h("p", { class: "muted aw-cloud" }, app.cloudStatus === "saved"
+      ? "Your words are saved online: they follow your name to other devices."
+      : "Saved on this phone. They go online as soon as there is a connection."));
   }
   checkBtn.addEventListener("click", check);
+  // a long answer comes as a text file from the AI: load it and check it straight away
+  const fileIn = h("input", { type: "file", accept: ".txt,.json,text/plain,application/json", hidden: true }) as HTMLInputElement;
+  fileIn.addEventListener("change", async () => {
+    const f = fileIn.files?.[0]; fileIn.value = "";
+    if (!f) return;
+    try { answer.value = (await f.text()).replace(/^\uFEFF/, ""); } catch { shell.toast("Could not read that file."); return; }
+    shell.toast(`Loaded ${f.name}`);
+    void check();
+  });
+  const loadBtn = h("button", { class: "btn", type: "button", onclick: () => fileIn.click() }, "Load the answer from a text file…");
 
   shell.sheet(h("div", { class: "sheet-body" },
     h("h2", null, "Add words"),
-    h("p", { class: "muted" }, "1. Type the words. 2. Copy the prompt into an AI chat. 3. Paste its answer below."),
+    h("p", { class: "muted" }, "1. Type the words. 2. Copy the prompt into an AI chat. 3. Paste its answer below, or load it from a file (over 8 words the AI makes a file)."),
     list,
     h("button", { class: "btn", type: "button", onclick: copyPrompt }, "Copy the prompt"),
-    answer, checkBtn, result, send));
+    answer, loadBtn, fileIn, checkBtn, result, send));
   void renderSend();
 }

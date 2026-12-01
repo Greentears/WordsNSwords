@@ -96,7 +96,7 @@ export function quizScreen(shell: Shell, host: ReviewHost): HTMLElement {
       h("label", { class: "row check-row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, "All of them")), allBox)));
 
     if (opts.kind === "typed") {
-      body.append(seg<"en" | "pl">([["en", `English → ${languageInfo(app.deckId).name}`], ["pl", `${languageInfo(app.deckId).name} → English`]], opts.english ? "en" : "pl", (v) => { opts.english = v === "en"; }));
+      body.append(seg<"en" | "pl">([["en", `${languageInfo(app.deckId).translation} → ${languageInfo(app.deckId).name}`], ["pl", `${languageInfo(app.deckId).name} → ${languageInfo(app.deckId).translation}`]], opts.english ? "en" : "pl", (v) => { opts.english = v === "en"; }));
     }
     body.append(h("div", { class: "group" }, toggleRow(`Accept answers without ${languageInfo(app.deckId).name} accents`, `${languageInfo(app.deckId).letters.slice(0, 3).join(" ")} … are optional`, opts.accents, (v) => { opts.accents = v; })));
     body.append(startBtn);
@@ -116,7 +116,7 @@ export function quizScreen(shell: Shell, host: ReviewHost): HTMLElement {
     shell.fullscreen(true);
     clear(root);
     const cloze = !!session.cloze;
-    const input = answerInput(cloze ? "Type the missing word…" : session.englishPrompt ? `Type the ${languageInfo(app.deckId).name} word…` : "Type the English word…", languageInfo(app.deckId).code);
+    const input = answerInput(cloze ? "Type the missing word…" : session.englishPrompt ? `Type the ${languageInfo(app.deckId).name} word…` : `Type the ${languageInfo(app.deckId).translation} word…`, languageInfo(app.deckId).code);
     const bar = h("div", { style: { width: "0%" } });
     const counter = h("span", { class: "counter" });
     const body = h("div", { class: "run-body" });

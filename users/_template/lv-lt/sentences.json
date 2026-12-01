@@ -1,0 +1,77 @@
+[
+  {
+    "lv": "Sveiki! Es gribu ūdeni, lūdzu.",
+    "lt": "Labas! Noriu vandens, prašau.",
+    "words": [
+      "sveiki",
+      "gribēt",
+      "ūdens",
+      "lūdzu"
+    ]
+  },
+  {
+    "lv": "Paldies, mamma! Maize ir ļoti laba.",
+    "lt": "Ačiū, mama! Duona labai gera.",
+    "words": [
+      "paldies",
+      "mamma",
+      "maize",
+      "labs"
+    ]
+  },
+  {
+    "lv": "Mans draugs mīl savu māju.",
+    "lt": "Mano draugas myli savo namą.",
+    "words": [
+      "draugs",
+      "mīlēt",
+      "māja"
+    ]
+  },
+  {
+    "lv": "Labrīt! Tētis ir mājās.",
+    "lt": "Labas rytas! Tėtis yra namie.",
+    "words": [
+      "labrīt",
+      "tētis",
+      "māja"
+    ]
+  },
+  {
+    "lv": "Nē, es negribu ūdeni. Jā, es gribu maizi.",
+    "lt": "Ne, nenoriu vandens. Taip, noriu duonos.",
+    "words": [
+      "nē",
+      "jā",
+      "gribēt",
+      "ūdens",
+      "maize"
+    ]
+  },
+  {
+    "lv": "Uz redzēšanos! Lai jums laba diena!",
+    "lt": "Iki pasimatymo! Geros jums dienos!",
+    "words": [
+      "uz redzēšanos",
+      "labs",
+      "diena"
+    ]
+  },
+  {
+    "lv": "Atvainojiet, kur ir mans draugs?",
+    "lt": "Atsiprašau, kur yra mano draugas?",
+    "words": [
+      "atvainojiet",
+      "draugs"
+    ]
+  },
+  {
+    "lv": "Es esmu mājās.",
+    "lt": "Aš esu namie.",
+    "words": [
+      "es",
+      "būt",
+      "māja"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "card": "labs",
+    "adjectives": [
+      {
+        "lemma": "labs",
+        "forms": {
+          "m": [
+            "labs",
+            "laba",
+            "labam",
+            "labu",
+            "labu",
+            "labā",
+            "labs"
+          ],
+          "f": [
+            "laba",
+            "labas",
+            "labai",
+            "labu",
+            "labu",
+            "labā",
+            "laba"
+          ],
+          "mp": [
+            "labi",
+            "labu",
+            "labiem",
+            "labus",
+            "labiem",
+            "labos",
+            "labi"
+          ],
+          "fp": [
+            "labas",
+            "labu",
+            "labām",
+            "labas",
+            "labām",
+            "labās",
+            "labas"
+          ]
+        },
+        "definite": {
+          "m": [
+            "labais",
+            "labā",
+            "labajam",
+            "labo",
+            "labo",
+            "labajā",
+            "labais"
+          ],
+          "f": [
+            "labā",
+            "labās",
+            "labajai",
+            "labo",
+            "labo",
+            "labajā",
+            "labā"
+          ],
+          "mp": [
+            "labie",
+            "labo",
+            "labajiem",
+            "labos",
+            "labajiem",
+            "labajos",
+            "labie"
+          ],
+          "fp": [
+            "labās",
+            "labo",
+            "labajām",
+            "labās",
+            "labajām",
+            "labajās",
+            "labās"
+          ]
+        }
+      }
+    ]
+  }
+]

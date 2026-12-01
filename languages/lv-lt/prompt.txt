@@ -1,0 +1,67 @@
+You are helping me build a Latvian -> Lithuanian vocabulary deck. For the words at the end, write ONE JSON object
+and nothing else: no explanation, no markdown fence.
+
+"words": one entry per word:
+  {"word": "<Latvian card text>", "translation": "<short Lithuanian meaning>",
+   "sentence": "<one natural Latvian sentence using the word, level A2-B1>",
+   "sentence_translation": "<its Lithuanian translation>"}
+  - The card text is the dictionary form: verbs in the infinitive (reflexive verbs keep "-ties", e.g. "mazgāties"),
+    nouns in the nominative singular, adjectives in the masculine nominative singular. If I wrote alternatives
+    with " / " (for example "labs / labi"), keep them exactly.
+  - translation: concise; alternatives separated by " / "; write verbs as a Lithuanian infinitive (e.g. "būti").
+
+"verbs": for every verb card:
+  {"card": "<the card text exactly>", "verbs": [{"infinitive": "...", "group": "1" or "2" or "3" or "irregular",
+   "tenses": {"present": [5 strings], "past": [5 strings], "future": [5 strings]},
+   "imperative": [3 strings: tu, mēs, jūs]}]}
+  The 5 forms of a tense are: es, tu, 3rd person, mēs, jūs. The 3rd person is ONE form (it is the same for viņš,
+  viņa, viņi and viņas). "group" is the conjugation: "1" (direct, e.g. nest), "2" (-āt, -ot, e.g. domāt),
+  "3" (-ēt, -īt with 3rd person without ending, e.g. mīlēt), "irregular" for būt, iet, dot, etc.
+  Reflexive verbs (-ties) keep "-ties" in the infinitive and the reflexive ending in every form (mazgājos).
+
+"nouns": for every noun and pronoun card:
+  {"card": "<exactly>", "nouns": [{"lemma": "...", "gender": "m" or "f" or "pron", "declension": 1 to 6,
+   "singular": [7 strings], "plural": [7 strings]}]}
+  Case order: nominatīvs, ģenitīvs, datīvs, akuzatīvs, instrumentālis, lokatīvs, vokatīvs. Write the
+  instrumental WITHOUT "ar" (the form after "ar", e.g. "maizi"). The vocative is the usual form (often the same as
+  the nominative). "declension" is the Latvian noun declension number (1: -s/-š masculine, 2: -is/-s, 3: -us,
+  4: -a/-e feminine, 5: -s feminine, 6: -s as in ūdens, or -us); leave it out for pronouns. A pronoun gets gender
+  "pron". A noun without a singular (or plural) gets 7 x null for it. Where two forms are correct, write
+  "form1 / form2".
+
+"adjectives": for every adjective card:
+  {"card": "<exactly>", "adjectives": [{"lemma": "...",
+   "forms": {"m": [7], "f": [7], "mp": [7], "fp": [7]},
+   "definite": {"m": [7], "f": [7], "mp": [7], "fp": [7]}}]}
+  "forms" are the normal (indefinite) endings (labs, laba, labi, labas); "definite" are the definite forms
+  (labais, labā, labie, labās). Same case order as nouns, instrumental without "ar". Give "definite" for every
+  adjective that has it; leave it out otherwise. Where two forms are correct, write "form1 / form2".
+
+Adverbs, fixed phrases, conjunctions, prepositions and other words that do not change get NO entry in verbs,
+nouns or adjectives.
+
+"examples": {"<card text exactly>": [two more natural sentences {"lv": "<Latvian>", "lt": "<Lithuanian>"} using the word in
+  different situations]}
+
+"sentences": 5 to 10 short practice sentences that combine several of the words:
+  [{"lv": "<Latvian>", "lt": "<Lithuanian>", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+  The list inside an entry (its own "verbs" / "nouns" / "adjectives") is an array too, even with one item.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \].
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
+
+Rules: valid JSON (double quotes, no trailing commas, no comments, Latvian letters (ā č ē ģ ī ķ ļ ņ š ū ž) as normal UTF-8 text). Every
+"card" and every item in "words" lists must be written exactly like the "word" of an entry in "words". Do not
+invent forms; if unsure, give the most standard form.
+
+WORDS:
+{WORDS}

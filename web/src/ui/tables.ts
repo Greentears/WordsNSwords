@@ -1,7 +1,7 @@
 // Grammar tables and extra examples shown under a revealed card (collapsible, scrollable).
 import { h } from "./h";
 import type { App } from "../state";
-import { FR_ADJ_LABELS, FR_TENSES, FR_TENSE_LABELS, type Adjective, type FrAdjective, type FrNoun, type FrVerb, type Noun, type Verb } from "../core/tables";
+import { FR_ADJ_LABELS, FR_TENSES, FR_TENSE_LABELS, LV_ADJ_KEYS, LV_CASES, LV_GENDERS, LV_GROUPS, LV_IMPERATIVE, LV_PERSONS, LV_TENSES, LV_TENSE_LABELS, type LvAdjective, type LvColumns, type LvNoun, type LvVerb, type Adjective, type FrAdjective, type FrNoun, type FrVerb, type Noun, type Verb } from "../core/tables";
 import { languageOf } from "../core/newwords";
 
 const CASES: [string, string][] = [
@@ -74,11 +74,52 @@ function frAdjTable(a: FrAdjective): HTMLElement {
     scroll(h("table", { class: "grid center" }, h("tr", null, FR_ADJ_LABELS.map(([k, l]) => h("td", null, h("span", { class: "lbl" }, l), h("b", null, a.forms[k])))))));
 }
 
+// ---- Latvian
+function lvVerbTable(v: LvVerb): HTMLElement {
+  const tenses = LV_TENSES.filter((t) => Array.isArray(v.tenses[t]) && v.tenses[t].length === 5);
+  const head = h("tr", null, h("th"), tenses.map((t) => h("th", null, LV_TENSE_LABELS[t])));
+  const rows = LV_PERSONS.map((p, i) => h("tr", null, h("th", { scope: "row" }, p), tenses.map((t) => h("td", null, v.tenses[t][i]))));
+  const imp = Array.isArray(v.imperative) && v.imperative.length === 3
+    ? [h("div", { class: "cap" }, "imperative"), h("table", { class: "grid center" }, h("tr", null, v.imperative.map((f, i) => h("td", null, h("span", { class: "lbl" }, LV_IMPERATIVE[i]), String(f)))))]
+    : [];
+  return h("div", null, h("div", { class: "cap" }, [v.infinitive, LV_GROUPS[String(v.group ?? "")]].filter(Boolean).join(" · ")),
+    scroll(h("table", { class: "grid" }, head, rows)), ...imp);
+}
+
+const lvCaseCell = (i: number) => h("th", { scope: "row" }, LV_CASES[i][0], " ", h("span", { class: "q" }, LV_CASES[i][1]));
+
+function lvNounTable(n: LvNoun): HTMLElement {
+  const pron = n.gender === "pron";
+  const g = pron ? "" : LV_GENDERS[n.gender ?? ""] ?? "";
+  const caption = [n.lemma ?? "", (pron ? "pronoun" : "noun") + (g ? ", " + g : ""), n.declension ? `${n.declension}. declension` : ""].filter(Boolean).join(" · ");
+  const head = h("tr", null, h("th"), h("th", null, "singular"), h("th", null, "plural"));
+  const rows = LV_CASES.map((_, i) => h("tr", null, lvCaseCell(i), cell(n.singular[i], i === 0), cell(n.plural[i], i === 0)));
+  return h("div", null, h("div", { class: "cap" }, caption), scroll(h("table", { class: "grid" }, head, rows)));
+}
+
+function lvAdjBlock(title: string, f: LvColumns): HTMLElement {
+  const head = h("tr", null, h("th"), LV_ADJ_KEYS.map(([, l]) => h("th", null, l)));
+  const rows = LV_CASES.map((_, i) => h("tr", null, lvCaseCell(i), LV_ADJ_KEYS.map(([k]) => cell(f[k][i], i === 0))));
+  return h("div", null, h("div", { class: "cap" }, title), scroll(h("table", { class: "grid" }, head, rows)));
+}
+
+function lvAdjTable(a: LvAdjective): HTMLElement {
+  const lemma = a.lemma ?? "";
+  return h("div", null, lvAdjBlock(`${lemma} · adjective, indefinite`, a.forms),
+    a.definite && LV_ADJ_KEYS.every(([k]) => Array.isArray(a.definite![k]) && a.definite![k].length === 7)
+      ? lvAdjBlock(`${lemma} · definite (the ${lemma} one: -ais, -ā, -ie, -ās)`, a.definite) : null);
+}
+
 /** Everything that appears under a revealed card; null when there is nothing to show. */
 export function extras(app: App, word: string): HTMLElement | null {
   const parts: HTMLElement[] = [];
   const s = app.settings;
-  if (s.showGrammar && languageOf(app.deckId) === "fr") {
+  if (s.showGrammar && languageOf(app.deckId) === "lv") {
+    const v = app.lvConj[word], n = app.lvDecl[word], a = app.lvAdj[word];
+    if (v) parts.push(details("Verb forms", v.map((x) => x.infinitive).filter(Boolean).join(", "), h("div", null, v.map(lvVerbTable))));
+    if (n) parts.push(details(n.every((x) => x.gender === "pron") ? "Pronoun cases" : "Noun cases", n.map((x) => x.lemma).filter(Boolean).join(", "), h("div", null, n.map(lvNounTable))));
+    if (a) parts.push(details("Adjective forms", a.map((x) => x.lemma).filter(Boolean).join(", "), h("div", null, a.map(lvAdjTable))));
+  } else if (s.showGrammar && languageOf(app.deckId) === "fr") {
     const v = app.frConj[word], n = app.frDecl[word], a = app.frAdj[word];
     if (v) parts.push(details("Verb forms", v.map((x) => x.infinitive).filter(Boolean).join(", "), h("div", null, v.map(frVerbTable))));
     if (n) parts.push(details("Noun forms", n.map((x) => x.lemma).filter(Boolean).join(", "), h("div", null, n.map(frNounTable))));

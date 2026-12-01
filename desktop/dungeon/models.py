@@ -162,6 +162,7 @@ class Dungeon:
     description: str
     rooms: tuple[Room, ...]
     min_level: int = 1                           # player level needed to enter
+    requires: str | None = None                  # key of the dungeon that must be completed first (the gate)
     complete_xp: int = config.DUNGEON_COMPLETE_XP
     complete_coins: int = config.DUNGEON_COMPLETE_COINS
     kind: str = "story"                          # "story", "review" or "tower"

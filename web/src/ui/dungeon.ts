@@ -261,7 +261,7 @@ export function dungeonScreen(shell: Shell) {
 
     const prompt = h("div", { class: "panel prompt-card" });
     if (q) {
-      const what = (q.kind === "cloze") ? "Fill in the blank" : q.reverse ? `Type it in ${languageInfo(app.deckId).name}` : "Translate to English";
+      const what = (q.kind === "cloze") ? "Fill in the blank" : q.reverse ? `Type it in ${languageInfo(app.deckId).name}` : `Translate to ${languageInfo(app.deckId).translation}`;
       prompt.append(h("div", { class: "muted" }, what), h("div", { class: "prompt" + ((q.kind === "cloze") ? " cloze" : "") }, q.prompt));
       if ((q.kind === "cloze") && q.gloss) prompt.append(h("div", { class: "muted" }, `Meaning: ${q.gloss}`));
       if (q.time_limit) prompt.append(h("div", { class: "timer" }, `⏱ ${Math.max(0, fs.remaining || q.time_limit)}s`));
@@ -294,7 +294,7 @@ export function dungeonScreen(shell: Shell) {
     } else if (!q) {
       bottom.append(h("button", { class: "btn primary wide", type: "button", onclick: () => { newQuestion(); view === "fight" ? renderFight() : render(); } }, "Next word"));
     } else {
-      const input = answerInput(q.reverse ? `Type it in ${languageInfo(app.deckId).name}…` : "Type it in English…", languageInfo(app.deckId).code);
+      const input = answerInput(q.reverse ? `Type it in ${languageInfo(app.deckId).name}…` : `Type it in ${languageInfo(app.deckId).translation}…`, languageInfo(app.deckId).code);
       const submit = () => { const t = input.value.trim(); if (t) apply(() => gm().answer(t)); };
       input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
       bottom.append(...(q.reverse ? [accentRow(input, app.deckId)] : []), input,

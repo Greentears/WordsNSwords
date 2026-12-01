@@ -109,7 +109,8 @@ export const makeRoom = (r: Partial<Room> & Pick<Room, "kind" | "title">): Room 
 export const isFight = (r: Room): boolean => r.kind === MONSTER || r.kind === BOSS;
 
 export interface Dungeon {
-  key: string; name: string; description: string; rooms: Room[]; min_level: number;
+  key: string; name: string; description: string; rooms: Room[]; min_level: number; requires?: string | null;   // requires: the dungeon to clear first (the gate)
+ 
   complete_xp: number; complete_coins: number; kind: string;       // "story", "review" or "tower"
   reward_scale: number; hp_scale: number; damage_scale: number;
   room_factory: ((index: number) => Room) | null;                 // endless dungeons build rooms on demand

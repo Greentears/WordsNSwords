@@ -38,3 +38,16 @@ class AddWordsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LongListTests(unittest.TestCase):
+    def test_over_eight_words_asks_for_a_file(self):
+        short = addwords.build_prompt(ROOT, "pl-en", "\n".join(f"w{i}" for i in range(8)))
+        long = addwords.build_prompt(ROOT, "pl-en", "\n".join(f"w{i}" for i in range(9)))
+        self.assertNotIn("LONG LIST", short)
+        self.assertIn("LONG LIST (9 words)", long)
+        self.assertIn("new_words.txt", long)
+
+    def test_python_and_typescript_use_the_same_note(self):
+        ts = (ROOT / "web" / "src" / "core" / "newwords.ts").read_text(encoding="utf-8")
+        self.assertIn(addwords.FILE_NOTE.strip().replace("{n}", "{n}"), ts.replace("\\n\\n", "").replace('\\"', '"'))

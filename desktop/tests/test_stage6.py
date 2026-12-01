@@ -334,7 +334,7 @@ class SentenceBattleTests(Base):
         self.assertEqual(seen, {"My house is big.", "They bought a new house."})
 
     def test_library_monsters_ask_for_sentences(self):
-        gm = self.gm({"player": {"level": 8, "max_hp": 200, "hp": 200}})
+        gm = self.gm({"player": {"level": 8, "max_hp": 200, "hp": 200}, "dungeons": {"cellar": {"completed": True}}})
         gm.select_dungeon("library"); gm.enter_room()
         kinds = set()
         for _ in range(20):

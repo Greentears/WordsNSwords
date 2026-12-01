@@ -102,12 +102,12 @@ class QuizSetupDialog(QDialog):
         layout.addLayout(count_row)
 
         layout.addSpacing(6)
-        self.radio_en = QRadioButton(f"Show English  →  type the {language.name()} word")
+        self.radio_en = QRadioButton(f"Show {language.translation()}  →  type the {language.name()} word")
         self.radio_en.setChecked(True)
-        self.radio_pl = QRadioButton(f"Show {language.name()}  →  type the English word")
+        self.radio_pl = QRadioButton(f"Show {language.name()}  →  type the {language.translation()} word")
         if cloze:
             note = QLabel(
-                "You get a Polish sentence with one word missing (its dictionary form "
+                f"You get a {language.name()} sentence with one word missing (its dictionary form "
                 "and meaning are shown as a hint). Type the missing word in the right form."
             )
             note.setObjectName("muted")
@@ -336,7 +336,7 @@ class QuizDialog(QDialog):
         self.input.clear()
         self.input.setReadOnly(False)
         self.input.setPlaceholderText(
-            f"Type the {language.name()} word…" if self.english_prompt else "Type the English word…"
+            f"Type the {language.name()} word…" if self.english_prompt else f"Type the {language.translation()} word…"
         )
         self.submit_button.show()
         self.idk_button.show()
@@ -456,7 +456,7 @@ class ClozeDialog(QuizDialog):
         self.hint_button.setObjectName("idk")
         self.hint_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.hint_button.setShortcut("Ctrl+H")
-        self.hint_button.setToolTip("Show the English sentence and the dictionary form (Ctrl+H)")
+        self.hint_button.setToolTip(f"Show the {language.translation()} sentence and the dictionary form (Ctrl+H)")
         self.hint_button.clicked.connect(self.show_hint)
         row.addWidget(self.hint_button)
 

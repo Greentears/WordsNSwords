@@ -129,7 +129,7 @@ export function studyScreen(shell: Shell): HTMLElement {
       h("button", { class: "tool", onclick: () => { deck.shuffle(); finished = false; resetCard(); render(); } }, "⤮ Shuffle"),
       h("button", { class: "tool", onclick: () => restart() }, "↺ Restart"),
       h("button", { class: "tool", onclick: quickSheet }, "⚡ Quick 10"),
-      h("button", { class: "tool", "aria-pressed": String(eng), onclick: () => { app.settings.englishFirst = !eng; app.saveSettings(); resetCard(); render(); } }, (() => { const l = app.deckId.split("-")[0].toUpperCase(); return eng ? `EN → ${l}` : `${l} → EN`; })())));
+      h("button", { class: "tool", "aria-pressed": String(eng), onclick: () => { app.settings.englishFirst = !eng; app.saveSettings(); resetCard(); render(); } }, (() => { const l = app.deckId.split("-")[0].toUpperCase(), m = (app.deckId.split("-")[1] ?? "en").toUpperCase(); return eng ? `${m} → ${l}` : `${l} → ${m}`; })())));
 
     // card
     const area = h("div", { class: "card-area" });

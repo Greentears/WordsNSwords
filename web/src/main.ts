@@ -86,6 +86,9 @@ async function boot() {
   app.listeners.add(() => shell.refreshBadges());
   shell.go("study");
   shell.refreshBadges();
+  // words added on this name's other devices arrive, and words added here while offline leave
+  void app.syncCloud().then(() => shell.refreshBadges());
+  addEventListener("online", () => void app.syncCloud().then(() => shell.refreshBadges()));
 
   // Keep the layout above the on-screen keyboard (iOS does not resize the page for it).
   const vv = window.visualViewport;

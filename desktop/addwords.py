@@ -11,6 +11,21 @@ def word_lines(text: str) -> str:
     return "\n".join(f"- {line}" for line in lines if line)
 
 
+FILE_WORD_LIMIT = 8      # over this many words the AI is asked for a text file instead of a chat answer
+FILE_NOTE = (
+    "\n\n"
+    + """LONG LIST ({n} words): do not write the JSON in the chat. Create a plain-text file named new_words.txt (UTF-8) whose
+content is exactly the JSON described above, with no code fence and nothing else in it, and give me the download link.
+This replaces the code-block rule above. If you cannot create a file, answer in several messages of at most 8 words
+each instead, each one with its own complete JSON object in a code block.""".replace("\n", " ").replace("  ", " ")
+)
+
+
+def file_note(count: int) -> str:
+    """The extra paragraph for a long word list ('' for a short one)."""
+    return FILE_NOTE.replace("{n}", str(count)) if count > FILE_WORD_LIMIT else ""
+
+
 def prompt_path(root: Path, deck: str) -> Path:
     return root / "languages" / deck / "prompt.txt"
 
@@ -20,12 +35,14 @@ def build_prompt(root: Path, deck: str, words_text: str) -> str:
     lines = word_lines(words_text)
     if not lines:
         raise ValueError("Type the words you want to add first.")
-    return prompt_path(root, deck).read_text(encoding="utf-8").replace("{WORDS}", lines)
+    text = prompt_path(root, deck).read_text(encoding="utf-8").replace("{WORDS}", lines)
+    return text + file_note(len(lines.splitlines()))
 
 
 def problems_message(errors: list[str]) -> str:
     """Text to paste back to the AI so it fixes its answer."""
-    return ("Your answer has problems. Fix them and send the complete JSON again, with nothing else:\n"
+    return ("Your answer has problems. Fix them and send the complete JSON again (as the text file again if it was a file), "
+            "with nothing else:\n"
             + "\n".join(f"- {e}" for e in errors))
 
 

@@ -19,8 +19,33 @@ const GENDERS = ["m", "f", "n", "pl", "num"];
 const FR_TENSES = ["present", "passe_compose", "imparfait", "futur", "conditionnel"];
 const FR_GENDERS = ["m", "f"];
 const FR_ADJ_FORMS = ["ms", "fs", "mp", "fp"];
-/** "fr" for French decks ("fr-en"), "pl" (the original table format) for everything else. */
-export const languageOf = (deck: string): string => (deck.split("-")[0] === "fr" ? "fr" : "pl");
+// Latvian (language "lv"): tenses of 5 persons, nouns with 7 cases (+ declension number), adjectives with a definite set.
+const LV_TENSES = ["present", "past", "future"];
+const LV_GROUPS = ["1", "2", "3", "irregular"];
+const LV_GENDERS = ["m", "f", "pron"];
+const LV_ADJ = ["m", "f", "mp", "fp"];
+/** "fr" for French decks, "lv" for Latvian decks, "pl" (the original table format) for everything else. */
+export const languageOf = (deck: string): string => { const c = deck.split("-")[0]; return c === "fr" || c === "lv" ? c : "pl"; };
+
+/** ["lv", "lt"] for "lv-lt": the keys of the sentences in examples.json and sentences.json. */
+export const textKeys = (deck: string): [string, string] => { const p = deck.split("-"); return p.length === 2 && p.every((x) => /^[a-z]{2,3}$/.test(x)) ? [p[0], p[1]] : ["pl", "en"]; };
+/** The keys when only the language code is known (every deck so far: Latvian is explained in Lithuanian, the rest in English). */
+const keysOfLanguage = (language: string): [string, string] => [language, language === "lv" ? "lt" : "en"];
+
+/** Rename the old sentence keys "pl" / "en" to the deck's own (an answer made with an older prompt). */
+export function normaliseKeys(data: Json, keys: [string, string]): Json {
+  if (keys[0] === "pl" && keys[1] === "en") return data;
+  const fix = (item: unknown): unknown => {
+    if (!isObj(item)) return item;
+    const out: Json = { ...item };
+    for (const [old, nu] of [["pl", keys[0]], ["en", keys[1]]] as const) if (old in out && !(nu in out)) { out[nu] = out[old]; delete out[old]; }
+    return out;
+  };
+  const out: Json = { ...data };
+  if (isObj(data.examples)) out.examples = Object.fromEntries(Object.entries(data.examples).map(([c, v]) => [c, Array.isArray(v) ? v.map(fix) : v]));
+  if (Array.isArray(data.sentences)) out.sentences = data.sentences.map(fix);
+  return out;
+}
 
 const PARTS = ["words", "verbs", "nouns", "adjectives", "examples", "sentences"];
 
@@ -29,8 +54,10 @@ const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !=
 const forms = (v: unknown, count: number, allowNull = false) =>
   Array.isArray(v) && v.length === count && v.every((x) => isText(x) || (allowNull && x === null));
 
-export function validate(data: unknown, existingCards: Iterable<string> = [], language = "pl"): string[] {
+export function validate(data: unknown, existingCards: Iterable<string> = [], language = "pl", keys: [string, string] = keysOfLanguage(language)): string[] {
+  const [ka, kb] = keys;
   const french = language === "fr";
+  const latvian = language === "lv";
   if (!isObj(data)) return ["The answer must be one JSON object with the keys words, verbs, nouns, adjectives, examples, sentences."];
   const errors: string[] = [];
   const known = new Set(existingCards);
@@ -57,7 +84,23 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
       if (!known.has(e.card.trim())) errors.push(`${where}: card "${e.card}" is not in words (spell it exactly like the card).`);
       for (const item of e[part] as unknown[]) {
         if (!isObj(item)) errors.push(`${where}: every item must be an object.`);
-        else if (part === "verbs" && french) {
+        else if (part === "verbs" && latvian) {
+          if (!isText(item.infinitive)) errors.push(`${where}: needs an "infinitive".`);
+          if (!LV_GROUPS.includes(String(item.group ?? ""))) errors.push(`${where}: "group" must be "1", "2", "3" or "irregular" (the conjugation).`);
+          const tenses = item.tenses;
+          if (!isObj(tenses)) errors.push(`${where}: needs "tenses" with present, past, future (5 forms each: es, tu, 3rd person, mēs, jūs).`);
+          else for (const tense of LV_TENSES) if (!forms(tenses[tense], 5)) errors.push(`${where}: "tenses.${tense}" must be 5 forms (es, tu, 3rd person, mēs, jūs).`);
+          if ("imperative" in item && !forms(item.imperative, 3)) errors.push(`${where}: "imperative" must be 3 forms (tu, mēs, jūs).`);
+        } else if (part === "nouns" && latvian) {
+          if (!isText(item.lemma) || !LV_GENDERS.includes(item.gender as string)) errors.push(`${where}: needs "lemma" and "gender" (m, f or pron).`);
+          if (!forms(item.singular, 7, true) || !forms(item.plural, 7, true)) errors.push(`${where}: "singular" and "plural" must each have 7 cases (null where none).`);
+          if ("declension" in item && ![1, 2, 3, 4, 5, 6].includes(item.declension as number)) errors.push(`${where}: "declension" must be a number from 1 to 6.`);
+        } else if (part === "adjectives" && latvian) {
+          const f = item.forms;
+          if (!isText(item.lemma) || !isObj(f) || !LV_ADJ.every((k) => forms(f[k], 7))) errors.push(`${where}: needs "lemma" and "forms" with m, f, mp, fp of 7 cases each.`);
+          const d = item.definite;
+          if (d !== undefined && d !== null && (!isObj(d) || !LV_ADJ.every((k) => forms(d[k], 7)))) errors.push(`${where}: "definite" must have m, f, mp, fp of 7 cases each.`);
+        } else if (part === "verbs" && french) {
           if (!isText(item.infinitive)) errors.push(`${where}: needs an "infinitive".`);
           const tenses = item.tenses;
           if (!isObj(tenses)) errors.push(`${where}: needs "tenses" with ${FR_TENSES.join(", ")} (6 forms each: je, tu, il/elle, nous, vous, ils/elles).`);
@@ -85,11 +128,11 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
     });
   }
   const examples = data.examples ?? {};
-  if (!isObj(examples)) errors.push('"examples" must be an object {card: [{"pl", "en"}]}.');
+  if (!isObj(examples)) errors.push(`"examples" must be an object {card: [{"${ka}", "${kb}"}]}.`);
   else {
     for (const [card, items] of Object.entries(examples)) {
       if (!known.has(card)) errors.push(`examples: card "${card}" is not in words.`);
-      if (!Array.isArray(items) || !items.every((x) => isObj(x) && isText(x.pl) && isText(x.en))) errors.push(`examples "${card}": must be a list of {"pl", "en"}.`);
+      if (!Array.isArray(items) || !items.every((x) => isObj(x) && isText(x[ka]) && isText(x[kb]))) errors.push(`examples "${card}": must be a list of {"${ka}", "${kb}"}.`);
     }
   }
   const sentences = data.sentences ?? [];
@@ -97,7 +140,7 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
   else {
     sentences.forEach((s, idx) => {
       const i = idx + 1;
-      if (!isObj(s) || !isText(s.pl) || !isText(s.en) || !Array.isArray(s.words) || s.words.length === 0) errors.push(`sentences #${i}: needs "pl", "en" and a non-empty "words" list.`);
+      if (!isObj(s) || !isText(s[ka]) || !isText(s[kb]) || !Array.isArray(s.words) || s.words.length === 0) errors.push(`sentences #${i}: needs "${ka}", "${kb}" and a non-empty "words" list.`);
       else if (!(s.words as string[]).every((w) => known.has(w))) {
         errors.push(`sentences #${i}: "words" must be cards of the deck (missing: ${(s.words as string[]).filter((w) => !known.has(w)).join(", ")}).`);
       }
@@ -112,7 +155,8 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 /** Add `data` to `deck` (a copy is returned). Existing cards, tables and sentences are never changed. */
-export function merge(deck: DeckData, data: Json): { deck: DeckData; counts: Counts } {
+export function merge(deck: DeckData, rawData: Json, keys: [string, string] = ["pl", "en"]): { deck: DeckData; counts: Counts } {
+  const data = normaliseKeys(rawData, keys);
   const out: DeckData = JSON.parse(JSON.stringify(deck));
   const counts: Counts = { words: 0, skipped: 0, verbs: 0, nouns: 0, adjectives: 0, examples: 0, sentences: 0 };
   const have = new Set(out.words.map((w) => w.word as string));
@@ -136,38 +180,92 @@ export function merge(deck: DeckData, data: Json): { deck: DeckData; counts: Cou
     const mine = (out.examples[card] ??= []);
     for (const item of items) if (!mine.some((m) => same(m, item))) { mine.push(item); counts.examples++; }
   }
-  const seen = new Set(out.sentences.map((s) => s.pl as string));
+  const seen = new Set(out.sentences.map((s) => (s[keys[0]] ?? s.pl) as string));
   for (const s of (data.sentences as Json[] | undefined) ?? []) {
-    if (!seen.has(s.pl as string)) { out.sentences.push(s); seen.add(s.pl as string); counts.sentences++; }
+    if (!seen.has(s[keys[0]] as string)) { out.sentences.push(s); seen.add(s[keys[0]] as string); counts.sentences++; }
   }
   return { deck: out, counts };
 }
 
 /** Parse the AI's answer (it may be wrapped in a ```json fence). */
-export function parseAnswer(text: string): { data?: Json; error?: string } {
-  text = text.trim();
-  if (text.startsWith("```")) {
-    const nl = text.indexOf("\n");
-    text = nl >= 0 ? text.slice(nl + 1) : "";
-    const end = text.lastIndexOf("```");
-    if (end >= 0) text = text.slice(0, end);
+/** True when brackets are opened but never closed: the answer was cut off. */
+function unbalanced(text: string): boolean {
+  let depth = 0, inStr = false, esc = false;
+  for (const ch of text) {
+    if (inStr) { if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === '"') inStr = false; }
+    else if (ch === '"') inStr = true;
+    else if (ch === "[" || ch === "{") depth++;
+    else if (ch === "]" || ch === "}") depth--;
   }
+  return inStr || depth > 0;
+}
+
+/** The JSON part of a chat answer: inside a code fence if there is one, else from the first { to the last }. */
+export function extractJson(text: string): string {
+  text = text.trim();
+  if (text.includes("```")) {
+    const fenced = /```[A-Za-z]*\s*([\s\S]*?)```/.exec(text);
+    if (fenced) return fenced[1].trim();
+    const rest = text.split("```")[1];
+    const nl = rest.indexOf("\n");
+    return (nl >= 0 ? rest.slice(nl + 1) : rest).trim();                  // a fence that was never closed
+  }
+  const start = text.indexOf("{"), end = text.lastIndexOf("}");
+  return start >= 0 && start < end ? text.slice(start, end + 1) : text;
+}
+
+export function parseAnswer(text: string): { data?: Json; error?: string } {
+  text = extractJson(text);
+  let first = "";
   try {
-    const data = JSON.parse(text);
-    return { data };
+    return { data: repair(JSON.parse(text)) as Json };
+  } catch (e) { first = (e as Error).message; }
+  const cleaned = cleanText(text);        // chat apps often mangle the text: straighten and retry
+  try {
+    return { data: repair(JSON.parse(cleaned)) as Json };
   } catch (e) {
-    return { error: `The answer is not valid JSON: ${(e as Error).message}` };
+    if (unbalanced(cleaned)) return { error: "The answer is cut off: it ends before the JSON is complete. Copy the whole answer again, or ask the AI for fewer words at a time." };
+    return { error: `The answer is not valid JSON: ${cleaned !== text ? (e as Error).message : first}` };
   }
 }
 
+/** Undo what chat apps do to JSON: curly quotes, backslash-escaped brackets, keys left without a value. */
+export function cleanText(text: string): string {
+  return text
+    .replace(/[\u201c\u201d\u201e]/g, '"').replace(/[\u2018\u2019]/g, "'")
+    .replace(/\\([[\]_#*])/g, "$1")
+    .replace(/("[A-Za-z_]+"\s*:)\s*(?=[,}])/g, "$1 []");            // "adjectives": ,  ->  "adjectives": [],
+}
+
+/** Fix the usual shape slips: a single object where a list is wanted. */
+export function repair(data: unknown): unknown {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return data;
+  const d = data as Json;
+  const isObj = (x: unknown): boolean => !!x && typeof x === "object" && !Array.isArray(x);
+  for (const key of ["words", "verbs", "nouns", "adjectives", "sentences"]) {
+    if (isObj(d[key])) d[key] = [d[key]];
+    else if (key in d && d[key] === null) d[key] = [];
+  }
+  for (const key of ["verbs", "nouns", "adjectives"]) {
+    for (const entry of (d[key] as Json[] | undefined) ?? []) if (isObj(entry) && isObj(entry[key])) entry[key] = [entry[key]];
+  }
+  if (Array.isArray(d.examples) && !d.examples.length) d.examples = {};
+  if (isObj(d.examples)) {
+    const ex = d.examples as Json;
+    for (const card of Object.keys(ex)) if (isObj(ex[card])) ex[card] = [ex[card]];
+  }
+  return data;
+}
+
 /** Parse, validate and merge in one go. */
-export function checkAndMerge(deck: DeckData, text: string, language = "pl"): { errors: string[]; deck?: DeckData; counts?: Counts; data?: Json } {
+export function checkAndMerge(deck: DeckData, text: string, language = "pl", keys: [string, string] = keysOfLanguage(language)): { errors: string[]; deck?: DeckData; counts?: Counts; data?: Json } {
   const parsed = parseAnswer(text);
   if (parsed.error || !parsed.data) return { errors: [parsed.error ?? "Empty answer."] };
-  const errors = validate(parsed.data, deck.words.map((w) => w.word as string), language);
+  const data = normaliseKeys(parsed.data as Json, keys);
+  const errors = validate(data, deck.words.map((w) => w.word as string), language, keys);
   if (errors.length) return { errors };
-  const r = merge(deck, parsed.data as Json);
-  return { errors: [], deck: r.deck, counts: r.counts, data: parsed.data };
+  const r = merge(deck, data, keys);
+  return { errors: [], deck: r.deck, counts: r.counts, data };
 }
 
 export function emptyDeck(): DeckData { return { words: [], verbs: [], nouns: [], adjectives: [], examples: {}, sentences: [] }; }
@@ -179,4 +277,12 @@ export function combineAdditions(additions: Json[]): Json {
   const out: Json = {};
   for (const [k, v] of Object.entries(deck)) if (Array.isArray(v) ? v.length : Object.keys(v).length) out[k] = v;
   return out;
+}
+
+/** Over this many words the AI is asked for a text file instead of a chat answer. */
+export const FILE_WORD_LIMIT = 8;
+const FILE_NOTE = "\n\nLONG LIST ({n} words): do not write the JSON in the chat. Create a plain-text file named new_words.txt (UTF-8) whose content is exactly the JSON described above, with no code fence and nothing else in it, and give me the download link. This replaces the code-block rule above. If you cannot create a file, answer in several messages of at most 8 words each instead, each one with its own complete JSON object in a code block.";
+/** The extra paragraph for a long word list ("" for a short one). */
+export function fileNote(count: number): string {
+  return count > FILE_WORD_LIMIT ? FILE_NOTE.replace("{n}", String(count)) : "";
 }

@@ -1,6 +1,6 @@
 // Grammar quiz: fill in the blank with the right ending, case or tense (Polish and French). Port of desktop/grammar.py.
-import { FR_ADJ_LABELS, FR_TENSES, FR_TENSE_LABELS, expandOptional } from "./tables";
-import type { Adjective, FrAdjective, FrNoun, FrVerb, Noun, Verb } from "./tables";
+import { FR_ADJ_LABELS, FR_TENSES, FR_TENSE_LABELS, LV_ADJ_KEYS, LV_CASES, LV_CASE_NAMES, LV_IMPERATIVE, LV_PERSONS, LV_TENSES, LV_TENSE_LABELS, expandOptional } from "./tables";
+import type { Adjective, FrAdjective, FrNoun, FrVerb, LvAdjective, LvNoun, LvVerb, Noun, Verb } from "./tables";
 
 export const CATEGORIES = ["verbs", "nouns", "adjectives"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -126,13 +126,63 @@ function frAdjectives(adjs: Record<string, FrAdjective[]>): Question[] {
   return out;
 }
 
+function lvVerbs(verbs: Record<string, LvVerb[]>): Question[] {
+  const out: Question[] = [];
+  for (const [card, entries] of Object.entries(verbs)) for (const v of entries) {
+    const inf = v.infinitive ?? card;
+    for (const tense of LV_TENSES) {
+      const forms = v.tenses[tense];
+      if (!(Array.isArray(forms) && forms.length === 5)) continue;
+      forms.forEach((form, i) => {
+        if (!form) return;
+        const shown = LV_PERSONS[i].startsWith("viņš") ? "viņš / viņa" : LV_PERSONS[i];
+        out.push(q("verbs", card, `${shown} ___`, `${inf} · ${LV_TENSE_LABELS[tense].toLowerCase()}`, "", answersOf(slashes(form))));
+      });
+    }
+    if (Array.isArray(v.imperative) && v.imperative.length === 3) v.imperative.forEach((form, i) => {
+      if (form) out.push(q("verbs", card, `${LV_IMPERATIVE[i]} ___`, `${inf} · imperative`, "", answersOf(slashes(form))));
+    });
+  }
+  return out;
+}
+
+function lvNouns(nouns: Record<string, LvNoun[]>): Question[] {
+  const out: Question[] = [];
+  for (const [card, entries] of Object.entries(nouns)) for (const n of entries) {
+    const lemma = n.lemma ?? card;
+    for (const number of ["singular", "plural"] as const) (n[number] ?? []).forEach((form, i) => {
+      if (!form || (number === "singular" && i === 0) || i === 6) return;
+      if (i === 0 && number === "plural" && form === n.singular[0]) return;
+      out.push(q("nouns", card, `${lemma} → ___`, `${LV_CASE_NAMES[i]} ${number}`, LV_CASES[i][1], answersOf(slashes(form))));
+    });
+  }
+  return out;
+}
+
+function lvAdjectives(adjs: Record<string, LvAdjective[]>): Question[] {
+  const out: Question[] = [];
+  for (const [card, entries] of Object.entries(adjs)) for (const a of entries) {
+    const lemma = a.lemma ?? card;
+    for (const [kind, block] of [["", a.forms], ["definite ", a.definite]] as const) {
+      if (!block) continue;
+      for (const [key, name] of LV_ADJ_KEYS) (block[key] ?? []).forEach((form, i) => {
+        if (!form || i === 6 || (key === "m" && i === 0 && !kind)) return;
+        out.push(q("adjectives", card, `${lemma} → ___`, `${kind}${name} ${LV_CASE_NAMES[i]}`, LV_CASES[i][1], answersOf(slashes(form))));
+      });
+    }
+  }
+  return out;
+}
+
 export interface Tables {
   conj: Record<string, Verb[]>; decl: Record<string, Noun[]>; adj: Record<string, Adjective[]>;
   frConj: Record<string, FrVerb[]>; frDecl: Record<string, FrNoun[]>; frAdj: Record<string, FrAdjective[]>;
+  lvConj: Record<string, LvVerb[]>; lvDecl: Record<string, LvNoun[]>; lvAdj: Record<string, LvAdjective[]>;
 }
 
-/** Every question the tables can make, by category. `language` is "pl" or "fr". */
+/** Every question the tables can make, by category. `language` is "pl", "fr" or "lv". */
 export function buildPool(language: string, t: Tables): Pool {
+  if (language === "lv") return { verbs: lvVerbs(t.lvConj), nouns: lvNouns(t.lvDecl), adjectives: lvAdjectives(t.lvAdj) };
   return language === "fr"
     ? { verbs: frVerbs(t.frConj), nouns: frNouns(t.frDecl), adjectives: frAdjectives(t.frAdj) }
     : { verbs: plVerbs(t.conj), nouns: plNouns(t.decl), adjectives: plAdjectives(t.adj) };

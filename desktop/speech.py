@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 
 LANGUAGE_NAMES = {"pl": "Polish", "fr": "French", "en": "English", "de": "German", "es": "Spanish",
-                  "it": "Italian", "nl": "Dutch"}
+                  "it": "Italian", "nl": "Dutch", "lv": "Latvian", "lt": "Lithuanian"}
 
 
 def spoken_text(word: str) -> str:
@@ -48,7 +48,8 @@ class Speaker:
         from PySide6.QtCore import QLocale
         wanted = {"pl": QLocale.Language.Polish, "fr": QLocale.Language.French, "en": QLocale.Language.English,
                   "de": QLocale.Language.German, "es": QLocale.Language.Spanish, "it": QLocale.Language.Italian,
-                  "nl": QLocale.Language.Dutch}.get(code)
+                  "nl": QLocale.Language.Dutch, "lv": QLocale.Language.Latvian,
+                  "lt": QLocale.Language.Lithuanian}.get(code)
         name = LANGUAGE_NAMES.get(code, code.upper())
         locales = [loc for loc in engine.availableLocales() if loc.language() == wanted]
         if not locales:

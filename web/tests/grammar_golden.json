@@ -4551,6 +4551,1904 @@
    }
   ]
  },
+ "lv": {
+  "verbs": [
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esmu"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esi"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "ir"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esam"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esat"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biju"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biji"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bija"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijām"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijāt"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būšu"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būsi"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būs"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būsim"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būsiet"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · imperative",
+    "hint": "",
+    "answers": [
+     "esi"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · imperative",
+    "hint": "",
+    "answers": [
+     "būsim"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · imperative",
+    "hint": "",
+    "answers": [
+     "esiet"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "es ___",
+    "label": "mīlēt · present",
+    "hint": "",
+    "answers": [
+     "mīlu"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "tu ___",
+    "label": "mīlēt · present",
+    "hint": "",
+    "answers": [
+     "mīli"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "viņš / viņa ___",
+    "label": "mīlēt · present",
+    "hint": "",
+    "answers": [
+     "mīl"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "mēs ___",
+    "label": "mīlēt · present",
+    "hint": "",
+    "answers": [
+     "mīlam"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "jūs ___",
+    "label": "mīlēt · present",
+    "hint": "",
+    "answers": [
+     "mīlat"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "es ___",
+    "label": "mīlēt · past",
+    "hint": "",
+    "answers": [
+     "mīlēju"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "tu ___",
+    "label": "mīlēt · past",
+    "hint": "",
+    "answers": [
+     "mīlēji"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "viņš / viņa ___",
+    "label": "mīlēt · past",
+    "hint": "",
+    "answers": [
+     "mīlēja"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "mēs ___",
+    "label": "mīlēt · past",
+    "hint": "",
+    "answers": [
+     "mīlējām"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "jūs ___",
+    "label": "mīlēt · past",
+    "hint": "",
+    "answers": [
+     "mīlējāt"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "es ___",
+    "label": "mīlēt · future",
+    "hint": "",
+    "answers": [
+     "mīlēšu"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "tu ___",
+    "label": "mīlēt · future",
+    "hint": "",
+    "answers": [
+     "mīlēsi"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "viņš / viņa ___",
+    "label": "mīlēt · future",
+    "hint": "",
+    "answers": [
+     "mīlēs"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "mēs ___",
+    "label": "mīlēt · future",
+    "hint": "",
+    "answers": [
+     "mīlēsim"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "jūs ___",
+    "label": "mīlēt · future",
+    "hint": "",
+    "answers": [
+     "mīlēsiet"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "tu ___",
+    "label": "mīlēt · imperative",
+    "hint": "",
+    "answers": [
+     "mīli"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "mēs ___",
+    "label": "mīlēt · imperative",
+    "hint": "",
+    "answers": [
+     "mīlēsim"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "mīlēt",
+    "stem": "jūs ___",
+    "label": "mīlēt · imperative",
+    "hint": "",
+    "answers": [
+     "mīliet"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "es ___",
+    "label": "gribēt · present",
+    "hint": "",
+    "answers": [
+     "gribu"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "tu ___",
+    "label": "gribēt · present",
+    "hint": "",
+    "answers": [
+     "gribi"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "viņš / viņa ___",
+    "label": "gribēt · present",
+    "hint": "",
+    "answers": [
+     "grib"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "mēs ___",
+    "label": "gribēt · present",
+    "hint": "",
+    "answers": [
+     "gribam"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "jūs ___",
+    "label": "gribēt · present",
+    "hint": "",
+    "answers": [
+     "gribat"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "es ___",
+    "label": "gribēt · past",
+    "hint": "",
+    "answers": [
+     "gribēju"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "tu ___",
+    "label": "gribēt · past",
+    "hint": "",
+    "answers": [
+     "gribēji"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "viņš / viņa ___",
+    "label": "gribēt · past",
+    "hint": "",
+    "answers": [
+     "gribēja"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "mēs ___",
+    "label": "gribēt · past",
+    "hint": "",
+    "answers": [
+     "gribējām"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "jūs ___",
+    "label": "gribēt · past",
+    "hint": "",
+    "answers": [
+     "gribējāt"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "es ___",
+    "label": "gribēt · future",
+    "hint": "",
+    "answers": [
+     "gribēšu"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "tu ___",
+    "label": "gribēt · future",
+    "hint": "",
+    "answers": [
+     "gribēsi"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "viņš / viņa ___",
+    "label": "gribēt · future",
+    "hint": "",
+    "answers": [
+     "gribēs"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "mēs ___",
+    "label": "gribēt · future",
+    "hint": "",
+    "answers": [
+     "gribēsim"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "jūs ___",
+    "label": "gribēt · future",
+    "hint": "",
+    "answers": [
+     "gribēsiet"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "tu ___",
+    "label": "gribēt · imperative",
+    "hint": "",
+    "answers": [
+     "gribi"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "mēs ___",
+    "label": "gribēt · imperative",
+    "hint": "",
+    "answers": [
+     "gribēsim"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "gribēt",
+    "stem": "jūs ___",
+    "label": "gribēt · imperative",
+    "hint": "",
+    "answers": [
+     "gribiet"
+    ]
+   }
+  ],
+  "nouns": [
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "ūdens"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "ūdenim"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdenī"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "ūdeņi"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "ūdeņu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "ūdeņus"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdeņos"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "maizes"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "maizei"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "maizi"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "maizi"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "maizē"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "maizes"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "maižu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "maizēm"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "maizes"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "maizēm"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "maizēs"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "mājas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "mājai"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "māju"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "māju"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "mājā"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "mājas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "māju"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "mājām"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "mājas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "mājām"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "māja",
+    "stem": "māja → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "mājās"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "mammas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "mammai"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "mammu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "mammu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "mammā"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "mammas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "mammu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "mammām"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "mammas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "mammām"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "mamma",
+    "stem": "mamma → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "mammās"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "tēta"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "tētim"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "tēti"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "tēti"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "tētī"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "tēti"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "tētu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "tētiem"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "tētus"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "tētiem"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "tētis",
+    "stem": "tētis → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "tētos"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "drauga"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "draugam"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "draugu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "draugu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "draugā"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "draugi"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "draugu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "draugiem"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "draugus"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "draugiem"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "draugs",
+    "stem": "draugs → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "draugos"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "dienas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "dienai"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "dienu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "dienu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "dienā"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "dienas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "dienu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "dienām"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "dienas"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "dienām"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "diena",
+    "stem": "diena → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "dienās"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "manis"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "man"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "mani"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "mani"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "manī"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "mēs"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "mūsu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "mums"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "mūs"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "mums"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "es",
+    "stem": "es → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "mūsos"
+    ]
+   }
+  ],
+  "adjectives": [
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine genitive",
+    "hint": "kā?",
+    "answers": [
+     "laba"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine dative",
+    "hint": "kam?",
+    "answers": [
+     "labam"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine nominative",
+    "hint": "kas?",
+    "answers": [
+     "laba"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine genitive",
+    "hint": "kā?",
+    "answers": [
+     "labas"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine dative",
+    "hint": "kam?",
+    "answers": [
+     "labai"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labi"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural genitive",
+    "hint": "kā?",
+    "answers": [
+     "labu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural dative",
+    "hint": "kam?",
+    "answers": [
+     "labiem"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural accusative",
+    "hint": "ko?",
+    "answers": [
+     "labus"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labiem"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labos"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "fem. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labas"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "fem. plural genitive",
+    "hint": "kā?",
+    "answers": [
+     "labu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "fem. plural dative",
+    "hint": "kam?",
+    "answers": [
+     "labām"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "fem. plural accusative",
+    "hint": "ko?",
+    "answers": [
+     "labas"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "fem. plural instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labām"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "fem. plural locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labās"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masculine nominative",
+    "hint": "kas?",
+    "answers": [
+     "labais"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masculine genitive",
+    "hint": "kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masculine dative",
+    "hint": "kam?",
+    "answers": [
+     "labajam"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masculine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labo"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masculine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labo"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masculine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labajā"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite feminine nominative",
+    "hint": "kas?",
+    "answers": [
+     "labā"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite feminine genitive",
+    "hint": "kā?",
+    "answers": [
+     "labās"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite feminine dative",
+    "hint": "kam?",
+    "answers": [
+     "labajai"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite feminine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labo"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite feminine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labo"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite feminine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labajā"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masc. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labie"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masc. plural genitive",
+    "hint": "kā?",
+    "answers": [
+     "labo"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masc. plural dative",
+    "hint": "kam?",
+    "answers": [
+     "labajiem"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masc. plural accusative",
+    "hint": "ko?",
+    "answers": [
+     "labos"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masc. plural instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labajiem"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite masc. plural locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labajos"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite fem. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labās"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite fem. plural genitive",
+    "hint": "kā?",
+    "answers": [
+     "labo"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite fem. plural dative",
+    "hint": "kam?",
+    "answers": [
+     "labajām"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite fem. plural accusative",
+    "hint": "ko?",
+    "answers": [
+     "labās"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite fem. plural instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labajām"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "definite fem. plural locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labajās"
+    ]
+   }
+  ]
+ },
  "checks": [
   {
    "lang": "pl",
@@ -9552,6 +11450,2706 @@
     "hint": "",
     "answers": [
      "approfondies"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esmu"
+    ]
+   },
+   "text": "esmu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esmu"
+    ]
+   },
+   "text": "ESMU",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esmu"
+    ]
+   },
+   "text": "esmu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esmu"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esmu"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esi"
+    ]
+   },
+   "text": "esi",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esi"
+    ]
+   },
+   "text": "ESI",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esi"
+    ]
+   },
+   "text": "esi",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esi"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esi"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "ir"
+    ]
+   },
+   "text": "ir",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "ir"
+    ]
+   },
+   "text": "IR",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "ir"
+    ]
+   },
+   "text": "ir",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "ir"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "ir"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esam"
+    ]
+   },
+   "text": "esam",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esam"
+    ]
+   },
+   "text": "ESAM",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esam"
+    ]
+   },
+   "text": "esam",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esam"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esam"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esat"
+    ]
+   },
+   "text": "esat",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esat"
+    ]
+   },
+   "text": "ESAT",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esat"
+    ]
+   },
+   "text": "esat",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esat"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · present",
+    "hint": "",
+    "answers": [
+     "esat"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biju"
+    ]
+   },
+   "text": "biju",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biju"
+    ]
+   },
+   "text": "BIJU",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biju"
+    ]
+   },
+   "text": "biju",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biju"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biju"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biji"
+    ]
+   },
+   "text": "biji",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biji"
+    ]
+   },
+   "text": "BIJI",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biji"
+    ]
+   },
+   "text": "biji",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biji"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "biji"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bija"
+    ]
+   },
+   "text": "bija",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bija"
+    ]
+   },
+   "text": "BIJA",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bija"
+    ]
+   },
+   "text": "bija",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bija"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "viņš / viņa ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bija"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijām"
+    ]
+   },
+   "text": "bijām",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijām"
+    ]
+   },
+   "text": "BIJĀM",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijām"
+    ]
+   },
+   "text": "bijam",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijām"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "mēs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijām"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijāt"
+    ]
+   },
+   "text": "bijāt",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijāt"
+    ]
+   },
+   "text": "BIJĀT",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijāt"
+    ]
+   },
+   "text": "bijat",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijāt"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "jūs ___",
+    "label": "būt · past",
+    "hint": "",
+    "answers": [
+     "bijāt"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būšu"
+    ]
+   },
+   "text": "būšu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būšu"
+    ]
+   },
+   "text": "BŪŠU",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būšu"
+    ]
+   },
+   "text": "busu",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būšu"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "es ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būšu"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būsi"
+    ]
+   },
+   "text": "būsi",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būsi"
+    ]
+   },
+   "text": "BŪSI",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būsi"
+    ]
+   },
+   "text": "busi",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būsi"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "verbs",
+    "card": "būt",
+    "stem": "tu ___",
+    "label": "būt · future",
+    "hint": "",
+    "answers": [
+     "būsi"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "ūdens"
+    ]
+   },
+   "text": "ūdens",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "ūdens"
+    ]
+   },
+   "text": "ŪDENS",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "ūdens"
+    ]
+   },
+   "text": "udens",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "ūdens"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "ūdens"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "ūdenim"
+    ]
+   },
+   "text": "ūdenim",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "ūdenim"
+    ]
+   },
+   "text": "ŪDENIM",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "ūdenim"
+    ]
+   },
+   "text": "udenim",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "ūdenim"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative singular",
+    "hint": "kam?",
+    "answers": [
+     "ūdenim"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "ūdeni",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "ŪDENI",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "udeni",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative singular",
+    "hint": "ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "ūdeni",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "ŪDENI",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "udeni",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental singular",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeni"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdenī"
+    ]
+   },
+   "text": "ūdenī",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdenī"
+    ]
+   },
+   "text": "ŪDENĪ",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdenī"
+    ]
+   },
+   "text": "udeni",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdenī"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative singular",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdenī"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "ūdeņi"
+    ]
+   },
+   "text": "ūdeņi",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "ūdeņi"
+    ]
+   },
+   "text": "ŪDEŅI",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "ūdeņi"
+    ]
+   },
+   "text": "udeni",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "ūdeņi"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "nominative plural",
+    "hint": "kas?",
+    "answers": [
+     "ūdeņi"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "ūdeņu"
+    ]
+   },
+   "text": "ūdeņu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "ūdeņu"
+    ]
+   },
+   "text": "ŪDEŅU",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "ūdeņu"
+    ]
+   },
+   "text": "udenu",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "ūdeņu"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "genitive plural",
+    "hint": "kā?",
+    "answers": [
+     "ūdeņu"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "ūdeņiem",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "ŪDEŅIEM",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "udeniem",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "dative plural",
+    "hint": "kam?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "ūdeņus"
+    ]
+   },
+   "text": "ūdeņus",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "ūdeņus"
+    ]
+   },
+   "text": "ŪDEŅUS",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "ūdeņus"
+    ]
+   },
+   "text": "udenus",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "ūdeņus"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "accusative plural",
+    "hint": "ko?",
+    "answers": [
+     "ūdeņus"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "ūdeņiem",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "ŪDEŅIEM",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "udeniem",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "instrumental plural",
+    "hint": "ar ko?",
+    "answers": [
+     "ūdeņiem"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdeņos"
+    ]
+   },
+   "text": "ūdeņos",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdeņos"
+    ]
+   },
+   "text": "ŪDEŅOS",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdeņos"
+    ]
+   },
+   "text": "udenos",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdeņos"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "ūdens",
+    "stem": "ūdens → ___",
+    "label": "locative plural",
+    "hint": "kur? kā?",
+    "answers": [
+     "ūdeņos"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "maizes"
+    ]
+   },
+   "text": "maizes",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "maizes"
+    ]
+   },
+   "text": "MAIZES",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "maizes"
+    ]
+   },
+   "text": "maizes",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "maizes"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "nouns",
+    "card": "maize",
+    "stem": "maize → ___",
+    "label": "genitive singular",
+    "hint": "kā?",
+    "answers": [
+     "maizes"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine genitive",
+    "hint": "kā?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "laba",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine genitive",
+    "hint": "kā?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "LABA",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine genitive",
+    "hint": "kā?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "laba",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine genitive",
+    "hint": "kā?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine genitive",
+    "hint": "kā?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine dative",
+    "hint": "kam?",
+    "answers": [
+     "labam"
+    ]
+   },
+   "text": "labam",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine dative",
+    "hint": "kam?",
+    "answers": [
+     "labam"
+    ]
+   },
+   "text": "LABAM",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine dative",
+    "hint": "kam?",
+    "answers": [
+     "labam"
+    ]
+   },
+   "text": "labam",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine dative",
+    "hint": "kam?",
+    "answers": [
+     "labam"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine dative",
+    "hint": "kam?",
+    "answers": [
+     "labam"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "labu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "LABU",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "labu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "labu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "LABU",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "labu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "labā",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "LABĀ",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "laba",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masculine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine nominative",
+    "hint": "kas?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "laba",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine nominative",
+    "hint": "kas?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "LABA",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine nominative",
+    "hint": "kas?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "laba",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine nominative",
+    "hint": "kas?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine nominative",
+    "hint": "kas?",
+    "answers": [
+     "laba"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine genitive",
+    "hint": "kā?",
+    "answers": [
+     "labas"
+    ]
+   },
+   "text": "labas",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine genitive",
+    "hint": "kā?",
+    "answers": [
+     "labas"
+    ]
+   },
+   "text": "LABAS",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine genitive",
+    "hint": "kā?",
+    "answers": [
+     "labas"
+    ]
+   },
+   "text": "labas",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine genitive",
+    "hint": "kā?",
+    "answers": [
+     "labas"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine genitive",
+    "hint": "kā?",
+    "answers": [
+     "labas"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine dative",
+    "hint": "kam?",
+    "answers": [
+     "labai"
+    ]
+   },
+   "text": "labai",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine dative",
+    "hint": "kam?",
+    "answers": [
+     "labai"
+    ]
+   },
+   "text": "LABAI",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine dative",
+    "hint": "kam?",
+    "answers": [
+     "labai"
+    ]
+   },
+   "text": "labai",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine dative",
+    "hint": "kam?",
+    "answers": [
+     "labai"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine dative",
+    "hint": "kam?",
+    "answers": [
+     "labai"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "labu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "LABU",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "labu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine accusative",
+    "hint": "ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "labu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "LABU",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "labu",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine instrumental",
+    "hint": "ar ko?",
+    "answers": [
+     "labu"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "labā",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "LABĀ",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "laba",
+   "verdict": "accents"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "feminine locative",
+    "hint": "kur? kā?",
+    "answers": [
+     "labā"
+    ]
+   },
+   "text": "",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labi"
+    ]
+   },
+   "text": "labi",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labi"
+    ]
+   },
+   "text": "LABI",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labi"
+    ]
+   },
+   "text": "labi",
+   "verdict": "correct"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labi"
+    ]
+   },
+   "text": "zzz",
+   "verdict": "wrong"
+  },
+  {
+   "lang": "lv",
+   "q": {
+    "category": "adjectives",
+    "card": "labs",
+    "stem": "labs → ___",
+    "label": "masc. plural nominative",
+    "hint": "kas?",
+    "answers": [
+     "labi"
     ]
    },
    "text": "",

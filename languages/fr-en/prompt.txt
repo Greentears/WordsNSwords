@@ -21,10 +21,23 @@ and nothing else: no explanation, no markdown fence.
 "adjectives": for every adjective in "words":
   [{"card": "<card text exactly>", "adjectives": [{"lemma": "<masculine singular>",
      "forms": {"ms": "<masculine singular>", "fs": "<feminine singular>", "mp": "<masculine plural>", "fp": "<feminine plural>"}}]}]
-"examples": {"<card text exactly>": [two more sentences {"pl": "<French>", "en": "<English>"}]}
-  (the key is called "pl" for every language; it holds the French sentence)
+"examples": {"<card text exactly>": [two more sentences {"fr": "<French>", "en": "<English>"}]}
+  (the keys are "fr" for the French sentence and "en" for its English translation)
 "sentences": 5 to 10 short practice sentences combining several of the words:
-  [{"pl": "<French>", "en": "<English>", "words": ["<card text of each word used>"]}]
+  [{"fr": "<French>", "en": "<English>", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+  The list inside an entry (its own "verbs" / "nouns" / "adjectives") is an array too, even with one item.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \].
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
 
 Rules: valid JSON (double quotes, no trailing commas, no comments, accents as normal UTF-8 text). Every "card"
 and every item in a "words" list must be written exactly like the "word" of an entry in "words".

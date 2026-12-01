@@ -1,6 +1,7 @@
 """Sentence practice: new example sentences built from your words."""
 from __future__ import annotations
 
+import language
 import json
 import random
 from pathlib import Path
@@ -25,13 +26,21 @@ from theme import dialog_style
 
 
 def load_sentences(path: Path) -> list[dict]:
-    """Read sentences.json: [{"pl": ..., "en": ..., "words": ["card word", ...]}]."""
+    """Read sentences.json: [{"<learned>": ..., "<translation>": ..., "words": ["card word", ...]}] (keys are the
+    deck's language codes, e.g. "lv" / "lt"; "pl" / "en" are still read). The result always uses "pl" (the learned
+    language) and "en" (the translation) as its keys, so the screens need not know the language."""
     with Path(path).open(encoding="utf-8") as f:
         data = json.load(f)
-    return [
-        s for s in data
-        if isinstance(s, dict) and s.get("pl") and s.get("en")
-    ]
+    learned, meant = language.text_keys(Path(path).resolve().parent.name)
+    out = []
+    for s in data:
+        if not isinstance(s, dict):
+            continue
+        text = s.get(learned) or s.get("pl")
+        meaning = s.get(meant) or s.get("en")
+        if text and meaning:
+            out.append({**s, "pl": text, "en": meaning})
+    return out
 
 
 def pick_sentences(deck: FlashcardDeck, sentences: list[dict], size: int) -> list[dict]:
@@ -96,8 +105,8 @@ class SentenceSetupDialog(QDialog):
         row.addStretch()
         layout.addLayout(row)
 
-        self.radio_en = QRadioButton("Show English  →  say / think the Polish, then reveal")
-        self.radio_pl = QRadioButton("Show Polish  →  translate it, then reveal")
+        self.radio_en = QRadioButton(f"Show {language.translation()}  →  say / think the {language.name()}, then reveal")
+        self.radio_pl = QRadioButton(f"Show {language.name()}  →  translate it, then reveal")
         (self.radio_en if english_first else self.radio_pl).setChecked(True)
         layout.addWidget(self.radio_en)
         layout.addWidget(self.radio_pl)
@@ -216,7 +225,7 @@ class SentenceDialog(QDialog):
         self.progress_label.setText(f"{self.position + 1} of {total}")
         self.bar.setValue(self.position + 1)
         prompt, answer = (item["en"], item["pl"]) if self.english_prompt else (item["pl"], item["en"])
-        self.lang_label.setText("English" if self.english_prompt else "Polish")
+        self.lang_label.setText(language.translation() if self.english_prompt else language.name())
         self.prompt.setText(prompt)
         self.answer.setText(answer)
         lines = [line for line in (self._word_line(t) for t in item.get("words", [])) if line]
