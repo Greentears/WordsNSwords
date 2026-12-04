@@ -10,7 +10,8 @@ export interface ReviewHost { mode(): ReviewMode; setMode(m: ReviewMode): void; 
 export interface Shell {
   app: App;
   go(tab: Tab): void;
-  toast(msg: string): void;
+  /** A short message; with `action` it stays a little longer and shows a button (Undo). */
+  toast(msg: string, action?: { label: string; run: () => void }): void;
   /** Bottom sheet; returns a close function. */
   sheet(content: Node, opts?: { onClose?: () => void }): () => void;
   confirm(title: string, text: string, okLabel: string, danger?: boolean): Promise<boolean>;

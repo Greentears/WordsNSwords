@@ -9,8 +9,8 @@ npm run build          # -> dist/ (static site: host it anywhere with HTTPS)
 npm run serve          # http://localhost:4173 (service worker works on localhost)
 npm test               # logic tests vs. golden.json made from the Python code
 npm run golden         # regenerate tests/golden.json (needs the ../flashcards Python project)
-node tests/e2e/step2.mjs [screenshot-dir]    # phone-emulation: study, reload, offline, swipe
-node tests/e2e/step34.mjs [screenshot-dir]   # quizzes, sentences, search, backup round trip
+npm run typecheck      # TypeScript, no output files
+npm run e2e            # every browser test (Playwright, an emulated phone); or one: node tests/e2e/study-offline.mjs
 ```
 
 Install: Android Chrome → menu → Install app. iPhone Safari → Share → Add to Home Screen.

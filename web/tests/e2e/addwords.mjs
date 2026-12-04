@@ -1,5 +1,6 @@
 // Add words: prompt is built from the list, bad answers are explained, a good answer adds cards + tables and survives a reload.
 import { chromium, devices } from "playwright";
+import { memoryFirestore } from "../fakefirestore.mjs";
 import { serve } from "../../tools/serve.mjs";
 
 const server = await serve(4197);
@@ -64,24 +65,14 @@ await page.waitForSelector(".card");
 ok(await page.evaluate(() => !!window.__app.decl["kot"] && window.__app.deck.words.some((w) => w.word === "kot")), "survives a reload");
 
 // ---- online copy (Firestore is a fake served by the test; the config is served too)
-const store = new Map();
-const calls = [];
+const fs = memoryFirestore();
 await page.route("**/firebase-config.json", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ projectId: "demo", apiKey: "KEY" }) }));
-await page.route("https://firestore.googleapis.com/**", async (route) => {
-  const req = route.request(); const u = new URL(req.url());
-  const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
-  if (req.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
-  const id = decodeURIComponent(u.pathname.split("/").pop());
-  calls.push(`${req.method()} ${id} ${u.searchParams.get("key")}`);
-  if (req.method() === "PATCH") { store.set(id, JSON.parse(req.postData()).fields.data.stringValue); return route.fulfill({ status: 200, headers: cors, contentType: "application/json", body: "{}" }); }
-  if (!store.has(id)) return route.fulfill({ status: 404, headers: cors, contentType: "application/json", body: "{}" });
-  return route.fulfill({ status: 200, headers: cors, contentType: "application/json", body: JSON.stringify({ fields: { data: { stringValue: store.get(id) } } }) });
-});
+await page.route("https://firestore.googleapis.com/**", fs.route);
 await page.reload();
 await page.waitForSelector(".card");
 await page.waitForFunction(() => window.__app.cloudStatus === "saved");
-ok(calls.some((c) => c === "PATCH devoriah__pl-en KEY"), "the words added before are sent online when the app starts");
-ok(JSON.parse(store.get("devoriah__pl-en")).length === 1, "the online copy holds the addition");
+ok(fs.stats.patches >= 2 && JSON.parse(fs.docs.get("devoriah__pl-en").parts).length === 1, "the words added before are sent online when the app starts (one part and the list)");
+ok([...fs.docs.keys()].some((k) => k.startsWith("devoriah__pl-en__p")), "the answer is its own document");
 ok(!(await page.evaluate(() => document.body.innerHTML)).toLowerCase().includes("token"), "no mention of a token");
 await page.tap(".tab:has-text('More')");
 await page.tap(".btn:has-text('Add words')");
@@ -92,13 +83,8 @@ ok((await page.textContent(".sheet.open")).indexOf("Send for review") < 0, "ther
 // another device (a fresh browser profile): same name, the online additions arrive on their own
 const ctx2 = await browser.newContext({ ...devices["Pixel 7"], serviceWorkers: "block" });
 const second = await ctx2.newPage();
-for (const route of [["**/firebase-config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ projectId: "demo", apiKey: "KEY" }) })],
-  ["https://firestore.googleapis.com/**", (r) => {
-    const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
-    if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
-    const id = decodeURIComponent(new URL(r.request().url()).pathname.split("/").pop());
-    return r.fulfill({ status: 200, headers: cors, contentType: "application/json", body: JSON.stringify({ fields: { data: { stringValue: store.get(id) } } }) });
-  }]]) await second.route(route[0], route[1]);
+await second.route("**/firebase-config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ projectId: "demo", apiKey: "KEY" }) }));
+await second.route("https://firestore.googleapis.com/**", fs.route);
 await second.goto("http://localhost:4197/");
 await second.waitForSelector(".welcome input");
 await second.fill(".welcome input", "Devoriah"); await second.tap(".welcome .btn.primary");

@@ -43,11 +43,12 @@ async function boot() {
       if (tab === "dungeon") (screens.dungeon as any).show();
       if (tab === "study" || tab === "more") shell.fullscreen(false);
     },
-    toast(msg) {
+    toast(msg, action) {
       document.querySelector(".toast")?.remove();
       const t = h("div", { class: "toast", role: "status" }, msg);
+      if (action) t.append(h("button", { class: "toast-act", type: "button", onclick: () => { t.remove(); action.run(); } }, action.label));
       document.body.append(t);
-      setTimeout(() => t.remove(), 2600);
+      setTimeout(() => t.remove(), action ? 6000 : 2600);
     },
     sheet: makeSheet(document.body),
     confirm(title, text, okLabel, danger = false) {
@@ -89,6 +90,8 @@ async function boot() {
   // words added on this name's other devices arrive, and words added here while offline leave
   void app.syncCloud().then(() => shell.refreshBadges());
   addEventListener("online", () => void app.syncCloud().then(() => shell.refreshBadges()));
+  // leaving the app: send the progress of this session right away
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && app.settings.user) void app.syncCloud(); });
 
   // Keep the layout above the on-screen keyboard (iOS does not resize the page for it).
   const vv = window.visualViewport;

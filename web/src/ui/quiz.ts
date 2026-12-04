@@ -5,7 +5,7 @@ import { QuizSession, clozeAllowed, quizCardIds, type Feedback } from "../core/q
 import { BLANK } from "../core/cloze";
 import { MIX_WEIGHTS } from "../core/deck";
 import type { Shell } from "./shell";
-import { languageInfo } from "../state";
+import { languageInfo } from "../core/languages";
 import { REVIEW_TABS, seg, toggleRow, type ReviewHost, type ReviewMode } from "./shell";
 
 

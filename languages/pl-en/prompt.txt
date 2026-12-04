@@ -1,6 +1,19 @@
 You are helping me build a Polish -> English vocabulary deck. For the words at the end, write ONE JSON object
 and nothing else: no explanation, no markdown fence.
 
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("idą", "czytałem"), a plural or a case form ("koty", "z kotem"), a feminine or plural adjective ("ładne"). Before anything else, convert each one to its
+dictionary form and make the CARD that form:
+  - verb -> infinitive ("idą" -> "iść"; reflexive verbs keep "się"),
+  - noun -> nominative singular ("koty" -> "kot"),
+  - adjective -> masculine nominative singular ("ładne" -> "ładny").
+The "translation" is the meaning of the dictionary form ("to go", not "they go"). Never make a card for an inflected
+form. If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's
+example sentence. If I wrote alternatives with " / ", keep them exactly.
+EVERY verb card must have its entry in "verbs", every noun card its entry in "nouns", every adjective card its
+entry in "adjectives". Before answering, check: number of cards that are verbs = number of "verbs" entries (same for
+nouns and adjectives).
+
 "words": one entry per word:
   {"word": "<Polish card text>", "translation": "<short English meaning>",
    "sentence": "<one natural Polish sentence using the word, level A2-B1>",

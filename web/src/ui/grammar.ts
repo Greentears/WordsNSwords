@@ -1,7 +1,7 @@
 // Grammar quiz (Review tab): fill in the blank with the right ending, case or tense. Port of desktop/grammar_ui.py.
 import { h, clear } from "./h";
 import { CATEGORIES, CATEGORY_NAMES, buildPool, check, pick, type Category, type Question } from "../core/grammar";
-import { languageInfo } from "../state";
+import { languageInfo } from "../core/languages";
 import { accentRow, answerInput } from "./quiz";
 import { REVIEW_TABS, seg, type ReviewHost, type ReviewMode, type Shell } from "./shell";
 

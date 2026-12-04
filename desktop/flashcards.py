@@ -79,6 +79,7 @@ class FlashcardDeck:
         self._search_ids: list[int] = []
         self.index = 0
         self.results: dict[int, int] = {}  # level chosen per card in this pass
+        self.after_save = None             # called after every save (the online sync uses it to time-stamp changes)
         self._order = self._build_order()
 
     def _build_order(self) -> list[int]:
@@ -181,6 +182,12 @@ class FlashcardDeck:
         self.save()
 
     def save(self) -> None:
+        """Write the current levels back (see _write), then tell whoever listens."""
+        self._write()
+        if self.after_save:
+            self.after_save()
+
+    def _write(self) -> None:
         """Write the current levels back: to the progress file if there is one, else to the JSON file."""
         if self.progress_path:
             self._save_progress()

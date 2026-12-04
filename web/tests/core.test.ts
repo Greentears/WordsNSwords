@@ -213,6 +213,13 @@ test("backup export, plain words.json import and merge by word", () => {
   assert.deepEqual(replaced.words.map((w) => w.level), [2, 0, null]);
   const kept = mergeWords(cur, plain.words, "keep");
   assert.deepEqual(kept.words.map((w) => w.level), [1, 3, null]);
+  // added words and deletions travel in the backup (and old backups without them still load)
+  const ex = { deck: "pl-en", hero: "f", additions: [{ words: [{ word: "kot", translation: "cat" }] }], ops: [{ t: 1, op: "del" as const, word: "pić" }] };
+  const full = parseImport(JSON.stringify(makeBackup(cur, {}, {}, new Date(), null, ex)));
+  assert.deepEqual([full.deck, full.hero, full.additions, full.ops], ["pl-en", "f", ex.additions, ex.ops]);
+  const old = parseImport(JSON.stringify(makeBackup(cur, {}, {})));
+  assert.deepEqual([old.additions, old.ops, old.deck], [[], [], undefined]);
+  assert.equal("additions" in makeBackup(cur, {}, {}, new Date(), null, { deck: "pl-en", additions: [], ops: [] }), false);
   assert.throws(() => parseImport("nope"), /not valid JSON/);
   assert.throws(() => parseImport("{}"), /Unrecognised/);
 });

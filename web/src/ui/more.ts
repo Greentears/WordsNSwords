@@ -2,7 +2,8 @@
 import { h, clear } from "./h";
 import { ARCHIVED, LEVELS } from "../core/deck";
 import { makeBackup, mergeWords, parseImport, type MergeStrategy } from "../core/backup";
-import { DEFAULT_SETTINGS, deckLabel, languageInfo, type Settings } from "../state";
+import { DEFAULT_SETTINGS, type Settings } from "../state";
+import { deckLabel, languageInfo } from "../core/languages";
 import { kvClearAll } from "../store";
 import type { Shell } from "./shell";
 import { seg, toggleRow } from "./shell";
@@ -22,7 +23,7 @@ export function moreScreen(shell: Shell): HTMLElement {
 
   // ----------------------------------------------------------------- backup
   async function exportBackup() {
-    const data = makeBackup(app.deck.words, { ...app.settings }, app.stats, new Date(), app.dungeonSave);
+    const data = makeBackup(app.deck.words, { ...app.settings }, app.stats, new Date(), app.dungeonSave, app.backupExtras());
     const name = `wordsnswords-backup-${new Date().toISOString().slice(0, 10)}.json`;
     const file = new File([JSON.stringify(data, null, 2)], name, { type: "application/json" });
     let done = false;
@@ -43,6 +44,8 @@ export function moreScreen(shell: Shell): HTMLElement {
     file.text().then((text) => {
       let parsed;
       try { parsed = parseImport(text); } catch (e) { shell.toast((e as Error).message); return; }
+      const sameDeck = !parsed.deck || parsed.deck === app.deckId;
+      const hasExtras = parsed.additions.length > 0 || parsed.ops.length > 0;
       const apply = (strategy: MergeStrategy | "everything") => {
         close();
         if (strategy === "everything") {
@@ -50,10 +53,13 @@ export function moreScreen(shell: Shell): HTMLElement {
           if (parsed.settings) { app.settings = { ...DEFAULT_SETTINGS, ...(parsed.settings as Partial<Settings>), user: app.settings.user, deck: app.settings.deck }; app.saveSettings(); }
           if (parsed.stats) app.setStats(parsed.stats);
           if (parsed.dungeon) app.resetGame(parsed.dungeon);
-          shell.toast(`Restored ${parsed.words.length} cards.`);
+          if (parsed.hero === "f" || parsed.hero === "m") app.chooseHero(parsed.hero);
+          if (sameDeck) app.restoreExtras(parsed.additions, parsed.ops, true);
+          shell.toast(sameDeck ? `Restored ${parsed.words.length} cards.` : `Restored ${parsed.words.length} cards. The added words belong to another language and were left out.`);
         } else {
           const r = mergeWords(app.deck.words, parsed.words, strategy);
           app.replaceWords(r.words);
+          if (sameDeck && hasExtras) app.restoreExtras(parsed.additions, parsed.ops, false);
           shell.toast(`Added ${r.added}, updated ${r.updated}, unchanged ${r.unchanged}.`);
         }
         shell.refreshBadges(); render();
@@ -67,7 +73,7 @@ export function moreScreen(shell: Shell): HTMLElement {
           opt("Merge, keep the higher progress", "Recommended. New words are added.", "higher"),
           opt("Merge, use the progress from the file", "Levels and fails from the file win.", "replace"),
           opt("Merge, keep my progress", "Only add new words and update texts.", "keep"),
-          parsed.kind === "backup" && opt("Replace everything with this backup", "Cards, settings and statistics.", "everything")),
+          parsed.kind === "backup" && opt("Replace everything with this backup", "Cards, added words and deletions, settings, statistics and dungeon.", "everything")),
         h("button", { class: "btn ghost", onclick: () => close() }, "Cancel")));
     });
   }
@@ -109,7 +115,8 @@ export function moreScreen(shell: Shell): HTMLElement {
             const close = shell.sheet(h("div", { class: "sheet-body" }, h("h2", null, "Language"),
               h("div", { class: "list" }, app.availableDecks.map((d) => h("button", { class: "list-btn", onclick: async () => { close(); if (d === app.deckId) return; app.settings.deck = d; app.saveSettings(); await app.pending; location.reload(); } }, deckLabel(d) + (d === app.deckId ? "  ✓" : ""))))));
           } }, "Change")),
-        h("div", { class: "row" }, h("button", { class: "btn", style: { flex: "1" }, onclick: async (e: Event) => {
+        // only for a name that has its own word list in the repository; a name that began with a starter deck has none
+        app.inRepo && h("div", { class: "row" }, h("button", { class: "btn", style: { flex: "1" }, onclick: async (e: Event) => {
           const b = e.currentTarget as HTMLButtonElement; b.disabled = true;
           const r = await app.updateWords(); b.disabled = false;
           if (!r.ok) { shell.toast(`No word list for "${app.settings.user}" in the repository (or no connection).`); return; }

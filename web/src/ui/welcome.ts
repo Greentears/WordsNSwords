@@ -1,6 +1,7 @@
 // First start (or "Change name"): ask for a name, then load that name's words from the repository.
 import { h } from "./h";
-import { deckLabel, userSlug, type App } from "../state";
+import type { App } from "../state";
+import { deckLabel, userSlug } from "../core/languages";
 
 export function welcome(root: HTMLElement, app: App, done: () => void): void {
   const message = h("p", { class: "muted", role: "status" });

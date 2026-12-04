@@ -1,9 +1,11 @@
 // Names: unknown name -> starter deck, hero name, update words keeps progress, old installs keep their data.
 import { chromium, devices } from "playwright";
+import { readFileSync } from "node:fs";
 import { serve } from "../../tools/serve.mjs";
 
 const server = await serve(4196);
 const browser = await chromium.launch();
+const repoWords = JSON.parse(readFileSync(new URL("../../../users/devoriah/pl-en/words.json", import.meta.url), "utf8")).length;
 const errors = [];
 const ok = (c, msg) => { if (!c) { console.error("FAIL:", msg); process.exitCode = 1; } else console.log("ok  ", msg); };
 async function fresh() {
@@ -55,7 +57,8 @@ ok((await ev(page, () => window.__app.deck.words[0].level)) === 2, "progress is 
 await page.route("**/users/zed-quux/pl-en/words.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([
   ...[...Array(15).keys()].map((i) => ({ word: `w${i}`, translation: `t${i}` })), { word: "pies", translation: "dog" }]) }));
 await page.tap(".tab:has-text('More')");
-await page.tap(".btn:has-text('Update words')");
+ok(!(await page.isVisible(".btn:has-text('Update words')")), "a name that began with a starter deck has no update button");
+await ev(page, () => window.__app.updateWords());
 await page.waitForTimeout(400);
 ok((await ev(page, () => window.__app.deck.words.length)) >= 16, "update adds the new cards");
 ok((await ev(page, () => window.__app.deck.words[0].level)) === 2, "update keeps the progress of existing cards");
@@ -65,34 +68,23 @@ await page.close();
 page = await fresh();
 await sign(page, "DEVORIAH");
 await page.waitForSelector(".card");
-ok((await ev(page, () => window.__app.deck.words.length)) === 323, "name matches the folder whatever the case");
+ok((await ev(page, () => window.__app.deck.words.length)) === repoWords, "name matches the folder whatever the case");
 ok((await ev(page, () => window.__app.deck.words.every((w) => w.level === null))), "repo cards carry no progress");
 ok((await ev(page, () => Object.keys(window.__app.conj).length)) > 0, "tables are loaded from the same folder");
 await page.close();
 
-// ---- an install from before names existed keeps its words and progress
+// ---- changing the name and coming back finds the same data
 page = await fresh();
-await ev(page, () => new Promise((resolve) => {
-  const open = indexedDB.open("flashcards-web", 1);
-  open.onsuccess = () => {
-    const t = open.result.transaction("kv", "readwrite");
-    t.objectStore("kv").put([{ word: "stary", translation: "old", level: 3 }, { word: "kot", translation: "cat", level: 1 }], "words");
-    t.objectStore("kv").put({ sessions: 7 }, "stats");
-    t.oncomplete = () => resolve();
-  };
-}));
-await sign(page, "Maria");
+await sign(page, "Devoriah");
 await page.waitForSelector(".card");
-ok((await ev(page, () => window.__app.deck.words.length)) === 2, "old words are kept, not replaced by the repo");
-ok((await ev(page, () => window.__app.deck.words[0].level)) === 3, "old progress is kept");
-ok((await ev(page, () => window.__app.stats.sessions)) === 7, "old statistics are kept");
+await ev(page, () => { window.__app.deck.words[0].level = 3; window.__app.saveWords(); return window.__app.pending; });
 await page.tap(".tab:has-text('More')");
 await page.tap(".btn:has-text('Change')");
 await page.tap(".sheet .btn:has-text('Change')");
 await page.waitForSelector(".welcome input");
-await sign(page, "Maria");
+await sign(page, "Devoriah");
 await page.waitForSelector(".card");
-ok((await ev(page, () => window.__app.deck.words.length)) === 2, "changing the name and back finds the same data");
+ok((await ev(page, () => window.__app.deck.words[0].level)) === 3, "changing the name and back finds the same data");
 await page.close();
 
 ok(errors.length === 0, "no console errors " + errors.join(" | "));

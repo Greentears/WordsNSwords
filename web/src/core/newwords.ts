@@ -54,6 +54,28 @@ const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !=
 const forms = (v: unknown, count: number, allowNull = false) =>
   Array.isArray(v) && v.length === count && v.every((x) => isText(x) || (allowNull && x === null));
 
+const PRONOUN_FIRST = /^(i|you|he|she|it|we|they)\s+[a-z]/;
+/** A single word, not counting a reflexive marker (se / s' / się): "arpenter", "se méfier", "bać się". */
+const oneWord = (card: string): boolean => card.trim().replace(/^(se|s')\s*|\s+si[ęe]$/i, "").split(/\s+/).filter(Boolean).length === 1;
+
+/** New single-word cards must be in the dictionary form: a card whose meaning reads like a conjugated verb
+ *  ("they walk around") is not an infinitive, and a verb card ("to ...") needs its conjugation table. */
+function dictionaryFormProblems(words: unknown[], verbs: unknown, existing: Set<string>): string[] {
+  const have = new Set<string>(Array.isArray(verbs) ? verbs.filter((e) => isObj(e) && isText(e.card)).map((e) => ((e as Json).card as string).trim()) : []);
+  const errors: string[] = [];
+  for (const w of words) {
+    if (!isObj(w) || !isText(w.word) || !isText(w.translation)) continue;
+    const card = w.word.trim(), meaning = w.translation.trim();
+    if (existing.has(card) || !oneWord(card)) continue;
+    if (PRONOUN_FIRST.test(meaning.toLowerCase())) {
+      errors.push(`words "${card}": this looks like a conjugated form (it means "${meaning}"). A card must be the dictionary form: the infinitive for a verb, the singular for a noun, the masculine singular for an adjective. Ask for the normal form.`);
+    } else if (meaning.toLowerCase().startsWith("to ") && !have.has(card)) {
+      errors.push(`words "${card}": it is a verb ("${meaning}") but has no entry in "verbs". Every verb needs its conjugation table.`);
+    }
+  }
+  return errors;
+}
+
 export function validate(data: unknown, existingCards: Iterable<string> = [], language = "pl", keys: [string, string] = keysOfLanguage(language)): string[] {
   const [ka, kb] = keys;
   const french = language === "fr";
@@ -61,6 +83,7 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
   if (!isObj(data)) return ["The answer must be one JSON object with the keys words, verbs, nouns, adjectives, examples, sentences."];
   const errors: string[] = [];
   const known = new Set(existingCards);
+  const existing = new Set(known);
   let words = data.words ?? [];
   if (!Array.isArray(words)) { errors.push('"words" must be a list.'); words = []; }
   (words as unknown[]).forEach((w, idx) => {
@@ -72,6 +95,7 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
     }
     if (Boolean(w.sentence) !== Boolean(w.sentence_translation)) errors.push(`words "${w.word}": give both "sentence" and "sentence_translation", or neither.`);
   });
+  if (language === "fr" || language === "pl") errors.push(...dictionaryFormProblems(words as unknown[], data.verbs, existing));
   for (const part of ["verbs", "nouns", "adjectives"]) {
     const entries = data[part] ?? [];
     if (!Array.isArray(entries)) { errors.push(`"${part}" must be a list.`); continue; }

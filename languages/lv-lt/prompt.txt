@@ -1,6 +1,19 @@
 You are helping me build a Latvian -> Lithuanian vocabulary deck. For the words at the end, write ONE JSON object
 and nothing else: no explanation, no markdown fence.
 
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("mīlu", "gribēja"), a plural or a case form ("draugi", "mājā"), a feminine or plural adjective ("labas"). Before anything else, convert each one to its
+dictionary form and make the CARD that form:
+  - verb -> infinitive ("mīlu" -> "mīlēt"; reflexive verbs keep "-ties"),
+  - noun -> nominative singular ("draugi" -> "draugs"),
+  - adjective -> masculine nominative singular ("labas" -> "labs").
+The "translation" is the meaning of the dictionary form (a Lithuanian infinitive "mylėti", not "myliu"). Never make a card for an inflected
+form. If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's
+example sentence. If I wrote alternatives with " / ", keep them exactly.
+EVERY verb card must have its entry in "verbs", every noun and pronoun card its entry in "nouns", every adjective card its
+entry in "adjectives". Before answering, check: number of cards that are verbs = number of "verbs" entries (same for
+nouns and adjectives).
+
 "words": one entry per word:
   {"word": "<Latvian card text>", "translation": "<short Lithuanian meaning>",
    "sentence": "<one natural Latvian sentence using the word, level A2-B1>",

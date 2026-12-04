@@ -1,0 +1,364 @@
+{
+ "stable": [
+  {
+   "value": {},
+   "stable": "{}",
+   "hash": "1bc27f5a56d1e7",
+   "partId": "1bc27f5a56d1e7"
+  },
+  {
+   "value": [],
+   "stable": "[]",
+   "hash": "15202279b28c9e",
+   "partId": null
+  },
+  {
+   "value": null,
+   "stable": "null",
+   "hash": "15e0da69fcb93a",
+   "partId": null
+  },
+  {
+   "value": true,
+   "stable": "true",
+   "hash": "156a4c870bf5f4",
+   "partId": null
+  },
+  {
+   "value": "x",
+   "stable": "\"x\"",
+   "hash": "158eb58d561258",
+   "partId": null
+  },
+  {
+   "value": 0,
+   "stable": "0",
+   "hash": "0b2475ab050fb7",
+   "partId": null
+  },
+  {
+   "value": 12,
+   "stable": "12",
+   "hash": "15fe32fa5ccb66",
+   "partId": null
+  },
+  {
+   "value": {
+    "b": 1,
+    "a": [
+     2,
+     {
+      "d": 1,
+      "c": 2
+     }
+    ]
+   },
+   "stable": "{\"a\":[2,{\"c\":2,\"d\":1}],\"b\":1}",
+   "hash": "0a1bfc0bb6a789",
+   "partId": "0a1bfc0bb6a789"
+  },
+  {
+   "value": {
+    "words": [
+     {
+      "word": "ząb",
+      "translation": "tooth"
+     }
+    ],
+    "examples": {
+     "2": [],
+     "10": [
+      {
+       "pl": "a",
+       "en": "b"
+      }
+     ],
+     "ą": []
+    }
+   },
+   "stable": "{\"examples\":{\"10\":[{\"en\":\"b\",\"pl\":\"a\"}],\"2\":[],\"ą\":[]},\"words\":[{\"translation\":\"tooth\",\"word\":\"ząb\"}]}",
+   "hash": "150f1a04dccd91",
+   "partId": "150f1a04dccd91"
+  },
+  {
+   "value": {
+    "text": "line\nbreak \"quote\" back\\slash \t tab \u0001 ctrl",
+    "emoji": "😀 ok",
+    "mix": [
+     "é",
+     "ž",
+     "ņ",
+     "œ"
+    ]
+   },
+   "stable": "{\"emoji\":\"😀 ok\",\"mix\":[\"é\",\"ž\",\"ņ\",\"œ\"],\"text\":\"line\\nbreak \\\"quote\\\" back\\\\slash \\t tab \\u0001 ctrl\"}",
+   "hash": "0806cc3255cfc3",
+   "partId": "0806cc3255cfc3"
+  },
+  {
+   "value": {
+    "z": "😀",
+    "😀": 1,
+    "￿": 2,
+    "a": 3
+   },
+   "stable": "{\"a\":3,\"z\":\"😀\",\"😀\":1,\"￿\":2}",
+   "hash": "1e80d94ad21a02",
+   "partId": "1e80d94ad21a02"
+  },
+  {
+   "value": {
+    "n": [
+     1.5,
+     -2,
+     1e+21,
+     0.1
+    ],
+    "t": true,
+    "f": false,
+    "nil": null
+   },
+   "stable": "{\"f\":false,\"n\":[1.5,-2,1e+21,0.1],\"nil\":null,\"t\":true}",
+   "hash": "1074d0771e44a2",
+   "partId": "1074d0771e44a2"
+  }
+ ],
+ "hash": [
+  {
+   "text": "",
+   "hash": "0bdcb81aee8d83"
+  },
+  {
+   "text": "a",
+   "hash": "1c2ba782c97901"
+  },
+  {
+   "text": "abc",
+   "hash": "11f9f91ac18c8d"
+  },
+  {
+   "text": "ząb 😀",
+   "hash": "1badff9644c956"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "1a7942aee5273b"
+  }
+ ],
+ "compact": [
+  {
+   "input": [],
+   "output": []
+  },
+  {
+   "input": [
+    {
+     "t": 1,
+     "op": "del",
+     "word": "a"
+    },
+    {
+     "t": 2,
+     "op": "restore",
+     "word": "a"
+    },
+    {
+     "t": 3,
+     "op": "del",
+     "word": "a"
+    },
+    {
+     "t": 4,
+     "op": "edit",
+     "word": "b",
+     "translation": "x"
+    },
+    {
+     "t": 5,
+     "op": "edit",
+     "word": "b",
+     "translation": "y",
+     "sentence": "s"
+    }
+   ],
+   "output": [
+    {
+     "t": 3,
+     "op": "del",
+     "word": "a"
+    },
+    {
+     "t": 5,
+     "op": "edit",
+     "word": "b",
+     "translation": "y",
+     "sentence": "s"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "t": 5,
+     "op": "edit",
+     "word": "b",
+     "sentence": "s"
+    },
+    {
+     "t": 5,
+     "op": "del",
+     "word": "c"
+    },
+    {
+     "t": 5,
+     "op": "restore",
+     "word": "d"
+    },
+    {
+     "t": 2,
+     "op": "edit",
+     "word": "b",
+     "translation": "t",
+     "sentence_translation": "st"
+    }
+   ],
+   "output": [
+    {
+     "t": 5,
+     "op": "del",
+     "word": "c"
+    },
+    {
+     "t": 5,
+     "op": "restore",
+     "word": "d"
+    },
+    {
+     "t": 5,
+     "op": "edit",
+     "word": "b",
+     "translation": "t",
+     "sentence_translation": "st",
+     "sentence": "s"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "t": 1,
+     "op": "restore",
+     "word": "z"
+    },
+    {
+     "t": 1,
+     "op": "restore",
+     "word": "z"
+    }
+   ],
+   "output": [
+    {
+     "t": 1,
+     "op": "restore",
+     "word": "z"
+    }
+   ]
+  }
+ ],
+ "progress": [
+  {
+   "a": {},
+   "b": {},
+   "output": {}
+  },
+  {
+   "a": {
+    "x": [
+     1,
+     0,
+     10
+    ],
+    "y": [
+     2,
+     0,
+     5
+    ]
+   },
+   "b": {
+    "x": [
+     3,
+     1,
+     20
+    ],
+    "z": [
+     0,
+     0,
+     1
+    ]
+   },
+   "output": {
+    "x": [
+     3,
+     1,
+     20
+    ],
+    "y": [
+     2,
+     0,
+     5
+    ],
+    "z": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "a": {
+    "k": [
+     1,
+     0,
+     5
+    ]
+   },
+   "b": {
+    "k": [
+     2,
+     0,
+     5
+    ]
+   },
+   "output": {
+    "k": [
+     1,
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "a": {
+    "k": [
+     null,
+     2,
+     7
+    ]
+   },
+   "b": {
+    "k": [
+     null,
+     1,
+     7
+    ]
+   },
+   "output": {
+    "k": [
+     null,
+     1,
+     7
+    ]
+   }
+  }
+ ]
+}

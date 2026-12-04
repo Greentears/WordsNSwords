@@ -7,7 +7,7 @@ from dungeon.battle import ACTIVE, VICTORY
 from dungeon.items import ITEMS
 from dungeon.manager import GameManager
 from dungeon.models import Monster, Player
-from tests.test_stage3 import Base
+from tests.test_dungeon_manager import Base
 
 
 class EffectTests(unittest.TestCase):

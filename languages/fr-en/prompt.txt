@@ -1,6 +1,19 @@
 You are helping me build a French -> English vocabulary deck. For the words at the end, write ONE JSON object
 and nothing else: no explanation, no markdown fence.
 
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("arpentent", "mangeons"), a plural ("les chevaux"), a feminine or plural adjective ("belles"), a past participle. Before anything else, convert each one to its
+dictionary form and make the CARD that form:
+  - verb -> infinitive ("arpentent" -> "arpenter"; reflexive: "se méfier"),
+  - noun -> singular with its article ("les chevaux" -> "le cheval"),
+  - adjective -> masculine singular ("belles" -> "beau").
+The "translation" is the meaning of the dictionary form ("to pace about", not "they pace about"). Never make a card for an inflected
+form. If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's
+example sentence. If I wrote alternatives with " / ", keep them exactly.
+EVERY verb card must have its entry in "verbs", every noun card its entry in "nouns", every adjective card its
+entry in "adjectives". Before answering, check: number of cards that are verbs = number of "verbs" entries (same for
+nouns and adjectives).
+
 "words": [{"word": "<French card text>", "translation": "<short English meaning>",
            "sentence": "<one natural French sentence, level A2-B1>", "sentence_translation": "<English>"}]
   - Nouns with their article: "la maison", "le chat", "l'ami / l'amie". Verbs in the infinitive

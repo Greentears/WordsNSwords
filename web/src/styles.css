@@ -357,3 +357,14 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .hero-stack { position: relative; display: inline-block; flex: none; }
 .hero-stack img { height: 100%; width: auto; display: block; pointer-events: none; user-select: none; }
 .hero-stack img.layer { position: absolute; left: 0; top: 0; }
+
+/* edit / delete card */
+.card-meta { gap: 8px; }
+.more-btn { min-width: 44px; min-height: 36px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-size: 20px; line-height: 1; color: inherit; margin-left: auto; }
+.speak + .more-btn { margin-left: 0; }
+.more-btn:active { background: var(--surface); }
+.hit-row { display: flex; gap: 8px; align-items: stretch; }
+.hit-row .hit { flex: 1; min-width: 0; }
+.hit-row .more-btn { min-height: var(--tap); margin-left: 0; }
+.toast-act { margin-left: 14px; background: none; border: 0; color: #ffd27a; font: inherit; font-weight: 700; min-height: 32px; padding: 0 4px; }
+.list-btn.danger-text { color: var(--bad); }

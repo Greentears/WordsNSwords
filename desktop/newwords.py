@@ -75,6 +75,34 @@ def normalise_keys(data: Any, keys: tuple[str, str]) -> Any:
     return data
 
 
+_PRONOUN_FIRST = re.compile(r"^(i|you|he|she|it|we|they)\s+[a-z]")
+
+
+def _one_word(card: str) -> bool:
+    """A single word, not counting a reflexive marker (se / s' / się): "arpenter", "se méfier", "bać się"."""
+    core = re.sub(r"^(se|s')\s*|\s+si[ęe]$", "", card.strip(), flags=re.IGNORECASE)
+    return len(core.split()) == 1
+
+
+def _dictionary_form_problems(words: Any, verbs: Any, existing: set[str]) -> list[str]:
+    """New single-word cards must be in the dictionary form: a card whose meaning reads like a conjugated verb
+    ("they walk around") is not an infinitive, and a verb card ("to ...") needs its conjugation table."""
+    have_table = {e["card"].strip() for e in verbs if isinstance(e, dict) and _is_text(e.get("card"))} if isinstance(verbs, list) else set()
+    errors = []
+    for w in words:
+        if not isinstance(w, dict) or not _is_text(w.get("word")) or not _is_text(w.get("translation")):
+            continue
+        card, meaning = w["word"].strip(), w["translation"].strip()
+        if card in existing or not _one_word(card):
+            continue
+        if _PRONOUN_FIRST.match(meaning.lower()):
+            errors.append(f'words "{card}": this looks like a conjugated form (it means "{meaning}"). A card must be the dictionary form: '
+                          f'the infinitive for a verb, the singular for a noun, the masculine singular for an adjective. Ask for the normal form.')
+        elif meaning.lower().startswith("to ") and card not in have_table:
+            errors.append(f'words "{card}": it is a verb ("{meaning}") but has no entry in "verbs". Every verb needs its conjugation table.')
+    return errors
+
+
 def validate(data: Any, existing_cards: set[str] | None = None, language: str = "pl", keys: tuple[str, str] | None = None) -> list[str]:
     """Every problem found in `data`; an empty list means it can be merged. `language` picks the table format."""
     french = language == "fr"
@@ -84,6 +112,7 @@ def validate(data: Any, existing_cards: set[str] | None = None, language: str = 
         return ["The answer must be one JSON object with the keys words, verbs, nouns, adjectives, examples, sentences."]
     errors: list[str] = []
     known = set(existing_cards or ())
+    existing = set(known)
     words = data.get("words", [])
     if not isinstance(words, list):
         errors.append('"words" must be a list.')
@@ -98,6 +127,8 @@ def validate(data: Any, existing_cards: set[str] | None = None, language: str = 
                 errors.append(f'words "{w["word"]}": "{key}" must be text.')
         if bool(w.get("sentence")) != bool(w.get("sentence_translation")):
             errors.append(f'words "{w["word"]}": give both "sentence" and "sentence_translation", or neither.')
+    if language in ("fr", "pl"):
+        errors.extend(_dictionary_form_problems(words, data.get("verbs"), existing))
     for part in ("verbs", "nouns", "adjectives"):
         entries = data.get(part, [])
         if not isinstance(entries, list):
@@ -353,13 +384,19 @@ def repair(data: Any) -> Any:
     return data
 
 
-def check_and_merge(folder: str | Path, text: str) -> tuple[list[str], dict[str, int]]:
-    """Parse the AI's answer, validate it, merge it if it is fine."""
+def check_and_merge_data(folder: str | Path, text: str) -> tuple[list[str], dict[str, int], dict | None]:
+    """Parse the AI's answer, validate it, merge it if it is fine. Also gives the checked answer (what the online copy keeps)."""
     data, error = parse_answer(text)
     if error:
-        return [error], {}
+        return [error], {}, None
     existing = {w["word"] for w in _read(Path(folder) / "words.json", [])}
     keys = text_keys(Path(folder).name)
     data = normalise_keys(data, keys)
     errors = validate(data, existing, language_of(Path(folder).name), keys)
-    return (errors, {}) if errors else ([], merge(folder, data))
+    return (errors, {}, None) if errors else ([], merge(folder, data), data)
+
+
+def check_and_merge(folder: str | Path, text: str) -> tuple[list[str], dict[str, int]]:
+    """Parse the AI's answer, validate it, merge it if it is fine."""
+    errors, counts, _ = check_and_merge_data(folder, text)
+    return errors, counts

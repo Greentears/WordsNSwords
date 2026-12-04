@@ -27,7 +27,7 @@ from theme import dialog_style
 
 def load_sentences(path: Path) -> list[dict]:
     """Read sentences.json: [{"<learned>": ..., "<translation>": ..., "words": ["card word", ...]}] (keys are the
-    deck's language codes, e.g. "lv" / "lt"; "pl" / "en" are still read). The result always uses "pl" (the learned
+    deck's language codes, e.g. "lv" / "lt"). The result always uses "pl" (the learned
     language) and "en" (the translation) as its keys, so the screens need not know the language."""
     with Path(path).open(encoding="utf-8") as f:
         data = json.load(f)
@@ -36,8 +36,8 @@ def load_sentences(path: Path) -> list[dict]:
     for s in data:
         if not isinstance(s, dict):
             continue
-        text = s.get(learned) or s.get("pl")
-        meaning = s.get(meant) or s.get("en")
+        text = s.get(learned)
+        meaning = s.get(meant)
         if text and meaning:
             out.append({**s, "pl": text, "en": meaning})
     return out

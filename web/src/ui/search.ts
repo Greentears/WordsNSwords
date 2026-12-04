@@ -2,6 +2,7 @@
 import { h, clear } from "./h";
 import { FlashcardDeck, levelIcon, levelName } from "../core/deck";
 import type { Shell } from "./shell";
+import { moreButton, openCardMenu } from "./cardmenu";
 
 const MAX_SHOWN = 100;
 
@@ -22,9 +23,11 @@ export function searchScreen(shell: Shell): HTMLElement {
     const list = h("div", { class: "hits", style: { padding: "0" } });
     tmp.order.slice(0, MAX_SHOWN).forEach((id, pos) => {
       const w = app.deck.words[id];
-      list.append(h("button", { class: "hit", onclick: () => open(pos) },
-        h("span", null, h("b", null, w.word), h("span", { class: "tr" }, w.translation)),
-        h("span", { class: `pill lv-${w.level ?? "n"}` }, `${levelIcon(w.level)} ${levelName(w.level)}`)));
+      list.append(h("div", { class: "hit-row" },
+        h("button", { class: "hit", onclick: () => open(pos) },
+          h("span", null, h("b", null, w.word), h("span", { class: "tr" }, w.translation)),
+          h("span", { class: `pill lv-${w.level ?? "n"}` }, `${levelIcon(w.level)} ${levelName(w.level)}`)),
+        moreButton(`Options for ${w.word}`, () => openCardMenu(shell, id, renderResults))));
     });
     results.append(
       h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", margin: "8px 0" } },

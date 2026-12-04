@@ -189,6 +189,39 @@ export class FlashcardDeck {
 
   private save(): void { this.onSave?.(this.words); }
 
+  /** Take card `id` out of the deck (and out of the current list). Returns what is needed to put it back in the same place. */
+  removeWord(id: number): { word: Word; id: number; pos: number } {
+    const word = this.words[id];
+    const pos = this.order.indexOf(id);
+    const shift = (list: number[]) => list.filter((i) => i !== id).map((i) => (i > id ? i - 1 : i));
+    this.words.splice(id, 1);
+    this.order = shift(this.order);
+    this.quickIds = shift(this.quickIds);
+    this.searchIds = shift(this.searchIds);
+    this.results = new Map([...this.results].filter(([k]) => k !== id).map(([k, v]) => [k > id ? k - 1 : k, v]));
+    if (pos !== -1 && pos < this.index) this.index--;
+    if (this.index >= this.order.length) this.index = Math.max(0, this.order.length - 1);
+    this.save();
+    return { word, id, pos };
+  }
+
+  /** Undo of removeWord. */
+  restoreWord(r: { word: Word; id: number; pos: number }): void {
+    const unshift = (list: number[]) => list.map((i) => (i >= r.id ? i + 1 : i));
+    this.words.splice(r.id, 0, r.word);
+    this.order = unshift(this.order);
+    this.quickIds = unshift(this.quickIds);
+    this.searchIds = unshift(this.searchIds);
+    this.results = new Map([...this.results].map(([k, v]) => [k >= r.id ? k + 1 : k, v]));
+    if (r.pos !== -1) {
+      this.order.splice(r.pos, 0, r.id);
+      if (this.mode === "quick") this.quickIds.splice(r.pos, 0, r.id);
+      if (this.mode === "search") this.searchIds.splice(r.pos, 0, r.id);
+      this.index = r.pos; // show the card that came back
+    }
+    this.save();
+  }
+
   recordFail(id: number): void { this.words[id].fails += 1; this.save(); }
 
   resetProgress(): void {

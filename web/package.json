@@ -9,7 +9,9 @@
     "serve": "node tools/serve.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "golden": "python3 tools/make_golden.py",
-    "typecheck": "tsc --noEmit"
+    "golden:cloud": "tsx tools/make_cloud_golden.ts",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node tests/e2e/run-all.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

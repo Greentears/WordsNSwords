@@ -8,7 +8,7 @@ import {
 import { STAT_KEYS, STAT_NAMES, DESCRIPTIONS as STAT_DESCRIPTIONS, effectText } from "../dungeon/stats";
 import { artUrl, hasArt, heroArt, heroChoiceAvailable, sceneKey } from "../art";
 import { accentRow, answerInput } from "./quiz";
-import { languageInfo } from "../state";
+import { languageInfo } from "../core/languages";
 import { clear, h } from "./h";
 import { seg, type Shell } from "./shell";
 

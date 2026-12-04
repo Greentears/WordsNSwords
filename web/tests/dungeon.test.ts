@@ -111,7 +111,7 @@ for (const sc of golden.scenarios) {
   });
 }
 
-// ---- Review Guru and boss weights (same rules as tests/test_stage7.py on the desktop)
+// ---- Review Guru and boss weights (same rules as desktop/tests/test_dungeon_bosses_selling.py on the desktop)
 function reviewGame(missedCount: number) {
   const words = parseWords(wordsJson);
   words.forEach((w) => { w.level = 1; });

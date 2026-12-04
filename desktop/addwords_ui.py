@@ -15,6 +15,7 @@ class AddWordsDialog(QDialog):
         super().__init__(parent)
         self.workspace = workspace
         self.changed = False
+        self.added: list[dict] = []        # the checked answers that were added (they also go to the online copy)
         self._last_errors: list[str] = []
         self.setWindowTitle("Add words")
         self.resize(640, 700)
@@ -70,7 +71,7 @@ class AddWordsDialog(QDialog):
         if not text:
             self.result.setText("Paste the AI's answer first.")
             return
-        errors, counts = newwords.check_and_merge(self.workspace.content_dir, text)
+        errors, counts, data = newwords.check_and_merge_data(self.workspace.content_dir, text)
         self.copy_errors_button.setVisible(bool(errors))
         if errors:
             self._last_errors = errors
@@ -78,6 +79,8 @@ class AddWordsDialog(QDialog):
             self.result.setText(f"{len(errors)} problem(s) found. Nothing was added.\n{shown}")
             return
         self.changed = True
+        if data:
+            self.added.append(data)
         self.result.setText(summary(counts))
         self.answer_edit.clear()
         self.words_edit.clear()

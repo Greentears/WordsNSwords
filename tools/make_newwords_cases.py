@@ -81,6 +81,13 @@ lv_bad["nouns"][0]["nouns"][0]["gender"] = "n"
 lv_bad["nouns"][0]["nouns"][0]["declension"] = 7
 lv_bad["adjectives"][0]["adjectives"][0]["forms"].pop("fp")
 lv_bad["adjectives"][0]["adjectives"][0]["definite"] = {"m": Q7}
+form_cases = {
+    "fr conjugated card": (json.dumps({"words": [{"word": "arpentent", "translation": "they walk around / they roam"}], "verbs": []}, ensure_ascii=False), "fr-en"),
+    "fr verb without table": (json.dumps({"words": [{"word": "arpenter", "translation": "to walk around"}], "verbs": []}, ensure_ascii=False), "fr-en"),
+    "fr phrase is fine": (json.dumps({"words": [{"word": "il pleut", "translation": "it is raining"}]}, ensure_ascii=False), "fr-en"),
+    "pl conjugated card": (json.dumps({"words": [{"word": "idą", "translation": "they go"}]}, ensure_ascii=False), "pl-en"),
+    "pl reflexive without table": (json.dumps({"words": [{"word": "wstydzić się", "translation": "to be ashamed"}]}, ensure_ascii=False), "pl-en"),
+}
 lv_cases = {
     "lv good": json.dumps(lv_good, ensure_ascii=False),
     "lv polish format": json.dumps({"verbs": [{"card": "būt", "verbs": [{"infinitive": "būt", "aspect": "imperfective", "forms": list("123456")}]}]}),
@@ -90,7 +97,7 @@ lv_cases = {
     "lv existing skipped": json.dumps({"words": [{"word": "draugs", "translation": "x"}]}),
 }
 out = []
-for name, text, deck in [*[(n, t, "pl-en") for n, t in cases.items()], *[(n, t, "fr-en") for n, t in fr_cases.items()], *[(n, t, "lv-lt") for n, t in lv_cases.items()]]:
+for name, text, deck in [*[(n, t, "pl-en") for n, t in cases.items()], *[(n, t, "fr-en") for n, t in fr_cases.items()], *[(n, t, "lv-lt") for n, t in lv_cases.items()], *[(n, t, d) for n, (t, d) in form_cases.items()]]:
     tmp = Path(tempfile.mkdtemp())
     folder = tmp / deck
     shutil.copytree(FIXES[deck], folder)

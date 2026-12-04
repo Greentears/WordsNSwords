@@ -22,21 +22,48 @@ local/                   your progress on THIS computer (levels, dungeon save). 
 * **Words come from the repository.** Edit `users/<name>/pl-en/words.json`, commit, push. The phone shows the new
   version after the next publish: *More -> Update words from the repository*; levels are kept.
 
-## Keep added words online (Firebase)
+## Keep your words online (Firebase)
 
-Words added on a phone are saved on the phone and, once this is set up, also online, so they follow the name to every
-device. Nothing to press: it happens by itself when the app opens and after adding words, and waits for a connection
-when offline. Until it is set up, words simply stay on the phone.
+What you do on a phone or on the PC is saved there and, once this is set up, also online, so it follows the name to every
+device: **words added with AI** (with their tables and sentences), **deleted and edited cards**, and **progress** (levels
+and fails; when two devices disagree, the newer change of each card wins). Nothing to press: it happens by itself when
+the app opens, a little after you answer cards, when you leave the app and after adding words, and it waits for a
+connection when offline. Until it is set up, everything simply stays on the device.
 
 1. Go to <https://console.firebase.google.com>, **Add project** (no Analytics needed).
 2. **Build -> Firestore Database -> Create database** (production mode, any region).
-3. **Rules** tab: paste the content of `firestore.rules` and **Publish**.
+3. **Rules** tab: paste the content of `firestore.rules` and **Publish** (publish it again after an update of the app
+   that changes the rules, like 1.15.0).
 4. **Project settings -> General -> Your apps -> Web app (</>)**: register an app, copy `projectId` and `apiKey`.
 5. Put them in `web/public/firebase-config.json`: `{ "projectId": "...", "apiKey": "..." }`, rebuild, deploy.
 
+How it is stored: one small list per name and language (`<name>__<language>`: which parts exist, the deleted / edited
+cards, the progress) and one document per added answer (`<name>__<language>__p<hash>`). A phone downloads only the parts
+it does not have, so a name can grow without any document getting too big. Answers saved by older versions in one big
+field are moved into parts the first time a newer app syncs.
+
 The apiKey of a web app is not a secret (the rules are what protect the data), so it can live in the site. Anyone who
-knows a name can read and change that name's added words; for a group of friends that is the trade-off for having no
-sign-in. The PC app is unchanged: it still writes the words straight into the files of `users/`.
+knows a name can read and change that name's data; for a group of friends that is the trade-off for having no
+sign-in.
+
+**The PC app uses the same online copy** (it reads `web/public/firebase-config.json`, or `local/firebase-config.json`
+if you want a different one on this computer). It syncs when it opens, about 20 seconds after you answer cards, every
+5 minutes, with *File -> Sync with the online copy now*, and a last time when you close it. Because the PC keeps its
+words in the files of `users/`, what comes from the phones is **written into those files**: words added on a phone
+(with their tables, examples and sentences) are added, cards deleted on a phone are removed (with their tables,
+examples and sentences), edits are applied, and progress is merged into `local/<name>/<deck>/progress.json` (newer
+change per card). Words you add on the PC (File -> Add words…) are sent online, so the phone has them without waiting
+for a publish. The PC remembers what it already applied in `local/<name>/<deck>/cloud.json` (not in git). After a sync
+that changed the word files, look at the changes in GitHub Desktop, commit and push as usual. On the PC use **Card -> Edit card…** (Ctrl+E: meaning and example sentence) and **Card -> Delete card…**; they change the
+files of `users/` right away (a deleted card goes with its tables, examples and sentences, and GitHub keeps the old
+version) and reach the phones through the online copy. If you need a deleted card back, add it again (File -> Add words…)
+or restore the file from git.
+
+**Edit / delete a card (phone).** The "⋯" button on a card (Study) or a search result opens *Edit card* (meaning,
+example sentence, its translation) and *Delete card* (asks first, then an *Undo* button appears for a few seconds).
+The changes are re-applied after *Update words*, so a deleted card does not come back. The PC app has the same in its
+*Card* menu. The phone's backup file (More → Export backup) includes the added words, the deleted / edited cards
+and the progress, so a restore loses nothing.
 
 ## Adding words with an AI
 
@@ -53,12 +80,11 @@ composé, imparfait, futur simple, conditionnel) and plain noun / adjective form
 
 1. Copy the prompt below into the AI chat and replace the word list at the end.
 2. Save the AI's answer (only the JSON) as a text file, for example `answer.json`.
-3. Check it and add it to your deck:
-   `python tools/add_words.py devoriah answer.json`
-   The script checks every field (number of forms, genders, aspects, cards that match) and adds only what is
-   new. Words that already exist are skipped, so your own edits stay. If something is wrong it lists the
+3. Check it and add it to your deck: PC → File → *Add words…* (paste the answer, *Check and add*), or on the phone
+   More → *Add words*. The app checks every field (number of forms, genders, aspects, cards that match) and adds only
+   what is new. Words that already exist are skipped, so your own edits stay. If something is wrong it lists the
    problems and changes nothing: paste the list back to the AI and ask for a corrected answer.
-4. Look at the changes in GitHub Desktop, **skim the grammar tables** (the script checks the shape, not the
+4. On the PC, look at the changes in GitHub Desktop, **skim the grammar tables** (the check looks at the shape, not the
    grammar: an AI can get a rare declension wrong), then commit and push. On the phone: *More -> Update words*.
 
 ### Prompt for a Polish -> English deck (`pl-en`)
@@ -67,6 +93,19 @@ composé, imparfait, futur simple, conditionnel) and plain noun / adjective form
 ````text
 You are helping me build a Polish -> English vocabulary deck. For the words at the end, write ONE JSON object
 and nothing else: no explanation, no markdown fence.
+
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("idą", "czytałem"), a plural or a case form ("koty", "z kotem"), a feminine or plural adjective ("ładne"). Before anything else, convert each one to its
+dictionary form and make the CARD that form:
+  - verb -> infinitive ("idą" -> "iść"; reflexive verbs keep "się"),
+  - noun -> nominative singular ("koty" -> "kot"),
+  - adjective -> masculine nominative singular ("ładne" -> "ładny").
+The "translation" is the meaning of the dictionary form ("to go", not "they go"). Never make a card for an inflected
+form. If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's
+example sentence. If I wrote alternatives with " / ", keep them exactly.
+EVERY verb card must have its entry in "verbs", every noun card its entry in "nouns", every adjective card its
+entry in "adjectives". Before answering, check: number of cards that are verbs = number of "verbs" entries (same for
+nouns and adjectives).
 
 "words": one entry per word:
   {"word": "<Polish card text>", "translation": "<short English meaning>",
@@ -139,6 +178,19 @@ French has its own tables (five tenses, noun and adjective forms). The keys of
 You are helping me build a French -> English vocabulary deck. For the words at the end, write ONE JSON object
 and nothing else: no explanation, no markdown fence.
 
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("arpentent", "mangeons"), a plural ("les chevaux"), a feminine or plural adjective ("belles"), a past participle. Before anything else, convert each one to its
+dictionary form and make the CARD that form:
+  - verb -> infinitive ("arpentent" -> "arpenter"; reflexive: "se méfier"),
+  - noun -> singular with its article ("les chevaux" -> "le cheval"),
+  - adjective -> masculine singular ("belles" -> "beau").
+The "translation" is the meaning of the dictionary form ("to pace about", not "they pace about"). Never make a card for an inflected
+form. If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's
+example sentence. If I wrote alternatives with " / ", keep them exactly.
+EVERY verb card must have its entry in "verbs", every noun card its entry in "nouns", every adjective card its
+entry in "adjectives". Before answering, check: number of cards that are verbs = number of "verbs" entries (same for
+nouns and adjectives).
+
 "words": [{"word": "<French card text>", "translation": "<short English meaning>",
            "sentence": "<one natural French sentence, level A2-B1>", "sentence_translation": "<English>"}]
   - Nouns with their article: "la maison", "le chat", "l'ami / l'amie". Verbs in the infinitive
@@ -196,6 +248,19 @@ The starter deck has grammar tables in a Latvian-specific format (`desktop/latvi
 ````text
 You are helping me build a Latvian -> Lithuanian vocabulary deck. For the words at the end, write ONE JSON object
 and nothing else: no explanation, no markdown fence.
+
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("mīlu", "gribēja"), a plural or a case form ("draugi", "mājā"), a feminine or plural adjective ("labas"). Before anything else, convert each one to its
+dictionary form and make the CARD that form:
+  - verb -> infinitive ("mīlu" -> "mīlēt"; reflexive verbs keep "-ties"),
+  - noun -> nominative singular ("draugi" -> "draugs"),
+  - adjective -> masculine nominative singular ("labas" -> "labs").
+The "translation" is the meaning of the dictionary form (a Lithuanian infinitive "mylėti", not "myliu"). Never make a card for an inflected
+form. If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's
+example sentence. If I wrote alternatives with " / ", keep them exactly.
+EVERY verb card must have its entry in "verbs", every noun and pronoun card its entry in "nouns", every adjective card its
+entry in "adjectives". Before answering, check: number of cards that are verbs = number of "verbs" entries (same for
+nouns and adjectives).
 
 "words": one entry per word:
   {"word": "<Latvian card text>", "translation": "<short Lithuanian meaning>",
@@ -282,8 +347,8 @@ In the old app: *More -> Export backup*. In the new app: type your name, then *M
 
 * PC: `desktop/run.bat` (Windows) or `python desktop/main.py` (needs `pip install -r desktop/requirements.txt`).
 * Phone app in a browser: `cd web && npm install && npm run build && npm run serve`.
-* Tests: `cd desktop && python -m unittest discover -s tests`, `cd web && npm test`.
-* Add words from an AI answer: `python tools/add_words.py <name> answer.json` (see "Adding words with an AI").
+* Tests: `python -m pytest -q desktop/tests`, `cd web && npm test && npm run typecheck && npm run e2e` (the same ones run on GitHub before the site is published).
+* Add words from an AI answer: in the apps (PC: File → Add words…, phone: More → Add words), see "Adding words with an AI".
 * After changing a game rule in Python: `cd web && python tools/export_dungeon_data.py && python tools/make_dungeon_golden.py`,
   then `npm test` (the TypeScript port must give the same results).
 

@@ -168,7 +168,7 @@ if it is damaged the backup is used, or the game starts fresh. Delete the file t
 shop catalogue in `dungeon/items.py`, dungeons in `dungeon/dungeons.py` (plain data: add one to add an adventure).
 Set `None: 0` in `LEVEL_WEIGHTS` to leave never-answered (New) cards out.
 
-**Tests**: `python -m unittest discover tests` (the game rules don't need PySide6).
+**Tests**: `python -m pytest -q tests` (the game rules don't need PySide6).
 
 ## Keyboard shortcuts
 
@@ -195,16 +195,17 @@ Set `None: 0` in `LEVEL_WEIGHTS` to leave never-answered (New) cards out.
 ```text
 flashcards/
 ├── main.py          # Application entry point
-├── ui.py            # PySide6 main window
+├── ui.py            # PySide6 main window (FlashcardWindow); ui_build.py (menus, layout), ui_files.py (load / backup / language / add words), ui_games.py (quizzes, dungeon, grammar launchers) are its mixins
 ├── flashcards.py    # Deck logic (levels, filters, answer checking, fill-in-the-blank)
 ├── quiz.py          # Typed quiz and fill-in-the-blank dialogs
 ├── sentences.py     # Sentence practice
 ├── theme.py         # Light / dark styles
 ├── verbs.py nouns.py adjectives.py examples.py   # Tables and examples shown on reveal
 ├── progress.py      # Persistent statistics
-├── dungeon_ui.py    # Vocabulary Dungeon window (PySide6)
+├── cloud.py cloud_data.py cloud_files.py cloud_state.py   # online copy shared with the phone (Firestore REST, no Qt); ui_cloud.py is the window part
+├── dungeon_ui.py    # Vocabulary Dungeon window (PySide6); dungeon_widgets.py (style, art panel, hero choice), dungeon_shop_ui.py, dungeon_inventory_ui.py, dungeon_combat_ui.py are its mixins
 ├── dungeon/         # Dungeon game logic, no Qt: config, models, battle, answers, selector, items, inventory, rewards, manager, repository, sprites (+ sprites_draw: the shape-drawn creatures), tower, cloze
-├── tests/           # Unit tests (python -m unittest discover tests)
+├── tests/           # Unit tests (python -m pytest -q tests)
 ├── dungeon_progress.json   # Created by the game on first play
 ├── (words live in ../users/<name>/pl-en/, progress in ../local/<name>/pl-en/)
 ├── verbs.json nouns.json adjectives.json         # Conjugation / declension tables

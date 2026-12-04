@@ -1,5 +1,5 @@
 // Sentence practice: tap to reveal the translation and the cards that were used (port of sentences.py).
-import { languageInfo } from "../state";
+import { languageInfo } from "../core/languages";
 import { h, clear } from "./h";
 import { levelName } from "../core/deck";
 import { pickSentences } from "../core/sentences";
