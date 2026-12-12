@@ -49,7 +49,8 @@ export function journeyMap(list: DungeonStatus[], selected: string, hooks: MapHo
 
 /** The short list of what is waiting. Null when nothing is (so the screen stays quiet). */
 export function todoStrip(list: DungeonStatus[], missed: number, select: (key: string) => void): HTMLElement | null {
-  const items: TodoItem[] = todo(list, missed);
+  // only the next goal is shown: the "continue" and "missed words" reminders were taken out on request
+  const items: TodoItem[] = todo(list, missed).filter((it) => it.kind === "goal");
   if (!items.length) return null;
   const icon: Record<TodoItem["kind"], string> = { continue: "▶", review: "📖", goal: "🎯" };
   return h("div", { class: "todo", role: "list", "aria-label": t("To do") },

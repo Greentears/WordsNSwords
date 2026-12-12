@@ -1,0 +1,362 @@
+[
+    {
+        "word": "need",
+        "translation": "avoir besoin de",
+        "sentence": "I need a new phone.",
+        "sentence_translation": "J'ai besoin d'un nouveau téléphone."
+    },
+    {
+        "word": "wait",
+        "translation": "attendre",
+        "sentence": "Please wait here.",
+        "sentence_translation": "Attendez ici, s'il vous plaît."
+    },
+    {
+        "word": "buy",
+        "translation": "acheter",
+        "sentence": "I want to buy some bread.",
+        "sentence_translation": "Je veux acheter du pain."
+    },
+    {
+        "word": "pay",
+        "translation": "payer",
+        "sentence": "Can I pay by card?",
+        "sentence_translation": "Puis-je payer par carte ?"
+    },
+    {
+        "word": "leave",
+        "translation": "partir / quitter / laisser",
+        "sentence": "I leave home at eight.",
+        "sentence_translation": "Je quitte la maison à huit heures."
+    },
+    {
+        "word": "arrive",
+        "translation": "arriver",
+        "sentence": "We arrive at noon.",
+        "sentence_translation": "Nous arrivons à midi."
+    },
+    {
+        "word": "start",
+        "translation": "commencer",
+        "sentence": "The film starts at nine.",
+        "sentence_translation": "Le film commence à neuf heures."
+    },
+    {
+        "word": "finish",
+        "translation": "finir / terminer",
+        "sentence": "I finish work at five.",
+        "sentence_translation": "Je finis le travail à dix-sept heures."
+    },
+    {
+        "word": "open",
+        "translation": "ouvrir",
+        "sentence": "Can you open the window?",
+        "sentence_translation": "Peux-tu ouvrir la fenêtre ?"
+    },
+    {
+        "word": "close",
+        "translation": "fermer",
+        "sentence": "Please close the door.",
+        "sentence_translation": "Ferme la porte, s'il te plaît."
+    },
+    {
+        "word": "ask",
+        "translation": "demander",
+        "sentence": "Can I ask you something?",
+        "sentence_translation": "Puis-je te demander quelque chose ?"
+    },
+    {
+        "word": "answer",
+        "translation": "répondre",
+        "sentence": "Please answer the phone.",
+        "sentence_translation": "Réponds au téléphone, s'il te plaît."
+    },
+    {
+        "word": "understand",
+        "translation": "comprendre",
+        "sentence": "I don't understand this word.",
+        "sentence_translation": "Je ne comprends pas ce mot."
+    },
+    {
+        "word": "remember",
+        "translation": "se souvenir de / se rappeler",
+        "sentence": "Do you remember my name?",
+        "sentence_translation": "Te souviens-tu de mon nom ?"
+    },
+    {
+        "word": "forget",
+        "translation": "oublier",
+        "sentence": "I always forget my keys.",
+        "sentence_translation": "J'oublie toujours mes clés."
+    },
+    {
+        "word": "try",
+        "translation": "essayer",
+        "sentence": "I want to try this dish.",
+        "sentence_translation": "Je veux essayer ce plat."
+    },
+    {
+        "word": "find",
+        "translation": "trouver",
+        "sentence": "I can't find my keys.",
+        "sentence_translation": "Je ne trouve pas mes clés."
+    },
+    {
+        "word": "meet",
+        "translation": "rencontrer / retrouver",
+        "sentence": "Let's meet at the station.",
+        "sentence_translation": "Retrouvons-nous à la gare."
+    },
+    {
+        "word": "call",
+        "translation": "appeler",
+        "sentence": "I will call you tomorrow.",
+        "sentence_translation": "Je t'appellerai demain."
+    },
+    {
+        "word": "bring",
+        "translation": "apporter / amener",
+        "sentence": "Please bring your passport.",
+        "sentence_translation": "Apportez votre passeport, s'il vous plaît."
+    },
+    {
+        "word": "stay",
+        "translation": "rester",
+        "sentence": "We stay at a small hotel.",
+        "sentence_translation": "Nous restons dans un petit hôtel."
+    },
+    {
+        "word": "travel",
+        "translation": "voyager",
+        "sentence": "I like to travel by train.",
+        "sentence_translation": "J'aime voyager en train."
+    },
+    {
+        "word": "job",
+        "translation": "l'emploi / le métier",
+        "sentence": "She has a new job.",
+        "sentence_translation": "Elle a un nouvel emploi."
+    },
+    {
+        "word": "office",
+        "translation": "le bureau",
+        "sentence": "My office is near the station.",
+        "sentence_translation": "Mon bureau est près de la gare."
+    },
+    {
+        "word": "shop",
+        "translation": "le magasin / la boutique",
+        "sentence": "The shop is open on Sunday.",
+        "sentence_translation": "Le magasin est ouvert le dimanche."
+    },
+    {
+        "word": "street",
+        "translation": "la rue",
+        "sentence": "The street is very quiet.",
+        "sentence_translation": "La rue est très calme."
+    },
+    {
+        "word": "car",
+        "translation": "la voiture",
+        "sentence": "My car is old.",
+        "sentence_translation": "Ma voiture est vieille."
+    },
+    {
+        "word": "train",
+        "translation": "le train",
+        "sentence": "The train is late.",
+        "sentence_translation": "Le train est en retard."
+    },
+    {
+        "word": "ticket",
+        "translation": "le billet / le ticket",
+        "sentence": "I have a ticket for the concert.",
+        "sentence_translation": "J'ai un billet pour le concert."
+    },
+    {
+        "word": "phone",
+        "translation": "le téléphone",
+        "sentence": "My phone is in my bag.",
+        "sentence_translation": "Mon téléphone est dans mon sac."
+    },
+    {
+        "word": "restaurant",
+        "translation": "le restaurant",
+        "sentence": "We eat at a restaurant on Friday.",
+        "sentence_translation": "Nous mangeons au restaurant le vendredi."
+    },
+    {
+        "word": "weather",
+        "translation": "le temps (météo)",
+        "sentence": "The weather is nice today.",
+        "sentence_translation": "Il fait beau aujourd'hui."
+    },
+    {
+        "word": "holiday",
+        "translation": "les vacances / le jour férié",
+        "sentence": "I am on holiday next week.",
+        "sentence_translation": "Je suis en vacances la semaine prochaine."
+    },
+    {
+        "word": "bag",
+        "translation": "le sac",
+        "sentence": "I put my keys in my bag.",
+        "sentence_translation": "Je mets mes clés dans mon sac."
+    },
+    {
+        "word": "key",
+        "translation": "la clé",
+        "sentence": "I lost my key.",
+        "sentence_translation": "J'ai perdu ma clé."
+    },
+    {
+        "word": "room",
+        "translation": "la chambre / la pièce / la place",
+        "sentence": "I need a room for two nights.",
+        "sentence_translation": "J'ai besoin d'une chambre pour deux nuits."
+    },
+    {
+        "word": "problem",
+        "translation": "le problème",
+        "sentence": "We have a small problem.",
+        "sentence_translation": "Nous avons un petit problème."
+    },
+    {
+        "word": "question",
+        "translation": "la question",
+        "sentence": "I have a question.",
+        "sentence_translation": "J'ai une question."
+    },
+    {
+        "word": "weekend",
+        "translation": "le week-end",
+        "sentence": "What do you do at the weekend?",
+        "sentence_translation": "Que fais-tu le week-end ?"
+    },
+    {
+        "word": "money",
+        "translation": "l'argent",
+        "sentence": "I don't have much money.",
+        "sentence_translation": "Je n'ai pas beaucoup d'argent."
+    },
+    {
+        "word": "price",
+        "translation": "le prix",
+        "sentence": "What is the price?",
+        "sentence_translation": "Quel est le prix ?"
+    },
+    {
+        "word": "library",
+        "translation": "la bibliothèque",
+        "sentence": "The library is open until six.",
+        "sentence_translation": "La bibliothèque est ouverte jusqu'à dix-huit heures."
+    },
+    {
+        "word": "easy",
+        "translation": "facile",
+        "sentence": "The test is easy.",
+        "sentence_translation": "Le test est facile."
+    },
+    {
+        "word": "difficult",
+        "translation": "difficile",
+        "sentence": "English is not difficult.",
+        "sentence_translation": "L'anglais n'est pas difficile."
+    },
+    {
+        "word": "cheap",
+        "translation": "bon marché / pas cher",
+        "sentence": "This hotel is cheap.",
+        "sentence_translation": "Cet hôtel n'est pas cher."
+    },
+    {
+        "word": "expensive",
+        "translation": "cher",
+        "sentence": "That bag is too expensive.",
+        "sentence_translation": "Ce sac est trop cher."
+    },
+    {
+        "word": "ready",
+        "translation": "prêt",
+        "sentence": "Are you ready?",
+        "sentence_translation": "Es-tu prêt ?"
+    },
+    {
+        "word": "busy",
+        "translation": "occupé / animé",
+        "sentence": "I am busy today.",
+        "sentence_translation": "Je suis occupé aujourd'hui."
+    },
+    {
+        "word": "tired",
+        "translation": "fatigué",
+        "sentence": "I am tired after work.",
+        "sentence_translation": "Je suis fatigué après le travail."
+    },
+    {
+        "word": "late",
+        "translation": "en retard / tard",
+        "sentence": "I am late for work.",
+        "sentence_translation": "Je suis en retard pour le travail."
+    },
+    {
+        "word": "early",
+        "translation": "tôt / en avance",
+        "sentence": "I get up early on Monday.",
+        "sentence_translation": "Je me lève tôt le lundi."
+    },
+    {
+        "word": "free",
+        "translation": "libre / gratuit",
+        "sentence": "Are you free on Friday?",
+        "sentence_translation": "Es-tu libre vendredi ?"
+    },
+    {
+        "word": "maybe",
+        "translation": "peut-être",
+        "sentence": "Maybe we can meet on Saturday.",
+        "sentence_translation": "Peut-être que nous pouvons nous voir samedi."
+    },
+    {
+        "word": "really",
+        "translation": "vraiment",
+        "sentence": "I really like this city.",
+        "sentence_translation": "J'aime vraiment cette ville."
+    },
+    {
+        "word": "also",
+        "translation": "aussi / également",
+        "sentence": "I also need a ticket.",
+        "sentence_translation": "J'ai aussi besoin d'un billet."
+    },
+    {
+        "word": "again",
+        "translation": "encore / de nouveau",
+        "sentence": "Can you say that again?",
+        "sentence_translation": "Peux-tu répéter ça encore une fois ?"
+    },
+    {
+        "word": "enough",
+        "translation": "assez / suffisamment",
+        "sentence": "I have enough money for a coffee.",
+        "sentence_translation": "J'ai assez d'argent pour un café."
+    },
+    {
+        "word": "something",
+        "translation": "quelque chose",
+        "sentence": "I want to buy something for my friend.",
+        "sentence_translation": "Je veux acheter quelque chose pour mon ami."
+    },
+    {
+        "word": "never",
+        "translation": "jamais",
+        "sentence": "I never drink coffee at night.",
+        "sentence_translation": "Je ne bois jamais de café la nuit."
+    },
+    {
+        "word": "actually",
+        "translation": "en fait / à vrai dire",
+        "sentence": "Actually, I don't like fish.",
+        "sentence_translation": "En fait, je n'aime pas le poisson."
+    }
+]

@@ -33,6 +33,14 @@ export async function loadRepoTables(base: string, deckId: string): Promise<Deck
   };
 }
 
+/** The starter-list folders to try for a level, best first: A1 (and no level) uses the deck's own list, A2 the "a2" one,
+ *  B1 and above the "b1" one, else the "a2" one. */
+export function starterFolders(level: string): string[] {
+  if (level === "A2") return ["a2"];
+  if (["B1", "B2", "C1", "C2"].includes(level)) return ["b1", "a2"];
+  return [];
+}
+
 /** The cards of a name in the repository: the folder of the name, or the starter deck when `useStarter`. */
 export async function seedCards(slug: string, deckId: string, useStarter: boolean, level = ""): Promise<{ cards: Record<string, unknown>[]; base: string } | "missing" | "offline"> {
   let base = `users/${slug}/${deckId}`;
@@ -40,10 +48,10 @@ export async function seedCards(slug: string, deckId: string, useStarter: boolea
   if (!cards) {
     if (!useStarter) return (await fetchJson(`users/_template/${deckId}/words.json`)) ? "missing" : "offline";
     base = `users/_template/${deckId}`;
-    // a starter list for the learner's level (users/_template/<deck>/a2): from A2 up, when the deck has one
-    if (level && level !== "A1") {
-      const higher = await fetchJson(`${base}/a2/words.json`);
-      if (higher) { cards = higher; base = `${base}/a2`; }
+    // a starter list for the learner's level (users/_template/<deck>/a2 or /b1): the nearest one at or below the level, when the deck has it
+    for (const folder of starterFolders(level)) {
+      const higher = await fetchJson(`${base}/${folder}/words.json`);
+      if (higher) { cards = higher; base = `${base}/${folder}`; break; }
     }
     if (!cards || base === `users/_template/${deckId}`) {
       cards = await fetchJson(`${base}/words.json`);

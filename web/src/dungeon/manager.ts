@@ -723,14 +723,25 @@ export class GameManager {
   selectTitle(key: string): void {
     if (!this.titles.earned.includes(key)) throw new GameError("You have not earned that title yet.");
     this.titles.selected = key;
+    if (!this.titles.seen.includes(key)) this.titles.seen.push(key);
+    this.save();
+  }
+
+  /** Earned titles the player has not looked at yet (they get a dot until the list is opened). */
+  get newTitleCount(): number { return this.titles.earned.filter((k) => !this.titles.seen.includes(k)).length; }
+  /** The list of titles was opened: nothing is new any more. */
+  markTitlesSeen(): void {
+    if (!this.newTitleCount) return;
+    this.titles.seen = [...this.titles.earned];
     this.save();
   }
 
   /** Every title with where the player stands: for the list of titles. */
-  titleList(): { key: string; name: string; how: string; need: number; have: number; earned: boolean; selected: boolean }[] {
+  titleList(): { key: string; name: string; how: string; need: number; have: number; earned: boolean; selected: boolean; isNew: boolean }[] {
     const c = this.titleContext();
     return TITLES.map((t) => ({ key: t.key, name: t.name, how: t.how, need: t.need, have: Math.min(t.need, t.have(c)),
-      earned: this.titles.earned.includes(t.key), selected: this.titles.selected === t.key }));
+      earned: this.titles.earned.includes(t.key), selected: this.titles.selected === t.key,
+      isNew: this.titles.earned.includes(t.key) && !this.titles.seen.includes(t.key) }));
   }
 
 

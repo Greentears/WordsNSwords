@@ -64,7 +64,7 @@ const isEarned = (t: TitleDef, c: TitleContext): boolean => t.need === 0 || t.ha
 /** The titles `c` has earned, in the order of TITLES. */
 export const earnedTitles = (c: TitleContext): string[] => TITLES.filter((t) => isEarned(t, c)).map((t) => t.key);
 
-export interface TitleState { earned: string[]; selected: string }
+export interface TitleState { earned: string[]; selected: string; seen: string[] }   // seen: the titles the player has looked at in the list (the rest get a "new" dot)
 
 /** Titles saved in the game state, cleaned: only known titles, the default one always there, a selected title that is owned. */
 export function cleanTitles(data: unknown): TitleState {
@@ -72,5 +72,7 @@ export function cleanTitles(data: unknown): TitleState {
   const earned = new Set<string>([DEFAULT_TITLE]);
   if (Array.isArray(d.earned)) for (const k of d.earned) if (typeof k === "string" && Object.hasOwn(TITLE_BY_KEY, k)) earned.add(k);
   const selected = typeof d.selected === "string" && earned.has(d.selected) ? d.selected : DEFAULT_TITLE;
-  return { earned: TITLES.map((t) => t.key).filter((k) => earned.has(k)), selected };
+  const seen = new Set<string>([DEFAULT_TITLE]);
+  if (Array.isArray(d.seen)) for (const k of d.seen) if (typeof k === "string" && earned.has(k)) seen.add(k);
+  return { earned: TITLES.map((t) => t.key).filter((k) => earned.has(k)), selected, seen: TITLES.map((t) => t.key).filter((k) => seen.has(k)) };
 }

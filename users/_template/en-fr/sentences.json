@@ -1,0 +1,129 @@
+[
+  {
+    "en": "I need to buy a ticket for the train.",
+    "fr": "Je dois acheter un billet pour le train.",
+    "words": [
+      "need",
+      "buy",
+      "ticket",
+      "train"
+    ]
+  },
+  {
+    "en": "Please wait here. I will call you again.",
+    "fr": "Attendez ici, s'il vous plaît. Je vous rappellerai.",
+    "words": [
+      "wait",
+      "call",
+      "again"
+    ]
+  },
+  {
+    "en": "The restaurant is busy, but the price is cheap.",
+    "fr": "Le restaurant est animé, mais le prix est bon marché.",
+    "words": [
+      "restaurant",
+      "busy",
+      "price",
+      "cheap"
+    ]
+  },
+  {
+    "en": "I forgot my key and my phone at the office.",
+    "fr": "J'ai oublié ma clé et mon téléphone au bureau.",
+    "words": [
+      "forget",
+      "key",
+      "phone",
+      "office"
+    ]
+  },
+  {
+    "en": "I am tired. Maybe I will stay at home this weekend.",
+    "fr": "Je suis fatigué. Je vais peut-être rester à la maison ce week-end.",
+    "words": [
+      "tired",
+      "maybe",
+      "stay",
+      "weekend"
+    ]
+  },
+  {
+    "en": "Do you understand the question? It is not difficult.",
+    "fr": "Comprends-tu la question ? Elle n'est pas difficile.",
+    "words": [
+      "understand",
+      "question",
+      "difficult"
+    ]
+  },
+  {
+    "en": "Actually, the shop is closed and the street is really busy.",
+    "fr": "En fait, le magasin est fermé et la rue est vraiment animée.",
+    "words": [
+      "actually",
+      "shop",
+      "street",
+      "really",
+      "busy"
+    ]
+  },
+  {
+    "en": "Are you free at the weekend? We can meet and travel by car.",
+    "fr": "Es-tu libre ce week-end ? Nous pouvons nous retrouver et voyager en voiture.",
+    "words": [
+      "free",
+      "weekend",
+      "meet",
+      "travel",
+      "car"
+    ]
+  },
+  {
+    "en": "I start my job early and finish at five.",
+    "fr": "Je commence mon travail tôt et je finis à dix-sept heures.",
+    "words": [
+      "start",
+      "job",
+      "early",
+      "finish"
+    ]
+  },
+  {
+    "en": "I don't have enough money to pay.",
+    "fr": "Je n'ai pas assez d'argent pour payer.",
+    "words": [
+      "enough",
+      "money",
+      "pay"
+    ]
+  },
+  {
+    "en": "Try to answer my question, please.",
+    "fr": "Essaie de répondre à ma question, s'il te plaît.",
+    "words": [
+      "try",
+      "answer",
+      "question"
+    ]
+  },
+  {
+    "en": "Please bring your bag and your ticket.",
+    "fr": "Apportez votre sac et votre billet, s'il vous plaît.",
+    "words": [
+      "bring",
+      "bag",
+      "ticket"
+    ]
+  },
+  {
+    "en": "He leaves the office and arrives at the restaurant.",
+    "fr": "Il quitte le bureau et arrive au restaurant.",
+    "words": [
+      "leave",
+      "office",
+      "arrive",
+      "restaurant"
+    ]
+  }
+]

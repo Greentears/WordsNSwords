@@ -1,0 +1,278 @@
+[
+    {
+        "word": "agree",
+        "translation": "être d'accord",
+        "sentence": "I agree with you.",
+        "sentence_translation": "Je suis d'accord avec toi."
+    },
+    {
+        "word": "apply",
+        "translation": "postuler / s'appliquer",
+        "sentence": "I want to apply for this job.",
+        "sentence_translation": "Je veux postuler pour cet emploi."
+    },
+    {
+        "word": "arrange",
+        "translation": "organiser / convenir de",
+        "sentence": "Can you arrange a meeting for Monday?",
+        "sentence_translation": "Peux-tu organiser une réunion pour lundi ?"
+    },
+    {
+        "word": "attend",
+        "translation": "assister à / suivre",
+        "sentence": "I attend a class every Tuesday.",
+        "sentence_translation": "J'assiste à un cours tous les mardis."
+    },
+    {
+        "word": "avoid",
+        "translation": "éviter",
+        "sentence": "I try to avoid the city centre at noon.",
+        "sentence_translation": "J'essaie d'éviter le centre-ville à midi."
+    },
+    {
+        "word": "cancel",
+        "translation": "annuler",
+        "sentence": "I need to cancel my reservation.",
+        "sentence_translation": "Je dois annuler ma réservation."
+    },
+    {
+        "word": "complain",
+        "translation": "se plaindre",
+        "sentence": "Customers complain about the noise.",
+        "sentence_translation": "Les clients se plaignent du bruit."
+    },
+    {
+        "word": "depend",
+        "translation": "dépendre",
+        "sentence": "It depends on the weather.",
+        "sentence_translation": "Ça dépend du temps."
+    },
+    {
+        "word": "expect",
+        "translation": "s'attendre à / attendre",
+        "sentence": "I did not expect so many people.",
+        "sentence_translation": "Je ne m'attendais pas à autant de monde."
+    },
+    {
+        "word": "improve",
+        "translation": "améliorer / s'améliorer",
+        "sentence": "I want to improve my English.",
+        "sentence_translation": "Je veux améliorer mon anglais."
+    },
+    {
+        "word": "manage",
+        "translation": "réussir à / gérer",
+        "sentence": "I managed to finish the report.",
+        "sentence_translation": "J'ai réussi à terminer le rapport."
+    },
+    {
+        "word": "notice",
+        "translation": "remarquer",
+        "sentence": "Did you notice the new sign?",
+        "sentence_translation": "As-tu remarqué le nouveau panneau ?"
+    },
+    {
+        "word": "offer",
+        "translation": "proposer / offrir",
+        "sentence": "They offered me a job in London.",
+        "sentence_translation": "Ils m'ont proposé un emploi à Londres."
+    },
+    {
+        "word": "pretend",
+        "translation": "faire semblant",
+        "sentence": "The children pretend to be pirates.",
+        "sentence_translation": "Les enfants font semblant d'être des pirates."
+    },
+    {
+        "word": "recommend",
+        "translation": "recommander / conseiller",
+        "sentence": "Can you recommend a good restaurant?",
+        "sentence_translation": "Peux-tu me recommander un bon restaurant ?"
+    },
+    {
+        "word": "refuse",
+        "translation": "refuser",
+        "sentence": "I refuse to pay this price.",
+        "sentence_translation": "Je refuse de payer ce prix."
+    },
+    {
+        "word": "suggest",
+        "translation": "suggérer / proposer",
+        "sentence": "I suggest we meet at six.",
+        "sentence_translation": "Je propose que nous nous retrouvions à dix-huit heures."
+    },
+    {
+        "word": "support",
+        "translation": "soutenir",
+        "sentence": "My family supports my decision.",
+        "sentence_translation": "Ma famille soutient ma décision."
+    },
+    {
+        "word": "advice",
+        "translation": "les conseils / le conseil",
+        "sentence": "Can you give me some advice?",
+        "sentence_translation": "Peux-tu me donner des conseils ?"
+    },
+    {
+        "word": "career",
+        "translation": "la carrière",
+        "sentence": "She has a successful career.",
+        "sentence_translation": "Elle a une carrière réussie."
+    },
+    {
+        "word": "chance",
+        "translation": "la chance / l'occasion",
+        "sentence": "This is your last chance.",
+        "sentence_translation": "C'est ta dernière chance."
+    },
+    {
+        "word": "choice",
+        "translation": "le choix",
+        "sentence": "You have two choices.",
+        "sentence_translation": "Tu as deux choix."
+    },
+    {
+        "word": "decision",
+        "translation": "la décision",
+        "sentence": "It was a difficult decision.",
+        "sentence_translation": "C'était une décision difficile."
+    },
+    {
+        "word": "difference",
+        "translation": "la différence",
+        "sentence": "I see no difference between them.",
+        "sentence_translation": "Je ne vois aucune différence entre eux."
+    },
+    {
+        "word": "environment",
+        "translation": "l'environnement / le cadre",
+        "sentence": "We must protect the environment.",
+        "sentence_translation": "Nous devons protéger l'environnement."
+    },
+    {
+        "word": "experience",
+        "translation": "l'expérience",
+        "sentence": "She has a lot of experience.",
+        "sentence_translation": "Elle a beaucoup d'expérience."
+    },
+    {
+        "word": "information",
+        "translation": "les informations / les renseignements",
+        "sentence": "I need some information about the trains.",
+        "sentence_translation": "J'ai besoin de renseignements sur les trains."
+    },
+    {
+        "word": "mistake",
+        "translation": "l'erreur / la faute",
+        "sentence": "I made a mistake.",
+        "sentence_translation": "J'ai fait une erreur."
+    },
+    {
+        "word": "opinion",
+        "translation": "l'avis / l'opinion",
+        "sentence": "What is your opinion?",
+        "sentence_translation": "Quel est ton avis ?"
+    },
+    {
+        "word": "opportunity",
+        "translation": "l'occasion / la possibilité",
+        "sentence": "This is a great opportunity.",
+        "sentence_translation": "C'est une excellente occasion."
+    },
+    {
+        "word": "risk",
+        "translation": "le risque",
+        "sentence": "It is a big risk.",
+        "sentence_translation": "C'est un gros risque."
+    },
+    {
+        "word": "benefit",
+        "translation": "l'avantage / le bienfait",
+        "sentence": "Walking has many benefits.",
+        "sentence_translation": "Marcher a de nombreux bienfaits."
+    },
+    {
+        "word": "available",
+        "translation": "disponible",
+        "sentence": "Is this room available tonight?",
+        "sentence_translation": "Cette chambre est-elle disponible ce soir ?"
+    },
+    {
+        "word": "confident",
+        "translation": "sûr de soi / confiant",
+        "sentence": "She is very confident.",
+        "sentence_translation": "Elle est très sûre d'elle."
+    },
+    {
+        "word": "disappointed",
+        "translation": "déçu",
+        "sentence": "I was disappointed with the food.",
+        "sentence_translation": "J'ai été déçu par la nourriture."
+    },
+    {
+        "word": "responsible",
+        "translation": "responsable",
+        "sentence": "Who is responsible for this?",
+        "sentence_translation": "Qui est responsable de cela ?"
+    },
+    {
+        "word": "similar",
+        "translation": "semblable / similaire",
+        "sentence": "Our phones are similar.",
+        "sentence_translation": "Nos téléphones sont semblables."
+    },
+    {
+        "word": "successful",
+        "translation": "qui a du succès / réussi",
+        "sentence": "He is a successful writer.",
+        "sentence_translation": "C'est un écrivain qui a du succès."
+    },
+    {
+        "word": "crowded",
+        "translation": "bondé",
+        "sentence": "The metro is crowded at eight.",
+        "sentence_translation": "Le métro est bondé à huit heures."
+    },
+    {
+        "word": "afraid",
+        "translation": "avoir peur / effrayé",
+        "sentence": "I am afraid of dogs.",
+        "sentence_translation": "J'ai peur des chiens."
+    },
+    {
+        "word": "anyway",
+        "translation": "quand même / de toute façon / bref",
+        "sentence": "It is raining, but we are going anyway.",
+        "sentence_translation": "Il pleut, mais nous y allons quand même."
+    },
+    {
+        "word": "definitely",
+        "translation": "certainement / sans aucun doute",
+        "sentence": "I will definitely come.",
+        "sentence_translation": "Je viendrai sans faute."
+    },
+    {
+        "word": "especially",
+        "translation": "surtout / en particulier",
+        "sentence": "I like fruit, especially apples.",
+        "sentence_translation": "J'aime les fruits, surtout les pommes."
+    },
+    {
+        "word": "however",
+        "translation": "cependant / pourtant",
+        "sentence": "The hotel is cheap. However, it is far.",
+        "sentence_translation": "L'hôtel est bon marché. Cependant, il est loin."
+    },
+    {
+        "word": "recently",
+        "translation": "récemment / dernièrement",
+        "sentence": "I recently changed jobs.",
+        "sentence_translation": "J'ai récemment changé de travail."
+    },
+    {
+        "word": "unfortunately",
+        "translation": "malheureusement",
+        "sentence": "Unfortunately, the shop is closed.",
+        "sentence_translation": "Malheureusement, le magasin est fermé."
+    }
+]

@@ -1,0 +1,462 @@
+{
+  "agree": [
+    {
+      "en": "We all agreed on the price.",
+      "fr": "Nous étions tous d'accord sur le prix."
+    },
+    {
+      "en": "Do you agree with this idea?",
+      "fr": "Es-tu d'accord avec cette idée ?"
+    }
+  ],
+  "apply": [
+    {
+      "en": "She applied to three universities.",
+      "fr": "Elle a postulé dans trois universités."
+    },
+    {
+      "en": "The rule applies to everyone.",
+      "fr": "La règle s'applique à tout le monde."
+    }
+  ],
+  "arrange": [
+    {
+      "en": "I arranged a taxi for the airport.",
+      "fr": "J'ai organisé un taxi pour l'aéroport."
+    },
+    {
+      "en": "They arranged to meet at eight.",
+      "fr": "Ils ont convenu de se retrouver à huit heures."
+    }
+  ],
+  "attend": [
+    {
+      "en": "Over two hundred people attended the meeting.",
+      "fr": "Plus de deux cents personnes ont assisté à la réunion."
+    },
+    {
+      "en": "She attends an English course.",
+      "fr": "Elle suit un cours d'anglais."
+    }
+  ],
+  "avoid": [
+    {
+      "en": "You can avoid problems if you plan.",
+      "fr": "Tu peux éviter les problèmes si tu planifies."
+    },
+    {
+      "en": "He avoids talking about his job.",
+      "fr": "Il évite de parler de son travail."
+    }
+  ],
+  "cancel": [
+    {
+      "en": "The flight was cancelled because of the storm.",
+      "fr": "Le vol a été annulé à cause de la tempête."
+    },
+    {
+      "en": "Can I cancel the order?",
+      "fr": "Puis-je annuler la commande ?"
+    }
+  ],
+  "complain": [
+    {
+      "en": "He always complains about the weather.",
+      "fr": "Il se plaint toujours du temps."
+    },
+    {
+      "en": "I want to complain to the manager.",
+      "fr": "Je veux me plaindre au directeur."
+    }
+  ],
+  "depend": [
+    {
+      "en": "The price depends on the size.",
+      "fr": "Le prix dépend de la taille."
+    },
+    {
+      "en": "I don't want to depend on anyone.",
+      "fr": "Je ne veux dépendre de personne."
+    }
+  ],
+  "expect": [
+    {
+      "en": "We expect good weather tomorrow.",
+      "fr": "Nous attendons du beau temps demain."
+    },
+    {
+      "en": "She expects an answer by Friday.",
+      "fr": "Elle attend une réponse d'ici vendredi."
+    }
+  ],
+  "improve": [
+    {
+      "en": "The weather is improving.",
+      "fr": "Le temps s'améliore."
+    },
+    {
+      "en": "Reading helps you improve your vocabulary.",
+      "fr": "La lecture t'aide à améliorer ton vocabulaire."
+    }
+  ],
+  "manage": [
+    {
+      "en": "She manages a small team.",
+      "fr": "Elle gère une petite équipe."
+    },
+    {
+      "en": "How do you manage so much work?",
+      "fr": "Comment arrives-tu à gérer autant de travail ?"
+    }
+  ],
+  "notice": [
+    {
+      "en": "I noticed that he was upset.",
+      "fr": "J'ai remarqué qu'il était contrarié."
+    },
+    {
+      "en": "She did not notice the mistake.",
+      "fr": "Elle n'a pas remarqué l'erreur."
+    }
+  ],
+  "offer": [
+    {
+      "en": "The hotel offers free breakfast.",
+      "fr": "L'hôtel propose le petit-déjeuner gratuit."
+    },
+    {
+      "en": "Can I offer you something to drink?",
+      "fr": "Puis-je vous offrir quelque chose à boire ?"
+    }
+  ],
+  "pretend": [
+    {
+      "en": "He pretended not to see me.",
+      "fr": "Il a fait semblant de ne pas me voir."
+    },
+    {
+      "en": "Don't pretend you are not hungry.",
+      "fr": "Ne fais pas semblant de ne pas avoir faim."
+    }
+  ],
+  "recommend": [
+    {
+      "en": "The doctor recommends more sleep.",
+      "fr": "Le médecin recommande de dormir davantage."
+    },
+    {
+      "en": "I highly recommend this book.",
+      "fr": "Je recommande vivement ce livre."
+    }
+  ],
+  "refuse": [
+    {
+      "en": "He refused to answer the question.",
+      "fr": "Il a refusé de répondre à la question."
+    },
+    {
+      "en": "They refuse to listen.",
+      "fr": "Ils refusent d'écouter."
+    }
+  ],
+  "suggest": [
+    {
+      "en": "What do you suggest?",
+      "fr": "Que suggères-tu ?"
+    },
+    {
+      "en": "She suggested taking a taxi.",
+      "fr": "Elle a suggéré de prendre un taxi."
+    }
+  ],
+  "support": [
+    {
+      "en": "She supports her team every weekend.",
+      "fr": "Elle soutient son équipe tous les week-ends."
+    },
+    {
+      "en": "We need people to support the project.",
+      "fr": "Nous avons besoin de gens pour soutenir le projet."
+    }
+  ],
+  "advice": [
+    {
+      "en": "That is good advice.",
+      "fr": "C'est un bon conseil."
+    },
+    {
+      "en": "I asked my teacher for advice.",
+      "fr": "J'ai demandé conseil à mon professeur."
+    }
+  ],
+  "career": [
+    {
+      "en": "He wants to change his career.",
+      "fr": "Il veut changer de carrière."
+    },
+    {
+      "en": "A good career needs hard work.",
+      "fr": "Une bonne carrière demande du travail."
+    }
+  ],
+  "chance": [
+    {
+      "en": "There is a chance of rain.",
+      "fr": "Il y a un risque de pluie."
+    },
+    {
+      "en": "Give him a chance.",
+      "fr": "Donne-lui une chance."
+    }
+  ],
+  "choice": [
+    {
+      "en": "It was not an easy choice.",
+      "fr": "Ce n'était pas un choix facile."
+    },
+    {
+      "en": "The menu has a lot of choice.",
+      "fr": "Le menu offre beaucoup de choix."
+    }
+  ],
+  "decision": [
+    {
+      "en": "We must make a decision today.",
+      "fr": "Nous devons prendre une décision aujourd'hui."
+    },
+    {
+      "en": "I respect your decision.",
+      "fr": "Je respecte ta décision."
+    }
+  ],
+  "difference": [
+    {
+      "en": "What is the difference?",
+      "fr": "Quelle est la différence ?"
+    },
+    {
+      "en": "The difference in price is small.",
+      "fr": "La différence de prix est petite."
+    }
+  ],
+  "environment": [
+    {
+      "en": "I like the working environment here.",
+      "fr": "J'aime le cadre de travail ici."
+    },
+    {
+      "en": "Plastic is bad for the environment.",
+      "fr": "Le plastique est mauvais pour l'environnement."
+    }
+  ],
+  "experience": [
+    {
+      "en": "It was a great experience.",
+      "fr": "C'était une super expérience."
+    },
+    {
+      "en": "I need work experience.",
+      "fr": "J'ai besoin d'expérience professionnelle."
+    }
+  ],
+  "information": [
+    {
+      "en": "This is useful information.",
+      "fr": "Ce sont des informations utiles."
+    },
+    {
+      "en": "Where can I find more information?",
+      "fr": "Où puis-je trouver plus d'informations ?"
+    }
+  ],
+  "mistake": [
+    {
+      "en": "It is easy to make a mistake.",
+      "fr": "Il est facile de faire une erreur."
+    },
+    {
+      "en": "That was a big mistake.",
+      "fr": "C'était une grosse erreur."
+    }
+  ],
+  "opinion": [
+    {
+      "en": "In my opinion, it is too expensive.",
+      "fr": "À mon avis, c'est trop cher."
+    },
+    {
+      "en": "We have different opinions.",
+      "fr": "Nous avons des opinions différentes."
+    }
+  ],
+  "opportunity": [
+    {
+      "en": "I never miss an opportunity to practise.",
+      "fr": "Je ne rate jamais une occasion de m'exercer."
+    },
+    {
+      "en": "She had the opportunity to travel.",
+      "fr": "Elle a eu l'occasion de voyager."
+    }
+  ],
+  "risk": [
+    {
+      "en": "I don't want to take the risk.",
+      "fr": "Je ne veux pas prendre le risque."
+    },
+    {
+      "en": "Driving fast increases the risk of an accident.",
+      "fr": "Rouler vite augmente le risque d'accident."
+    }
+  ],
+  "benefit": [
+    {
+      "en": "What are the benefits of this plan?",
+      "fr": "Quels sont les avantages de ce plan ?"
+    },
+    {
+      "en": "She works for the benefit of the community.",
+      "fr": "Elle travaille dans l'intérêt de la communauté."
+    }
+  ],
+  "available": [
+    {
+      "en": "The manager is not available now.",
+      "fr": "Le directeur n'est pas disponible maintenant."
+    },
+    {
+      "en": "Tickets are available online.",
+      "fr": "Les billets sont disponibles en ligne."
+    }
+  ],
+  "confident": [
+    {
+      "en": "I feel confident about the interview.",
+      "fr": "Je me sens confiant pour l'entretien."
+    },
+    {
+      "en": "Be confident, you can do it.",
+      "fr": "Aie confiance, tu peux le faire."
+    }
+  ],
+  "disappointed": [
+    {
+      "en": "She looks disappointed.",
+      "fr": "Elle a l'air déçue."
+    },
+    {
+      "en": "We are disappointed by the result.",
+      "fr": "Nous sommes déçus par le résultat."
+    }
+  ],
+  "responsible": [
+    {
+      "en": "She is a responsible person.",
+      "fr": "C'est une personne responsable."
+    },
+    {
+      "en": "Parents are responsible for their children.",
+      "fr": "Les parents sont responsables de leurs enfants."
+    }
+  ],
+  "similar": [
+    {
+      "en": "I have a similar problem.",
+      "fr": "J'ai un problème similaire."
+    },
+    {
+      "en": "The two houses look very similar.",
+      "fr": "Les deux maisons se ressemblent beaucoup."
+    }
+  ],
+  "successful": [
+    {
+      "en": "The party was very successful.",
+      "fr": "La fête a eu beaucoup de succès."
+    },
+    {
+      "en": "She wants to be a successful doctor.",
+      "fr": "Elle veut être un médecin qui réussit."
+    }
+  ],
+  "crowded": [
+    {
+      "en": "The beach was too crowded.",
+      "fr": "La plage était trop bondée."
+    },
+    {
+      "en": "I don't like crowded places.",
+      "fr": "Je n'aime pas les endroits bondés."
+    }
+  ],
+  "afraid": [
+    {
+      "en": "Don't be afraid to ask.",
+      "fr": "N'aie pas peur de demander."
+    },
+    {
+      "en": "She was afraid to speak English.",
+      "fr": "Elle avait peur de parler anglais."
+    }
+  ],
+  "anyway": [
+    {
+      "en": "Anyway, let's start.",
+      "fr": "Bref, commençons."
+    },
+    {
+      "en": "Thanks anyway for your help.",
+      "fr": "Merci quand même pour ton aide."
+    }
+  ],
+  "definitely": [
+    {
+      "en": "It is definitely worth it.",
+      "fr": "Ça vaut vraiment le coup."
+    },
+    {
+      "en": "She is definitely right.",
+      "fr": "Elle a certainement raison."
+    }
+  ],
+  "especially": [
+    {
+      "en": "It is cold here, especially in winter.",
+      "fr": "Il fait froid ici, surtout en hiver."
+    },
+    {
+      "en": "Be careful, especially at night.",
+      "fr": "Fais attention, surtout la nuit."
+    }
+  ],
+  "however": [
+    {
+      "en": "I like the idea. However, it costs too much.",
+      "fr": "J'aime l'idée. Cependant, elle coûte trop cher."
+    },
+    {
+      "en": "He is young. However, he has a lot of experience.",
+      "fr": "Il est jeune. Pourtant, il a beaucoup d'expérience."
+    }
+  ],
+  "recently": [
+    {
+      "en": "Have you seen him recently?",
+      "fr": "L'as-tu vu récemment ?"
+    },
+    {
+      "en": "She moved here recently.",
+      "fr": "Elle a emménagé ici récemment."
+    }
+  ],
+  "unfortunately": [
+    {
+      "en": "Unfortunately, I can't come.",
+      "fr": "Malheureusement, je ne peux pas venir."
+    },
+    {
+      "en": "The train, unfortunately, was late.",
+      "fr": "Le train, malheureusement, était en retard."
+    }
+  ]
+}

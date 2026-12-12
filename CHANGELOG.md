@@ -9,6 +9,22 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.67.0
+- English → French (French speakers): starter lists for A2 (46 cards: everyday verbs, work and travel nouns, adjectives, small words) and B1 (46 cards: opinions, work, decisions, linking words, plus French "false friends" such as attend, support, pretend, advice, disappointed), each with examples and practice sentences. The level chosen on the first screen picks the list: A1 or Skip = the basic list, A2 = A2, B1 and above = B1.
+- The same rule now works for any deck that has an `a2` and/or `b1` folder (Dutch keeps A2 for B1 and above).
+
+## 1.66.0
+- New deck for French speakers learning English (`en-fr`, "English → French"): 60 starter cards at level A1 that skip the very first basics (family, greetings) and cover everyday verbs, places, objects, adjectives and small words, each with two more example sentences and 13 practice sentences; a list of 63 common words to pick from (with a few "false friends" such as sensible, eventually, actually); and the AI prompt for adding words. No grammar tables, as for the other English deck.
+
+## 1.65.0
+- Gear screen: the hero now stays in the middle of its frame and the companion stands beside it (before, the two were centered together, which pushed the hero to the left).
+- Honour titles are easier to find: the title under the name looks like a button ("🎖 Cellar Cleaner ▾"), a dot appears on it while you have earned a title you have not looked at, the list tags those "New!", and the "New title" message has a "Wear it" button (or "Choose" when there are several).
+
+## 1.64.0
+- Dungeon screen: the toolbar (Gear, Stats, Shop, map, trophies, pet) now fits narrow phones; the pet button no longer runs off the right edge.
+- The "Continue ..." and "Missed words to review" reminders are gone from the dungeon screen (the "Next goal" line stays).
+- Pet care: a pat or a meal makes the companion bounce with sparks and squishes the button; a level-up gets a bigger burst. The "reached level N!" message now shows at once on the pet screen (before, it waited until you left it). No animation if the phone asks for reduced motion.
+
 ## 1.63.0
 - The 🔊 button on study cards is warmed up too: the first touch on the Study screen wakes the speech engine silently.
 - The backup dot on the More tab, "Back up now!" in the Profile row and the backup nagging text are gone. The Backup section now explains that cards, progress, statistics and the dungeon are also kept online, and settings stay on the phone.

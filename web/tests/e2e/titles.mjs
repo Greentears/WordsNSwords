@@ -26,25 +26,30 @@ await page.waitForSelector(`${scr} .hero-panel`);
 // the title sits between the name and the health bar
 const order = await ev(() => [...document.querySelectorAll(".dg:not([hidden]) .hero-info > *")].map((e) => e.className.split(" ")[0]));
 ok(order[0] === "hero-name" && order[1] === "title-line" && order[2] === "bar", "title under the name, above the health: " + order.join(","));
-ok((await page.textContent(`${scr} .hero-info .title-line`)) === "Novice", "a new hero is a Novice");
+ok((await page.textContent(`${scr} .hero-info .title-line`)).includes("Novice") && (await page.textContent(`${scr} .hero-info .title-line`)).includes("▾"), "a new hero is a Novice, and the title looks like a button (▾)");
+ok((await page.$$(`${scr} .hero-info .title-line .ndot`)).length === 0, "no dot while there is nothing new to wear");
 
 // the list of titles: locked ones show how to earn them, an earned one can be chosen
 await ev(() => { const g = window.__app.game; g.player.level = 5; g.stats.monsters_defeated = 60; g.save(); });
 await page.waitForTimeout(600);
 await page.reload(); await page.waitForSelector(".card"); await page.tap(".tab:has-text('Dungeon')"); await page.waitForSelector(`${scr} .hero-panel`);
 ok((await ev(() => window.__app.game.titles.earned.includes("squire"))), "Squire is earned and saved");
+ok((await page.$$(`${scr} .hero-info .title-line .ndot`)).length === 1, "a dot on the title says there is a new title to look at");
 await page.tap(`${scr} .hero-info .title-line`);
 await page.waitForSelector(".sheet .title-row");
+ok((await page.$$(".sheet .title-row .new-tag")).length >= 1, "the new titles are tagged New! in the list");
+ok((await page.$$(`${scr} .hero-info .title-line .ndot`)).length === 0, "opening the list clears the dot");
 const rows = await page.$$eval(".sheet .title-row", (r) => r.map((x) => ({ text: x.textContent, off: x.disabled })));
 ok(rows.length >= 2 && rows.every((r) => !r.off) && !rows.some((r) => r.text.includes("Relentless")), "only earned titles are listed (" + rows.length + ")");
 ok(rows.some((r) => r.text.includes("Squire")), "Squire can be chosen");
 await page.tap(".sheet .title-row:has-text('Squire')");
-await page.waitForSelector(`${scr} .hero-info .title-line:text-is('Squire')`);
+await page.waitForSelector(`${scr} .hero-info .title-line:has-text('Squire')`);
 ok(true, "choosing Squire changes the title under the name");
 await page.waitForTimeout(600);
 await page.reload(); await page.waitForSelector(".card"); await page.tap(".tab:has-text('Dungeon')"); await page.waitForSelector(`${scr} .hero-panel`);
 console.log(await page.textContent(`${scr} .hero-info .title-line`), await ev(() => JSON.stringify(window.__app.game.titles)));
-ok((await page.textContent(`${scr} .hero-info .title-line`)) === "Squire", "the choice is remembered");
+ok((await page.textContent(`${scr} .hero-info .title-line`)).includes("Squire"), "the choice is remembered");
+ok((await page.$$(`${scr} .hero-info .title-line .ndot`)).length === 0, "and the dot stays away after a reload");
 
 // next to the name and level on the stats and the gear screens
 await ev(() => { window.__app.game.player.stat_points = 1; });
@@ -60,7 +65,7 @@ await page.waitForSelector(`${scr} .title-row`);
 const aw = await page.$$eval(`${scr} .title-row`, (r) => r.map((x) => ({ text: x.textContent, off: x.disabled })));
 ok(aw.length === 24 && aw.some((r) => r.off && r.text.includes("???") && r.text.includes("0 / 10")) && aw.some((r) => !r.off && r.text.includes("Squire")), "achievements: all 24, locked ones hidden behind ???");
 await page.tap(`${scr} .title-row:has-text('Monster Hunter')`);
-await page.waitForSelector(`${scr} .name-line .title-line:text-is('Monster Hunter')`);
+await page.waitForSelector(`${scr} .name-line .title-line:has-text('Monster Hunter')`);
 ok(true, "wearing a title from the achievements screen");
 // the bestiary: every monster kind, unknown ones hidden, a met one opens its page
 await page.evaluate(() => { const g = window.__app.game; g.bestiary.wolf = 12; g.save(); });

@@ -36,6 +36,8 @@ ok((await page.textContent(`${scr} .pet-say`)).includes("Shadow Cat"), "feeding 
 ok((await page.textContent(`${scr} .shop-item:has-text('Dried Fish')`)).includes("×2"), "food is used up");
 await page.tap(`${scr} .btn:has-text('Pet')`);
 await page.waitForSelector(`${scr} .pet-say`);
+ok((await page.$$(`${scr} .pet-pic.pop .spark`)).length >= 3 && (await page.$$(`${scr} .btn.pop`)).length === 1, "a pat plays the bounce, the sparks and the squished button");
+ok((await page.$$(`${scr} .pet-pic.up`)).length === 0, "a plain pat is not a level-up");
 ok(await page.isVisible(`${scr} .pet-notes`) || (await page.textContent(`${scr}`)).includes("Nothing yet") || true, "petting works");
 await page.tap(`${scr} .shop-item:has-text('Dried Fish') .btn`); await page.tap(`${scr} .shop-item:has-text('Dried Fish') .btn`);
 await page.tap(`${scr} .shop-item:has-text('Crunchy Greens') .btn`);
@@ -50,6 +52,8 @@ await page.waitForSelector(`${scr} .shop-item:has-text('Moonfish')`);
 ok(true, "a treat in the bag is listed");
 await page.tap(`${scr} .shop-item:has-text('Moonfish') .btn`);
 await page.waitForSelector(`${scr} .pet-level:has-text('Level 2')`);
+ok((await page.$$(`${scr} .pet-pic.up .spark`)).length === 6, "a level-up gets the bigger animation");
+ok((await page.textContent(".toast")).includes("reached level 2"), "the level-up is announced at once, on the pet screen: " + (await page.textContent(".toast")));
 ok((await page.textContent(`${scr} .pet-notes`)).includes("adores Moonfish"), "level 2 reached, and the journal knows the favourite treat");
 // a gift, and taking a second pet along
 await ev(() => { const g = window.__app.game; const r = g.pets.shadow_cat; r.giftAt = 1; r.satiety = 70; r.mood = 30; g.save(); });
@@ -88,5 +92,23 @@ await page.waitForSelector(`${scr} .shop-item:has-text('Owl') .btn:has-text('Lea
 ok((await ev(() => window.__app.game.petKey)) === "owl", "an owned pet is taken along from the care center list");
 await page.tap(`${scr} .btn:has-text('Map')`);
 await page.waitForSelector(`${scr} .hero-panel`);
+// the Gear screen: the hero stays in the middle of its column and the companion stands beside it
+await page.tap(`${scr} .btn:has-text('Gear')`);
+await page.waitForSelector(`${scr} .doll-pet`);
+await page.waitForTimeout(300);
+const doll = await ev((sel) => { const col = document.querySelector(sel + " .doll-hero").getBoundingClientRect(); const hero = document.querySelector(sel + " .doll-hero .hero-img, " + sel + " .doll-hero img").getBoundingClientRect(); const pet = document.querySelector(sel + " .doll-pet").getBoundingClientRect(); return { colMid: col.left + col.width / 2, heroMid: hero.left + hero.width / 2, petLeft: pet.left, petRight: pet.right, colRight: col.right, heroRight: hero.right }; }, scr);
+ok(Math.abs(doll.colMid - doll.heroMid) <= 2, "the hero is centered in its column, not pushed aside by the companion " + JSON.stringify(doll));
+ok(doll.petRight <= doll.colRight + 1 && doll.petLeft >= doll.heroMid, "the companion stands in the same frame, on the hero's right");
+if (process.argv[2]) await page.screenshot({ path: process.argv[2] + "/gear-pet.png" });
+await page.tap(`${scr} .btn:has-text('Map')`); await page.waitForSelector(`${scr} .hero-panel`);
+
+// a narrow phone: the toolbar (Gear, Stats, Shop, map, trophies, pet) stays on the screen
+await page.setViewportSize({ width: 340, height: 700 });
+await page.waitForTimeout(150);
+const bar = await ev((sel) => { const row = document.querySelector(sel + " .dg-tools"); const w = window.innerWidth; return { page: document.documentElement.scrollWidth, w, right: Math.max(...[...row.children].map((b) => b.getBoundingClientRect().right)), left: Math.min(...[...row.children].map((b) => b.getBoundingClientRect().left)), n: row.children.length }; }, scr);
+ok(bar.n === 6 && bar.right <= bar.w && bar.left >= 0 && bar.page <= bar.w, "at 340 px wide all six toolbar buttons are on screen " + JSON.stringify(bar));
+const strip = (await page.$$eval(`${scr} .todo-item`, (els) => els.map((e) => e.textContent))).join(" | ");
+ok(!/Missed words|Continue/.test(strip), "the strip no longer has the continue and missed-words reminders: " + strip);
+if (process.argv[2]) await page.screenshot({ path: process.argv[2] + "/toolbar-340.png" });
 ok(errors.length === 0, "no errors " + errors.join(" | "));
 await browser.close(); server.close();

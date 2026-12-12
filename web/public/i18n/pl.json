@@ -1252,5 +1252,8 @@
  "Needs {} words, you have {}.": "Potrzeba {} słów, masz {}.",
  "Next goal: {} words for {}": "Następny cel: {} słów dla: {}",
  "Already cleared: replays pay half the XP and coins. Boss drops stay the same.": "Już ukończony: powtórki dają połowę XP i monet. Łupy z bossów bez zmian.",
- "Your cards, progress, statistics and dungeon are also kept online whenever you are connected, so a backup file is only an extra copy. Settings stay on this phone. Import also accepts a plain words.json from the desktop app.": "Twoje karty, postępy, statystyki i loch są też zapisywane online, gdy masz połączenie, więc plik kopii zapasowej to tylko dodatkowa kopia. Ustawienia zostają na tym telefonie. Import przyjmuje też zwykły plik words.json z aplikacji na komputer."
+ "Your cards, progress, statistics and dungeon are also kept online whenever you are connected, so a backup file is only an extra copy. Settings stay on this phone. Import also accepts a plain words.json from the desktop app.": "Twoje karty, postępy, statystyki i loch są też zapisywane online, gdy masz połączenie, więc plik kopii zapasowej to tylko dodatkowa kopia. Ustawienia zostają na tym telefonie. Import przyjmuje też zwykły plik words.json z aplikacji na komputer.",
+ "Wear it": "Załóż",
+ "Choose": "Wybierz",
+ "New!": "Nowy!"
 }

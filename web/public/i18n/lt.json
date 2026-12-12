@@ -1252,5 +1252,8 @@
  "Needs {} words, you have {}.": "Reikia {} žodžių, turi {}.",
  "Next goal: {} words for {}": "Kitas tikslas: {} žodžių – {}",
  "Already cleared: replays pay half the XP and coins. Boss drops stay the same.": "Jau įveiktas: pakartojimai duoda pusę XP ir monetų. Bosų grobis nesikeičia.",
- "Your cards, progress, statistics and dungeon are also kept online whenever you are connected, so a backup file is only an extra copy. Settings stay on this phone. Import also accepts a plain words.json from the desktop app.": "Tavo kortelės, pažanga, statistika ir požemis taip pat saugomi internete, kai esi prisijungęs, todėl atsarginės kopijos failas yra tik papildoma kopija. Nustatymai lieka šiame telefone. Importuoti galima ir paprastą words.json failą iš kompiuterio programos."
+ "Your cards, progress, statistics and dungeon are also kept online whenever you are connected, so a backup file is only an extra copy. Settings stay on this phone. Import also accepts a plain words.json from the desktop app.": "Tavo kortelės, pažanga, statistika ir požemis taip pat saugomi internete, kai esi prisijungęs, todėl atsarginės kopijos failas yra tik papildoma kopija. Nustatymai lieka šiame telefone. Importuoti galima ir paprastą words.json failą iš kompiuterio programos.",
+ "Wear it": "Užsidėti",
+ "Choose": "Pasirinkti",
+ "New!": "Naujas!"
 }
