@@ -8,11 +8,12 @@ import grammar
 import nouns
 import verbs
 
-USERS = Path(__file__).resolve().parents[2] / "users"
+ROOT = Path(__file__).resolve().parents[2]
+USERS = ROOT / "users"
 
 
 def pool(language):
-    d = USERS / ("_template/fr-en" if language == "fr" else "_template/pl-en")
+    d = USERS / "_template/fr-en" if language == "fr" else ROOT / "tests" / "fixtures" / "pl-en"   # the frozen word list: it has a reflexive verb
     if language == "fr":
         return grammar.build_pool("fr", french.load_verbs(d / "verbs.json"), french.load_nouns(d / "nouns.json"),
                                   french.load_adjectives(d / "adjectives.json"))

@@ -1,0 +1,162 @@
+[
+  {
+    "card": "de afspraak",
+    "nouns": [
+      {
+        "lemma": "afspraak",
+        "gender": "de",
+        "singular": "de afspraak",
+        "plural": "de afspraken",
+        "diminutive": "het afspraakje"
+      }
+    ]
+  },
+  {
+    "card": "de baan",
+    "nouns": [
+      {
+        "lemma": "baan",
+        "gender": "de",
+        "singular": "de baan",
+        "plural": "de banen",
+        "diminutive": "het baantje"
+      }
+    ]
+  },
+  {
+    "card": "het bedrijf",
+    "nouns": [
+      {
+        "lemma": "bedrijf",
+        "gender": "het",
+        "singular": "het bedrijf",
+        "plural": "de bedrijven"
+      }
+    ]
+  },
+  {
+    "card": "de brief",
+    "nouns": [
+      {
+        "lemma": "brief",
+        "gender": "de",
+        "singular": "de brief",
+        "plural": "de brieven",
+        "diminutive": "het briefje"
+      }
+    ]
+  },
+  {
+    "card": "de buurt",
+    "nouns": [
+      {
+        "lemma": "buurt",
+        "gender": "de",
+        "singular": "de buurt",
+        "plural": "de buurten"
+      }
+    ]
+  },
+  {
+    "card": "de familie",
+    "nouns": [
+      {
+        "lemma": "familie",
+        "gender": "de",
+        "singular": "de familie",
+        "plural": "de families"
+      }
+    ]
+  },
+  {
+    "card": "het feest",
+    "nouns": [
+      {
+        "lemma": "feest",
+        "gender": "het",
+        "singular": "het feest",
+        "plural": "de feesten",
+        "diminutive": "het feestje"
+      }
+    ]
+  },
+  {
+    "card": "het gesprek",
+    "nouns": [
+      {
+        "lemma": "gesprek",
+        "gender": "het",
+        "singular": "het gesprek",
+        "plural": "de gesprekken"
+      }
+    ]
+  },
+  {
+    "card": "de kamer",
+    "nouns": [
+      {
+        "lemma": "kamer",
+        "gender": "de",
+        "singular": "de kamer",
+        "plural": "de kamers",
+        "diminutive": "het kamertje"
+      }
+    ]
+  },
+  {
+    "card": "het land",
+    "nouns": [
+      {
+        "lemma": "land",
+        "gender": "het",
+        "singular": "het land",
+        "plural": "de landen",
+        "diminutive": "het landje"
+      }
+    ]
+  },
+  {
+    "card": "de reis",
+    "nouns": [
+      {
+        "lemma": "reis",
+        "gender": "de",
+        "singular": "de reis",
+        "plural": "de reizen"
+      }
+    ]
+  },
+  {
+    "card": "het ziekenhuis",
+    "nouns": [
+      {
+        "lemma": "ziekenhuis",
+        "gender": "het",
+        "singular": "het ziekenhuis",
+        "plural": "de ziekenhuizen"
+      }
+    ]
+  },
+  {
+    "card": "de vraag",
+    "nouns": [
+      {
+        "lemma": "vraag",
+        "gender": "de",
+        "singular": "de vraag",
+        "plural": "de vragen"
+      }
+    ]
+  },
+  {
+    "card": "het verhaal",
+    "nouns": [
+      {
+        "lemma": "verhaal",
+        "gender": "het",
+        "singular": "het verhaal",
+        "plural": "de verhalen"
+      }
+    ]
+  }
+]

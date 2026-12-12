@@ -37,9 +37,9 @@ export function abilities(s: MonsterSpec, language = "Polish"): string[] {
   const out: string[] = [];
   if (s.reverse_chance) out.push(s.reverse_chance < 0.5 ? `Sometimes asks for the ${language} word` : `Often asks for the ${language} word`);
   if (s.armor) out.push(`Armored: your hits do ${s.armor} less`);
-  if (s.regen) out.push(`Regenerates ${s.regen} HP when you err`);
+  if (s.regen) out.push(`Regenerates ${s.regen} HP each time you answer wrong`);
   if (s.enrage) out.push("Enrages below half HP");
-  if (s.lifesteal) out.push("Heals when it hits you");
+  if (s.lifesteal) out.push("Heals itself by half the damage it deals to you (only when it is hurt)");
   if (s.combo) out.push("Hits harder after repeated mistakes");
   if (s.time_limit) out.push(`Impatient: ${s.time_limit}s per word`);
   if (s.cloze_chance) out.push("Speaks in sentences: fill in the blank");

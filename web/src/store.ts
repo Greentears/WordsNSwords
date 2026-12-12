@@ -39,6 +39,13 @@ export async function kvSet(key: string, value: unknown): Promise<void> {
   try { localStorage.setItem("fc:" + key, JSON.stringify(value)); } catch { /* memory only */ }
 }
 
+export async function kvDelete(key: string): Promise<void> {
+  mem.delete(key);
+  const db = await open();
+  if (db) { try { await tx(db, "readwrite", (s) => s.delete(key)); } catch { /* ignore */ } }
+  try { localStorage.removeItem("fc:" + key); } catch { /* ignore */ }
+}
+
 export async function kvClearAll(): Promise<void> {
   mem.clear();
   const db = await open();

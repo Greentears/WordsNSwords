@@ -144,6 +144,7 @@ class StateTests(unittest.TestCase):
             make_deck(folder, [{"word": "pies", "translation": "dog"}, {"word": "kot", "translation": "cat"},
                                {"word": "dom", "translation": "house"}])
         state = CloudState(folder, name, deck, self.root / "local" / name / deck / "cloud.json", now=lambda: self.clock[0])
+        state.uploaded = True                        # (the first upload of the files has its own test)
         deck_obj = FlashcardDeck.from_json(folder / "words.json", self.root / "local" / name / deck / "progress.json")
         state.attach(deck_obj)
         return state, deck_obj, folder
@@ -255,6 +256,98 @@ class PcCardTests(StateTests):
         self.assertFalse(state.delete_word("dom"))
         self.assertEqual([w["word"] for w in json.loads((folder / "words.json").read_text(encoding="utf-8"))], ["dom"])
         self.assertEqual([o["word"] for o in state.ops if o["op"] == "del"], ["pies", "kot"], "the refused delete is not remembered")
+
+
+class ExtrasTests(StateTests):
+    def pc2(self, name="devoriah", deck="pl-en"):
+        state, deck_obj, folder = self.pc(name, deck)
+        local = self.root / "local" / name
+        state.stats_path, state.dungeon_path, state.hero_path = local / deck / "stats.json", local / deck / "dungeon_progress.json", local / "hero.json"
+        return state, folder
+
+    def test_stats_add_up_over_devices_and_dungeon_save_follows_the_newer_one(self):
+        fs = FakeFirestore()
+        a, _ = self.pc2()
+        a.stats_path.parent.mkdir(parents=True, exist_ok=True)
+        a.stats_path.write_text(json.dumps({"sessions": 2, "cards_reviewed": 20, "known": 12, "unknown": 8}))
+        a.dungeon_path.write_text(json.dumps({"gold": 5}))
+        a.hero_path.write_text(json.dumps({"hero": "f"}))
+        self.clock[0] = 2000
+        run_sync(a, CFG, fs)
+        # a phone adds its own counters and plays later
+        phone = {"phone": cloud_data.counters({"sessions": 1, "cards_reviewed": 5, "known": 4, "unknown": 1})}
+        cloud.sync_online(CFG, "devoriah__pl-en", cloud.Local(stats=phone, dungeon={"t": 9000, "hero": "f", "save": {"gold": 9}}), set(), fs)
+        self.clock[0] = 10000
+        run_sync(a, CFG, fs)
+        stats = json.loads(a.stats_path.read_text())
+        self.assertEqual((stats["sessions"], stats["cards_reviewed"], stats["known"]), (3, 25, 16))
+        self.assertEqual(json.loads(a.dungeon_path.read_text()), {"gold": 9})
+        # nothing is counted twice, and the pc's own new sessions are added
+        run_sync(a, CFG, fs)
+        self.assertEqual(json.loads(a.stats_path.read_text())["sessions"], 3)
+        a.stats_path.write_text(json.dumps({**stats, "sessions": 4, "cards_reviewed": 30}))
+        run_sync(a, CFG, fs)
+        r = cloud.sync_online(CFG, "devoriah__pl-en", cloud.Local(), set(), fs)
+        self.assertEqual(r.stats[a.device]["sessions"], 3)
+        self.assertEqual(r.stats[a.device]["cards_reviewed"], 25)
+        # a newer local save wins and is sent
+        self.clock[0] = 20000
+        a.dungeon_path.write_text(json.dumps({"gold": 11}))
+        run_sync(a, CFG, fs)
+        self.assertEqual(json.loads(fs.docs["devoriah__pl-en"]["dungeon"])["save"], {"gold": 11})
+
+    def test_hero_comes_from_the_other_device_when_none_is_chosen(self):
+        fs = FakeFirestore()
+        cloud.sync_online(CFG, "devoriah__pl-en", cloud.Local(dungeon={"t": 5, "hero": "m", "save": {"x": 1}}), set(), fs)
+        a, _ = self.pc2()
+        run_sync(a, CFG, fs)
+        self.assertEqual(json.loads(a.hero_path.read_text()), {"hero": "m"})
+        self.assertEqual(json.loads(a.dungeon_path.read_text()), {"x": 1})
+
+    def test_undo_delete_puts_everything_back_in_place_and_wins_over_the_deletion(self):
+        fs = FakeFirestore()
+        state, folder = self.pc2()
+        (folder / "verbs.json").write_text(json.dumps([{"card": "kot", "verbs": []}, {"card": "pies", "verbs": [1]}, {"card": "dom", "verbs": []}]))
+        (folder / "examples.json").write_text(json.dumps({"pies": [{"pl": "a", "en": "b"}], "kot": []}))
+        (folder / "sentences.json").write_text(json.dumps([{"words": ["kot"]}, {"words": ["pies", "kot"]}, {"words": ["dom"]}]))
+        before = {n: (folder / n).read_text() for n in ("words.json", "verbs.json", "sentences.json")}
+        self.clock[0] = 5000
+        self.assertTrue(state.delete_word("pies"))
+        run_sync(state, CFG, fs)                      # the deletion already went online
+        self.clock[0] = 6000
+        self.assertEqual(state.undo_delete(), "pies")
+        self.assertIsNone(state.undo_delete())
+        for n, text in before.items():
+            self.assertEqual(json.loads((folder / n).read_text()), json.loads(text), n)
+        self.assertEqual(json.loads((folder / "examples.json").read_text())["pies"], [{"pl": "a", "en": "b"}])
+        run_sync(state, CFG, fs)
+        r = cloud.sync_online(CFG, "devoriah__pl-en", cloud.Local(), set(), fs)
+        self.assertEqual(cloud_data.deleted_words(r.ops), set())
+
+
+class UploadTests(StateTests):
+    def test_the_words_of_the_files_go_online_once_and_a_new_computer_gets_them(self):
+        fs = FakeFirestore()
+        words = [{"word": f"w{i}", "translation": f"t{i}"} for i in range(120)]
+        folder = make_deck(self.root / "users" / "devoriah" / "pl-en", words)
+        make_deck(self.root / "users" / "_template" / "pl-en", words[:10])
+        (folder / "verbs.json").write_text(json.dumps([{"card": "w3", "verbs": []}, {"card": "w99", "verbs": []}]))
+        (folder / "examples.json").write_text(json.dumps({"w7": [{"pl": "a", "en": "b"}], "w70": [{"pl": "c", "en": "d"}]}))
+        (folder / "sentences.json").write_text(json.dumps([{"pl": "s1", "en": "e1", "words": ["w1", "w60"]}, {"pl": "s2", "en": "e2", "words": ["zzz"]}]))
+        state = CloudState(folder, "devoriah", "pl-en", self.root / "local" / "cloud.json", now=lambda: 1000)
+        self.assertEqual(state.upload_files(), 3)          # 110 words, 50 per answer
+        self.assertEqual(state.upload_files(), 0)
+        run_sync(state, CFG, fs)
+        self.assertEqual(len(json.loads(fs.docs["devoriah__pl-en"]["parts"])), 3)
+        # a new computer starts from the starter deck and gets everything else
+        f2 = make_deck(self.root / "other" / "users" / "devoriah" / "pl-en", words[:10])
+        s2 = CloudState(f2, "devoriah", "pl-en", self.root / "other" / "cloud.json", now=lambda: 9000)
+        s2.uploaded = True
+        run_sync(s2, CFG, fs)
+        self.assertEqual(len(json.loads((f2 / "words.json").read_text(encoding="utf-8"))), 120)
+        self.assertEqual([e["card"] for e in json.loads((f2 / "verbs.json").read_text())], ["w99"])
+        self.assertEqual(json.loads((f2 / "examples.json").read_text()), {"w70": [{"pl": "c", "en": "d"}]})
+        self.assertEqual(json.loads((f2 / "sentences.json").read_text()), [{"pl": "s1", "en": "e1", "words": ["w1", "w60"]}])
 
 
 class FilesTests(unittest.TestCase):

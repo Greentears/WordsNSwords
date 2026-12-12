@@ -2,9 +2,9 @@
 
 A deck id is "<learned language>-<language of the translations>", e.g. "pl-en" or "lv-lt".
 """
-NAMES = {"pl": "Polish", "fr": "French", "lv": "Latvian"}
-TRANSLATION_NAMES = {"en": "English", "lt": "Lithuanian"}
-ACCENTS = {"pl": "ą ę ł …", "fr": "é è ç …", "lv": "ā č ē ģ ī ķ ļ ņ š ū ž …"}
+NAMES = {"pl": "Polish", "fr": "French", "lv": "Latvian", "en": "English"}
+TRANSLATION_NAMES = {"en": "English", "lt": "Lithuanian", "pl": "Polish"}
+ACCENTS = {"pl": "ą ę ł …", "fr": "é è ç …", "lv": "ā č ē ģ ī ķ ļ ņ š ū ž …", "en": "…"}
 _current = "pl"
 _translation = "en"
 

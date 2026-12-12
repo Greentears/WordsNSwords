@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from cloud_data import (clean_ops, clean_progress, compact_ops, merge_progress_entries, same_ops, same_progress,
+from cloud_data import (clean_dungeon, clean_stats_map, newer_dungeon, same_dungeon, same_stats_map, clean_ops, clean_progress, compact_ops, merge_progress_entries, same_ops, same_progress,
                         stable, union_ops)
 
 Fetch = Callable[[str, str, "str | None"], "tuple[int, str]"]    # (method, url, body) -> (status, text); status 0 = no connection
@@ -121,6 +121,8 @@ class Manifest:
     legacy: list[dict] = field(default_factory=list)       # versions before 1.15 kept every answer in one field
     ops: list[dict] = field(default_factory=list)
     progress: dict[str, list] = field(default_factory=dict)
+    stats: dict[str, dict] = field(default_factory=dict)
+    dungeon: dict | None = None
 
 
 def _field(doc: dict, name: str) -> Any:
@@ -142,7 +144,15 @@ def load_manifest(config: Config, doc: str, fetch: Fetch = default_fetch) -> Man
         progress = json.loads(_field(data, "progress") or "null")
     except ValueError:
         progress = None
+    def _json(name: str) -> Any:
+        try:
+            return json.loads(_field(data, name) or "null")
+        except ValueError:
+            return None
+
     return Manifest(
+        stats=clean_stats_map(_json("stats")),
+        dungeon=clean_dungeon(_json("dungeon")),
         parts=[p for p in _parse_list(_field(data, "parts")) if isinstance(p, str)],
         legacy=[x for x in _parse_list(_field(data, "data")) if isinstance(x, dict)],
         ops=clean_ops(_parse_list(_field(data, "ops"))),
@@ -178,6 +188,8 @@ class Local:
     additions: list[dict] = field(default_factory=list)
     ops: list[dict] = field(default_factory=list)
     progress: dict[str, list] = field(default_factory=dict)
+    stats: dict[str, dict] = field(default_factory=dict)     # only this computer's counters: {device id: counters}
+    dungeon: dict | None = None                              # {t, hero, save} or None
 
 
 @dataclass
@@ -185,6 +197,8 @@ class Result:
     new_additions: list[tuple[str, dict]]    # (part id, answer) that this computer did not have: apply them
     ops: list[dict]                          # everything, merged and short
     progress: dict[str, list]                # everything, merged
+    stats: dict[str, dict]                   # every device's counters
+    dungeon: dict | None                     # the newer save
     sent: list[str]                          # part ids that are online now (so no longer pending)
     saved: bool                              # False when something could not be sent (tried again later)
 
@@ -212,13 +226,20 @@ def sync_online(config: Config, doc: str, local: Local, known: set[str], fetch: 
     ops = compact_ops(union_ops(m.ops, local.ops))
     progress = merge_progress_entries(m.progress, local.progress)
 
+    stats = {**m.stats, **local.stats}
+    dungeon = newer_dungeon(m.dungeon, local.dungeon)
+
     online = set(m.parts)
     to_send = {**{p: a for p, a in legacy.items() if p not in online}, **{p: a for p, a in pending.items() if p not in online}}
     sent_ok = {p: _patch(config, _part_doc(doc, p), {"data": json.dumps(a, ensure_ascii=False)}, fetch) for p, a in to_send.items()}
     parts = [*m.parts, *[p for p, ok in sent_ok.items() if ok]]
     saved = all(sent_ok.values())
-    if len(parts) != len(m.parts) or not same_ops(ops, m.ops) or not same_progress(progress, m.progress) or m.legacy:
-        saved = _patch(config, doc, {"parts": json.dumps(parts), "data": "[]", "ops": json.dumps(ops, ensure_ascii=False),
-                                     "progress": json.dumps(progress, ensure_ascii=False)}, fetch) and saved
+    if len(parts) != len(m.parts) or not same_ops(ops, m.ops) or not same_progress(progress, m.progress) \
+            or not same_stats_map(stats, m.stats) or not same_dungeon(dungeon, m.dungeon) or m.legacy:
+        fields = {"parts": json.dumps(parts), "data": "[]", "ops": json.dumps(ops, ensure_ascii=False),
+                  "progress": json.dumps(progress, ensure_ascii=False), "stats": json.dumps(stats)}
+        if dungeon is not None:
+            fields["dungeon"] = json.dumps(dungeon, ensure_ascii=False)
+        saved = _patch(config, doc, fields, fetch) and saved
     sent = [p for p in pending if p in online or sent_ok.get(p)]
-    return Result(new, ops, progress, sent, saved)
+    return Result(new, ops, progress, stats, dungeon, sent, saved)

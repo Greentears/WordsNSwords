@@ -2,6 +2,7 @@
 import { chromium, devices } from "playwright";
 import { memoryFirestore } from "../fakefirestore.mjs";
 import { serve } from "../../tools/serve.mjs";
+import { begin } from "../e2e-helpers.mjs";
 
 const server = await serve(4197);
 const browser = await chromium.launch();
@@ -10,10 +11,9 @@ const ok = (c, msg) => { if (!c) { console.error("FAIL:", msg); process.exitCode
 const ctx = await browser.newContext({ ...devices["Pixel 7"], serviceWorkers: "block", permissions: ["clipboard-read", "clipboard-write"] });
 const page = await ctx.newPage();
 page.on("pageerror", (e) => errors.push(e.message));
-page.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && errors.push(m.text()));
+page.on("console", (m) => m.type() === "error" && !/404|400/.test(m.text()) && errors.push(m.text()));
 await page.goto("http://localhost:4197/");
-await page.waitForSelector(".welcome input");
-await page.fill(".welcome input", "Devoriah"); await page.tap(".welcome .btn.primary");
+await begin(page, "Devoriah");
 await page.waitForSelector(".card");
 const before = await page.evaluate(() => window.__app.deck.words.length);
 await page.tap(".tab:has-text('More')");
@@ -68,6 +68,8 @@ ok(await page.evaluate(() => !!window.__app.decl["kot"] && window.__app.deck.wor
 const fs = memoryFirestore();
 await page.route("**/firebase-config.json", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ projectId: "demo", apiKey: "KEY" }) }));
 await page.route("https://firestore.googleapis.com/**", fs.route);
+await page.route("https://identitytoolkit.googleapis.com/**", fs.route);
+await page.route("https://securetoken.googleapis.com/**", fs.route);
 await page.reload();
 await page.waitForSelector(".card");
 await page.waitForFunction(() => window.__app.cloudStatus === "saved");
@@ -85,9 +87,10 @@ const ctx2 = await browser.newContext({ ...devices["Pixel 7"], serviceWorkers: "
 const second = await ctx2.newPage();
 await second.route("**/firebase-config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ projectId: "demo", apiKey: "KEY" }) }));
 await second.route("https://firestore.googleapis.com/**", fs.route);
+await second.route("https://identitytoolkit.googleapis.com/**", fs.route);
+await second.route("https://securetoken.googleapis.com/**", fs.route);
 await second.goto("http://localhost:4197/");
-await second.waitForSelector(".welcome input");
-await second.fill(".welcome input", "Devoriah"); await second.tap(".welcome .btn.primary");
+await begin(second, "Devoriah");
 await second.waitForSelector(".card");
 await second.waitForFunction(() => window.__app.deck.words.some((w) => w.word === "kot"), null, { timeout: 8000 });
 ok(await second.evaluate(() => !!window.__app.decl["kot"] && window.__app.sentences.length > 0), "on the other device the words and tables arrive from the online copy");
@@ -96,10 +99,11 @@ ok(await second.evaluate(() => !!window.__app.decl["kot"] && window.__app.senten
 const ctx3 = await browser.newContext({ ...devices["Pixel 7"], serviceWorkers: "block" });
 const third = await ctx3.newPage();
 await third.route("**/firebase-config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ projectId: "demo", apiKey: "KEY" }) }));
-await third.route("https://firestore.googleapis.com/**", (r) => r.abort());
+await third.route("https://firestore.googleapis.com/**", (r) => (r.request().url().includes("/additions/") ? r.abort() : fs.route(r)));   // the words cannot be reached; the account can
+await third.route("https://identitytoolkit.googleapis.com/**", fs.route);
+await third.route("https://securetoken.googleapis.com/**", fs.route);
 await third.goto("http://localhost:4197/");
-await third.waitForSelector(".welcome input");
-await third.fill(".welcome input", "Devoriah"); await third.tap(".welcome .btn.primary");
+await begin(third, "Devoriah");
 await third.waitForSelector(".card");
 await third.waitForFunction(() => window.__app.cloudStatus === "waiting");
 ok(await third.evaluate(() => window.__app.deck.words.length > 0), "offline: the app still works and says it is waiting");

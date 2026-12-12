@@ -42,6 +42,16 @@ export function yesterday(day: string): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Whole days from `a` to `b` (both YYYY-MM-DD). */
+export const daysBetween = (a: string, b: string): number => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
+
+/** The Monday of the week of `day` (YYYY-MM-DD). */
+export function weekStart(day: string): string {
+  const d = new Date(day + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
 export const streakBonus = (streak: number): number => Math.min(D.streak_max, D.streak_step * Math.max(0, streak - 1));
 
 /** [key, name, what it does] */

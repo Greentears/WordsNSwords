@@ -1,0 +1,412 @@
+{
+  "beginnen": [
+    {
+      "nl": "Wanneer begin je met werken?",
+      "fr": "Quand commences-tu à travailler ?"
+    },
+    {
+      "nl": "Het concert is al begonnen.",
+      "fr": "Le concert a déjà commencé."
+    }
+  ],
+  "blijven": [
+    {
+      "nl": "Blijf je nog even?",
+      "fr": "Tu restes encore un peu ?"
+    },
+    {
+      "nl": "Ze zijn lang in Brussel gebleven.",
+      "fr": "Ils sont restés longtemps à Bruxelles."
+    }
+  ],
+  "brengen": [
+    {
+      "nl": "Kun je een fles wijn brengen?",
+      "fr": "Peux-tu apporter une bouteille de vin ?"
+    },
+    {
+      "nl": "De buurman bracht een taart.",
+      "fr": "Le voisin a apporté un gâteau."
+    }
+  ],
+  "doen": [
+    {
+      "nl": "Ik doe mijn best.",
+      "fr": "Je fais de mon mieux."
+    },
+    {
+      "nl": "Hij heeft het huiswerk gedaan.",
+      "fr": "Il a fait ses devoirs."
+    }
+  ],
+  "kennen": [
+    {
+      "nl": "Ik ken een goed restaurant.",
+      "fr": "Je connais un bon restaurant."
+    },
+    {
+      "nl": "Wij kennen elkaar al lang.",
+      "fr": "Nous nous connaissons depuis longtemps."
+    }
+  ],
+  "kijken": [
+    {
+      "nl": "Kijk eens naar buiten!",
+      "fr": "Regarde un peu dehors !"
+    },
+    {
+      "nl": "Hij keek lang naar de kaart.",
+      "fr": "Il a longtemps regardé la carte."
+    }
+  ],
+  "leren": [
+    {
+      "nl": "Zij leert snel.",
+      "fr": "Elle apprend vite."
+    },
+    {
+      "nl": "We hebben veel woorden geleerd.",
+      "fr": "Nous avons appris beaucoup de mots."
+    }
+  ],
+  "liggen": [
+    {
+      "nl": "Het dorp ligt aan de zee.",
+      "fr": "Le village se trouve au bord de la mer."
+    },
+    {
+      "nl": "Hij lag de hele dag op de bank.",
+      "fr": "Il est resté couché sur le canapé toute la journée."
+    }
+  ],
+  "staan": [
+    {
+      "nl": "Waar staat de trein?",
+      "fr": "Où est le train ?"
+    },
+    {
+      "nl": "Ze stonden in de rij.",
+      "fr": "Ils faisaient la queue."
+    }
+  ],
+  "vragen": [
+    {
+      "nl": "Hij vraagt de weg naar het station.",
+      "fr": "Il demande le chemin de la gare."
+    },
+    {
+      "nl": "Ik heb haar gevraagd om te helpen.",
+      "fr": "Je lui ai demandé de l'aide."
+    }
+  ],
+  "wachten": [
+    {
+      "nl": "Wacht even, ik kom eraan.",
+      "fr": "Attends une seconde, j'arrive."
+    },
+    {
+      "nl": "Ze heeft een uur gewacht.",
+      "fr": "Elle a attendu une heure."
+    }
+  ],
+  "zitten": [
+    {
+      "nl": "Ga zitten, alsjeblieft.",
+      "fr": "Assieds-toi, s'il te plaît."
+    },
+    {
+      "nl": "Ik zat de hele dag achter de computer.",
+      "fr": "Je suis resté toute la journée devant l'ordinateur."
+    }
+  ],
+  "zoeken": [
+    {
+      "nl": "Wij zoeken een nieuw huis.",
+      "fr": "Nous cherchons une nouvelle maison."
+    },
+    {
+      "nl": "Ze heeft lang naar werk gezocht.",
+      "fr": "Elle a longtemps cherché du travail."
+    }
+  ],
+  "betalen": [
+    {
+      "nl": "Ik betaal de koffie.",
+      "fr": "Je paie le café."
+    },
+    {
+      "nl": "Hij heeft de rekening betaald.",
+      "fr": "Il a payé l'addition."
+    }
+  ],
+  "de afspraak": [
+    {
+      "nl": "Kunnen we een afspraak maken?",
+      "fr": "Pouvons-nous fixer un rendez-vous ?"
+    },
+    {
+      "nl": "Ik ben mijn afspraak vergeten.",
+      "fr": "J'ai oublié mon rendez-vous."
+    }
+  ],
+  "de baan": [
+    {
+      "nl": "Hij heeft een leuke baan.",
+      "fr": "Il a un travail sympa."
+    },
+    {
+      "nl": "Ze heeft haar baan verloren.",
+      "fr": "Elle a perdu son emploi."
+    }
+  ],
+  "het bedrijf": [
+    {
+      "nl": "Mijn vader heeft een eigen bedrijf.",
+      "fr": "Mon père a sa propre entreprise."
+    },
+    {
+      "nl": "Het bedrijf zit in het centrum.",
+      "fr": "L'entreprise se trouve dans le centre."
+    }
+  ],
+  "de brief": [
+    {
+      "nl": "Er ligt een brief op tafel.",
+      "fr": "Il y a une lettre sur la table."
+    },
+    {
+      "nl": "Heb je mijn brief gekregen?",
+      "fr": "As-tu reçu ma lettre ?"
+    }
+  ],
+  "de buurt": [
+    {
+      "nl": "Wij wonen in een rustige buurt.",
+      "fr": "Nous habitons dans un quartier calme."
+    },
+    {
+      "nl": "Is er hier een supermarkt in de buurt?",
+      "fr": "Y a-t-il un supermarché près d'ici ?"
+    }
+  ],
+  "de familie": [
+    {
+      "nl": "Ik zie mijn familie in december.",
+      "fr": "Je vois ma famille en décembre."
+    },
+    {
+      "nl": "Heb je een grote familie?",
+      "fr": "As-tu une grande famille ?"
+    }
+  ],
+  "het feest": [
+    {
+      "nl": "Het feest begint om acht uur.",
+      "fr": "La fête commence à huit heures."
+    },
+    {
+      "nl": "Wij hebben een leuk feest gehad.",
+      "fr": "Nous avons passé une chouette fête."
+    }
+  ],
+  "het gesprek": [
+    {
+      "nl": "Morgen heb ik een gesprek met mijn baas.",
+      "fr": "Demain j'ai un entretien avec mon chef."
+    },
+    {
+      "nl": "Het gesprek duurde een uur.",
+      "fr": "La conversation a duré une heure."
+    }
+  ],
+  "de kamer": [
+    {
+      "nl": "Hebt u nog een kamer vrij?",
+      "fr": "Avez-vous encore une chambre libre ?"
+    },
+    {
+      "nl": "Ze zit in haar kamer.",
+      "fr": "Elle est dans sa chambre."
+    }
+  ],
+  "het land": [
+    {
+      "nl": "Welk land vind jij het mooist?",
+      "fr": "Quel pays trouves-tu le plus beau ?"
+    },
+    {
+      "nl": "Wij reizen door veel landen.",
+      "fr": "Nous voyageons dans beaucoup de pays."
+    }
+  ],
+  "de reis": [
+    {
+      "nl": "Goede reis!",
+      "fr": "Bon voyage !"
+    },
+    {
+      "nl": "Wij plannen een reis in de zomer.",
+      "fr": "Nous planifions un voyage pour l'été."
+    }
+  ],
+  "het ziekenhuis": [
+    {
+      "nl": "Het ziekenhuis is dichtbij.",
+      "fr": "L'hôpital est tout près."
+    },
+    {
+      "nl": "Hij ligt in het ziekenhuis.",
+      "fr": "Il est à l'hôpital."
+    }
+  ],
+  "de vraag": [
+    {
+      "nl": "Dat is een goede vraag.",
+      "fr": "C'est une bonne question."
+    },
+    {
+      "nl": "Heeft u nog vragen?",
+      "fr": "Avez-vous encore des questions ?"
+    }
+  ],
+  "het verhaal": [
+    {
+      "nl": "Dat is een lang verhaal.",
+      "fr": "C'est une longue histoire."
+    },
+    {
+      "nl": "Ik lees een verhaal voor het slapen.",
+      "fr": "Je lis une histoire avant de dormir."
+    }
+  ],
+  "belangrijk": [
+    {
+      "nl": "Het is belangrijk om elke dag te oefenen.",
+      "fr": "Il est important de s'exercer chaque jour."
+    },
+    {
+      "nl": "Wat is voor jou het belangrijkst?",
+      "fr": "Qu'est-ce qui est le plus important pour toi ?"
+    }
+  ],
+  "moeilijk": [
+    {
+      "nl": "De vraag was heel moeilijk.",
+      "fr": "La question était très difficile."
+    },
+    {
+      "nl": "Het is moeilijker dan ik dacht.",
+      "fr": "C'est plus difficile que je ne pensais."
+    }
+  ],
+  "makkelijk": [
+    {
+      "nl": "Dat is niet zo makkelijk.",
+      "fr": "Ce n'est pas si facile."
+    },
+    {
+      "nl": "Met een kaart is het makkelijker.",
+      "fr": "Avec une carte, c'est plus facile."
+    }
+  ],
+  "druk": [
+    {
+      "nl": "De straat is vol en druk.",
+      "fr": "La rue est pleine et animée."
+    },
+    {
+      "nl": "Het is druk in de trein.",
+      "fr": "Il y a du monde dans le train."
+    }
+  ],
+  "ziek": [
+    {
+      "nl": "Ik ben al drie dagen ziek.",
+      "fr": "Je suis malade depuis trois jours."
+    },
+    {
+      "nl": "Hij belt zich ziek.",
+      "fr": "Il appelle pour se déclarer malade."
+    }
+  ],
+  "lang": [
+    {
+      "nl": "Mijn broer is lang.",
+      "fr": "Mon frère est grand."
+    },
+    {
+      "nl": "Ik wacht al lang.",
+      "fr": "J'attends depuis longtemps."
+    }
+  ],
+  "kort": [
+    {
+      "nl": "Wij hebben een korte pauze.",
+      "fr": "Nous avons une courte pause."
+    },
+    {
+      "nl": "Zijn haar is kort.",
+      "fr": "Ses cheveux sont courts."
+    }
+  ],
+  "leuk": [
+    {
+      "nl": "Het was een leuke avond.",
+      "fr": "C'était une soirée sympa."
+    },
+    {
+      "nl": "Leuk je te zien!",
+      "fr": "Content de te voir !"
+    }
+  ],
+  "gezellig": [
+    {
+      "nl": "Wat een gezellige kamer!",
+      "fr": "Quelle chambre agréable !"
+    },
+    {
+      "nl": "Het was gezellig met jullie.",
+      "fr": "C'était sympa d'être avec vous."
+    }
+  ],
+  "vol": [
+    {
+      "nl": "Mijn glas is bijna vol.",
+      "fr": "Mon verre est presque plein."
+    },
+    {
+      "nl": "Het restaurant zat vol.",
+      "fr": "Le restaurant était complet."
+    }
+  ],
+  "misschien": [
+    {
+      "nl": "Misschien heb je gelijk.",
+      "fr": "Peut-être as-tu raison."
+    },
+    {
+      "nl": "Wij gaan misschien naar het strand.",
+      "fr": "Nous irons peut-être à la plage."
+    }
+  ],
+  "eigenlijk": [
+    {
+      "nl": "Wat wil je eigenlijk eten?",
+      "fr": "Que veux-tu manger, au fait ?"
+    },
+    {
+      "nl": "Dat is eigenlijk niet waar.",
+      "fr": "Ce n'est pas vraiment vrai."
+    }
+  ],
+  "ook": [
+    {
+      "nl": "Heb jij ook honger?",
+      "fr": "As-tu faim aussi ?"
+    },
+    {
+      "nl": "Zij spreekt ook Frans.",
+      "fr": "Elle parle aussi français."
+    }
+  ]
+}

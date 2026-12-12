@@ -31,6 +31,7 @@ const r = await a.evaluate(async (ans) => {
 }, answer);
 ok(r.errors.length === 0, "words added on the first phone");
 await a.tap(".tab:has-text('More')");
+await a.tap(".row.link:has-text('Profile')");
 const [dl] = await Promise.all([a.waitForEvent("download"), a.tap(".btn:has-text('Export backup')")]);
 const file = await dl.path();
 const backup = JSON.parse(readFileSync(file, "utf8"));
@@ -39,6 +40,7 @@ ok(backup.deck === "pl-en" && backup.additions?.length === 1 && backup.ops?.some
 const b = await phone();
 ok(await b.evaluate((v) => window.__app.deck.words.some((w) => w.word === v) && !window.__app.decl["kot"], r.victim), "a fresh phone starts without them");
 await b.tap(".tab:has-text('More')");
+await b.tap(".row.link:has-text('Profile')");
 await b.setInputFiles("input[type=file]", file);
 await b.tap(".sheet.open .list-btn:has-text('Replace everything')");
 await b.waitForTimeout(500);
@@ -49,6 +51,7 @@ ok(after.gone && after.ops === 1, "the deleted card stays deleted");
 // merge mode on another fresh phone
 const c = await phone();
 await c.tap(".tab:has-text('More')");
+await c.tap(".row.link:has-text('Profile')");
 await c.setInputFiles("input[type=file]", file);
 await c.tap(".sheet.open .list-btn:has-text('Merge, keep the higher progress')");
 await c.waitForTimeout(500);

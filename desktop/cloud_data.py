@@ -182,3 +182,65 @@ class ProgressTracker:
             self.stamps[w.word] = int(r[2])
             self._seen[w.word] = _key(level, fails)
         return changed
+
+
+# ---- statistics and dungeon save (port of web/src/core/extras.ts) ------------------------------------------------
+
+COUNTER_KEYS = ("sessions", "cards_reviewed", "known", "unknown")
+
+
+def _count(v: Any) -> int:
+    return int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 and v == v and v != float("inf") else 0
+
+
+def counters(v: Any) -> dict[str, int]:
+    o = v if isinstance(v, dict) else {}
+    return {k: _count(o.get(k)) for k in COUNTER_KEYS}
+
+
+def add_counters(a: dict, b: dict) -> dict[str, int]:
+    return counters({k: a.get(k, 0) + b.get(k, 0) for k in COUNTER_KEYS})
+
+
+def sub_counters(a: dict, b: dict) -> dict[str, int]:
+    """a - b, never below 0."""
+    return counters({k: a.get(k, 0) - b.get(k, 0) for k in COUNTER_KEYS})
+
+
+def clean_stats_map(v: Any) -> dict[str, dict[str, int]]:
+    return {str(k): counters(c) for k, c in v.items() if isinstance(c, dict)} if isinstance(v, dict) else {}
+
+
+def same_stats_map(a: dict, b: dict) -> bool:
+    return stable(a) == stable(b)
+
+
+def sum_others(stats: dict[str, dict], me: str) -> dict[str, int]:
+    total = counters({})
+    for device, c in stats.items():
+        if device != me:
+            total = add_counters(total, c)
+    return total
+
+
+def clean_dungeon(v: Any) -> dict | None:
+    """{t, hero, save}; save None = started over."""
+    if not isinstance(v, dict) or "save" not in v:
+        return None
+    t, save = v.get("t"), v["save"]
+    if not isinstance(t, (int, float)) or isinstance(t, bool) or (save is not None and not isinstance(save, dict)):
+        return None
+    hero = v.get("hero")
+    return {"t": t, "hero": hero if isinstance(hero, str) else None, "save": save}
+
+
+def newer_dungeon(a: dict | None, b: dict | None) -> dict | None:
+    if a is None or b is None:
+        return a if b is None else b
+    if a["t"] != b["t"]:
+        return a if a["t"] > b["t"] else b
+    return a if stable(a) <= stable(b) else b
+
+
+def same_dungeon(a: dict | None, b: dict | None) -> bool:
+    return a is b if a is None or b is None else stable(a) == stable(b)

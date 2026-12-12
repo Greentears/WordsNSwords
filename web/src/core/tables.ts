@@ -1,5 +1,27 @@
 // Loaders for verbs / nouns / adjectives / examples / sentences JSON: ports of the Python loaders.
-export interface Verb { infinitive?: string; aspect?: string; forms: string[]; past?: string[]; imperative?: string[] }
+export interface Verb { infinitive?: string; aspect?: string; forms: string[]; past?: string[]; past_all?: string[]; imperative?: string[] }
+
+const splitHead = (f: string): [string, string] => { const i = f.indexOf(" "); return i < 0 ? [f, ""] : [f.slice(0, i), f.slice(i)]; };
+const both = (a: string | null, b: string | null): string | null => [a, b].filter(Boolean).join(" / ") || null;
+
+/** The Polish past tense for all six persons (ja, ty, on/ona/ono, my, wy, oni/one), gender variants joined with " / ".
+ *  Uses the verb's own "past_all" (ja m, ja f, ty m, ty f, my men, my women, wy men, wy women) when it has one. Otherwise it
+ *  derives them from the five stored forms: the feminine and the plurals add the endings to ona / oni / one; the masculine
+ *  "-em / -eś" goes on "on" (szedłem, osiągnąłem) except where ó turns into o (mógł gives mogłem, przyniósł gives przyniosłem).
+ *  Null when the verb has no past tense. */
+export function plPastPersons(v: Verb): (string | null)[] | null {
+  const p = v.past;
+  if (!Array.isArray(p) || p.length !== 5 || p.some((f) => typeof f !== "string")) return null;
+  const all = v.past_all;
+  let a: (string | null)[];
+  if (Array.isArray(all) && all.length === 8 && all.every((f) => typeof f === "string")) a = all;
+  else {
+    const [oh, ot] = splitHead(p[0]), [ah, at] = splitHead(p[1]), [ih, it] = splitHead(p[3]), [eh, et] = splitHead(p[4]);
+    const base = ah.endsWith("a") && oh.replace("ó", "o") === ah.slice(0, -1) ? ah.slice(0, -1) : oh;   // ó -> o before -em / -eś
+    a = [base + "em" + ot, ah + "m" + at, base + "eś" + ot, ah + "ś" + at, ih + "śmy" + it, eh + "śmy" + et, ih + "ście" + it, eh + "ście" + et];
+  }
+  return [both(a[0], a[1]), both(a[2], a[3]), p.slice(0, 3).join(" / "), both(a[4], a[5]), both(a[6], a[7]), p.slice(3).join(" / ")];
+}
 export interface Noun { lemma?: string; gender?: string; singular: (string | null)[]; plural: (string | null)[]; rare_plural?: boolean }
 export interface Adjective { lemma?: string; forms: Record<"m" | "f" | "n" | "pl", (string | null)[]> }
 export type Example = [string, string];
@@ -107,21 +129,42 @@ export function lvKnownForms(conj: Record<string, LvVerb[]>, decl: Record<string
 export const FR_TENSES = ["present", "passe_compose", "imparfait", "futur", "conditionnel"] as const;
 export const FR_TENSE_LABELS: Record<string, string> = { present: "Présent", passe_compose: "Passé composé", imparfait: "Imparfait", futur: "Futur simple", conditionnel: "Conditionnel" };
 export const FR_ADJ_LABELS: [FrAdjKey, string][] = [["ms", "masculine singular"], ["fs", "feminine singular"], ["mp", "masculine plural"], ["fp", "feminine plural"]];
-export type FrAdjKey = "ms" | "fs" | "mp" | "fp";
+export type FrAdjKey = string;
 export interface FrVerb { infinitive?: string; tenses: Record<string, string[]> }
-export interface FrNoun { lemma?: string; gender?: string; singular: string; plural?: string | null }
+export interface FrNoun { lemma?: string; gender?: string; singular: string; plural?: string | null; diminutive?: string | null }
 export interface FrAdjective { lemma?: string; forms: Record<FrAdjKey, string> }
 
 const six = (v: unknown): v is string[] => Array.isArray(v) && v.length === 6;
-export const loadFrVerbs = (data: unknown) =>
-  byCard<FrVerb>(data, "verbs", (v) => isObj(v) && isObj(v.tenses) && FR_TENSES.some((t) => six(v.tenses[t])));
-export const loadFrNouns = (data: unknown) => byCard<FrNoun>(data, "nouns", (n) => isObj(n) && isStr(n.singular));
-export const loadFrAdjectives = (data: unknown) =>
-  byCard<FrAdjective>(data, "adjectives", (a) => isObj(a) && isObj(a.forms) && FR_ADJ_LABELS.every(([k]) => isStr(a.forms[k])));
 
+/**
+ * What differs between the languages whose tables are written as plain strings (French, Dutch): the tenses and their names,
+ * the adjective forms, the genders and how to take a subject pronoun or an article off a form.
+ */
+export interface GrammarSet {
+  tenses: readonly string[]; tenseLabels: Record<string, string>; adj: [string, string][]; genders: Record<string, string>;
+  subject: RegExp; reflexive: RegExp; article: RegExp;
+}
 const SUBJECT = /^(?:j'|je |tu |il\/elle |ils\/elles |nous |vous )/i;
 const REFLEXIVE = /^(?:me |m'|te |t'|se |s'|nous |vous )/i;
 const ARTICLE = /^(?:l'|la |le |les |un |une |des )/i;
+export const FR_SET: GrammarSet = { tenses: FR_TENSES, tenseLabels: FR_TENSE_LABELS, adj: FR_ADJ_LABELS, genders: { m: "masculine", f: "feminine" }, subject: SUBJECT, reflexive: REFLEXIVE, article: ARTICLE };
+
+// ------------------------------------------------------------------ Dutch (same layout as French: a string per person)
+export const NL_TENSES = ["present", "past", "perfect"] as const;
+export const NL_TENSE_LABELS: Record<string, string> = { present: "Present", past: "Past (verleden tijd)", perfect: "Perfect (voltooid)" };
+export const NL_ADJ_LABELS: [string, string][] = [["base", "basic form"], ["inflected", "before a noun (+e)"], ["comparative", "comparative"], ["superlative", "superlative"]];
+const NL_SUBJECT = /^(?:ik |jij |je |hij\/zij\/het |hij |zij |ze |het |wij |we |jullie |u )/i;
+const NL_REFLEXIVE = /^(?:me |je |zich |ons )/i;
+const NL_ARTICLE = /^(?:de |het |een )/i;
+export const NL_SET: GrammarSet = { tenses: NL_TENSES, tenseLabels: NL_TENSE_LABELS, adj: NL_ADJ_LABELS, genders: { de: "de-word", het: "het-word" }, subject: NL_SUBJECT, reflexive: NL_REFLEXIVE, article: NL_ARTICLE };
+/** The set of a language with string tables ("nl"), French for everything else. */
+export const grammarSet = (language: string): GrammarSet => (language === "nl" ? NL_SET : FR_SET);
+
+export const loadFrVerbs = (data: unknown, set: GrammarSet = FR_SET) =>
+  byCard<FrVerb>(data, "verbs", (v) => isObj(v) && isObj(v.tenses) && set.tenses.some((t) => six(v.tenses[t])));
+export const loadFrNouns = (data: unknown) => byCard<FrNoun>(data, "nouns", (n) => isObj(n) && isStr(n.singular));
+export const loadFrAdjectives = (data: unknown, set: GrammarSet = FR_SET) =>
+  byCard<FrAdjective>(data, "adjectives", (a) => isObj(a) && isObj(a.forms) && set.adj.every(([k]) => isStr(a.forms[k])));
 
 /** 'aperçu(e)(s)' -> every combination of the bracketed letters, in the same order as the Python code. */
 export function expandOptional(form: string): string[] {
@@ -136,21 +179,21 @@ export function expandOptional(form: string): string[] {
 }
 
 /** Forms as they appear in a sentence: no leading subject / reflexive pronoun, bracketed letters expanded. */
-export function clozeForms(forms: (string | null | undefined)[]): string[] {
+export function clozeForms(forms: (string | null | undefined)[], set: GrammarSet = FR_SET): string[] {
   const out: string[] = [];
   for (const form of forms) {
     if (!form) continue;
-    const text = form.trim().replace(SUBJECT, "").replace(REFLEXIVE, "");
+    const text = form.trim().replace(set.subject, "").replace(set.reflexive, "");
     for (const v of expandOptional(text)) if (v && !out.includes(v)) out.push(v);
   }
   return out;
 }
 
-export function frKnownForms(conj: Record<string, FrVerb[]>, decl: Record<string, FrNoun[]>, adj: Record<string, FrAdjective[]>): Record<string, string[]> {
+export function frKnownForms(conj: Record<string, FrVerb[]>, decl: Record<string, FrNoun[]>, adj: Record<string, FrAdjective[]>, set: GrammarSet = FR_SET): Record<string, string[]> {
   const forms: Record<string, string[]> = {};
   const add = (w: string, fs: string[]) => { (forms[w] ??= []).push(...fs); };
-  for (const [w, verbs] of Object.entries(conj)) add(w, clozeForms(verbs.flatMap((v) => FR_TENSES.flatMap((t) => v.tenses[t] ?? []))));
-  for (const [w, nouns] of Object.entries(decl)) add(w, clozeForms(nouns.flatMap((n) => [n.singular, n.plural]).filter(Boolean).map((f) => (f as string).replace(ARTICLE, ""))));
-  for (const [w, adjs] of Object.entries(adj)) add(w, clozeForms(adjs.flatMap((a) => FR_ADJ_LABELS.map(([k]) => a.forms[k]))));
+  for (const [w, verbs] of Object.entries(conj)) add(w, clozeForms(verbs.flatMap((v) => set.tenses.flatMap((t) => v.tenses[t] ?? [])), set));
+  for (const [w, nouns] of Object.entries(decl)) add(w, clozeForms(nouns.flatMap((n) => [n.singular, n.plural, n.diminutive]).filter(Boolean).map((f) => (f as string).replace(set.article, "")), set));
+  for (const [w, adjs] of Object.entries(adj)) add(w, clozeForms(adjs.flatMap((a) => set.adj.map(([k]) => a.forms[k])), set));
   return forms;
 }

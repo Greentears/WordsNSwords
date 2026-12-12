@@ -1,0 +1,112 @@
+[
+  {
+    "en": "I have a cat and a dog.",
+    "pl": "Mam kota i psa.",
+    "words": [
+      "have",
+      "cat",
+      "dog"
+    ]
+  },
+  {
+    "en": "My mother drinks coffee at home.",
+    "pl": "Moja mama pije kawę w domu.",
+    "words": [
+      "mother",
+      "drink",
+      "coffee",
+      "house"
+    ]
+  },
+  {
+    "en": "I go to school.",
+    "pl": "Idę do szkoły.",
+    "words": [
+      "go",
+      "school"
+    ]
+  },
+  {
+    "en": "I live in a big city.",
+    "pl": "Mieszkam w dużym mieście.",
+    "words": [
+      "live",
+      "big",
+      "city"
+    ]
+  },
+  {
+    "en": "I eat bread and drink water.",
+    "pl": "Jem chleb i piję wodę.",
+    "words": [
+      "eat",
+      "bread",
+      "drink",
+      "water"
+    ]
+  },
+  {
+    "en": "I like the new book.",
+    "pl": "Lubię nową książkę.",
+    "words": [
+      "like",
+      "new",
+      "book"
+    ]
+  },
+  {
+    "en": "This is a good day.",
+    "pl": "To jest dobry dzień.",
+    "words": [
+      "good",
+      "day"
+    ]
+  },
+  {
+    "en": "Good morning, coffee please.",
+    "pl": "Dzień dobry, poproszę kawę.",
+    "words": [
+      "good morning",
+      "please",
+      "coffee"
+    ]
+  },
+  {
+    "en": "No, thank you. I am happy.",
+    "pl": "Nie, dziękuję. Jestem szczęśliwy.",
+    "words": [
+      "no",
+      "thank you",
+      "be",
+      "happy"
+    ]
+  },
+  {
+    "en": "The small dog is at home.",
+    "pl": "Mały pies jest w domu.",
+    "words": [
+      "small",
+      "dog",
+      "be",
+      "house"
+    ]
+  },
+  {
+    "en": "My friend wants cold water.",
+    "pl": "Mój przyjaciel chce zimnej wody.",
+    "words": [
+      "friend",
+      "want",
+      "cold",
+      "water"
+    ]
+  },
+  {
+    "en": "Hello, my name is Anna.",
+    "pl": "Cześć, mam na imię Anna.",
+    "words": [
+      "hello",
+      "name"
+    ]
+  }
+]

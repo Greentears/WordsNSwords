@@ -1,27 +1,38 @@
 // App state: the open name and deck, settings, stats, hero and dungeon save. Everything is saved through store.ts.
 // Pieces: core/derive.ts (tables for the screens), core/ops.ts (deleted / edited cards), core/progress.ts (progress
 // that follows the name), sync.ts + core/cloud.ts (online copy), repo.ts (what the site delivers).
-import { FlashcardDeck, parseWords, wordToJson } from "./core/deck";
+import { ARCHIVED, FlashcardDeck, orderedCategories, parseWords, wordToJson } from "./core/deck";
 import { updateSession, type Stats } from "./core/stats";
+import { isLevel } from "./core/prompt";
+import { ensureDict, isUiLang, langOfBrowser, langOfDeck, setUiLang, uiLang, type UiLang } from "./i18n";
+import { counters, newerDungeon, sameDungeon, subCounters, sumOthers, type Counters } from "./core/extras";
 import type { LvAdjective, LvNoun, LvVerb, FrAdjective, FrNoun, FrVerb, Adjective, Example, Noun, SentenceItem, Verb } from "./core/tables";
 import { GameManager, type Repository } from "./dungeon";
-import { kvGet, kvSet } from "./store";
+import { kvDelete, kvGet, kvSet } from "./store";
 import { isHeroGender, type HeroGender } from "./art";
 import { mergeWords } from "./core/backup";
 import { applyOps, cleanOps, compactOps, deletedWords, sameOps, unionOps, type EditField, type Op } from "./core/ops";
-import { unionAdditions, type SyncData } from "./core/cloud";
+import { docId, loadConfig, loadManifest, unionAdditions, type SyncData } from "./core/cloud";
 import { ProgressTracker } from "./core/progress";
 import { deriveTables, withAdditions } from "./core/derive";
 import { DEFAULT_DECK, languageInfo, userSlug } from "./core/languages";
-import { checkAndMerge, emptyDeck, languageOf, textKeys, type Counts, type DeckData, type Json } from "./core/newwords";
+import { checkAndMerge, emptyDeck, reviewAnswer, languageOf, textKeys, type Counts, type DeckData, type Json } from "./core/newwords";
 import { decksOf, loadRepoTables, repoCards, seedCards, templateDecks } from "./repo";
 import { CloudSync, type SyncHost } from "./sync";
+import { AuthError, cleanSession, deleteAuthAccount, isFresh, refreshSession, signInEmail, signInGoogle, signUpEmail, type Session } from "./core/auth";
+import { claimName, deleteAccountData, getProfile, type ClaimResult, type Profile } from "./core/account";
+import { setCloudAuth, type CloudConfig } from "./core/cloud";
+import { cleanPending, flushReports, makeReport, sendReport, PENDING_MAX, type PendingReport, type ReportKind } from "./core/reports";
+import { lookupWord, type DictCache, type DictEntry, type Lookup } from "./core/dictionary";
 
-export interface Settings { theme: "system" | "light" | "dark"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string }
-export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "" };
+export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean }
+export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false };
 export interface Meta { lastBackup: number | null; changes: number }
 
 export const NUDGE_AFTER_CHANGES = 40;
+
+/** The dungeon asks questions about the player's words: with fewer cards than this it stays closed. */
+export const DUNGEON_MIN_WORDS = 20;
 
 export class App {
   deck!: FlashcardDeck;
@@ -48,6 +59,11 @@ export class App {
   /** The decks (languages) this name has in the repository. */
   availableDecks: string[] = [DEFAULT_DECK];
   userSlug = "";
+  /** The online storage (null: not set up, so no accounts either). */
+  cloud: CloudConfig | null = null;
+  /** Who is signed in on this phone, and the one name that account has. */
+  session: Session | null = null;
+  profile: Profile | null = null;
   /** Folder (on the site) the word tables come from. */
   source = "";
   /** True when the repository has a word list of its own for this name and language (not just the starter deck). */
@@ -55,7 +71,15 @@ export class App {
   /** Which hero (female/male) this name chose the first time in the dungeon; final. */
   hero: HeroGender | null = null;
   /** The dungeon save (same schema as the desktop dungeon_progress.json); stays on this phone. */
+  /** Your level (A1 … C2) for this name and language, "" when not set. It only shapes the prompts for new words. */
+  level = "";
   dungeonSave: unknown = null;
+  /** When the dungeon save last changed on this phone (0 = never), for the online sync. */
+  private dungeonT = 0;
+  /** The statistics of the other devices, as last received; what this phone added itself is the total minus this. */
+  private statsOthers: Counters = counters({});
+  /** Names this phone in the online statistics. */
+  private deviceId = "";
   /** Answers added with "Add words" on this phone (checked and merged); replayed over the repo tables. */
   additions: Json[] = [];
   /** Cards deleted or edited on a phone (see core/ops.ts); replayed over the repository cards and over the online copy. */
@@ -67,7 +91,7 @@ export class App {
   private gameInstance: GameManager | null = null;
   private dungeonRepo: Repository = {
     load: () => this.dungeonSave,
-    save: (state) => { const copy = JSON.parse(JSON.stringify(state)); this.dungeonSave = copy; this.chain(() => kvSet(this.ns("dungeon"), copy)); },
+    save: (state) => { const copy = JSON.parse(JSON.stringify(state)); this.dungeonSave = copy; this.stampDungeon(copy); this.sync.later(); },
   };
 
   /** The Vocabulary Dungeon game. It only reads the cards; it never changes a level or a fail count. */
@@ -84,7 +108,14 @@ export class App {
   resetGame(save: unknown = null): void {
     this.dungeonSave = save;
     this.gameInstance = null;
-    this.chain(() => kvSet(this.ns("dungeon"), save));
+    this.stampDungeon(save);
+    this.sync.later();
+  }
+
+  private stampDungeon(save: unknown): void {
+    this.dungeonT = Date.now();
+    const t = this.dungeonT;
+    this.chain(async () => { await kvSet(this.ns("dungeon"), save); await kvSet(this.ns("dungeonT"), t); });
   }
 
   /** Storage key for the current name and language (each language has its own cards, progress and hero). */
@@ -102,8 +133,118 @@ export class App {
   static async load(): Promise<App> {
     const app = new App();
     app.settings = { ...DEFAULT_SETTINGS, ...((await kvGet<Partial<Settings>>("settings")) ?? {}) };
+    await app.prepareUiLang(app.settings.deck);
+    app.applyUiLang(app.settings.deck);
+    app.cloud = await loadConfig();
+    if (app.cloud) await app.resumeSession();
     if (app.settings.user.trim()) await app.openUser(app.settings.user, false);
+    await app.prepareUiLang();
+    app.applyUiLang();
     return app;
+  }
+
+  // ---- accounts -----------------------------------------------------------------------------------------------
+
+  /** The signed-in account of this phone from its storage; the name of the account from the cache (and from online when it can be reached). */
+  async resumeSession(): Promise<void> {
+    const s = cleanSession(await kvGet<unknown>("auth"));
+    if (!s) return;
+    this.session = s; this.installAuth();
+    this.profile = (await kvGet<Profile>(`profile/${s.uid}`)) ?? null;
+    if (!this.profile) await this.loadProfile();
+  }
+
+  private installAuth(): void {
+    const s = this.session;
+    setCloudAuth(s ? { uid: s.uid, token: () => this.token() } : null);
+  }
+
+  /** A valid id token, renewed when it is about to expire; null when there is none (signed out, or it could not be renewed). */
+  private async token(): Promise<string | null> {
+    const s = this.session;
+    if (!s || !this.cloud) return null;
+    if (isFresh(s)) return s.idToken;
+    try { const n = await refreshSession(this.cloud, s); this.session = n; await kvSet("auth", n); return n.idToken; } catch { return null; }
+  }
+
+  private async setSession(s: Session | null): Promise<void> {
+    this.session = s; this.profile = null;
+    if (s) await kvSet("auth", s); else await kvDelete("auth");
+    this.installAuth();
+  }
+
+  /** Sign in (or create the account). Throws AuthError. */
+  async signIn(how: { email: string; password: string; create?: boolean } | { googleToken: string }): Promise<void> {
+    if (!this.cloud) throw new AuthError("other", "no online storage");
+    const s = "googleToken" in how ? await signInGoogle(this.cloud, how.googleToken, location.origin)
+      : how.create ? await signUpEmail(this.cloud, how.email, how.password) : await signInEmail(this.cloud, how.email, how.password);
+    await this.setSession(s);
+    await this.loadProfile();
+  }
+
+  /** The name of the signed-in account ("error": could not be reached; the cached name stays). */
+  async loadProfile(): Promise<"found" | "none" | "error"> {
+    if (!this.cloud || !this.session) return "none";
+    const p = await getProfile(this.cloud, this.session.uid);
+    if (p === "error") return this.profile ? "found" : "error";
+    if (!p) return "none";
+    this.profile = p;
+    await kvSet(`profile/${this.session.uid}`, p);
+    return "found";
+  }
+
+  /** Make `name` the name of the signed-in account (an existing name gets its online documents stamped). */
+  async claimOwnName(name: string): Promise<ClaimResult> {
+    const slug = userSlug(name);
+    if (!this.cloud || !this.session || !slug) return "error";
+    const r = await claimName(this.cloud, this.session.uid, name.trim(), slug, await templateDecks());
+    if (r === "ok") { this.profile = { slug, name: name.trim() }; await kvSet(`profile/${this.session.uid}`, this.profile); }
+    return r;
+  }
+
+  /**
+   * Delete the account: everything it has online (words, progress, dungeon, the name, the profile), then the sign-in account.
+   * "login-again": the sign-in is too old for Firebase (sign in again first). What is on this phone stays on this phone.
+   */
+  async deleteAccount(): Promise<"ok" | "error" | "login-again"> {
+    const s = this.session;
+    if (!this.cloud || !s) return "error";
+    await this.pending;
+    if (!(await deleteAccountData(this.cloud, s.uid, this.profile, await templateDecks()))) return "error";
+    try {
+      const token = await this.token();
+      if (!token) return "error";
+      await deleteAuthAccount(this.cloud, token);
+    } catch (e) { return e instanceof AuthError && e.code === "login-again" ? "login-again" : "error"; }
+    await kvDelete(`profile/${s.uid}`);
+    await this.setSession(null);
+    this.settings.user = ""; this.saveSettings();
+    return "ok";
+  }
+
+  async signOut(): Promise<void> {
+    await this.pending;
+    await this.setSession(null);
+  }
+
+  /** The menu language: the one chosen in More, else the language the meanings of the deck are written in, else the phone's. */
+  uiLangFor(deck: string = this.deckId): UiLang {
+    const chosen = this.settings.uiLang;
+    return isUiLang(chosen) ? chosen : deck ? langOfDeck(deck) : langOfBrowser();
+  }
+  /** Load the translations of the menu language (a download the first time, then the copy kept on the phone). */
+  async prepareUiLang(deck: string = this.deckId): Promise<void> { await ensureDict(this.uiLangFor(deck)); }
+  applyUiLang(deck: string = this.deckId): void {
+    setUiLang(this.uiLangFor(deck));
+    if (typeof document !== "undefined") document.documentElement.lang = uiLang();
+  }
+
+  /** Change the menu language ("" = automatic); the app restarts to show it. */
+  async setUiLanguage(choice: UiLang | ""): Promise<void> {
+    this.settings.uiLang = choice;
+    this.saveSettings();
+    await this.pending;
+    location.reload();
   }
 
   private async loadTables(base: string): Promise<void> {
@@ -124,11 +265,46 @@ export class App {
   /** The online copy (see sync.ts). */
   readonly sync = new CloudSync(this);
   get cloudStatus() { return this.sync.status; }
-  syncCloud(): Promise<void> { return this.sync.run(); }
+  syncCloud(): Promise<void> { return this.sync.run().then(() => this.flushReports()); }
+
+  // ---- reports of mistakes and the shared dictionary -------------------------------------------------------------
+
+  /**
+   * Report that card `id` looks wrong. "sent": it is online; "queued": no connection, it is sent with the next sync;
+   * "mail": nobody is signed in (the screen offers an e-mail instead; the report is returned for that).
+   */
+  async reportCard(id: number, what: ReportKind, note: string, version: string): Promise<{ result: "sent" | "queued" } | { result: "mail"; report: ReturnType<typeof makeReport> }> {
+    const w = this.deck.words[id];
+    const r = makeReport(this.session?.uid ?? "", this.deckId, w, what, note, version);
+    if (!this.cloud || !this.session) return { result: "mail", report: r };
+    if (await sendReport(this.cloud, r)) return { result: "sent" };
+    const pending = cleanPending(await kvGet<unknown>("reports"));
+    await kvSet("reports", [...pending, r].slice(-PENDING_MAX));
+    return { result: "queued" };
+  }
+
+  /** Send the reports that were waiting for a connection. */
+  async flushReports(): Promise<void> {
+    if (!this.cloud || !this.session) return;
+    const pending = cleanPending(await kvGet<unknown>("reports")).filter((r) => r.uid === this.session?.uid);
+    if (!pending.length) return;
+    const left: PendingReport[] = await flushReports(this.cloud, pending);
+    await kvSet("reports", left);
+  }
+
+  /** The shared dictionary: this phone's copy first, then online. See core/dictionary.ts. */
+  lookupInDictionary(word: string, refresh = false): Promise<Lookup | null | "error"> {
+    const cache: DictCache = { get: (id) => kvGet<DictEntry>(`dict/${id}`), set: (id, e) => kvSet(`dict/${id}`, e) };
+    return lookupWord(this.cloud, this.deckId, word, cache, fetch, refresh);
+  }
 
   /** SyncHost: what this phone has right now. */
   snapshot(): SyncData {
-    return { additions: this.additions, ops: this.ops, progress: this.tracker.snapshot(this.deck.words) };
+    return {
+      additions: this.additions, ops: this.ops, progress: this.tracker.snapshot(this.deck.words),
+      stats: { [this.deviceId]: subCounters(counters(this.stats), this.statsOthers) },
+      dungeon: this.dungeonT ? { t: this.dungeonT, hero: this.hero, save: this.dungeonSave } : null,
+    };
   }
 
   /** SyncHost: take what came from online and put it together with what is here (this phone may have changed meanwhile). */
@@ -139,7 +315,33 @@ export class App {
     if (additions.length !== this.additions.length || !sameOps(ops, this.ops)) this.adoptAdditions(additions, ops);
     else if (progressChanged) this.saveWords();
     this.saveStamps();
+    this.adoptExtras(data);
     this.emit();
+  }
+
+  /** Statistics of the other devices are added to ours; a newer dungeon save (and the hero) replaces ours. */
+  private adoptExtras(data: SyncData): void {
+    const others = sumOthers(data.stats, this.deviceId);
+    const mine = subCounters(counters(this.stats), this.statsOthers);
+    const total = { ...this.stats, ...{ sessions: mine.sessions + others.sessions, cards_reviewed: mine.cards_reviewed + others.cards_reviewed, known: mine.known + others.known, unknown: mine.unknown + others.unknown } };
+    this.statsOthers = others;
+    this.stats = total;
+    const s = { ...total }, o = { ...others };
+    this.chain(async () => { await kvSet(this.ns("stats"), s); await kvSet(this.ns("statsOthers"), o); });
+    const local = this.dungeonT ? { t: this.dungeonT, hero: this.hero, save: this.dungeonSave } : null;
+    const win = newerDungeon(local, data.dungeon);
+    if (data.dungeon && win === data.dungeon && !sameDungeon(local, data.dungeon)) {
+      this.dungeonT = data.dungeon.t;
+      this.dungeonSave = data.dungeon.save;
+      this.gameInstance = null;
+      const save = this.dungeonSave, t = this.dungeonT;
+      this.chain(async () => { await kvSet(this.ns("dungeon"), save); await kvSet(this.ns("dungeonT"), t); });
+    }
+    if (!this.hero && (data.dungeon?.hero === "f" || data.dungeon?.hero === "m")) {
+      this.hero = data.dungeon.hero;
+      const key = `u/${this.userSlug}/hero`, h = this.hero;
+      this.chain(() => kvSet(key, h));
+    }
   }
 
   /** Use this list of additions and deletions: cards and tables that are new on this phone are added. */
@@ -181,15 +383,31 @@ export class App {
     return { errors: [], counts: r.counts };
   }
 
+  /** Check an AI answer without adding it (the review list); see core/newwords reviewAnswer. */
+  reviewWords(text: string) { return reviewAnswer(this.deck.words.map((w) => w.word), text, languageOf(this.deckId), textKeys(this.deckId)); }
+
   /** The languages that have a starter deck (users/_template/<deck>), for a name the repository doesn't know. */
   templateDecks(): Promise<string[]> { return templateDecks(); }
+
+  /** The languages this name already has online (its words live there, not in the repository): the ones to start from. */
+  async onlineDecks(name: string): Promise<string[]> {
+    const slug = userSlug(name);
+    const config = slug ? await loadConfig() : null;
+    if (!slug || !config) return [];
+    const found: string[] = [];
+    for (const d of await templateDecks()) {
+      const m = await loadManifest(config, docId(slug, d));
+      if (m && (m.parts.length || m.legacy.length || m.ops.length || m.dungeon)) found.push(d);
+    }
+    return found;
+  }
 
   /**
    * Load this name's cards and progress. "missing": the repo has no folder for this name (call again with
    * useStarter to begin with the starter deck); "offline": nothing stored yet and the site could not be reached;
    * "choose": the name has several languages and none was picked.
    */
-  async openUser(name: string, useStarter: boolean, deck?: string): Promise<"ok" | "missing" | "offline" | "choose"> {
+  async openUser(name: string, useStarter: boolean, deck?: string, startLevel = ""): Promise<"ok" | "missing" | "offline" | "choose"> {
     const slug = userSlug(name);
     if (!slug) return "missing";
     this.userSlug = slug;
@@ -209,7 +427,7 @@ export class App {
     let stored = await kvGet<Record<string, unknown>[]>(this.ns("words"));
     let base = (await kvGet<string>(this.ns("source"))) ?? `users/${slug}/${this.deckId}`;
     if (!stored) {
-      const seed = await seedCards(slug, this.deckId, useStarter);
+      const seed = await seedCards(slug, this.deckId, useStarter, startLevel);
       if (typeof seed === "string") return seed;
       stored = seed.cards; base = seed.base;
       await kvSet(this.ns("words"), stored);
@@ -221,6 +439,13 @@ export class App {
     this.stats = (await kvGet<Stats>(this.ns("stats"))) ?? {};
     this.meta = { ...this.meta, ...((await kvGet<Meta>(this.ns("meta"))) ?? {}) };
     this.dungeonSave = (await kvGet<unknown>(this.ns("dungeon"))) ?? null;
+    const level = await kvGet<unknown>(this.ns("level"));
+    this.level = isLevel(level) ? level : "";
+    this.dungeonT = (await kvGet<number>(this.ns("dungeonT"))) ?? (this.dungeonSave ? 1 : 0);
+    this.statsOthers = counters(await kvGet<unknown>(this.ns("statsOthers")));
+    let device = await kvGet<string>("device");
+    if (!device) { device = "p" + Math.random().toString(36).slice(2, 10); await kvSet("device", device); }
+    this.deviceId = device;
     const hero = await kvGet<unknown>(`u/${slug}/hero`);
     this.hero = isHeroGender(hero) ? hero : null;
     this.additions = (await kvGet<Json[]>(this.ns("additions"))) ?? [];
@@ -228,7 +453,19 @@ export class App {
     const stamps = (await kvGet<Record<string, number>>(this.ns("pt"))) ?? {};
     this.tracker = new ProgressTracker(this.deck.words, stamps);
     await this.loadTables(base);
+    this.deck.savedOrders = cleanOrders(await kvGet<unknown>(this.ns("orders")));
+    this.deck.onOrders = (o) => { const copy = JSON.parse(JSON.stringify(o)); this.chain(() => kvSet(this.ns("orders"), copy)); };
+    this.startStudy();
     return "ok";
+  }
+
+  /** On opening: the first category (in the learner's order) that has cards, shuffled unless that is switched off. */
+  startStudy(): void {
+    const d = this.deck;
+    const count = (m: string) => m === "all" ? d.activeCount : m === "new" ? d.newCount : m === "failed" ? d.words.filter((w) => w.fails > 0 && w.level !== ARCHIVED).length : d.levelCount(Number(m.slice(5)));
+    const first = orderedCategories(this.settings.categoryOrder).find((m) => count(m) > 0) ?? "all";
+    d.setMode(first);
+    if (this.settings.shuffleOnOpen && first !== "failed") d.shuffle();   // a new shuffle at every opening
   }
 
   /** Fetch the cards of this name from the repo and add / update them; levels and fails are kept. */
@@ -267,17 +504,30 @@ export class App {
     this.stats = updateSession(this.stats, total, known, unknown);
     const s = { ...this.stats };
     this.chain(() => kvSet(this.ns("stats"), s));
+    this.sync.later();
   }
 
-  setStats(stats: Stats) { this.stats = stats; const s = { ...stats }; this.chain(() => kvSet(this.ns("stats"), s)); }
+  setStats(stats: Stats) { this.stats = stats; const s = { ...stats }; this.chain(() => kvSet(this.ns("stats"), s)); this.sync.later(); }
 
   applyTheme(): void {
     const t = this.settings.theme;
     if (t === "system") document.documentElement.removeAttribute("data-theme");
     else document.documentElement.setAttribute("data-theme", t);
-    const dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#15171c" : "#f6f4ef");
+    const bar: Record<string, string> = { dark: "#15171c", light: "#f6f4ef", dungeon: "#14121f", parchment: "#efe3c8", forest: "#0f1a14", comic: "#fff4c2", neon: "#07060d", castle: "#2a2a2e", candy: "#fff0f6", ornate: "#140d12" };
+    const colour = t === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? bar.dark : bar.light) : bar[t] ?? bar.light;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", colour);
   }
+
+  setLevel(level: string): void {
+    this.level = isLevel(level) ? level : "";
+    const l = this.level;
+    this.chain(() => kvSet(this.ns("level"), l));
+    this.emit();
+  }
+
+  /** The dungeon asks questions about the player's words: with fewer than this many it stays closed. */
+  /** How many more words the dungeon needs before it opens (0: it is open). */
+  get dungeonWordsMissing(): number { return Math.max(0, DUNGEON_MIN_WORDS - this.deck.words.length); }
 
   /** True when a backup is worth suggesting. */
   get needsBackup(): boolean {
@@ -288,8 +538,8 @@ export class App {
   emit() { this.listeners.forEach((f) => f()); }
 
   /** What a backup keeps besides the cards (see core/backup.ts). */
-  backupExtras(): { deck: string; hero: string | null; additions: Json[]; ops: Op[] } {
-    return { deck: this.deckId, hero: this.hero, additions: this.additions, ops: this.ops };
+  backupExtras(): { deck: string; hero: string | null; additions: Json[]; ops: Op[]; level: string } {
+    return { deck: this.deckId, hero: this.hero, additions: this.additions, ops: this.ops, level: this.level };
   }
 
   /**
@@ -307,7 +557,8 @@ export class App {
     void this.syncCloud();
   }
 
-  /** Delete a card (its grammar tables go with it). Returns a function that puts it back. */
+  /** Delete a card (its grammar tables go with it). Returns a function that puts it back. The online copy follows a few
+   *  seconds later, so an Undo right after never needs to go online twice. */
   deleteCard(id: number): (() => void) | null {
     if (this.deck.words.length <= 1) return null; // a deck needs at least one card
     const removed = this.deck.removeWord(id);
@@ -315,14 +566,14 @@ export class App {
     this.saveOps();
     this.applyTables();
     this.emit();
-    void this.syncCloud();
+    this.sync.later(8000);
     return () => {
       this.deck.restoreWord(removed);
       this.ops = [...this.ops, { t: Math.max(Date.now(), this.ops[this.ops.length - 1]?.t + 1 || 0), op: "restore", word: removed.word.word }];
       this.saveOps();
       this.applyTables();
       this.emit();
-      void this.syncCloud();
+      this.sync.later(8000);
     };
   }
 
@@ -344,4 +595,11 @@ export class App {
     this.deck.setMode(mode === "search" || mode === "quick" ? "all" : mode);
     this.saveWords();
   }
+}
+
+/** The saved shuffled orders: { list: [card names] }, anything else is dropped. */
+function cleanOrders(raw: unknown): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  if (raw && typeof raw === "object") for (const [k, v] of Object.entries(raw as Record<string, unknown>)) if (Array.isArray(v) && v.every((x) => typeof x === "string")) out[k] = v as string[];
+  return out;
 }

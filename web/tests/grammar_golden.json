@@ -3,450 +3,982 @@
   "verbs": [
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ja ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boję się",
-     "boję"
+     "jestem"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boisz się",
-     "boisz"
+     "jesteś"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on / ona / ono ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boi się",
-     "boi"
+     "jest"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "my ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boimy się",
-     "boimy"
+     "jesteśmy"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "wy ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boicie się",
-     "boicie"
+     "jesteście"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni / one ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boją się",
-     "boją"
+     "są"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bał się",
-     "bał"
+     "był"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ona ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bała się",
-     "bała"
+     "była"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ono ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bało się",
-     "bało"
+     "było"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bali się",
-     "bali"
+     "byli"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "one ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bały się",
-     "bały"
+     "były"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · imperative",
+    "label": "być · imperative",
     "hint": "",
     "answers": [
-     "bój się",
-     "bój"
+     "bądź"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "my ___",
-    "label": "bać się · imperative",
+    "label": "być · imperative",
     "hint": "",
     "answers": [
-     "bójmy się",
-     "bójmy"
+     "bądźmy"
     ]
    },
    {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "wy ___",
-    "label": "bać się · imperative",
+    "label": "być · imperative",
     "hint": "",
     "answers": [
-     "bójcie się",
-     "bójcie"
+     "bądźcie"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "ja ___",
-    "label": "denerwować się · present",
+    "label": "mieć · present",
     "hint": "",
     "answers": [
-     "denerwuję się",
-     "denerwuję"
+     "mam"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "ty ___",
-    "label": "denerwować się · present",
+    "label": "mieć · present",
     "hint": "",
     "answers": [
-     "denerwujesz się",
-     "denerwujesz"
+     "masz"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "on / ona / ono ___",
-    "label": "denerwować się · present",
+    "label": "mieć · present",
     "hint": "",
     "answers": [
-     "denerwuje się",
-     "denerwuje"
+     "ma"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "my ___",
-    "label": "denerwować się · present",
+    "label": "mieć · present",
     "hint": "",
     "answers": [
-     "denerwujemy się",
-     "denerwujemy"
+     "mamy"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "wy ___",
-    "label": "denerwować się · present",
+    "label": "mieć · present",
     "hint": "",
     "answers": [
-     "denerwujecie się",
-     "denerwujecie"
+     "macie"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "oni / one ___",
-    "label": "denerwować się · present",
+    "label": "mieć · present",
     "hint": "",
     "answers": [
-     "denerwują się",
-     "denerwują"
+     "mają"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "on ___",
-    "label": "denerwować się · past tense",
+    "label": "mieć · past tense",
     "hint": "",
     "answers": [
-     "denerwował się",
-     "denerwował"
+     "miał"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "ona ___",
-    "label": "denerwować się · past tense",
+    "label": "mieć · past tense",
     "hint": "",
     "answers": [
-     "denerwowała się",
-     "denerwowała"
+     "miała"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "ono ___",
-    "label": "denerwować się · past tense",
+    "label": "mieć · past tense",
     "hint": "",
     "answers": [
-     "denerwowało się",
-     "denerwowało"
+     "miało"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "oni ___",
-    "label": "denerwować się · past tense",
+    "label": "mieć · past tense",
     "hint": "",
     "answers": [
-     "denerwowali się",
-     "denerwowali"
+     "mieli"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "one ___",
-    "label": "denerwować się · past tense",
+    "label": "mieć · past tense",
     "hint": "",
     "answers": [
-     "denerwowały się",
-     "denerwowały"
+     "miały"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "ty ___",
-    "label": "denerwować się · imperative",
+    "label": "mieć · imperative",
     "hint": "",
     "answers": [
-     "denerwuj się",
-     "denerwuj"
+     "miej"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "my ___",
-    "label": "denerwować się · imperative",
+    "label": "mieć · imperative",
     "hint": "",
     "answers": [
-     "denerwujmy się",
-     "denerwujmy"
+     "miejmy"
     ]
    },
    {
     "category": "verbs",
-    "card": "denerwować się",
+    "card": "mieć",
     "stem": "wy ___",
-    "label": "denerwować się · imperative",
+    "label": "mieć · imperative",
     "hint": "",
     "answers": [
-     "denerwujcie się",
-     "denerwujcie"
+     "miejcie"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "ja ___",
-    "label": "gotować · present",
+    "label": "mieszkać · present",
     "hint": "",
     "answers": [
-     "gotuję"
+     "mieszkam"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "ty ___",
-    "label": "gotować · present",
+    "label": "mieszkać · present",
     "hint": "",
     "answers": [
-     "gotujesz"
+     "mieszkasz"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "on / ona / ono ___",
-    "label": "gotować · present",
+    "label": "mieszkać · present",
     "hint": "",
     "answers": [
-     "gotuje"
+     "mieszka"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "my ___",
-    "label": "gotować · present",
+    "label": "mieszkać · present",
     "hint": "",
     "answers": [
-     "gotujemy"
+     "mieszkamy"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "wy ___",
-    "label": "gotować · present",
+    "label": "mieszkać · present",
     "hint": "",
     "answers": [
-     "gotujecie"
+     "mieszkacie"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "oni / one ___",
-    "label": "gotować · present",
+    "label": "mieszkać · present",
     "hint": "",
     "answers": [
-     "gotują"
+     "mieszkają"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "on ___",
-    "label": "gotować · past tense",
+    "label": "mieszkać · past tense",
     "hint": "",
     "answers": [
-     "gotował"
+     "mieszkał"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "ona ___",
-    "label": "gotować · past tense",
+    "label": "mieszkać · past tense",
     "hint": "",
     "answers": [
-     "gotowała"
+     "mieszkała"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "ono ___",
-    "label": "gotować · past tense",
+    "label": "mieszkać · past tense",
     "hint": "",
     "answers": [
-     "gotowało"
+     "mieszkało"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "oni ___",
-    "label": "gotować · past tense",
+    "label": "mieszkać · past tense",
     "hint": "",
     "answers": [
-     "gotowali"
+     "mieszkali"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "one ___",
-    "label": "gotować · past tense",
+    "label": "mieszkać · past tense",
     "hint": "",
     "answers": [
-     "gotowały"
+     "mieszkały"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "ty ___",
-    "label": "gotować · imperative",
+    "label": "mieszkać · imperative",
     "hint": "",
     "answers": [
-     "gotuj"
+     "mieszkaj"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "my ___",
-    "label": "gotować · imperative",
+    "label": "mieszkać · imperative",
     "hint": "",
     "answers": [
-     "gotujmy"
+     "mieszkajmy"
     ]
    },
    {
     "category": "verbs",
-    "card": "gotować",
+    "card": "mieszkać",
     "stem": "wy ___",
-    "label": "gotować · imperative",
+    "label": "mieszkać · imperative",
     "hint": "",
     "answers": [
-     "gotujcie"
+     "mieszkajcie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "ja ___",
+    "label": "jeść · present",
+    "hint": "",
+    "answers": [
+     "jem"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "ty ___",
+    "label": "jeść · present",
+    "hint": "",
+    "answers": [
+     "jesz"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "on / ona / ono ___",
+    "label": "jeść · present",
+    "hint": "",
+    "answers": [
+     "je"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "my ___",
+    "label": "jeść · present",
+    "hint": "",
+    "answers": [
+     "jemy"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "wy ___",
+    "label": "jeść · present",
+    "hint": "",
+    "answers": [
+     "jecie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "oni / one ___",
+    "label": "jeść · present",
+    "hint": "",
+    "answers": [
+     "jedzą"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "on ___",
+    "label": "jeść · past tense",
+    "hint": "",
+    "answers": [
+     "jadł"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "ona ___",
+    "label": "jeść · past tense",
+    "hint": "",
+    "answers": [
+     "jadła"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "ono ___",
+    "label": "jeść · past tense",
+    "hint": "",
+    "answers": [
+     "jadło"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "oni ___",
+    "label": "jeść · past tense",
+    "hint": "",
+    "answers": [
+     "jedli"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "one ___",
+    "label": "jeść · past tense",
+    "hint": "",
+    "answers": [
+     "jadły"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "ty ___",
+    "label": "jeść · imperative",
+    "hint": "",
+    "answers": [
+     "jedz"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "my ___",
+    "label": "jeść · imperative",
+    "hint": "",
+    "answers": [
+     "jedzmy"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "jeść",
+    "stem": "wy ___",
+    "label": "jeść · imperative",
+    "hint": "",
+    "answers": [
+     "jedzcie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "ja ___",
+    "label": "pić · present",
+    "hint": "",
+    "answers": [
+     "piję"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "ty ___",
+    "label": "pić · present",
+    "hint": "",
+    "answers": [
+     "pijesz"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "on / ona / ono ___",
+    "label": "pić · present",
+    "hint": "",
+    "answers": [
+     "pije"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "my ___",
+    "label": "pić · present",
+    "hint": "",
+    "answers": [
+     "pijemy"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "wy ___",
+    "label": "pić · present",
+    "hint": "",
+    "answers": [
+     "pijecie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "oni / one ___",
+    "label": "pić · present",
+    "hint": "",
+    "answers": [
+     "piją"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "on ___",
+    "label": "pić · past tense",
+    "hint": "",
+    "answers": [
+     "pił"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "ona ___",
+    "label": "pić · past tense",
+    "hint": "",
+    "answers": [
+     "piła"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "ono ___",
+    "label": "pić · past tense",
+    "hint": "",
+    "answers": [
+     "piło"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "oni ___",
+    "label": "pić · past tense",
+    "hint": "",
+    "answers": [
+     "pili"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "one ___",
+    "label": "pić · past tense",
+    "hint": "",
+    "answers": [
+     "piły"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "ty ___",
+    "label": "pić · imperative",
+    "hint": "",
+    "answers": [
+     "pij"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "my ___",
+    "label": "pić · imperative",
+    "hint": "",
+    "answers": [
+     "pijmy"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "pić",
+    "stem": "wy ___",
+    "label": "pić · imperative",
+    "hint": "",
+    "answers": [
+     "pijcie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "ja ___",
+    "label": "lubić · present",
+    "hint": "",
+    "answers": [
+     "lubię"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "ty ___",
+    "label": "lubić · present",
+    "hint": "",
+    "answers": [
+     "lubisz"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "on / ona / ono ___",
+    "label": "lubić · present",
+    "hint": "",
+    "answers": [
+     "lubi"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "my ___",
+    "label": "lubić · present",
+    "hint": "",
+    "answers": [
+     "lubimy"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "wy ___",
+    "label": "lubić · present",
+    "hint": "",
+    "answers": [
+     "lubicie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "oni / one ___",
+    "label": "lubić · present",
+    "hint": "",
+    "answers": [
+     "lubią"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "on ___",
+    "label": "lubić · past tense",
+    "hint": "",
+    "answers": [
+     "lubił"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "ona ___",
+    "label": "lubić · past tense",
+    "hint": "",
+    "answers": [
+     "lubiła"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "ono ___",
+    "label": "lubić · past tense",
+    "hint": "",
+    "answers": [
+     "lubiło"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "oni ___",
+    "label": "lubić · past tense",
+    "hint": "",
+    "answers": [
+     "lubili"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "one ___",
+    "label": "lubić · past tense",
+    "hint": "",
+    "answers": [
+     "lubiły"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "ty ___",
+    "label": "lubić · imperative",
+    "hint": "",
+    "answers": [
+     "lubij"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "my ___",
+    "label": "lubić · imperative",
+    "hint": "",
+    "answers": [
+     "lubijmy"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "lubić",
+    "stem": "wy ___",
+    "label": "lubić · imperative",
+    "hint": "",
+    "answers": [
+     "lubijcie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "ja ___",
+    "label": "iść · present",
+    "hint": "",
+    "answers": [
+     "idę"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "ty ___",
+    "label": "iść · present",
+    "hint": "",
+    "answers": [
+     "idziesz"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "on / ona / ono ___",
+    "label": "iść · present",
+    "hint": "",
+    "answers": [
+     "idzie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "my ___",
+    "label": "iść · present",
+    "hint": "",
+    "answers": [
+     "idziemy"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "wy ___",
+    "label": "iść · present",
+    "hint": "",
+    "answers": [
+     "idziecie"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "oni / one ___",
+    "label": "iść · present",
+    "hint": "",
+    "answers": [
+     "idą"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "on ___",
+    "label": "iść · past tense",
+    "hint": "",
+    "answers": [
+     "szedł"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "ona ___",
+    "label": "iść · past tense",
+    "hint": "",
+    "answers": [
+     "szła"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "ono ___",
+    "label": "iść · past tense",
+    "hint": "",
+    "answers": [
+     "szło"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "oni ___",
+    "label": "iść · past tense",
+    "hint": "",
+    "answers": [
+     "szli"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "one ___",
+    "label": "iść · past tense",
+    "hint": "",
+    "answers": [
+     "szły"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "ty ___",
+    "label": "iść · imperative",
+    "hint": "",
+    "answers": [
+     "idź"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "my ___",
+    "label": "iść · imperative",
+    "hint": "",
+    "answers": [
+     "idźmy"
+    ]
+   },
+   {
+    "category": "verbs",
+    "card": "iść",
+    "stem": "wy ___",
+    "label": "iść · imperative",
+    "hint": "",
+    "answers": [
+     "idźcie"
     ]
    },
    {
@@ -591,1625 +1123,2741 @@
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "ja ___",
-    "label": "pachnieć · present",
+    "label": "mówić · present",
     "hint": "",
     "answers": [
-     "pachnę"
+     "mówię"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "ty ___",
-    "label": "pachnieć · present",
+    "label": "mówić · present",
     "hint": "",
     "answers": [
-     "pachniesz"
+     "mówisz"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "on / ona / ono ___",
-    "label": "pachnieć · present",
+    "label": "mówić · present",
     "hint": "",
     "answers": [
-     "pachnie"
+     "mówi"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "my ___",
-    "label": "pachnieć · present",
+    "label": "mówić · present",
     "hint": "",
     "answers": [
-     "pachniemy"
+     "mówimy"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "wy ___",
-    "label": "pachnieć · present",
+    "label": "mówić · present",
     "hint": "",
     "answers": [
-     "pachniecie"
+     "mówicie"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "oni / one ___",
-    "label": "pachnieć · present",
+    "label": "mówić · present",
     "hint": "",
     "answers": [
-     "pachną"
+     "mówią"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "on ___",
-    "label": "pachnieć · past tense",
+    "label": "mówić · past tense",
     "hint": "",
     "answers": [
-     "pachniał"
+     "mówił"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "ona ___",
-    "label": "pachnieć · past tense",
+    "label": "mówić · past tense",
     "hint": "",
     "answers": [
-     "pachniała"
+     "mówiła"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "ono ___",
-    "label": "pachnieć · past tense",
+    "label": "mówić · past tense",
     "hint": "",
     "answers": [
-     "pachniało"
+     "mówiło"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "oni ___",
-    "label": "pachnieć · past tense",
+    "label": "mówić · past tense",
     "hint": "",
     "answers": [
-     "pachnieli"
+     "mówili"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "one ___",
-    "label": "pachnieć · past tense",
+    "label": "mówić · past tense",
     "hint": "",
     "answers": [
-     "pachniały"
+     "mówiły"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "ty ___",
-    "label": "pachnieć · imperative",
+    "label": "mówić · imperative",
     "hint": "",
     "answers": [
-     "pachnij"
+     "mów"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "my ___",
-    "label": "pachnieć · imperative",
+    "label": "mówić · imperative",
     "hint": "",
     "answers": [
-     "pachnijmy"
+     "mówmy"
     ]
    },
    {
     "category": "verbs",
-    "card": "pachnieć",
+    "card": "mówić",
     "stem": "wy ___",
-    "label": "pachnieć · imperative",
+    "label": "mówić · imperative",
     "hint": "",
     "answers": [
-     "pachnijcie"
+     "mówcie"
     ]
    }
   ],
   "nouns": [
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatu"
+     "domu"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatowi"
+     "domowi"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "biletomat"
+     "dom"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatem"
+     "domem"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatów"
+     "domów"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatom"
+     "domom"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatami"
+     "domami"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomatach"
+     "domach"
     ]
    },
    {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "vocative plural",
     "hint": "o!",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "chodnika"
+     "kota"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "chodnikowi"
+     "kotu"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "chodnik"
+     "kota"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "chodnikiem"
+     "kotem"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "chodniku"
+     "kocie"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "chodniku"
+     "kocie"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "chodniki"
+     "koty"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "chodników"
+     "kotów"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "chodnikom"
+     "kotom"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "chodniki"
+     "koty"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "chodnikami"
+     "kotami"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "chodnikach"
+     "kotach"
     ]
    },
    {
     "category": "nouns",
-    "card": "chodnik",
-    "stem": "chodnik → ___",
+    "card": "kot",
+    "stem": "kot → ___",
     "label": "vocative plural",
     "hint": "o!",
     "answers": [
-     "chodniki"
+     "koty"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "deski do krojenia"
+     "psa"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "desce do krojenia"
+     "psu"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "deskę do krojenia"
+     "psa"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "deską do krojenia"
+     "psem"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "desce do krojenia"
+     "psie"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "deska do krojenia"
+     "psie"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "deski do krojenia"
+     "psy"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "desek do krojenia"
+     "psów"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "deskom do krojenia"
+     "psom"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "deski do krojenia"
+     "psy"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "deskami do krojenia"
+     "psami"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "deskach do krojenia"
+     "psach"
     ]
    },
    {
     "category": "nouns",
-    "card": "deska do krojenia",
-    "stem": "deska do krojenia → ___",
+    "card": "pies",
+    "stem": "pies → ___",
     "label": "vocative plural",
     "hint": "o!",
     "answers": [
-     "deski do krojenia"
+     "psy"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "kolejki"
+     "wody"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "kolejce"
+     "wodzie"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "kolejkę"
+     "wodę"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "kolejką"
+     "wodą"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "kolejce"
+     "wodzie"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "kolejko"
+     "wodo"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "kolejki"
+     "wody"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "kolejek"
+     "wód"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "kolejkom"
+     "wodom"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "kolejki"
+     "wody"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "kolejkami"
+     "wodami"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "kolejkach"
+     "wodach"
     ]
    },
    {
     "category": "nouns",
-    "card": "kolejka",
-    "stem": "kolejka → ___",
+    "card": "woda",
+    "stem": "woda → ___",
     "label": "vocative plural",
     "hint": "o!",
     "answers": [
-     "kolejki"
+     "wody"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "podróży poślubnej"
+     "chleba"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "podróży poślubnej"
+     "chlebowi"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "podróż poślubną"
+     "chleb"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "podróżą poślubną"
+     "chlebem"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "podróży poślubnej"
+     "chlebie"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "podróży poślubna"
+     "chlebie"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "podróże poślubne"
+     "chleby"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "podróży poślubnych"
+     "chlebów"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "podróżom poślubnym"
+     "chlebom"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "podróże poślubne"
+     "chleby"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "podróżami poślubnymi"
+     "chlebami"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "podróżach poślubnych"
+     "chlebach"
     ]
    },
    {
     "category": "nouns",
-    "card": "podróż poślubna",
-    "stem": "podróż poślubna → ___",
+    "card": "chleb",
+    "stem": "chleb → ___",
     "label": "vocative plural",
     "hint": "o!",
     "answers": [
-     "podróże poślubne"
+     "chleby"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "reklamówki"
+     "mamy"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "reklamówce"
+     "mamie"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "reklamówkę"
+     "mamę"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "reklamówką"
+     "mamą"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "reklamówce"
+     "mamie"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "reklamówko"
+     "mamo"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "reklamówki"
+     "mamy"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "reklamówek"
+     "mam"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "reklamówkom"
+     "mamom"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "reklamówki"
+     "mamy"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "reklamówkami"
+     "mamami"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "reklamówkach"
+     "mamach"
     ]
    },
    {
     "category": "nouns",
-    "card": "reklamówka",
-    "stem": "reklamówka → ___",
+    "card": "mama",
+    "stem": "mama → ___",
     "label": "vocative plural",
     "hint": "o!",
     "answers": [
-     "reklamówki"
+     "mamy"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "genitive singular",
+    "hint": "kogo? czego?",
+    "answers": [
+     "szkoły"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "dative singular",
+    "hint": "komu? czemu?",
+    "answers": [
+     "szkole"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "accusative singular",
+    "hint": "kogo? co?",
+    "answers": [
+     "szkołę"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "instrumental singular",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "szkołą"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "locative singular",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "szkole"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "vocative singular",
+    "hint": "o!",
+    "answers": [
+     "szkoło"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "nominative plural",
+    "hint": "kto? co?",
+    "answers": [
+     "szkoły"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "genitive plural",
+    "hint": "kogo? czego?",
+    "answers": [
+     "szkół"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "dative plural",
+    "hint": "komu? czemu?",
+    "answers": [
+     "szkołom"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "accusative plural",
+    "hint": "kogo? co?",
+    "answers": [
+     "szkoły"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "instrumental plural",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "szkołami"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "locative plural",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "szkołach"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "szkoła",
+    "stem": "szkoła → ___",
+    "label": "vocative plural",
+    "hint": "o!",
+    "answers": [
+     "szkoły"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "genitive singular",
+    "hint": "kogo? czego?",
+    "answers": [
+     "miasta"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "dative singular",
+    "hint": "komu? czemu?",
+    "answers": [
+     "miastu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "accusative singular",
+    "hint": "kogo? co?",
+    "answers": [
+     "miasto"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "instrumental singular",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "miastem"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "locative singular",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "mieście"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "vocative singular",
+    "hint": "o!",
+    "answers": [
+     "miasto"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "nominative plural",
+    "hint": "kto? co?",
+    "answers": [
+     "miasta"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "genitive plural",
+    "hint": "kogo? czego?",
+    "answers": [
+     "miast"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "dative plural",
+    "hint": "komu? czemu?",
+    "answers": [
+     "miastom"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "accusative plural",
+    "hint": "kogo? co?",
+    "answers": [
+     "miasta"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "instrumental plural",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "miastami"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "locative plural",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "miastach"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "miasto",
+    "stem": "miasto → ___",
+    "label": "vocative plural",
+    "hint": "o!",
+    "answers": [
+     "miasta"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "genitive singular",
+    "hint": "kogo? czego?",
+    "answers": [
+     "książki"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "dative singular",
+    "hint": "komu? czemu?",
+    "answers": [
+     "książce"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "accusative singular",
+    "hint": "kogo? co?",
+    "answers": [
+     "książkę"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "instrumental singular",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "książką"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "locative singular",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "książce"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "vocative singular",
+    "hint": "o!",
+    "answers": [
+     "książko"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "nominative plural",
+    "hint": "kto? co?",
+    "answers": [
+     "książki"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "genitive plural",
+    "hint": "kogo? czego?",
+    "answers": [
+     "książek"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "dative plural",
+    "hint": "komu? czemu?",
+    "answers": [
+     "książkom"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "accusative plural",
+    "hint": "kogo? co?",
+    "answers": [
+     "książki"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "instrumental plural",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "książkami"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "locative plural",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "książkach"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "książka",
+    "stem": "książka → ___",
+    "label": "vocative plural",
+    "hint": "o!",
+    "answers": [
+     "książki"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "genitive singular",
+    "hint": "kogo? czego?",
+    "answers": [
+     "kawy"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "dative singular",
+    "hint": "komu? czemu?",
+    "answers": [
+     "kawie"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "accusative singular",
+    "hint": "kogo? co?",
+    "answers": [
+     "kawę"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "instrumental singular",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "kawą"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "locative singular",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "kawie"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "vocative singular",
+    "hint": "o!",
+    "answers": [
+     "kawo"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "nominative plural",
+    "hint": "kto? co?",
+    "answers": [
+     "kawy"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "genitive plural",
+    "hint": "kogo? czego?",
+    "answers": [
+     "kaw"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "dative plural",
+    "hint": "komu? czemu?",
+    "answers": [
+     "kawom"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "accusative plural",
+    "hint": "kogo? co?",
+    "answers": [
+     "kawy"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "instrumental plural",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "kawami"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "locative plural",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "kawach"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "kawa",
+    "stem": "kawa → ___",
+    "label": "vocative plural",
+    "hint": "o!",
+    "answers": [
+     "kawy"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "genitive singular",
+    "hint": "kogo? czego?",
+    "answers": [
+     "dnia"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "dative singular",
+    "hint": "komu? czemu?",
+    "answers": [
+     "dniowi"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "accusative singular",
+    "hint": "kogo? co?",
+    "answers": [
+     "dzień"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "instrumental singular",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "dniem"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "locative singular",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "dniu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "vocative singular",
+    "hint": "o!",
+    "answers": [
+     "dniu"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "nominative plural",
+    "hint": "kto? co?",
+    "answers": [
+     "dni"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "genitive plural",
+    "hint": "kogo? czego?",
+    "answers": [
+     "dni"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "dative plural",
+    "hint": "komu? czemu?",
+    "answers": [
+     "dniom"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "accusative plural",
+    "hint": "kogo? co?",
+    "answers": [
+     "dni"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "instrumental plural",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "dniami"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "locative plural",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "dniach"
+    ]
+   },
+   {
+    "category": "nouns",
+    "card": "dzień",
+    "stem": "dzień → ___",
+    "label": "vocative plural",
+    "hint": "o!",
+    "answers": [
+     "dni"
     ]
    }
   ],
   "adjectives": [
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrego"
+     "dobrego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostremu"
+     "dobremu"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostry",
-     "ostrego"
+     "dobry",
+     "dobrego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostra"
+     "dobra"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostre"
+     "dobre"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrego"
+     "dobrego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostremu"
+     "dobremu"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostre"
+     "dobre"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "plural nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostrzy",
-     "ostre"
+     "dobrzy",
+     "dobre"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "plural genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrych"
+     "dobrych"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "plural dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "plural accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostrych",
-     "ostre"
+     "dobrych",
+     "dobre"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "plural instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrymi"
+     "dobrymi"
     ]
    },
    {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "plural locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrych"
+     "dobrych"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "masculine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "pikantnego"
+     "dużego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "masculine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "pikantnemu"
+     "dużemu"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "masculine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "pikantny",
-     "pikantnego"
+     "duży",
+     "dużego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "masculine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "pikantnym"
+     "dużym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "masculine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "pikantnym"
+     "dużym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "feminine nominative",
     "hint": "kto? co?",
     "answers": [
-     "pikantna"
+     "duża"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "feminine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "pikantnej"
+     "dużej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "feminine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "pikantnej"
+     "dużej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "feminine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "pikantną"
+     "dużą"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "feminine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "pikantną"
+     "dużą"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "feminine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "pikantnej"
+     "dużej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "neuter nominative",
     "hint": "kto? co?",
     "answers": [
-     "pikantne"
+     "duże"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "neuter genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "pikantnego"
+     "dużego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "neuter dative",
     "hint": "komu? czemu?",
     "answers": [
-     "pikantnemu"
+     "dużemu"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "neuter accusative",
     "hint": "kogo? co?",
     "answers": [
-     "pikantne"
+     "duże"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "neuter instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "pikantnym"
+     "dużym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "neuter locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "pikantnym"
+     "dużym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "plural nominative",
     "hint": "kto? co?",
     "answers": [
-     "pikantni",
-     "pikantne"
+     "duzi",
+     "duże"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "plural genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "pikantnych"
+     "dużych"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "plural dative",
     "hint": "komu? czemu?",
     "answers": [
-     "pikantnym"
+     "dużym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "plural accusative",
     "hint": "kogo? co?",
     "answers": [
-     "pikantnych",
-     "pikantne"
+     "dużych",
+     "duże"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "plural instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "pikantnymi"
+     "dużymi"
     ]
    },
    {
     "category": "adjectives",
-    "card": "pikantny / pikantnie",
-    "stem": "pikantny → ___",
+    "card": "duży",
+    "stem": "duży → ___",
     "label": "plural locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "pikantnych"
+     "dużych"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "masculine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "słodkiego"
+     "małego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "masculine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "słodkiemu"
+     "małemu"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "masculine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "słodki",
-     "słodkiego"
+     "mały",
+     "małego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "masculine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "słodkim"
+     "małym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "masculine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "słodkim"
+     "małym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "feminine nominative",
     "hint": "kto? co?",
     "answers": [
-     "słodka"
+     "mała"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "feminine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "słodkiej"
+     "małej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "feminine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "słodkiej"
+     "małej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "feminine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "słodką"
+     "małą"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "feminine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "słodką"
+     "małą"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "feminine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "słodkiej"
+     "małej"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "neuter nominative",
     "hint": "kto? co?",
     "answers": [
-     "słodkie"
+     "małe"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "neuter genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "słodkiego"
+     "małego"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "neuter dative",
     "hint": "komu? czemu?",
     "answers": [
-     "słodkiemu"
+     "małemu"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "neuter accusative",
     "hint": "kogo? co?",
     "answers": [
-     "słodkie"
+     "małe"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "neuter instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "słodkim"
+     "małym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "neuter locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "słodkim"
+     "małym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "plural nominative",
     "hint": "kto? co?",
     "answers": [
-     "słodcy",
-     "słodkie"
+     "mali",
+     "małe"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "plural genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "słodkich"
+     "małych"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "plural dative",
     "hint": "komu? czemu?",
     "answers": [
-     "słodkim"
+     "małym"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "plural accusative",
     "hint": "kogo? co?",
     "answers": [
-     "słodkich",
-     "słodkie"
+     "małych",
+     "małe"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "plural instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "słodkimi"
+     "małymi"
     ]
    },
    {
     "category": "adjectives",
-    "card": "słodki / słodko",
-    "stem": "słodki → ___",
+    "card": "mały",
+    "stem": "mały → ___",
     "label": "plural locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "słodkich"
+     "małych"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "masculine genitive",
+    "hint": "kogo? czego?",
+    "answers": [
+     "nowego"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "masculine dative",
+    "hint": "komu? czemu?",
+    "answers": [
+     "nowemu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "masculine accusative",
+    "hint": "kogo? co?",
+    "answers": [
+     "nowy",
+     "nowego"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "masculine instrumental",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "nowym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "masculine locative",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "nowym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "feminine nominative",
+    "hint": "kto? co?",
+    "answers": [
+     "nowa"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "feminine genitive",
+    "hint": "kogo? czego?",
+    "answers": [
+     "nowej"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "feminine dative",
+    "hint": "komu? czemu?",
+    "answers": [
+     "nowej"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "feminine accusative",
+    "hint": "kogo? co?",
+    "answers": [
+     "nową"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "feminine instrumental",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "nową"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "feminine locative",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "nowej"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "neuter nominative",
+    "hint": "kto? co?",
+    "answers": [
+     "nowe"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "neuter genitive",
+    "hint": "kogo? czego?",
+    "answers": [
+     "nowego"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "neuter dative",
+    "hint": "komu? czemu?",
+    "answers": [
+     "nowemu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "neuter accusative",
+    "hint": "kogo? co?",
+    "answers": [
+     "nowe"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "neuter instrumental",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "nowym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "neuter locative",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "nowym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "plural nominative",
+    "hint": "kto? co?",
+    "answers": [
+     "nowi",
+     "nowe"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "plural genitive",
+    "hint": "kogo? czego?",
+    "answers": [
+     "nowych"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "plural dative",
+    "hint": "komu? czemu?",
+    "answers": [
+     "nowym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "plural accusative",
+    "hint": "kogo? co?",
+    "answers": [
+     "nowych",
+     "nowe"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "plural instrumental",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "nowymi"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "nowy",
+    "stem": "nowy → ___",
+    "label": "plural locative",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "nowych"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "masculine genitive",
+    "hint": "kogo? czego?",
+    "answers": [
+     "ładnego"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "masculine dative",
+    "hint": "komu? czemu?",
+    "answers": [
+     "ładnemu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "masculine accusative",
+    "hint": "kogo? co?",
+    "answers": [
+     "ładny",
+     "ładnego"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "masculine instrumental",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "ładnym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "masculine locative",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "ładnym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "feminine nominative",
+    "hint": "kto? co?",
+    "answers": [
+     "ładna"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "feminine genitive",
+    "hint": "kogo? czego?",
+    "answers": [
+     "ładnej"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "feminine dative",
+    "hint": "komu? czemu?",
+    "answers": [
+     "ładnej"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "feminine accusative",
+    "hint": "kogo? co?",
+    "answers": [
+     "ładną"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "feminine instrumental",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "ładną"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "feminine locative",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "ładnej"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "neuter nominative",
+    "hint": "kto? co?",
+    "answers": [
+     "ładne"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "neuter genitive",
+    "hint": "kogo? czego?",
+    "answers": [
+     "ładnego"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "neuter dative",
+    "hint": "komu? czemu?",
+    "answers": [
+     "ładnemu"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "neuter accusative",
+    "hint": "kogo? co?",
+    "answers": [
+     "ładne"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "neuter instrumental",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "ładnym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "neuter locative",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "ładnym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "plural nominative",
+    "hint": "kto? co?",
+    "answers": [
+     "ładni",
+     "ładne"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "plural genitive",
+    "hint": "kogo? czego?",
+    "answers": [
+     "ładnych"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "plural dative",
+    "hint": "komu? czemu?",
+    "answers": [
+     "ładnym"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "plural accusative",
+    "hint": "kogo? co?",
+    "answers": [
+     "ładnych",
+     "ładne"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "plural instrumental",
+    "hint": "z kim? z czym?",
+    "answers": [
+     "ładnymi"
+    ]
+   },
+   {
+    "category": "adjectives",
+    "card": "ładny",
+    "stem": "ładny → ___",
+    "label": "plural locative",
+    "hint": "o kim? o czym?",
+    "answers": [
+     "ładnych"
     ]
    }
   ]
@@ -6454,61 +8102,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ja ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boję się",
-     "boję"
+     "jestem"
     ]
    },
-   "text": "boję się",
+   "text": "jestem",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ja ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boję się",
-     "boję"
+     "jestem"
     ]
    },
-   "text": "BOJĘ SIĘ",
+   "text": "JESTEM",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ja ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boję się",
-     "boję"
+     "jestem"
     ]
    },
-   "text": "boje sie",
-   "verdict": "accents"
+   "text": "jestem",
+   "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ja ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boję się",
-     "boję"
+     "jestem"
     ]
    },
    "text": "zzz",
@@ -6518,13 +8162,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ja ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boję się",
-     "boję"
+     "jestem"
     ]
    },
    "text": "",
@@ -6534,61 +8177,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boisz się",
-     "boisz"
+     "jesteś"
     ]
    },
-   "text": "boisz się",
+   "text": "jesteś",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boisz się",
-     "boisz"
+     "jesteś"
     ]
    },
-   "text": "BOISZ SIĘ",
+   "text": "JESTEŚ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boisz się",
-     "boisz"
+     "jesteś"
     ]
    },
-   "text": "boisz sie",
+   "text": "jestes",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boisz się",
-     "boisz"
+     "jesteś"
     ]
    },
    "text": "zzz",
@@ -6598,13 +8237,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boisz się",
-     "boisz"
+     "jesteś"
     ]
    },
    "text": "",
@@ -6614,61 +8252,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on / ona / ono ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boi się",
-     "boi"
+     "jest"
     ]
    },
-   "text": "boi się",
+   "text": "jest",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on / ona / ono ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boi się",
-     "boi"
+     "jest"
     ]
    },
-   "text": "BOI SIĘ",
+   "text": "JEST",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on / ona / ono ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boi się",
-     "boi"
+     "jest"
     ]
    },
-   "text": "boi sie",
-   "verdict": "accents"
+   "text": "jest",
+   "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on / ona / ono ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boi się",
-     "boi"
+     "jest"
     ]
    },
    "text": "zzz",
@@ -6678,13 +8312,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on / ona / ono ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boi się",
-     "boi"
+     "jest"
     ]
    },
    "text": "",
@@ -6694,61 +8327,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "my ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boimy się",
-     "boimy"
+     "jesteśmy"
     ]
    },
-   "text": "boimy się",
+   "text": "jesteśmy",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "my ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boimy się",
-     "boimy"
+     "jesteśmy"
     ]
    },
-   "text": "BOIMY SIĘ",
+   "text": "JESTEŚMY",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "my ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boimy się",
-     "boimy"
+     "jesteśmy"
     ]
    },
-   "text": "boimy sie",
+   "text": "jestesmy",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "my ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boimy się",
-     "boimy"
+     "jesteśmy"
     ]
    },
    "text": "zzz",
@@ -6758,13 +8387,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "my ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boimy się",
-     "boimy"
+     "jesteśmy"
     ]
    },
    "text": "",
@@ -6774,61 +8402,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "wy ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boicie się",
-     "boicie"
+     "jesteście"
     ]
    },
-   "text": "boicie się",
+   "text": "jesteście",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "wy ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boicie się",
-     "boicie"
+     "jesteście"
     ]
    },
-   "text": "BOICIE SIĘ",
+   "text": "JESTEŚCIE",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "wy ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boicie się",
-     "boicie"
+     "jesteście"
     ]
    },
-   "text": "boicie sie",
+   "text": "jestescie",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "wy ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boicie się",
-     "boicie"
+     "jesteście"
     ]
    },
    "text": "zzz",
@@ -6838,13 +8462,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "wy ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boicie się",
-     "boicie"
+     "jesteście"
     ]
    },
    "text": "",
@@ -6854,61 +8477,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni / one ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boją się",
-     "boją"
+     "są"
     ]
    },
-   "text": "boją się",
+   "text": "są",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni / one ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boją się",
-     "boją"
+     "są"
     ]
    },
-   "text": "BOJĄ SIĘ",
+   "text": "SĄ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni / one ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boją się",
-     "boją"
+     "są"
     ]
    },
-   "text": "boja sie",
+   "text": "sa",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni / one ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boją się",
-     "boją"
+     "są"
     ]
    },
    "text": "zzz",
@@ -6918,13 +8537,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni / one ___",
-    "label": "bać się · present",
+    "label": "być · present",
     "hint": "",
     "answers": [
-     "boją się",
-     "boją"
+     "są"
     ]
    },
    "text": "",
@@ -6934,61 +8552,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bał się",
-     "bał"
+     "był"
     ]
    },
-   "text": "bał się",
+   "text": "był",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bał się",
-     "bał"
+     "był"
     ]
    },
-   "text": "BAŁ SIĘ",
+   "text": "BYŁ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bał się",
-     "bał"
+     "był"
     ]
    },
-   "text": "bal sie",
+   "text": "byl",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bał się",
-     "bał"
+     "był"
     ]
    },
    "text": "zzz",
@@ -6998,13 +8612,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "on ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bał się",
-     "bał"
+     "był"
     ]
    },
    "text": "",
@@ -7014,61 +8627,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ona ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bała się",
-     "bała"
+     "była"
     ]
    },
-   "text": "bała się",
+   "text": "była",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ona ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bała się",
-     "bała"
+     "była"
     ]
    },
-   "text": "BAŁA SIĘ",
+   "text": "BYŁA",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ona ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bała się",
-     "bała"
+     "była"
     ]
    },
-   "text": "bala sie",
+   "text": "byla",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ona ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bała się",
-     "bała"
+     "była"
     ]
    },
    "text": "zzz",
@@ -7078,13 +8687,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ona ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bała się",
-     "bała"
+     "była"
     ]
    },
    "text": "",
@@ -7094,61 +8702,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ono ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bało się",
-     "bało"
+     "było"
     ]
    },
-   "text": "bało się",
+   "text": "było",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ono ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bało się",
-     "bało"
+     "było"
     ]
    },
-   "text": "BAŁO SIĘ",
+   "text": "BYŁO",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ono ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bało się",
-     "bało"
+     "było"
     ]
    },
-   "text": "balo sie",
+   "text": "bylo",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ono ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bało się",
-     "bało"
+     "było"
     ]
    },
    "text": "zzz",
@@ -7158,13 +8762,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ono ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bało się",
-     "bało"
+     "było"
     ]
    },
    "text": "",
@@ -7174,61 +8777,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bali się",
-     "bali"
+     "byli"
     ]
    },
-   "text": "bali się",
+   "text": "byli",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bali się",
-     "bali"
+     "byli"
     ]
    },
-   "text": "BALI SIĘ",
+   "text": "BYLI",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bali się",
-     "bali"
+     "byli"
     ]
    },
-   "text": "bali sie",
-   "verdict": "accents"
+   "text": "byli",
+   "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bali się",
-     "bali"
+     "byli"
     ]
    },
    "text": "zzz",
@@ -7238,13 +8837,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "oni ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bali się",
-     "bali"
+     "byli"
     ]
    },
    "text": "",
@@ -7254,61 +8852,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "one ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bały się",
-     "bały"
+     "były"
     ]
    },
-   "text": "bały się",
+   "text": "były",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "one ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bały się",
-     "bały"
+     "były"
     ]
    },
-   "text": "BAŁY SIĘ",
+   "text": "BYŁY",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "one ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bały się",
-     "bały"
+     "były"
     ]
    },
-   "text": "baly sie",
+   "text": "byly",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "one ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bały się",
-     "bały"
+     "były"
     ]
    },
    "text": "zzz",
@@ -7318,13 +8912,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "one ___",
-    "label": "bać się · past tense",
+    "label": "być · past tense",
     "hint": "",
     "answers": [
-     "bały się",
-     "bały"
+     "były"
     ]
    },
    "text": "",
@@ -7334,61 +8927,57 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · imperative",
+    "label": "być · imperative",
     "hint": "",
     "answers": [
-     "bój się",
-     "bój"
+     "bądź"
     ]
    },
-   "text": "bój się",
+   "text": "bądź",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · imperative",
+    "label": "być · imperative",
     "hint": "",
     "answers": [
-     "bój się",
-     "bój"
+     "bądź"
     ]
    },
-   "text": "BÓJ SIĘ",
+   "text": "BĄDŹ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · imperative",
+    "label": "być · imperative",
     "hint": "",
     "answers": [
-     "bój się",
-     "bój"
+     "bądź"
     ]
    },
-   "text": "boj sie",
+   "text": "badz",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · imperative",
+    "label": "być · imperative",
     "hint": "",
     "answers": [
-     "bój się",
-     "bój"
+     "bądź"
     ]
    },
    "text": "zzz",
@@ -7398,13 +8987,12 @@
    "lang": "pl",
    "q": {
     "category": "verbs",
-    "card": "bać się",
+    "card": "być",
     "stem": "ty ___",
-    "label": "bać się · imperative",
+    "label": "być · imperative",
     "hint": "",
     "answers": [
-     "bój się",
-     "bój"
+     "bądź"
     ]
    },
    "text": "",
@@ -7414,57 +9002,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatu"
+     "domu"
     ]
    },
-   "text": "biletomatu",
+   "text": "domu",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatu"
+     "domu"
     ]
    },
-   "text": "BILETOMATU",
+   "text": "DOMU",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatu"
+     "domu"
     ]
    },
-   "text": "biletomatu",
+   "text": "domu",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatu"
+     "domu"
     ]
    },
    "text": "zzz",
@@ -7474,12 +9062,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive singular",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatu"
+     "domu"
     ]
    },
    "text": "",
@@ -7489,57 +9077,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatowi"
+     "domowi"
     ]
    },
-   "text": "biletomatowi",
+   "text": "domowi",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatowi"
+     "domowi"
     ]
    },
-   "text": "BILETOMATOWI",
+   "text": "DOMOWI",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatowi"
+     "domowi"
     ]
    },
-   "text": "biletomatowi",
+   "text": "domowi",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatowi"
+     "domowi"
     ]
    },
    "text": "zzz",
@@ -7549,12 +9137,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative singular",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatowi"
+     "domowi"
     ]
    },
    "text": "",
@@ -7564,57 +9152,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "biletomat"
+     "dom"
     ]
    },
-   "text": "biletomat",
+   "text": "dom",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "biletomat"
+     "dom"
     ]
    },
-   "text": "BILETOMAT",
+   "text": "DOM",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "biletomat"
+     "dom"
     ]
    },
-   "text": "biletomat",
+   "text": "dom",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "biletomat"
+     "dom"
     ]
    },
    "text": "zzz",
@@ -7624,12 +9212,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative singular",
     "hint": "kogo? co?",
     "answers": [
-     "biletomat"
+     "dom"
     ]
    },
    "text": "",
@@ -7639,57 +9227,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatem"
+     "domem"
     ]
    },
-   "text": "biletomatem",
+   "text": "domem",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatem"
+     "domem"
     ]
    },
-   "text": "BILETOMATEM",
+   "text": "DOMEM",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatem"
+     "domem"
     ]
    },
-   "text": "biletomatem",
+   "text": "domem",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatem"
+     "domem"
     ]
    },
    "text": "zzz",
@@ -7699,12 +9287,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental singular",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatem"
+     "domem"
     ]
    },
    "text": "",
@@ -7714,57 +9302,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
-   "text": "biletomacie",
+   "text": "domu",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
-   "text": "BILETOMACIE",
+   "text": "DOMU",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
-   "text": "biletomacie",
+   "text": "domu",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
    "text": "zzz",
@@ -7774,12 +9362,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative singular",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
    "text": "",
@@ -7789,57 +9377,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
-   "text": "biletomacie",
+   "text": "domu",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
-   "text": "BILETOMACIE",
+   "text": "DOMU",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
-   "text": "biletomacie",
+   "text": "domu",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
    "text": "zzz",
@@ -7849,12 +9437,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "vocative singular",
     "hint": "o!",
     "answers": [
-     "biletomacie"
+     "domu"
     ]
    },
    "text": "",
@@ -7864,57 +9452,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
-   "text": "biletomaty",
+   "text": "domy",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
-   "text": "BILETOMATY",
+   "text": "DOMY",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
-   "text": "biletomaty",
+   "text": "domy",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
    "text": "zzz",
@@ -7924,12 +9512,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "nominative plural",
     "hint": "kto? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
    "text": "",
@@ -7939,57 +9527,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatów"
+     "domów"
     ]
    },
-   "text": "biletomatów",
+   "text": "domów",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatów"
+     "domów"
     ]
    },
-   "text": "BILETOMATÓW",
+   "text": "DOMÓW",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatów"
+     "domów"
     ]
    },
-   "text": "biletomatow",
+   "text": "domow",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatów"
+     "domów"
     ]
    },
    "text": "zzz",
@@ -7999,12 +9587,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "genitive plural",
     "hint": "kogo? czego?",
     "answers": [
-     "biletomatów"
+     "domów"
     ]
    },
    "text": "",
@@ -8014,57 +9602,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatom"
+     "domom"
     ]
    },
-   "text": "biletomatom",
+   "text": "domom",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatom"
+     "domom"
     ]
    },
-   "text": "BILETOMATOM",
+   "text": "DOMOM",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatom"
+     "domom"
     ]
    },
-   "text": "biletomatom",
+   "text": "domom",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatom"
+     "domom"
     ]
    },
    "text": "zzz",
@@ -8074,12 +9662,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "dative plural",
     "hint": "komu? czemu?",
     "answers": [
-     "biletomatom"
+     "domom"
     ]
    },
    "text": "",
@@ -8089,57 +9677,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
-   "text": "biletomaty",
+   "text": "domy",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
-   "text": "BILETOMATY",
+   "text": "DOMY",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
-   "text": "biletomaty",
+   "text": "domy",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
    "text": "zzz",
@@ -8149,12 +9737,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "accusative plural",
     "hint": "kogo? co?",
     "answers": [
-     "biletomaty"
+     "domy"
     ]
    },
    "text": "",
@@ -8164,57 +9752,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatami"
+     "domami"
     ]
    },
-   "text": "biletomatami",
+   "text": "domami",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatami"
+     "domami"
     ]
    },
-   "text": "BILETOMATAMI",
+   "text": "DOMAMI",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatami"
+     "domami"
     ]
    },
-   "text": "biletomatami",
+   "text": "domami",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatami"
+     "domami"
     ]
    },
    "text": "zzz",
@@ -8224,12 +9812,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "instrumental plural",
     "hint": "z kim? z czym?",
     "answers": [
-     "biletomatami"
+     "domami"
     ]
    },
    "text": "",
@@ -8239,57 +9827,57 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomatach"
+     "domach"
     ]
    },
-   "text": "biletomatach",
+   "text": "domach",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomatach"
+     "domach"
     ]
    },
-   "text": "BILETOMATACH",
+   "text": "DOMACH",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomatach"
+     "domach"
     ]
    },
-   "text": "biletomatach",
+   "text": "domach",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomatach"
+     "domach"
     ]
    },
    "text": "zzz",
@@ -8299,12 +9887,12 @@
    "lang": "pl",
    "q": {
     "category": "nouns",
-    "card": "biletomat",
-    "stem": "biletomat → ___",
+    "card": "dom",
+    "stem": "dom → ___",
     "label": "locative plural",
     "hint": "o kim? o czym?",
     "answers": [
-     "biletomatach"
+     "domach"
     ]
    },
    "text": "",
@@ -8314,57 +9902,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrego"
+     "dobrego"
     ]
    },
-   "text": "ostrego",
+   "text": "dobrego",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrego"
+     "dobrego"
     ]
    },
-   "text": "OSTREGO",
+   "text": "DOBREGO",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrego"
+     "dobrego"
     ]
    },
-   "text": "ostrego",
+   "text": "dobrego",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrego"
+     "dobrego"
     ]
    },
    "text": "zzz",
@@ -8374,12 +9962,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrego"
+     "dobrego"
     ]
    },
    "text": "",
@@ -8389,57 +9977,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostremu"
+     "dobremu"
     ]
    },
-   "text": "ostremu",
+   "text": "dobremu",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostremu"
+     "dobremu"
     ]
    },
-   "text": "OSTREMU",
+   "text": "DOBREMU",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostremu"
+     "dobremu"
     ]
    },
-   "text": "ostremu",
+   "text": "dobremu",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostremu"
+     "dobremu"
     ]
    },
    "text": "zzz",
@@ -8449,12 +10037,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostremu"
+     "dobremu"
     ]
    },
    "text": "",
@@ -8464,61 +10052,61 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostry",
-     "ostrego"
+     "dobry",
+     "dobrego"
     ]
    },
-   "text": "ostry",
+   "text": "dobry",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostry",
-     "ostrego"
+     "dobry",
+     "dobrego"
     ]
    },
-   "text": "OSTRY",
+   "text": "DOBRY",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostry",
-     "ostrego"
+     "dobry",
+     "dobrego"
     ]
    },
-   "text": "ostry",
+   "text": "dobry",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostry",
-     "ostrego"
+     "dobry",
+     "dobrego"
     ]
    },
    "text": "zzz",
@@ -8528,13 +10116,13 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostry",
-     "ostrego"
+     "dobry",
+     "dobrego"
     ]
    },
    "text": "",
@@ -8544,57 +10132,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
-   "text": "ostrym",
+   "text": "dobrym",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
-   "text": "OSTRYM",
+   "text": "DOBRYM",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
-   "text": "ostrym",
+   "text": "dobrym",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    "text": "zzz",
@@ -8604,12 +10192,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    "text": "",
@@ -8619,57 +10207,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
-   "text": "ostrym",
+   "text": "dobrym",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
-   "text": "OSTRYM",
+   "text": "DOBRYM",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
-   "text": "ostrym",
+   "text": "dobrym",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    "text": "zzz",
@@ -8679,12 +10267,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "masculine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrym"
+     "dobrym"
     ]
    },
    "text": "",
@@ -8694,57 +10282,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostra"
+     "dobra"
     ]
    },
-   "text": "ostra",
+   "text": "dobra",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostra"
+     "dobra"
     ]
    },
-   "text": "OSTRA",
+   "text": "DOBRA",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostra"
+     "dobra"
     ]
    },
-   "text": "ostra",
+   "text": "dobra",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostra"
+     "dobra"
     ]
    },
    "text": "zzz",
@@ -8754,12 +10342,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostra"
+     "dobra"
     ]
    },
    "text": "",
@@ -8769,57 +10357,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "ostrej",
+   "text": "dobrej",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "OSTREJ",
+   "text": "DOBREJ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "ostrej",
+   "text": "dobrej",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    "text": "zzz",
@@ -8829,12 +10417,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine genitive",
     "hint": "kogo? czego?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    "text": "",
@@ -8844,57 +10432,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "ostrej",
+   "text": "dobrej",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "OSTREJ",
+   "text": "DOBREJ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "ostrej",
+   "text": "dobrej",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    "text": "zzz",
@@ -8904,12 +10492,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine dative",
     "hint": "komu? czemu?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    "text": "",
@@ -8919,57 +10507,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
-   "text": "ostrą",
+   "text": "dobrą",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
-   "text": "OSTRĄ",
+   "text": "DOBRĄ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
-   "text": "ostra",
+   "text": "dobra",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
    "text": "zzz",
@@ -8979,12 +10567,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine accusative",
     "hint": "kogo? co?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
    "text": "",
@@ -8994,57 +10582,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
-   "text": "ostrą",
+   "text": "dobrą",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
-   "text": "OSTRĄ",
+   "text": "DOBRĄ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
-   "text": "ostra",
+   "text": "dobra",
    "verdict": "accents"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
    "text": "zzz",
@@ -9054,12 +10642,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine instrumental",
     "hint": "z kim? z czym?",
     "answers": [
-     "ostrą"
+     "dobrą"
     ]
    },
    "text": "",
@@ -9069,57 +10657,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "ostrej",
+   "text": "dobrej",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "OSTREJ",
+   "text": "DOBREJ",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
-   "text": "ostrej",
+   "text": "dobrej",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    "text": "zzz",
@@ -9129,12 +10717,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "feminine locative",
     "hint": "o kim? o czym?",
     "answers": [
-     "ostrej"
+     "dobrej"
     ]
    },
    "text": "",
@@ -9144,57 +10732,57 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostre"
+     "dobre"
     ]
    },
-   "text": "ostre",
+   "text": "dobre",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostre"
+     "dobre"
     ]
    },
-   "text": "OSTRE",
+   "text": "DOBRE",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostre"
+     "dobre"
     ]
    },
-   "text": "ostre",
+   "text": "dobre",
    "verdict": "correct"
   },
   {
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostre"
+     "dobre"
     ]
    },
    "text": "zzz",
@@ -9204,12 +10792,12 @@
    "lang": "pl",
    "q": {
     "category": "adjectives",
-    "card": "ostry / ostro",
-    "stem": "ostry → ___",
+    "card": "dobry",
+    "stem": "dobry → ___",
     "label": "neuter nominative",
     "hint": "kto? co?",
     "answers": [
-     "ostre"
+     "dobre"
     ]
    },
    "text": "",

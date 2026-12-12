@@ -1,0 +1,410 @@
+[
+  {
+    "card": "zijn",
+    "verbs": [
+      {
+        "infinitive": "zijn",
+        "tenses": {
+          "present": [
+            "ik ben",
+            "jij bent",
+            "hij/zij/het is",
+            "wij zijn",
+            "jullie zijn",
+            "zij zijn"
+          ],
+          "past": [
+            "ik was",
+            "jij was",
+            "hij/zij/het was",
+            "wij waren",
+            "jullie waren",
+            "zij waren"
+          ],
+          "perfect": [
+            "ik ben geweest",
+            "jij bent geweest",
+            "hij/zij/het is geweest",
+            "wij zijn geweest",
+            "jullie zijn geweest",
+            "zij zijn geweest"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "hebben",
+    "verbs": [
+      {
+        "infinitive": "hebben",
+        "tenses": {
+          "present": [
+            "ik heb",
+            "jij hebt",
+            "hij/zij/het heeft",
+            "wij hebben",
+            "jullie hebben",
+            "zij hebben"
+          ],
+          "past": [
+            "ik had",
+            "jij had",
+            "hij/zij/het had",
+            "wij hadden",
+            "jullie hadden",
+            "zij hadden"
+          ],
+          "perfect": [
+            "ik heb gehad",
+            "jij hebt gehad",
+            "hij/zij/het heeft gehad",
+            "wij hebben gehad",
+            "jullie hebben gehad",
+            "zij hebben gehad"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "gaan",
+    "verbs": [
+      {
+        "infinitive": "gaan",
+        "tenses": {
+          "present": [
+            "ik ga",
+            "jij gaat",
+            "hij/zij/het gaat",
+            "wij gaan",
+            "jullie gaan",
+            "zij gaan"
+          ],
+          "past": [
+            "ik ging",
+            "jij ging",
+            "hij/zij/het ging",
+            "wij gingen",
+            "jullie gingen",
+            "zij gingen"
+          ],
+          "perfect": [
+            "ik ben gegaan",
+            "jij bent gegaan",
+            "hij/zij/het is gegaan",
+            "wij zijn gegaan",
+            "jullie zijn gegaan",
+            "zij zijn gegaan"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "komen",
+    "verbs": [
+      {
+        "infinitive": "komen",
+        "tenses": {
+          "present": [
+            "ik kom",
+            "jij komt",
+            "hij/zij/het komt",
+            "wij komen",
+            "jullie komen",
+            "zij komen"
+          ],
+          "past": [
+            "ik kwam",
+            "jij kwam",
+            "hij/zij/het kwam",
+            "wij kwamen",
+            "jullie kwamen",
+            "zij kwamen"
+          ],
+          "perfect": [
+            "ik ben gekomen",
+            "jij bent gekomen",
+            "hij/zij/het is gekomen",
+            "wij zijn gekomen",
+            "jullie zijn gekomen",
+            "zij zijn gekomen"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "willen",
+    "verbs": [
+      {
+        "infinitive": "willen",
+        "tenses": {
+          "present": [
+            "ik wil",
+            "jij wilt",
+            "hij/zij/het wil",
+            "wij willen",
+            "jullie willen",
+            "zij willen"
+          ],
+          "past": [
+            "ik wilde",
+            "jij wilde",
+            "hij/zij/het wilde",
+            "wij wilden",
+            "jullie wilden",
+            "zij wilden"
+          ],
+          "perfect": [
+            "ik heb gewild",
+            "jij hebt gewild",
+            "hij/zij/het heeft gewild",
+            "wij hebben gewild",
+            "jullie hebben gewild",
+            "zij hebben gewild"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "kunnen",
+    "verbs": [
+      {
+        "infinitive": "kunnen",
+        "tenses": {
+          "present": [
+            "ik kan",
+            "jij kunt",
+            "hij/zij/het kan",
+            "wij kunnen",
+            "jullie kunnen",
+            "zij kunnen"
+          ],
+          "past": [
+            "ik kon",
+            "jij kon",
+            "hij/zij/het kon",
+            "wij konden",
+            "jullie konden",
+            "zij konden"
+          ],
+          "perfect": [
+            "ik heb gekund",
+            "jij hebt gekund",
+            "hij/zij/het heeft gekund",
+            "wij hebben gekund",
+            "jullie hebben gekund",
+            "zij hebben gekund"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "moeten",
+    "verbs": [
+      {
+        "infinitive": "moeten",
+        "tenses": {
+          "present": [
+            "ik moet",
+            "jij moet",
+            "hij/zij/het moet",
+            "wij moeten",
+            "jullie moeten",
+            "zij moeten"
+          ],
+          "past": [
+            "ik moest",
+            "jij moest",
+            "hij/zij/het moest",
+            "wij moesten",
+            "jullie moesten",
+            "zij moesten"
+          ],
+          "perfect": [
+            "ik heb gemoeten",
+            "jij hebt gemoeten",
+            "hij/zij/het heeft gemoeten",
+            "wij hebben gemoeten",
+            "jullie hebben gemoeten",
+            "zij hebben gemoeten"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "weten",
+    "verbs": [
+      {
+        "infinitive": "weten",
+        "tenses": {
+          "present": [
+            "ik weet",
+            "jij weet",
+            "hij/zij/het weet",
+            "wij weten",
+            "jullie weten",
+            "zij weten"
+          ],
+          "past": [
+            "ik wist",
+            "jij wist",
+            "hij/zij/het wist",
+            "wij wisten",
+            "jullie wisten",
+            "zij wisten"
+          ],
+          "perfect": [
+            "ik heb geweten",
+            "jij hebt geweten",
+            "hij/zij/het heeft geweten",
+            "wij hebben geweten",
+            "jullie hebben geweten",
+            "zij hebben geweten"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "zien",
+    "verbs": [
+      {
+        "infinitive": "zien",
+        "tenses": {
+          "present": [
+            "ik zie",
+            "jij ziet",
+            "hij/zij/het ziet",
+            "wij zien",
+            "jullie zien",
+            "zij zien"
+          ],
+          "past": [
+            "ik zag",
+            "jij zag",
+            "hij/zij/het zag",
+            "wij zagen",
+            "jullie zagen",
+            "zij zagen"
+          ],
+          "perfect": [
+            "ik heb gezien",
+            "jij hebt gezien",
+            "hij/zij/het heeft gezien",
+            "wij hebben gezien",
+            "jullie hebben gezien",
+            "zij hebben gezien"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "eten",
+    "verbs": [
+      {
+        "infinitive": "eten",
+        "tenses": {
+          "present": [
+            "ik eet",
+            "jij eet",
+            "hij/zij/het eet",
+            "wij eten",
+            "jullie eten",
+            "zij eten"
+          ],
+          "past": [
+            "ik at",
+            "jij at",
+            "hij/zij/het at",
+            "wij aten",
+            "jullie aten",
+            "zij aten"
+          ],
+          "perfect": [
+            "ik heb gegeten",
+            "jij hebt gegeten",
+            "hij/zij/het heeft gegeten",
+            "wij hebben gegeten",
+            "jullie hebben gegeten",
+            "zij hebben gegeten"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "drinken",
+    "verbs": [
+      {
+        "infinitive": "drinken",
+        "tenses": {
+          "present": [
+            "ik drink",
+            "jij drinkt",
+            "hij/zij/het drinkt",
+            "wij drinken",
+            "jullie drinken",
+            "zij drinken"
+          ],
+          "past": [
+            "ik dronk",
+            "jij dronk",
+            "hij/zij/het dronk",
+            "wij dronken",
+            "jullie dronken",
+            "zij dronken"
+          ],
+          "perfect": [
+            "ik heb gedronken",
+            "jij hebt gedronken",
+            "hij/zij/het heeft gedronken",
+            "wij hebben gedronken",
+            "jullie hebben gedronken",
+            "zij hebben gedronken"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "spreken",
+    "verbs": [
+      {
+        "infinitive": "spreken",
+        "tenses": {
+          "present": [
+            "ik spreek",
+            "jij spreekt",
+            "hij/zij/het spreekt",
+            "wij spreken",
+            "jullie spreken",
+            "zij spreken"
+          ],
+          "past": [
+            "ik sprak",
+            "jij sprak",
+            "hij/zij/het sprak",
+            "wij spraken",
+            "jullie spraken",
+            "zij spraken"
+          ],
+          "perfect": [
+            "ik heb gesproken",
+            "jij hebt gesproken",
+            "hij/zij/het heeft gesproken",
+            "wij hebben gesproken",
+            "jullie hebben gesproken",
+            "zij hebben gesproken"
+          ]
+        }
+      }
+    ]
+  }
+]

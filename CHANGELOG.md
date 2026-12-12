@@ -9,6 +9,264 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.62.0
+- Audio sentences: the phone's speech engine is woken with a silent sentence when audio is turned on (or the screen opens with it on), so the first sentence starts without the usual first-use delay. Best effort; it depends on the phone's engine.
+
+## 1.61.0
+- Dungeons ask for words: the first story dungeon needs 20, and each next one 10 more (30, 40, 50 ...). The Endless Tower needs 50. The daily challenge and the Review Guru stay at 20. A dungeon you have too few words for is locked and says how many it needs; the to-do line shows the next word goal.
+- Replaying a story dungeon you have already cleared pays half the XP and coins (monsters and the completion bonus). Boss drops, the daily challenge, the Review Guru and the Tower are unchanged. The dungeon page says so.
+- Web only.
+
+## 1.60.0
+- Dungeon hazards (web only). Three dungeons now have an environment that hurts unless you brought the right potion; the potion is bought in the shop, used at the door and protects one whole run (carry up to 3).
+  - The Frozen Citadel (level 8): bitter cold. Without a Warming Draught (50 coins) every fight room costs 8% of your health, never your last HP.
+  - The Sunken Cathedral (level 12): flooded halls. Without a Breathing Potion (80 coins) you lose 3% of your health after every question.
+  - The Ember Forge (level 16): burning forge. Without a Fire Salve (110 coins) every wrong answer sets you alight for the next 2 questions.
+- The dungeon page explains the hazard and whether you are ready. Starting without the potion asks first, with a shortcut to the shop. The other dungeons, the daily challenge and the tower are unchanged.
+
+## 1.59.0
+- Dungeon fights with the on-screen keyboard open (or a short window): a compact layout so both fighters and both health bars stay in view. The question card is smaller, the ability line is hidden, the letter keys are shorter, and the input, Skip (⏭) and Attack (⚔) share one row. The full layout returns when the keyboard closes.
+- Web only.
+
+## 1.58.1
+- Dungeon: picking a story dungeon no longer jumps the chip row back to the first dungeon. It keeps its place and keeps the picked one in view.
+
+## 1.58.0
+- Dungeon: a Story | Challenges switch. Story holds the 8 story dungeons; Challenges holds three cards: Daily Challenge, Review Guru and Endless Tower, each with its status (ready / missed words / best floor) and level.
+- A dot shows on the Challenges tab and on the Daily card until today's daily challenge is done. The "Today's challenge is waiting" banner is gone.
+- The little room-icon route strip is removed (the room list below stays).
+- Web only.
+
+## 1.57.0
+- A short introduction on a new phone, shown once after the first set-up: how to add words, what the dungeon is (and that it opens at 20 words), and a link to the learning advice. A name that was already set up before this version is not shown it.
+- More → Help: "How to learn with this app" (8 short tips, plain text) and "Introduction" (shows it again). The advice does not look at what you do, and nothing about it appears at the end of a session or when you first open a feature.
+- Browser tests: the test server skips the introduction, except in the new intro test.
+
+## 1.56.0
+- Dungeon shop: an item you can't afford, or can't use yet, keeps its price on the button, and the line under the name says what is missing ("Not enough coins: 150 needed, you have 90", "Requires level 8, you are level 6"). The merchant, the shrine and the care center say the same. The PC app shows the same texts.
+- Monster abilities reworded: "Regenerates N HP each time you answer wrong" and "Heals itself by half the damage it deals to you (only when it is hurt)", also in the bestiary.
+- Dungeon test data regenerated from the PC app (only these texts changed).
+
+## 1.55.0
+- Security: one name per account is now enforced. The app looks at the account's own name before reserving a new one, and both Firestore rule files refuse to create a second name for an account that already has a profile (before, a second attempt reserved the name and only then said "taken"). The strict rules also stop signed-out visitors from checking which lists exist. **Publish the new `firestore.rules` (and later `firestore.strict.rules`).**
+- New test that reads both rule files and fails if any rule becomes open to everybody (it does not run the rules).
+- Build pipeline: the workflow runs with read-only rights except the deploy step, has time limits, and prints a warning for known problems in the build tools (`npm audit`, it does not stop the build). Dependabot opens weekly pull requests for the tools and the actions.
+
+## 1.54.0
+- Content check of the French, Latvian, English and Dutch starter and common-word data.
+- Dutch: fixed "staan" in the A2 set ("jij stat" / "hij stat" are now "staat"). "brengen" now also means "emmener", with a better French example. A new test checks that every Dutch verb table is consistent (same past for ik/jij/hij, same plural forms).
+- French: the common words "year" and "week" no longer start with "the". The example "Ne néglige jamais…" is now translated "Never overlook…".
+- English (for Polish speakers): "go" also means "chodzić", and "name" is now "imię / nazwa" (it said "nazwisko", which is a surname).
+- Existing decks keep the cards they already have. Only new decks get the corrected starter cards.
+
+## 1.53.0
+- Polish verb cards: the past tense now shows all six persons (ja, ty, on/ona/ono, my, wy, oni/one) with the masculine and feminine forms, in a grid that fits the screen. Before, it was one row of five forms (on, ona, ono, oni, one) that ran off the edge, and the first and second person were missing.
+- The Polish grammar quiz also asks the past tense for ja, ty, my and wy.
+- New optional field `past_all` (8 forms) in the Polish verb tables and in the AI prompt. Without it the app builds the forms from the five stored ones (ó → o in mógł → mogłem, szedłem, osiągnąłem, reflexive "się"). The starter and common-word verbs now carry it. The PC app ignores the field.
+- Browser test for the verb grid.
+
+## 1.52.0
+- **Audio sentences** in Review → Sentences. If the phone has a voice for the language you learn, a new "Audio sentences" choice appears (Off / Listen / Autoplay). Without such a voice nothing changes and the option is not shown.
+  - **Listen:** a card shows only a big 🔊 button and reads the sentence when it appears (the button reads it again). **Reveal** shows the sentence, its translation and all the words used with their meaning and level. Next reads the following sentence.
+  - **Autoplay:** hands-free. It reads the sentence, waits 1.5 s, shows and reads its translation (when the phone also has a voice for it, otherwise it only shows it), waits 2.5 s and goes on to the next one. Pause / Play, Previous and Next work at any time, the screen is kept awake where the phone allows it, and it pauses if you leave the app. At the end it returns to the setup.
+  - **🐢 Slow** button on the card reads at a slower speed (remembered).
+  - If the phone cannot play a sentence after all, a message says so and the text is shown, so the exercise still works.
+  - Uses the phone's own text-to-speech; Polish, French, English and Dutch voices are common, Latvian and Lithuanian often missing on Android. I could not try real voices here, only a simulated speech engine.
+
+## 1.51.0
+- **Bestiary.** Achievements → "Bestiary" lists all 37 monsters as silhouettes until you beat them. A met monster shows its picture, name and stars (1 star for the first win, 2 for 10 wins, 3 for 50), and tapping it opens its page: your wins, HP, damage, XP and coins, what it can do (armor, poison, enrage, thief, timed questions, and so on) and which dungeons it lives in. Kills are counted from this version on and sync with the rest of your save. Three new titles: **Naturalist** (10 kinds), **Beast Scholar** (25) and **Bestiary Master** (all 37).
+- **Small loot after fights.** After a fight there is a 5% chance of finding one cheap consumable (Letter Scroll, Counting Rune or Healing Potion). It never drops while you already carry 3 of that kind, so stocks stay small and the shop (stronger items, gear, food) keeps its purpose. Nothing else changes: bosses still drop gear, pets still get treats.
+- The desktop game ignores the bestiary (web-only), like the pets and titles.
+
+## 1.50.0
+- **The map opens from a button.** The Dungeon tab has a 🗺 button (next to Gear, Stats, Shop and the trophies) that opens the World map as its own screen; the always-open journey strip is gone from the dungeon page. The dungeon chips are back for quick switching, and the route strip and to-do line stay.
+- **Big map picture.** Put the picture at `web/public/art/map/world.webp` and a `layout.json` next to it, and the World map shows the picture with a numbered button on every dungeon (🔒 locked, ✔ cleared, your hero on the current one). The path between dungeons is part of your picture; the game draws none on top. Pinch-free zoom with the − / + buttons; the map scrolls inside its frame. Tapping a dungeon shows it below with "Open this dungeon".
+  `layout.json` looks like `{ "image": "world.webp", "nodes": { "cellar": [12.5, 80], "forest": [30, 62] } }` (position in % of the picture: left, top).
+- **Placement helper.** Open the site with `#mapcal` at the end of the address, open the World map, and tap where each dungeon is, one after another (it names them). At the end it prints the complete `layout.json` to copy.
+- Until the picture exists, the World map shows the drawn journey path as before (the app checks a small `art-map.json` written by the build, so there is no failed download).
+
+## 1.49.0
+- **Dungeon map.** The Dungeon tab now has a "Your journey" path with the 8 story dungeons: cleared ones are ticked and linked, locked ones say what they need, and your hero stands on the dungeon you are on. Tap a node to open that dungeon. The Daily Challenge, Review Guru and Endless Tower stay as buttons below.
+- **Route strip** above the room list: every room of the open dungeon as a small tile (⚔ fight, 🔥 rest, 💰 treasure, 👑 boss), done ones ticked and the next one marked, so you can see a rest or boss coming. The Tower shows the next 6 floors with boss floors marked.
+- **To-do strip:** a dungeon in progress, today's challenge, missed words to review, and the next level goal. Tap one to jump to it.
+- Everything is drawn in code, no new pictures. Pictures can be dropped in later without code changes: `art/map/background.webp` (parchment), `art/map/<dungeon key>.webp` (node icon), `art/map/hero.webp` (marker). Until then a node uses the dungeon's background picture where there is one.
+
+## 1.48.0
+- **Clear a failed word.** The "⋯" menu of a card that was missed has "Clear failed mark (N×)": the counter goes back to 0 and the card leaves the Failed list (with Undo). **More → Clear all failed marks** does it for every card at once (asks first, with Undo). The change syncs to your other phones like any other progress.
+- Checked: when you edit a card's meaning or sentence, the quizzes and the dungeon read the card live, so the next question already uses the new text (a test covers it).
+
+## 1.47.0
+- **Dutch now has grammar tables.** Verbs (present, past, perfect with hebben/zijn), nouns (de/het, plural, diminutive) and adjectives (basic, before a noun, comparative, superlative), shown on the cards and asked in the grammar quizzes. The Dutch prompt asks the AI for these tables too. The 41 starter cards and 55 of the 61 common words carry them.
+- **Dutch A2 starter set:** 41 new cards (14 verbs, 14 nouns, 10 adjectives, 3 small words) with tables, examples and sentences. When a new name picks level A2 or higher the A2 list is offered instead of the A1 basics. A1 and Skip keep the basics. Other languages have one list for now.
+- French common words: tables added for 13 nouns and 2 adjectives that had none.
+- The Dutch tables and the A2 texts are my own writing and have not been checked by a native speaker.
+
+## 1.46.0
+- **New starter deck: Dutch → French** (for a French speaker learning Dutch): 41 cards (nouns with "de"/"het", verbs as infinitives) with a sentence each, two more examples each and 8 practice sentences, a "common words" list of 61 more words, and the AI prompt for adding your own words. No grammar tables yet (like the English deck): cards, examples and sentences only. Reading aloud uses the phone's Dutch voice.
+- The first screen now also offers "Français" (menus stay in English, Polish or Lithuanian; there is no French menu yet).
+
+## 1.45.0
+- **The dungeon opens at 20 words.** With fewer cards the Dungeon tab shows a lock, a progress bar ("Words: 12 / 20 (8 more to go)") and an "Add words" button. The count is all the cards of the deck. The starter-words list tells you when removing words would go below 20.
+- The "Back up your progress" band on the Study screen is gone. (The small dot on the More tab remains; the backup is still in More.)
+
+## 1.44.0
+- **First start: look at the starter words before you begin.** After choosing the language (and level) a new name now sees its starter words as a list with an ✕ on each row; "Start with N words" opens the app with the ones you kept (at least one must stay). Removed starter words are recorded as deleted, so they do not come back when the starter list is updated; they can still be restored by adding the word again.
+
+## 1.43.0
+- **Add words: look first, then add.** For "Words by theme" and "Common words" (and any AI answer pasted there) the new words now appear as a list first. Each row has an ✕ to take the word out (↩ puts it back); only then does "Add N words" add them. A removed word takes its grammar table, examples and the sentences that use it with it, and it is not marked as deleted, so it can be picked again later. "My new words" (typing your own words) still adds straight away.
+
+## 1.42.0
+- **Report a mistake**: the "⋯" menu of a card has "Report a mistake" (what is wrong: meaning, sentence, sentence translation, grammar table, other, plus an optional note). The report goes online with what the card said; without a connection it waits and is sent later; a phone that is not signed in gets a pre-filled e-mail instead. You read the reports in the Firebase console (collection `reports`).
+- The card menu also says whether a card is "Made with AI, not checked by a person yet" or "Checked by a person ✓" (a card with `"checked": true` in its data).
+- Groundwork for the **shared dictionary** (collection `dictionary`, one entry per language pair and word, "ai" or "checked"): the phone looks in its own copy first, then online. Nothing writes to it yet; the AI generation comes later.
+- **Publish the new Firestore rules** (`firestore.rules` / `firestore.strict.rules`): they add `reports` (create only) and `dictionary` (read only).
+
+## 1.41.0
+- **Delete account** (More → Profile): a warning, a new sign-in to prove it is you, then your name, added words, progress and dungeon save are erased online, the name becomes free again and the sign-in account is deleted. What is already on the phone stays on the phone. Both app stores require this.
+- Firestore rules (`firestore.rules` and `firestore.strict.rules`) now let an owner delete their own documents, their name and their profile. **Publish the new rules for deletion to work.**
+- Privacy policy and terms rewritten to match what the app really does (accounts, what is stored, deletion, age 13+, AI-made content), with links in More → About and on the sign-in screen.
+- A notice in the app that translations, sentences, grammar notes and artwork are made with AI and can contain mistakes (More → About, sign-in screen, terms).
+
+## 1.40.1
+- Dungeon events are much rarer: about 1 in 8 rooms after a fight in the harder dungeons (1 in 14 in the Endless Tower).
+- Pet notes corrected (see 1.36.0 and 1.40.0): a companion already equipped in an older save keeps its old fixed bonus until you open its pet screen or equip it again.
+
+## 1.40.0
+- Dungeon **events**. In the harder dungeons (the Cathedral and up, and the Endless Tower from floor 10) something may be waiting after a fight (about 1 in 3 rooms, 1 in 5 in the tower). It blocks the way until you deal with it or walk on:
+  - **Wandering Merchant**: three potions or scrolls at 25% off, one of each.
+  - **Old Shrine**: give blood (lose 25% of your current HP, gain XP) or leave coins for a full heal.
+  - **Locked Chest**: answer one word from your deck to open it for coins (and sometimes a potion). A wrong answer springs a trap that takes 15% of your max HP but never kills you, and the word goes on your missed list.
+  An event is saved with the game, so it is still there after a reload. The PC app does not know about events.
+- New theme **Ornate**: a dark burgundy and gold look with a double gold frame, filigree corner flourishes on cards and panels, framed buttons, gold primary buttons and serif headings. Drawn with CSS and inline SVG only (no image files).
+- Pets: equipping a companion now starts its care (hunger, mood, bond) at once; before, it only started when the pet screen was opened. A companion already equipped in an older save still waits until you open its pet screen or equip it again.
+
+## 1.39.0
+- Pet care, phase 4. **Gifts**: a companion that is content, fed and not stuffed leaves a gift every 12 hours (every 8 when it is thriving): usually coins (15 per level, more when thriving), sometimes pet food, and its favourite when thriving. Collect it with the 🎁 button on the pet screen. A pet that was away gets its first gift a few hours after it returns.
+- **Stable**: the Care center screen now lists all your companions, with a "Take along" button to switch. Only the pet that is with you gets hungry or leaves gifts.
+- Five **pet titles** (21 titles in all): Friend of Beasts (pet level 3), Beastmaster (level 5), Name Giver, Companion Collector (own 3), Gift Receiver (10 gifts).
+
+## 1.38.0
+- Pet care, phase 3. **Care center** (🏡 button in the pet screen and the Gear screen): leave a companion there while you are away. Its hunger and mood stand still. You pay when you collect it: 30 coins per started day, for 7 days at most. It comes back fed and calm, keeping its bond and name, to your stash.
+- **Name Tag** item (900 coins in the shop, and a very rare monster drop while a companion is looked after): gives a companion a name of up to 14 characters. The name shows on the pet screen, in messages, level-up toasts and in fights. A second tag renames.
+- A companion at the care center can't be equipped or sold until you collect it.
+
+## 1.37.0
+- Pet care, phase 2. **Bond and levels 1–5**: care (patting, feeding, treats, winning fights while the pet is in a good state) builds a bond, at most 25 points a day. The bond gives the pet a level (Wary, Familiar, Friendly, Devoted, Inseparable) and the companion's bonus grows with it (up to +60%). Higher-level pets are also calmer. A level-up is announced.
+- **Rare treats** drop from monsters (about 1 in 25, bosses 1 in 4) while a companion is looked after: Honeycomb, Moonfish, Dragon Jerky, Sunleaf. Each pet has a favourite that pleases it most; the journal notes it.
+- Fights now matter to the pet: a win cheers it, a defeat upsets it.
+- A sulking pet still gives no bonus however high its level.
+
+## 1.36.0
+- Dungeon: **pet care** (phase 1). Open it with the 🐾 button on the map or in the Gear screen when a companion is equipped. A companion gets hungry over time (a written status: Starving … Full, Stuffed) and has a mood. Feed it from the bag, pat it, and learn from its reactions what it likes: the journal records what you notice.
+- Each companion has its own nature: how much and when it likes to be petted, what it likes or dislikes to eat, how well it handles a big meal. Overfeeding is possible.
+- Mood sets the companion's bonus: happy = boosted, calm = normal, restless = halved, sulking = no bonus and fights pay 10% less. Moods recover with time. A companion that was already equipped before this version keeps its old fixed bonus until you open its pet screen or equip it again; from then on its care counts. A companion you equip from now on starts its care at once.
+- Shop: five kinds of pet food (Bird Seed, Dried Fish, Smoked Meat, Crunchy Greens, Sweet Nectar) in a new "Pet food" group.
+- Pet records are saved only by the phone version; the PC app does not know them.
+
+## 1.35.0
+- Dungeon: **Achievements** screen (🏆 button on the map). Lists every honour title with how to earn it and your progress; locked titles keep their name hidden (???). Tap an earned one to wear it.
+
+## 1.34.0
+- Four new themes in **More → Appearance**: Comic (thick outlines, hard shadows), Neon (glowing edges), Castle (stone, double borders, gold buttons) and Candy (pastel, round pills). They change the shape of cards and buttons, not only the colours.
+- Honour titles: the list shows only the titles you have earned.
+- Fix: the progress bar on the study, quiz and sentence screens was drawn dark in every theme.
+
+## 1.33.0
+- Dungeon: **honour titles**. Earn them by reaching levels 5/10/20, daily streaks of 5/10/20/50, finishing dungeons, defeating 50/250 monsters and climbing the Endless Tower. Tap the title under your name (map) or next to name and level (gear, stats) to see them all and wear one.
+- Shop: **Streak Freeze** (180 coins). Saves your daily streak when you miss a day, used by itself (one per missed day). Buy one per week, carry at most 3.
+- Titles and the weekly limit are saved only by the phone version; the PC app does not know them.
+
+## 1.32.0
+- Translations are now one JSON file per language (`web/public/i18n/pl.json`, `lt.json`) instead of code. The app downloads only the language it needs, the service worker keeps it on the phone, so later starts make no request, and `app.js` is about 100 kB smaller. A new language is a new file plus one line in `UI_LANGUAGES`.
+- A loading screen: if starting takes more than a moment (the first time a language is downloaded) the "Loading…" text becomes silly sayings. Quick starts never see it. The sayings are English for now (see `npm run i18n:missing`).
+
+## 1.31.1
+- `npm run i18n:missing` (in `web/`): lists, per menu language, the texts of the code and the dungeon data that have no translation yet, and dictionary lines that nothing uses any more. It changes nothing and does not fail the tests, so a feature can ship in English and be translated in one batch later.
+
+## 1.31.0
+- Add words: the prompt now also gives the AI up to 60 cards you already have (random, never the words being added) and asks it to build at least half of the practice sentences from new words mixed with those. Nothing changes for lists shorter than 8 cards. The prompts in `languages/` (shared with the PC app) are unchanged: the note is added by the phone app.
+
+## 1.30.5
+- Dungeon screen-reader labels and tooltips are translated: item buttons (name and description), equipment slots, monster pictures (they read the monster's name instead of its internal key).
+
+## 1.30.4
+- The ↺ Restart button is removed from the study tools ("Go again" at the end of a list stays).
+- The whole dungeon is translated into Polish and Lithuanian: dungeon, room, monster and item names and descriptions, daily twists, monster abilities, fight and reward messages. A test now checks that none is missing. Translation patterns now pick the most specific text first ("Show the {} side first" no longer becomes "Najpierw: Show the English side").
+
+## 1.30.3
+- Copy the prompt: the prompt is loaded when the sheet opens (a copy that waited for the network after the tap was refused by some phones), and when a phone still refuses, the text is shown selected to copy by hand.
+
+## 1.30.2
+- The Shuffle button is no longer a toggle: every press makes a new shuffled order (kept as before).
+- Appearance: one choice among System, Light, Dark, Dungeon, Parchment and Forest (two could be selected at once).
+
+## 1.30.1
+- Privacy policy and terms pages (`privacy.html`, `terms.html`) for the Google sign-in consent screen.
+
+## 1.30.0
+- Three new styles in More → Appearance: Dungeon (night purple and torch gold, like the dungeon), Parchment (warm paper) and Forest (deep green).
+- The site zip now carries the project's Firebase settings.
+
+## 1.29.0
+- Accounts with Firebase Authentication: e-mail + password and Google (needs `googleClientId`). One name per account,
+  existing names are claimed without losing progress, a "Protect your progress" reminder, Profile -> Account with
+  Sign out. New rules: `firestore.rules` (transition) and `firestore.strict.rules`. Polish and Lithuanian texts.
+
+## 1.28.1
+- Removed the **Quick 10** button (quick set) from the Study tools of the phone; it made little sense next to the categories, the shuffle and the word list. (The PC app and the deck logic are unchanged.)
+
+## 1.28.0
+- **Clearer start screen (phone).** A new name is now asked in two steps instead of "Polish → English": first **I speak** (English / Polski / Lietuvių, the phone's language first, English when the phone's language has no translation), then **I want to learn** with only the languages that exist for it (English speaker: Polish, French; Polish speaker: English; Lithuanian speaker: Latvian). Choosing the language you speak switches the start screen and menus to it straight away. The start screen itself now follows the phone's language. Language buttons (also for a name that has several languages) show the language in big letters and "I speak: …" under it.
+- Tests: the names / decks / onlinename / latvian tests follow the new steps; `tests/e2e/i18n.mjs` checks the start screen for Polish, Lithuanian and an unsupported phone language.
+
+## 1.27.0
+- **Profile (phone).** *More* starts with a **Profile** row (name · language · level; it says *Back up now!* when a backup is due). The Profile page, with a *‹ More* back button, gathers what belongs to this name and language: name, language, level, menu language, Statistics, *Update words from the repository*, backup (Export / Import) and the danger zone (reset progress, reset dungeon, erase all data). *More* keeps the daily things: Add words, All words, Archived, Failed words, the study switches, theme and About.
+- Test: `tests/e2e/profile.mjs`; the backup, decks, names, prompt and i18n tests now go through the Profile row.
+
+## 1.26.0
+- **All words (phone).** A small list of every word with its meaning and level icon. Open it with the **☰** button in the Study tools or **More → Cards → All words**. Filter by category (All including archived, To verify, Learning, Almost there, Known, New, Archived, Failed) or by typing part of a word or meaning (accents and capitals ignored). Tap a word to open its card in Study (inside the chosen category, or its own category when *All* is chosen). Long lists show the first 400. The Study tool buttons are a little narrower so that five fit on a small phone.
+- Test: `tests/e2e/wordlist.mjs`.
+
+## 1.25.0
+- **Shuffle is kept (phone).** The *Shuffle* button now keeps its order per list (All, Learning, …) when you go to another category and back or close the app; new cards go to the end. The button shows as pressed while the list is shuffled; tap it again to go back to the normal order. *Restart* only goes back to the first card.
+- **Move the categories.** The *⇅* chip at the end of the category row opens *Order of the categories* (↑ / ↓). The order is saved; the first category is the one shown when the app opens.
+- **Shuffle when opening** (More → Study, on by default): at each opening the first category is shuffled again, so the first card is not always the same. Switch it off to keep the list as it was.
+- Tests: `tests/order.test.ts`, `tests/e2e/order.mjs`.
+
+## 1.24.1
+- **Common words, when the list is used up:** the add button goes away and the tab says so; the usual *Copy the prompt* / paste-the-answer part appears, with a prompt that asks the AI for more very useful everyday words (at the level you set, leaving out the words you already have). Count box = how many words.
+
+## 1.24.0
+- **Add words → Common words (phone).** A third tab adds random very common words from a built-in list (`languages/<deck>/common.json`, 53-59 words per deck, with an example sentence; the Polish and French verbs come with their conjugation tables). Choose how many (1-20) and tap *Add random useful words*: only words you don't have, and did not delete, are added, so you can tap again for more. No AI and no connection needed once the list is cached. The prompt parts are hidden on this tab. Polish and Lithuanian menu texts included.
+- Tests: `tests/common.test.ts` (selection, and every list passes the same check as an AI answer), `tests/e2e/common.mjs`.
+
+## 1.23.0
+- **Menu language (phone).** The menu now speaks the language of the learner: it follows the language the deck's meanings are written in (a Lithuanian speaker learning Latvian gets Lithuanian, a Polish speaker learning English gets Polish, the others English). **More → Menu language** lets you choose *Automatic*, English, Polski or Lietuvių; the app restarts to apply it. The choice is kept on the phone.
+- What is translated: tabs, Study / Review / Search, the card menu, quizzes and sentence practice, Add words (with the level texts), More, statistics, grammar table labels and the dungeon screens. Not translated: the game's own item / monster / room names and battle text, error messages for pasted AI words, and the PC app.
+- The Polish and Lithuanian texts are in `web/src/i18n/pl.ts` and `lt.ts` (English text is the key); a native check is welcome. New tests: `tests/i18n.test.ts` (engine, same `{}` parts in every language) and `tests/e2e/i18n.mjs`.
+- Dungeon texts: "Stat points to spend: 8" / "Points to spend: 2" (wording made translatable).
+
+## 1.22.0
+- **New deck: English → Polish** (`en-pl`) for a Polish speaker learning English, A1 starter with 38 cards: greetings and polite phrases, 10 verbs, 14 nouns, 6 adjectives, two example sentences per card and 12 practice sentences. English has no grammar tables here (the grammar quiz says so); cards, examples, sentence practice, audio (English only, on the button) and the dungeon work as in the other decks. The AI prompt for adding words is in `languages/en-pl/prompt.txt` (and the README).
+- The welcome screen now offers four languages.
+
+## 1.21.0
+- **New Polish starter deck at level A1** (`users/_template/pl-en`, 32 cards): greetings and polite phrases (cześć, dzień dobry, dziękuję, proszę, przepraszam, tak, nie), 9 verbs (być, mieć, mieszkać, jeść, pić, lubić, iść, robić, mówić), 11 nouns, 5 adjectives, with all their forms, two example sentences per card and 13 practice sentences. It replaces the old 20-card starter. Names that already have their words are not affected. The forms passed the program's checks, but a native speaker should read them once.
+
+## 1.20.0
+- Phone: **Add words** has two tabs: **My new words** (as before) and **Words by theme** (write a theme and how many words, copy the prompt: the AI chooses the words and writes the sentences and grammar like for your own words; your own words are excluded).
+- **Your level (A1 … C2)**: asked when a new name starts (with what each level means; you can skip), changeable in **More → Level**. The prompt then asks for example sentences at that level, and the theme prompt for words that suit it. It is in the backup. Not set = A2-B1 as before.
+- The PC app's Add words window is unchanged for now.
+
+## 1.19.0
+- **Your words live online, not in git.** The first time the PC syncs a deck it sends the words in `users/<name>/<deck>/` online (all but the starter deck's, about 50 cards per document, with their tables, examples and sentences). A phone with a name that is only online starts from the starter deck and gets the rest by itself (the welcome screen looks online first). `users/*` is now in `.gitignore` (only `users/_template` is tracked) and the site no longer contains the words of any name, only the starter decks. See the README, "Moving away from git for your words".
+- The browser tests build their own copy of the site with test names from `web/tests/fixtures/users` (CI runs them before the real build).
+
+## 1.18.0
+- **Statistics and the dungeon save follow the name too** (phone and PC). Statistics are counters: every device keeps its own part online and you see the sum, so nothing is counted twice or lost. The dungeon save (and the hero, if none is chosen yet) is one game: the newer save wins, so play on one device at a time. "Reset dungeon progress" also travels.
+- PC: **Card → Undo delete** (Ctrl+Z) puts the last deleted card back with its tables, examples and sentences at their old places. A delete (PC and phone) now goes online a few seconds later, so an Undo needs no second trip.
+- **Update `firestore.rules`** in the Firebase console (two new fields: `stats`, `dungeon`); until then these two are simply not saved online.
+
 ## 1.17.0
 - PC: **Card → Edit card…** (Ctrl+E: meaning, example sentence and its translation) and **Card → Delete card…** (asks first). They change the files of `users/<name>/<deck>/` right away (a deleted card goes with its tables, examples and sentences; the last card of a deck can't be deleted) and are sent through the online copy to the phones, like the phone's own edit / delete.
 

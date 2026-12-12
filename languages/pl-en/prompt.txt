@@ -27,6 +27,10 @@ nouns and adjectives).
   {"card": "<the card text exactly>", "verbs": [{"infinitive": "...", "aspect": "imperfective" or "perfective",
    "forms": [6 strings: ja, ty, on/ona/ono, my, wy, oni/one] (present tense for imperfective, simple future for
    perfective), "past": [5 strings: on, ona, ono, oni (men plural), one (other plural)],
+   "past_all": [8 strings: ja (masculine), ja (feminine), ty (masculine), ty (feminine), my (men), my (women),
+   wy (men), wy (women)] (e.g. byłem, byłam, byłeś, byłaś, byliśmy, byłyśmy, byliście, byłyście; irregular stems
+   included: iść gives szedłem, szłam, ... and móc gives mogłem, mogłam, ...; for reflexive verbs keep "się",
+   e.g. "bałem się"),
    "imperative": [3 strings: ty, my, wy]}]}
   If the card names an aspect pair, list both verbs in "verbs".
 

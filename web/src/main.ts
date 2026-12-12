@@ -1,4 +1,5 @@
 import { App } from "./state";
+import { missingTexts } from "./i18n";
 import { requestPersistence } from "./store";
 import { h } from "./ui/h";
 import { makeSheet, type Shell, type Tab } from "./ui/shell";
@@ -8,17 +9,35 @@ import { dungeonScreen } from "./ui/dungeon";
 import { searchScreen } from "./ui/search";
 import { moreScreen } from "./ui/more";
 import { welcome } from "./ui/welcome";
+import { introSheet } from "./ui/guide";
+import { legacyReminder, signInScreen } from "./ui/account";
+import { userSlug } from "./core/languages";
+import { startSplash } from "./ui/splash";
 
 const TABS: [Tab, string, string][] = [["study", "Study", "🗂"], ["review", "Review", "✍️"], ["dungeon", "Dungeon", "⚔️"], ["search", "Search", "🔍"], ["more", "More", "⚙️"]];
 
 async function boot() {
   const root = document.getElementById("app")!;
   let app: App;
-  try { app = await App.load(); } catch (e) {
+  const stopSplash = startSplash(root.querySelector<HTMLElement>(".boot"));
+  try { app = await App.load(); stopSplash(); } catch (e) {
+    stopSplash();
     root.replaceChildren(h("p", { class: "boot" }, `Could not start: ${(e as Error).message}`));
     return;
   }
   app.applyTheme();
+  // accounts (only when the online storage is set up): a new profile needs one; a name from before accounts is asked to sign in later
+  if (app.cloud) {
+    if (!app.session && !app.settings.user) { await signInScreen(root, app); }
+    if (app.session && app.profile && userSlug(app.settings.user) !== app.profile.slug) {
+      // this account's name is not the one on this phone (a new phone, or another account): use the account's
+      app.settings.user = app.profile.name; app.saveSettings();
+      if ((await app.openUser(app.profile.name, false)) !== "ok") app.deck = undefined as never;
+    } else if (app.session && !app.profile && app.settings.user) {
+      await app.claimOwnName(app.settings.user);          // a name from before accounts becomes this account's (tried again at every start until it works)
+    }
+  }
+  const returning = !!app.deck;                                                        // opened with a name already: not the first start
   if (!app.deck) await new Promise<void>((done) => welcome(root, app, done));   // first start: ask for a name
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => app.applyTheme());
   requestPersistence();
@@ -86,6 +105,9 @@ async function boot() {
   }
   app.listeners.add(() => shell.refreshBadges());
   shell.go("study");
+  // the short introduction, once, for a phone that has just been set up (a name that was already there before this existed is not shown it)
+  if (!app.settings.introSeen && !(window as any).__skipIntro) { app.settings.introSeen = true; app.saveSettings(); if (!returning) introSheet(shell); }
+  setTimeout(() => void legacyReminder(shell), 1500);
   shell.refreshBadges();
   // words added on this name's other devices arrive, and words added here while offline leave
   void app.syncCloud().then(() => shell.refreshBadges());
@@ -96,11 +118,18 @@ async function boot() {
   // Keep the layout above the on-screen keyboard (iOS does not resize the page for it).
   const vv = window.visualViewport;
   if (vv) {
-    const fit = () => { document.documentElement.style.setProperty("--vh", `${vv.height}px`); if (vv.offsetTop) window.scrollTo(0, 0); };
+    let tallest = vv.height;   // the page height with no keyboard
+    const fit = () => {
+      document.documentElement.style.setProperty("--vh", `${vv.height}px`); if (vv.offsetTop) window.scrollTo(0, 0);
+      tallest = Math.max(tallest, vv.height);
+      // a keyboard (or a very short window) leaves little room: screens may switch to a compact layout (class "kb")
+      document.documentElement.classList.toggle("kb", vv.height < tallest * 0.75 || vv.height < 540);
+    };
     vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
   }
 
   (window as any).__app = app; // handy for tests and debugging
+  (window as any).__missing = missingTexts;
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 

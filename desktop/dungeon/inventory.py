@@ -92,9 +92,10 @@ class Inventory:
         if not item.is_equipment and self.count(item.key) >= config.MAX_ITEM_STACK:
             return "You can't carry more"
         if player.level < item.level:
-            return f"Requires level {item.level}"
-        if player.coins < (item.price if price is None else price):
-            return "Not enough coins"
+            return f"Requires level {item.level}, you are level {player.level}"
+        cost = item.price if price is None else price
+        if player.coins < cost:
+            return f"Not enough coins: {cost} needed, you have {player.coins}"
         return None
 
     def buy(self, item: Item, player: Player, price: int | None = None) -> None:

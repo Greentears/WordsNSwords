@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 // Quiz session logic (typed + fill-in-the-blank): the non-UI parts of quiz.py.
 import { checkAnswer } from "./answer";
 import { BLANK, blankSentence } from "./cloze";
@@ -81,7 +82,7 @@ export class QuizSession {
   /** "New", "Learning" ... shown next to the prompt. */
   pill(): string {
     const w = this.word;
-    return w.level === null ? "New" : levelName(w.level).replace(/^./, (c) => c.toUpperCase());
+    return w.level === null ? t("New") : levelName(w.level).replace(/^./, (c) => c.toUpperCase());
   }
 
   hint(): string { return `“${this.currentSentence()[1]}”\n\nDictionary form: ${this.word.word}`; }

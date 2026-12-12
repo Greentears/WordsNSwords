@@ -1,0 +1,1073 @@
+[
+  {
+    "word": "de moeder",
+    "translation": "la mère",
+    "sentence": "Mijn moeder kookt vanavond.",
+    "sentence_translation": "Ma mère cuisine ce soir.",
+    "noun": {
+      "lemma": "moeder",
+      "gender": "de",
+      "singular": "de moeder",
+      "plural": "de moeders"
+    }
+  },
+  {
+    "word": "de vader",
+    "translation": "le père",
+    "sentence": "Mijn vader werkt in de stad.",
+    "sentence_translation": "Mon père travaille en ville.",
+    "noun": {
+      "lemma": "vader",
+      "gender": "de",
+      "singular": "de vader",
+      "plural": "de vaders"
+    }
+  },
+  {
+    "word": "de broer",
+    "translation": "le frère",
+    "sentence": "Mijn broer speelt voetbal.",
+    "sentence_translation": "Mon frère joue au football.",
+    "noun": {
+      "lemma": "broer",
+      "gender": "de",
+      "singular": "de broer",
+      "plural": "de broers",
+      "diminutive": "het broertje"
+    }
+  },
+  {
+    "word": "de zus",
+    "translation": "la sœur",
+    "sentence": "Mijn zus woont in Brussel.",
+    "sentence_translation": "Ma sœur habite à Bruxelles.",
+    "noun": {
+      "lemma": "zus",
+      "gender": "de",
+      "singular": "de zus",
+      "plural": "de zussen",
+      "diminutive": "het zusje"
+    }
+  },
+  {
+    "word": "de auto",
+    "translation": "la voiture",
+    "sentence": "De auto is nieuw.",
+    "sentence_translation": "La voiture est neuve.",
+    "noun": {
+      "lemma": "auto",
+      "gender": "de",
+      "singular": "de auto",
+      "plural": "de auto's",
+      "diminutive": "het autootje"
+    }
+  },
+  {
+    "word": "de fiets",
+    "translation": "le vélo",
+    "sentence": "Ik ga met de fiets naar school.",
+    "sentence_translation": "Je vais à l'école à vélo.",
+    "noun": {
+      "lemma": "fiets",
+      "gender": "de",
+      "singular": "de fiets",
+      "plural": "de fietsen",
+      "diminutive": "het fietsje"
+    }
+  },
+  {
+    "word": "de trein",
+    "translation": "le train",
+    "sentence": "De trein is te laat.",
+    "sentence_translation": "Le train est en retard.",
+    "noun": {
+      "lemma": "trein",
+      "gender": "de",
+      "singular": "de trein",
+      "plural": "de treinen",
+      "diminutive": "het treintje"
+    }
+  },
+  {
+    "word": "de straat",
+    "translation": "la rue",
+    "sentence": "De straat is druk.",
+    "sentence_translation": "La rue est animée.",
+    "noun": {
+      "lemma": "straat",
+      "gender": "de",
+      "singular": "de straat",
+      "plural": "de straten",
+      "diminutive": "het straatje"
+    }
+  },
+  {
+    "word": "de tuin",
+    "translation": "le jardin",
+    "sentence": "Wij eten in de tuin.",
+    "sentence_translation": "Nous mangeons dans le jardin.",
+    "noun": {
+      "lemma": "tuin",
+      "gender": "de",
+      "singular": "de tuin",
+      "plural": "de tuinen",
+      "diminutive": "het tuintje"
+    }
+  },
+  {
+    "word": "de tafel",
+    "translation": "la table",
+    "sentence": "De tafel is groot.",
+    "sentence_translation": "La table est grande.",
+    "noun": {
+      "lemma": "tafel",
+      "gender": "de",
+      "singular": "de tafel",
+      "plural": "de tafels",
+      "diminutive": "het tafeltje"
+    }
+  },
+  {
+    "word": "de stoel",
+    "translation": "la chaise",
+    "sentence": "Ga op de stoel zitten.",
+    "sentence_translation": "Assieds-toi sur la chaise.",
+    "noun": {
+      "lemma": "stoel",
+      "gender": "de",
+      "singular": "de stoel",
+      "plural": "de stoelen",
+      "diminutive": "het stoeltje"
+    }
+  },
+  {
+    "word": "de deur",
+    "translation": "la porte",
+    "sentence": "Doe de deur open.",
+    "sentence_translation": "Ouvre la porte.",
+    "noun": {
+      "lemma": "deur",
+      "gender": "de",
+      "singular": "de deur",
+      "plural": "de deuren",
+      "diminutive": "het deurtje"
+    }
+  },
+  {
+    "word": "het raam",
+    "translation": "la fenêtre",
+    "sentence": "Het raam staat open.",
+    "sentence_translation": "La fenêtre est ouverte.",
+    "noun": {
+      "lemma": "raam",
+      "gender": "het",
+      "singular": "het raam",
+      "plural": "de ramen",
+      "diminutive": "het raampje"
+    }
+  },
+  {
+    "word": "de keuken",
+    "translation": "la cuisine",
+    "sentence": "De keuken is schoon.",
+    "sentence_translation": "La cuisine est propre.",
+    "noun": {
+      "lemma": "keuken",
+      "gender": "de",
+      "singular": "de keuken",
+      "plural": "de keukens",
+      "diminutive": "het keukentje"
+    }
+  },
+  {
+    "word": "het boek",
+    "translation": "le livre",
+    "sentence": "Ik lees een goed boek.",
+    "sentence_translation": "Je lis un bon livre.",
+    "noun": {
+      "lemma": "boek",
+      "gender": "het",
+      "singular": "het boek",
+      "plural": "de boeken",
+      "diminutive": "het boekje"
+    }
+  },
+  {
+    "word": "de krant",
+    "translation": "le journal",
+    "sentence": "Mijn vader leest de krant.",
+    "sentence_translation": "Mon père lit le journal.",
+    "noun": {
+      "lemma": "krant",
+      "gender": "de",
+      "singular": "de krant",
+      "plural": "de kranten",
+      "diminutive": "het krantje"
+    }
+  },
+  {
+    "word": "de melk",
+    "translation": "le lait",
+    "sentence": "De kat drinkt melk.",
+    "sentence_translation": "Le chat boit du lait.",
+    "noun": {
+      "lemma": "melk",
+      "gender": "de",
+      "singular": "de melk",
+      "plural": null
+    }
+  },
+  {
+    "word": "de kaas",
+    "translation": "le fromage",
+    "sentence": "Ik hou van kaas.",
+    "sentence_translation": "J'aime le fromage.",
+    "noun": {
+      "lemma": "kaas",
+      "gender": "de",
+      "singular": "de kaas",
+      "plural": "de kazen",
+      "diminutive": "het kaasje"
+    }
+  },
+  {
+    "word": "de appel",
+    "translation": "la pomme",
+    "sentence": "De appel is rood.",
+    "sentence_translation": "La pomme est rouge.",
+    "noun": {
+      "lemma": "appel",
+      "gender": "de",
+      "singular": "de appel",
+      "plural": "de appels",
+      "diminutive": "het appeltje"
+    }
+  },
+  {
+    "word": "de thee",
+    "translation": "le thé",
+    "sentence": "Ik drink thee zonder suiker.",
+    "sentence_translation": "Je bois du thé sans sucre.",
+    "noun": {
+      "lemma": "thee",
+      "gender": "de",
+      "singular": "de thee",
+      "plural": null
+    }
+  },
+  {
+    "word": "het geld",
+    "translation": "l'argent",
+    "sentence": "Ik heb niet veel geld.",
+    "sentence_translation": "Je n'ai pas beaucoup d'argent.",
+    "noun": {
+      "lemma": "geld",
+      "gender": "het",
+      "singular": "het geld",
+      "plural": null
+    }
+  },
+  {
+    "word": "de winkel",
+    "translation": "le magasin",
+    "sentence": "De winkel is dicht.",
+    "sentence_translation": "Le magasin est fermé.",
+    "noun": {
+      "lemma": "winkel",
+      "gender": "de",
+      "singular": "de winkel",
+      "plural": "de winkels",
+      "diminutive": "het winkeltje"
+    }
+  },
+  {
+    "word": "de markt",
+    "translation": "le marché",
+    "sentence": "Op zaterdag gaan wij naar de markt.",
+    "sentence_translation": "Le samedi, nous allons au marché.",
+    "noun": {
+      "lemma": "markt",
+      "gender": "de",
+      "singular": "de markt",
+      "plural": "de markten",
+      "diminutive": "het marktje"
+    }
+  },
+  {
+    "word": "het weer",
+    "translation": "le temps (météo)",
+    "sentence": "Het weer is vandaag mooi.",
+    "sentence_translation": "Il fait beau aujourd'hui.",
+    "noun": {
+      "lemma": "weer",
+      "gender": "het",
+      "singular": "het weer",
+      "plural": null
+    }
+  },
+  {
+    "word": "de zon",
+    "translation": "le soleil",
+    "sentence": "De zon schijnt.",
+    "sentence_translation": "Le soleil brille.",
+    "noun": {
+      "lemma": "zon",
+      "gender": "de",
+      "singular": "de zon",
+      "plural": null
+    }
+  },
+  {
+    "word": "de regen",
+    "translation": "la pluie",
+    "sentence": "De regen valt de hele dag.",
+    "sentence_translation": "La pluie tombe toute la journée.",
+    "noun": {
+      "lemma": "regen",
+      "gender": "de",
+      "singular": "de regen",
+      "plural": null
+    }
+  },
+  {
+    "word": "het jaar",
+    "translation": "l'an / l'année",
+    "sentence": "Een jaar heeft twaalf maanden.",
+    "sentence_translation": "Une année a douze mois.",
+    "noun": {
+      "lemma": "jaar",
+      "gender": "het",
+      "singular": "het jaar",
+      "plural": "de jaren"
+    }
+  },
+  {
+    "word": "de week",
+    "translation": "la semaine",
+    "sentence": "Ik werk deze week veel.",
+    "sentence_translation": "Je travaille beaucoup cette semaine.",
+    "noun": {
+      "lemma": "week",
+      "gender": "de",
+      "singular": "de week",
+      "plural": "de weken",
+      "diminutive": "het weekje"
+    }
+  },
+  {
+    "word": "de maand",
+    "translation": "le mois",
+    "sentence": "Mijn verjaardag is volgende maand.",
+    "sentence_translation": "Mon anniversaire est le mois prochain.",
+    "noun": {
+      "lemma": "maand",
+      "gender": "de",
+      "singular": "de maand",
+      "plural": "de maanden"
+    }
+  },
+  {
+    "word": "de avond",
+    "translation": "le soir",
+    "sentence": "Wij eten 's avonds om zeven uur.",
+    "sentence_translation": "Nous mangeons le soir à sept heures.",
+    "noun": {
+      "lemma": "avond",
+      "gender": "de",
+      "singular": "de avond",
+      "plural": "de avonden",
+      "diminutive": "het avondje"
+    }
+  },
+  {
+    "word": "maken",
+    "translation": "faire / fabriquer",
+    "sentence": "Zij maakt een taart.",
+    "sentence_translation": "Elle fait un gâteau.",
+    "verb": {
+      "infinitive": "maken",
+      "tenses": {
+        "present": [
+          "ik maak",
+          "jij maakt",
+          "hij/zij/het maakt",
+          "wij maken",
+          "jullie maken",
+          "zij maken"
+        ],
+        "past": [
+          "ik maakte",
+          "jij maakte",
+          "hij/zij/het maakte",
+          "wij maakten",
+          "jullie maakten",
+          "zij maakten"
+        ],
+        "perfect": [
+          "ik heb gemaakt",
+          "jij hebt gemaakt",
+          "hij/zij/het heeft gemaakt",
+          "wij hebben gemaakt",
+          "jullie hebben gemaakt",
+          "zij hebben gemaakt"
+        ]
+      }
+    }
+  },
+  {
+    "word": "geven",
+    "translation": "donner",
+    "sentence": "Hij geeft mij een boek.",
+    "sentence_translation": "Il me donne un livre.",
+    "verb": {
+      "infinitive": "geven",
+      "tenses": {
+        "present": [
+          "ik geef",
+          "jij geeft",
+          "hij/zij/het geeft",
+          "wij geven",
+          "jullie geven",
+          "zij geven"
+        ],
+        "past": [
+          "ik gaf",
+          "jij gaf",
+          "hij/zij/het gaf",
+          "wij gaven",
+          "jullie gaven",
+          "zij gaven"
+        ],
+        "perfect": [
+          "ik heb gegeven",
+          "jij hebt gegeven",
+          "hij/zij/het heeft gegeven",
+          "wij hebben gegeven",
+          "jullie hebben gegeven",
+          "zij hebben gegeven"
+        ]
+      }
+    }
+  },
+  {
+    "word": "nemen",
+    "translation": "prendre",
+    "sentence": "Ik neem de trein naar Antwerpen.",
+    "sentence_translation": "Je prends le train pour Anvers.",
+    "verb": {
+      "infinitive": "nemen",
+      "tenses": {
+        "present": [
+          "ik neem",
+          "jij neemt",
+          "hij/zij/het neemt",
+          "wij nemen",
+          "jullie nemen",
+          "zij nemen"
+        ],
+        "past": [
+          "ik nam",
+          "jij nam",
+          "hij/zij/het nam",
+          "wij namen",
+          "jullie namen",
+          "zij namen"
+        ],
+        "perfect": [
+          "ik heb genomen",
+          "jij hebt genomen",
+          "hij/zij/het heeft genomen",
+          "wij hebben genomen",
+          "jullie hebben genomen",
+          "zij hebben genomen"
+        ]
+      }
+    }
+  },
+  {
+    "word": "denken",
+    "translation": "penser",
+    "sentence": "Ik denk aan mijn familie.",
+    "sentence_translation": "Je pense à ma famille.",
+    "verb": {
+      "infinitive": "denken",
+      "tenses": {
+        "present": [
+          "ik denk",
+          "jij denkt",
+          "hij/zij/het denkt",
+          "wij denken",
+          "jullie denken",
+          "zij denken"
+        ],
+        "past": [
+          "ik dacht",
+          "jij dacht",
+          "hij/zij/het dacht",
+          "wij dachten",
+          "jullie dachten",
+          "zij dachten"
+        ],
+        "perfect": [
+          "ik heb gedacht",
+          "jij hebt gedacht",
+          "hij/zij/het heeft gedacht",
+          "wij hebben gedacht",
+          "jullie hebben gedacht",
+          "zij hebben gedacht"
+        ]
+      }
+    }
+  },
+  {
+    "word": "vinden",
+    "translation": "trouver",
+    "sentence": "Ik vind dat boek mooi.",
+    "sentence_translation": "Je trouve ce livre beau.",
+    "verb": {
+      "infinitive": "vinden",
+      "tenses": {
+        "present": [
+          "ik vind",
+          "jij vindt",
+          "hij/zij/het vindt",
+          "wij vinden",
+          "jullie vinden",
+          "zij vinden"
+        ],
+        "past": [
+          "ik vond",
+          "jij vond",
+          "hij/zij/het vond",
+          "wij vonden",
+          "jullie vonden",
+          "zij vonden"
+        ],
+        "perfect": [
+          "ik heb gevonden",
+          "jij hebt gevonden",
+          "hij/zij/het heeft gevonden",
+          "wij hebben gevonden",
+          "jullie hebben gevonden",
+          "zij hebben gevonden"
+        ]
+      }
+    }
+  },
+  {
+    "word": "werken",
+    "translation": "travailler",
+    "sentence": "Hij werkt elke dag.",
+    "sentence_translation": "Il travaille tous les jours.",
+    "verb": {
+      "infinitive": "werken",
+      "tenses": {
+        "present": [
+          "ik werk",
+          "jij werkt",
+          "hij/zij/het werkt",
+          "wij werken",
+          "jullie werken",
+          "zij werken"
+        ],
+        "past": [
+          "ik werkte",
+          "jij werkte",
+          "hij/zij/het werkte",
+          "wij werkten",
+          "jullie werkten",
+          "zij werkten"
+        ],
+        "perfect": [
+          "ik heb gewerkt",
+          "jij hebt gewerkt",
+          "hij/zij/het heeft gewerkt",
+          "wij hebben gewerkt",
+          "jullie hebben gewerkt",
+          "zij hebben gewerkt"
+        ]
+      }
+    }
+  },
+  {
+    "word": "wonen",
+    "translation": "habiter",
+    "sentence": "Zij wonen in een klein dorp.",
+    "sentence_translation": "Ils habitent dans un petit village.",
+    "verb": {
+      "infinitive": "wonen",
+      "tenses": {
+        "present": [
+          "ik woon",
+          "jij woont",
+          "hij/zij/het woont",
+          "wij wonen",
+          "jullie wonen",
+          "zij wonen"
+        ],
+        "past": [
+          "ik woonde",
+          "jij woonde",
+          "hij/zij/het woonde",
+          "wij woonden",
+          "jullie woonden",
+          "zij woonden"
+        ],
+        "perfect": [
+          "ik heb gewoond",
+          "jij hebt gewoond",
+          "hij/zij/het heeft gewoond",
+          "wij hebben gewoond",
+          "jullie hebben gewoond",
+          "zij hebben gewoond"
+        ]
+      }
+    }
+  },
+  {
+    "word": "lezen",
+    "translation": "lire",
+    "sentence": "Ik lees graag voor het slapen.",
+    "sentence_translation": "J'aime lire avant de dormir.",
+    "verb": {
+      "infinitive": "lezen",
+      "tenses": {
+        "present": [
+          "ik lees",
+          "jij leest",
+          "hij/zij/het leest",
+          "wij lezen",
+          "jullie lezen",
+          "zij lezen"
+        ],
+        "past": [
+          "ik las",
+          "jij las",
+          "hij/zij/het las",
+          "wij lazen",
+          "jullie lazen",
+          "zij lazen"
+        ],
+        "perfect": [
+          "ik heb gelezen",
+          "jij hebt gelezen",
+          "hij/zij/het heeft gelezen",
+          "wij hebben gelezen",
+          "jullie hebben gelezen",
+          "zij hebben gelezen"
+        ]
+      }
+    }
+  },
+  {
+    "word": "schrijven",
+    "translation": "écrire",
+    "sentence": "Zij schrijft een brief.",
+    "sentence_translation": "Elle écrit une lettre.",
+    "verb": {
+      "infinitive": "schrijven",
+      "tenses": {
+        "present": [
+          "ik schrijf",
+          "jij schrijft",
+          "hij/zij/het schrijft",
+          "wij schrijven",
+          "jullie schrijven",
+          "zij schrijven"
+        ],
+        "past": [
+          "ik schreef",
+          "jij schreef",
+          "hij/zij/het schreef",
+          "wij schreven",
+          "jullie schreven",
+          "zij schreven"
+        ],
+        "perfect": [
+          "ik heb geschreven",
+          "jij hebt geschreven",
+          "hij/zij/het heeft geschreven",
+          "wij hebben geschreven",
+          "jullie hebben geschreven",
+          "zij hebben geschreven"
+        ]
+      }
+    }
+  },
+  {
+    "word": "slapen",
+    "translation": "dormir",
+    "sentence": "De baby slaapt.",
+    "sentence_translation": "Le bébé dort.",
+    "verb": {
+      "infinitive": "slapen",
+      "tenses": {
+        "present": [
+          "ik slaap",
+          "jij slaapt",
+          "hij/zij/het slaapt",
+          "wij slapen",
+          "jullie slapen",
+          "zij slapen"
+        ],
+        "past": [
+          "ik sliep",
+          "jij sliep",
+          "hij/zij/het sliep",
+          "wij sliepen",
+          "jullie sliepen",
+          "zij sliepen"
+        ],
+        "perfect": [
+          "ik heb geslapen",
+          "jij hebt geslapen",
+          "hij/zij/het heeft geslapen",
+          "wij hebben geslapen",
+          "jullie hebben geslapen",
+          "zij hebben geslapen"
+        ]
+      }
+    }
+  },
+  {
+    "word": "lopen",
+    "translation": "marcher / courir",
+    "sentence": "Wij lopen naar het station.",
+    "sentence_translation": "Nous marchons jusqu'à la gare.",
+    "verb": {
+      "infinitive": "lopen",
+      "tenses": {
+        "present": [
+          "ik loop",
+          "jij loopt",
+          "hij/zij/het loopt",
+          "wij lopen",
+          "jullie lopen",
+          "zij lopen"
+        ],
+        "past": [
+          "ik liep",
+          "jij liep",
+          "hij/zij/het liep",
+          "wij liepen",
+          "jullie liepen",
+          "zij liepen"
+        ],
+        "perfect": [
+          "ik heb gelopen",
+          "jij hebt gelopen",
+          "hij/zij/het heeft gelopen",
+          "wij hebben gelopen",
+          "jullie hebben gelopen",
+          "zij hebben gelopen"
+        ]
+      }
+    }
+  },
+  {
+    "word": "kopen",
+    "translation": "acheter",
+    "sentence": "Ik koop brood bij de bakker.",
+    "sentence_translation": "J'achète du pain chez le boulanger.",
+    "verb": {
+      "infinitive": "kopen",
+      "tenses": {
+        "present": [
+          "ik koop",
+          "jij koopt",
+          "hij/zij/het koopt",
+          "wij kopen",
+          "jullie kopen",
+          "zij kopen"
+        ],
+        "past": [
+          "ik kocht",
+          "jij kocht",
+          "hij/zij/het kocht",
+          "wij kochten",
+          "jullie kochten",
+          "zij kochten"
+        ],
+        "perfect": [
+          "ik heb gekocht",
+          "jij hebt gekocht",
+          "hij/zij/het heeft gekocht",
+          "wij hebben gekocht",
+          "jullie hebben gekocht",
+          "zij hebben gekocht"
+        ]
+      }
+    }
+  },
+  {
+    "word": "spelen",
+    "translation": "jouer",
+    "sentence": "De kinderen spelen buiten.",
+    "sentence_translation": "Les enfants jouent dehors.",
+    "verb": {
+      "infinitive": "spelen",
+      "tenses": {
+        "present": [
+          "ik speel",
+          "jij speelt",
+          "hij/zij/het speelt",
+          "wij spelen",
+          "jullie spelen",
+          "zij spelen"
+        ],
+        "past": [
+          "ik speelde",
+          "jij speelde",
+          "hij/zij/het speelde",
+          "wij speelden",
+          "jullie speelden",
+          "zij speelden"
+        ],
+        "perfect": [
+          "ik heb gespeeld",
+          "jij hebt gespeeld",
+          "hij/zij/het heeft gespeeld",
+          "wij hebben gespeeld",
+          "jullie hebben gespeeld",
+          "zij hebben gespeeld"
+        ]
+      }
+    }
+  },
+  {
+    "word": "helpen",
+    "translation": "aider",
+    "sentence": "Kun je mij helpen?",
+    "sentence_translation": "Peux-tu m'aider ?",
+    "verb": {
+      "infinitive": "helpen",
+      "tenses": {
+        "present": [
+          "ik help",
+          "jij helpt",
+          "hij/zij/het helpt",
+          "wij helpen",
+          "jullie helpen",
+          "zij helpen"
+        ],
+        "past": [
+          "ik hielp",
+          "jij hielp",
+          "hij/zij/het hielp",
+          "wij hielpen",
+          "jullie hielpen",
+          "zij hielpen"
+        ],
+        "perfect": [
+          "ik heb geholpen",
+          "jij hebt geholpen",
+          "hij/zij/het heeft geholpen",
+          "wij hebben geholpen",
+          "jullie hebben geholpen",
+          "zij hebben geholpen"
+        ]
+      }
+    }
+  },
+  {
+    "word": "nieuw",
+    "translation": "nouveau / neuf",
+    "sentence": "Ik heb een nieuwe fiets.",
+    "sentence_translation": "J'ai un vélo neuf.",
+    "adjective": {
+      "lemma": "nieuw",
+      "forms": {
+        "base": "nieuw",
+        "inflected": "nieuwe",
+        "comparative": "nieuwer",
+        "superlative": "nieuwst"
+      }
+    }
+  },
+  {
+    "word": "oud",
+    "translation": "vieux / âgé",
+    "sentence": "Mijn huis is erg oud.",
+    "sentence_translation": "Ma maison est très vieille.",
+    "adjective": {
+      "lemma": "oud",
+      "forms": {
+        "base": "oud",
+        "inflected": "oude",
+        "comparative": "ouder",
+        "superlative": "oudst"
+      }
+    }
+  },
+  {
+    "word": "jong",
+    "translation": "jeune",
+    "sentence": "Mijn zus is nog jong.",
+    "sentence_translation": "Ma sœur est encore jeune.",
+    "adjective": {
+      "lemma": "jong",
+      "forms": {
+        "base": "jong",
+        "inflected": "jonge",
+        "comparative": "jonger",
+        "superlative": "jongst"
+      }
+    }
+  },
+  {
+    "word": "snel",
+    "translation": "rapide / vite",
+    "sentence": "De trein is snel.",
+    "sentence_translation": "Le train est rapide.",
+    "adjective": {
+      "lemma": "snel",
+      "forms": {
+        "base": "snel",
+        "inflected": "snelle",
+        "comparative": "sneller",
+        "superlative": "snelst"
+      }
+    }
+  },
+  {
+    "word": "langzaam",
+    "translation": "lent / lentement",
+    "sentence": "Spreek alsjeblieft langzaam.",
+    "sentence_translation": "Parle lentement, s'il te plaît.",
+    "adjective": {
+      "lemma": "langzaam",
+      "forms": {
+        "base": "langzaam",
+        "inflected": "langzame",
+        "comparative": "langzamer",
+        "superlative": "langzaamst"
+      }
+    }
+  },
+  {
+    "word": "duur",
+    "translation": "cher",
+    "sentence": "Die auto is te duur.",
+    "sentence_translation": "Cette voiture est trop chère.",
+    "adjective": {
+      "lemma": "duur",
+      "forms": {
+        "base": "duur",
+        "inflected": "dure",
+        "comparative": "duurder",
+        "superlative": "duurst"
+      }
+    }
+  },
+  {
+    "word": "goedkoop",
+    "translation": "bon marché",
+    "sentence": "Het brood is goedkoop.",
+    "sentence_translation": "Le pain n'est pas cher.",
+    "adjective": {
+      "lemma": "goedkoop",
+      "forms": {
+        "base": "goedkoop",
+        "inflected": "goedkope",
+        "comparative": "goedkoper",
+        "superlative": "goedkoopst"
+      }
+    }
+  },
+  {
+    "word": "warm",
+    "translation": "chaud",
+    "sentence": "De soep is warm.",
+    "sentence_translation": "La soupe est chaude.",
+    "adjective": {
+      "lemma": "warm",
+      "forms": {
+        "base": "warm",
+        "inflected": "warme",
+        "comparative": "warmer",
+        "superlative": "warmst"
+      }
+    }
+  },
+  {
+    "word": "koud",
+    "translation": "froid",
+    "sentence": "Het water is koud.",
+    "sentence_translation": "L'eau est froide.",
+    "adjective": {
+      "lemma": "koud",
+      "forms": {
+        "base": "koud",
+        "inflected": "koude",
+        "comparative": "kouder",
+        "superlative": "koudst"
+      }
+    }
+  },
+  {
+    "word": "lekker",
+    "translation": "bon / délicieux",
+    "sentence": "De taart is lekker.",
+    "sentence_translation": "Le gâteau est délicieux.",
+    "adjective": {
+      "lemma": "lekker",
+      "forms": {
+        "base": "lekker",
+        "inflected": "lekkere",
+        "comparative": "lekkerder",
+        "superlative": "lekkerst"
+      }
+    }
+  },
+  {
+    "word": "moe",
+    "translation": "fatigué",
+    "sentence": "Ik ben vandaag erg moe.",
+    "sentence_translation": "Je suis très fatigué(e) aujourd'hui."
+  },
+  {
+    "word": "blij",
+    "translation": "content / heureux",
+    "sentence": "Zij is blij met het cadeau.",
+    "sentence_translation": "Elle est contente du cadeau.",
+    "adjective": {
+      "lemma": "blij",
+      "forms": {
+        "base": "blij",
+        "inflected": "blije",
+        "comparative": "blijer",
+        "superlative": "blijst"
+      }
+    }
+  },
+  {
+    "word": "altijd",
+    "translation": "toujours",
+    "sentence": "Hij is altijd op tijd.",
+    "sentence_translation": "Il est toujours à l'heure."
+  },
+  {
+    "word": "nooit",
+    "translation": "jamais",
+    "sentence": "Ik drink nooit koffie 's avonds.",
+    "sentence_translation": "Je ne bois jamais de café le soir."
+  },
+  {
+    "word": "vaak",
+    "translation": "souvent",
+    "sentence": "Wij gaan vaak naar zee.",
+    "sentence_translation": "Nous allons souvent à la mer."
+  },
+  {
+    "word": "nu",
+    "translation": "maintenant",
+    "sentence": "Ik heb nu geen tijd.",
+    "sentence_translation": "Je n'ai pas le temps maintenant."
+  },
+  {
+    "word": "samen",
+    "translation": "ensemble",
+    "sentence": "Wij eten samen.",
+    "sentence_translation": "Nous mangeons ensemble."
+  }
+]

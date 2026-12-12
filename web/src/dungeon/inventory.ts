@@ -21,7 +21,7 @@ export class Inventory {
     if (isDict(counts)) {
       for (const [key, n] of Object.entries(counts)) {
         const item = Object.hasOwn(ITEMS, key) ? ITEMS[key] : undefined;
-        if (item && item.kind === CONSUMABLE && isInt(n) && n > 0) this.counts[key] = Math.min(n, config.MAX_ITEM_STACK);
+        if (item && item.kind === CONSUMABLE && isInt(n) && n > 0) this.counts[key] = Math.min(n, item.max_carry ?? config.MAX_ITEM_STACK);
       }
     }
     const owned = d.owned;
@@ -60,13 +60,15 @@ export class Inventory {
     return t;
   }
 
+  carry_limit(item: Item): number { return Math.min(config.MAX_ITEM_STACK, item.max_carry ?? config.MAX_ITEM_STACK); }
+
   /** Why the player cannot buy `item` right now (null = they can). */
   buy_problem(item: Item, player: Player, price: number = item.price): string | null {
     if (isEquipment(item) && this.owned.has(item.key)) return "Already owned";
     if (!item.shop) return "Not for sale";
-    if (!isEquipment(item) && this.count(item.key) >= config.MAX_ITEM_STACK) return "You can't carry more";
-    if (player.level < item.level) return `Requires level ${item.level}`;
-    if (player.coins < price) return "Not enough coins";
+    if (!isEquipment(item) && this.count(item.key) >= this.carry_limit(item)) return "You can't carry more";
+    if (player.level < item.level) return `Requires level ${item.level}, you are level ${player.level}`;
+    if (player.coins < price) return `Not enough coins: ${price} needed, you have ${player.coins}`;
     return null;
   }
 
@@ -107,7 +109,7 @@ export class Inventory {
     if (isEquipment(item)) {
       this.owned.add(key);
       if (!(item.slot! in this.equipped)) this.equipped[item.slot!] = key;
-    } else this.counts[key] = Math.min(config.MAX_ITEM_STACK, this.count(key) + count);
+    } else this.counts[key] = Math.min(this.carry_limit(item), this.count(key) + count);
   }
 
   equip(key: string): void {

@@ -57,11 +57,10 @@ await page.mouse.move(box.x + box.width - 20, box.y + 60);
 await page.mouse.down(); await page.mouse.move(box.x + 30, box.y + 66, { steps: 5 }); await page.mouse.up();
 ok((await page.evaluate(() => window.__app.deck.index)) === first + 1, "swipe left goes to next card");
 
-// chip filter + quick set
+// chip filter
 await page.tap(".chip:has-text('Learning')");
 ok(await page.evaluate(() => window.__app.deck.mode) === "level1", "chip filters");
-await page.tap(".tool:has-text('Quick')"); await page.tap(".list-btn:has-text('All cards')");
-ok(await page.evaluate(() => window.__app.deck.total) === 10, "quick set = 10 cards");
+ok(!(await page.isVisible(".tool:has-text('Quick')")), "no quick set button any more");
 
 // dark mode screenshot + landscape
 await page.evaluate(() => { window.__app.settings.theme = "dark"; window.__app.saveSettings(); });

@@ -1,0 +1,79 @@
+[
+    {
+        "nl": "Ik heb een hond en een kat.",
+        "fr": "J'ai un chien et un chat.",
+        "words": [
+            "hebben",
+            "de hond",
+            "de kat"
+        ]
+    },
+    {
+        "nl": "De man drinkt koffie in het huis.",
+        "fr": "L'homme boit du café dans la maison.",
+        "words": [
+            "de man",
+            "drinken",
+            "de koffie",
+            "het huis"
+        ]
+    },
+    {
+        "nl": "Mijn vriend wil vandaag naar school gaan.",
+        "fr": "Mon ami veut aller à l'école aujourd'hui.",
+        "words": [
+            "de vriend",
+            "willen",
+            "vandaag",
+            "de school",
+            "gaan"
+        ]
+    },
+    {
+        "nl": "Het kind eet brood en drinkt water.",
+        "fr": "L'enfant mange du pain et boit de l'eau.",
+        "words": [
+            "het kind",
+            "eten",
+            "het brood",
+            "drinken",
+            "het water"
+        ]
+    },
+    {
+        "nl": "Hallo! Spreek je Frans?",
+        "fr": "Bonjour ! Parles-tu français ?",
+        "words": [
+            "hallo",
+            "spreken"
+        ]
+    },
+    {
+        "nl": "Ik moet morgen werken in de stad.",
+        "fr": "Je dois travailler en ville demain.",
+        "words": [
+            "moeten",
+            "morgen",
+            "het werk",
+            "de stad"
+        ]
+    },
+    {
+        "nl": "De vrouw is blij: het is een mooie dag.",
+        "fr": "La femme est contente : c'est une belle journée.",
+        "words": [
+            "de vrouw",
+            "zijn",
+            "mooi",
+            "de dag"
+        ]
+    },
+    {
+        "nl": "Dank je wel, ik weet het nu.",
+        "fr": "Merci, je le sais maintenant.",
+        "words": [
+            "dank je wel",
+            "weten"
+        ]
+    }
+]

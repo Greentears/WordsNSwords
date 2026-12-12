@@ -21,8 +21,8 @@ export async function templateDecks(): Promise<string[]> {
 
 /** The reference tables (verbs, nouns, adjectives, examples, sentences) in a folder of the site. */
 export async function loadRepoTables(base: string, deckId: string): Promise<DeckData> {
-  // Grammar tables exist for Polish, French and Latvian; other languages show cards, examples and sentences only.
-  const grammar = deckId === DEFAULT_DECK || ["fr", "lv"].includes(languageOf(deckId));
+  // Grammar tables exist for Polish, French, Latvian and Dutch; other languages show cards, examples and sentences only.
+  const grammar = deckId === DEFAULT_DECK || ["fr", "lv", "nl"].includes(languageOf(deckId));
   const get = (name: string) => (!grammar && ["verbs", "nouns", "adjectives"].includes(name) ? null : fetchJson(`${base}/${name}.json`));
   const [verbs, nouns, adjs, ex, sents] = await Promise.all(["verbs", "nouns", "adjectives", "examples", "sentences"].map(get));
   const list = (v: unknown) => (Array.isArray(v) ? (v as Json[]) : []);
@@ -34,14 +34,21 @@ export async function loadRepoTables(base: string, deckId: string): Promise<Deck
 }
 
 /** The cards of a name in the repository: the folder of the name, or the starter deck when `useStarter`. */
-export async function seedCards(slug: string, deckId: string, useStarter: boolean): Promise<{ cards: Record<string, unknown>[]; base: string } | "missing" | "offline"> {
+export async function seedCards(slug: string, deckId: string, useStarter: boolean, level = ""): Promise<{ cards: Record<string, unknown>[]; base: string } | "missing" | "offline"> {
   let base = `users/${slug}/${deckId}`;
   let cards = await fetchJson(`${base}/words.json`);
   if (!cards) {
     if (!useStarter) return (await fetchJson(`users/_template/${deckId}/words.json`)) ? "missing" : "offline";
     base = `users/_template/${deckId}`;
-    cards = await fetchJson(`${base}/words.json`);
-    if (!cards) return "offline";
+    // a starter list for the learner's level (users/_template/<deck>/a2): from A2 up, when the deck has one
+    if (level && level !== "A1") {
+      const higher = await fetchJson(`${base}/a2/words.json`);
+      if (higher) { cards = higher; base = `${base}/a2`; }
+    }
+    if (!cards || base === `users/_template/${deckId}`) {
+      cards = await fetchJson(`${base}/words.json`);
+      if (!cards) return "offline";
+    }
   }
   return { cards, base };
 }

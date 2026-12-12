@@ -1,0 +1,326 @@
+[
+ {
+  "word": "gribēt",
+  "translation": "norėti",
+  "sentence": "Es gribu ūdeni.",
+  "sentence_translation": "Aš noriu vandens."
+ },
+ {
+  "word": "varēt",
+  "translation": "galėti",
+  "sentence": "Es varu tev palīdzēt.",
+  "sentence_translation": "Aš galiu tau padėti."
+ },
+ {
+  "word": "zināt",
+  "translation": "žinoti",
+  "sentence": "Es nezinu, kur viņš ir.",
+  "sentence_translation": "Aš nežinau, kur jis yra."
+ },
+ {
+  "word": "redzēt",
+  "translation": "matyti",
+  "sentence": "Es redzu lielu suni.",
+  "sentence_translation": "Aš matau didelį šunį."
+ },
+ {
+  "word": "dot",
+  "translation": "duoti",
+  "sentence": "Es dodu tev grāmatu.",
+  "sentence_translation": "Aš duodu tau knygą."
+ },
+ {
+  "word": "ņemt",
+  "translation": "imti",
+  "sentence": "Es ņemu atslēgas.",
+  "sentence_translation": "Aš imu raktus."
+ },
+ {
+  "word": "pirkt",
+  "translation": "pirkti",
+  "sentence": "Es pērku maizi veikalā.",
+  "sentence_translation": "Aš perku duoną parduotuvėje."
+ },
+ {
+  "word": "strādāt",
+  "translation": "dirbti",
+  "sentence": "Es strādāju birojā.",
+  "sentence_translation": "Aš dirbu biure."
+ },
+ {
+  "word": "lasīt",
+  "translation": "skaityti",
+  "sentence": "Es lasu grāmatu.",
+  "sentence_translation": "Aš skaitau knygą."
+ },
+ {
+  "word": "rakstīt",
+  "translation": "rašyti",
+  "sentence": "Es rakstu vēstuli mammai.",
+  "sentence_translation": "Aš rašau laišką mamai."
+ },
+ {
+  "word": "saprast",
+  "translation": "suprasti",
+  "sentence": "Es nesaprotu šo vārdu.",
+  "sentence_translation": "Aš nesuprantu šio žodžio."
+ },
+ {
+  "word": "palīdzēt",
+  "translation": "padėti",
+  "sentence": "Es palīdzu brālim.",
+  "sentence_translation": "Aš padedu broliui."
+ },
+ {
+  "word": "gaidīt",
+  "translation": "laukti",
+  "sentence": "Es gaidu autobusu.",
+  "sentence_translation": "Aš laukiu autobuso."
+ },
+ {
+  "word": "darbs",
+  "translation": "darbas",
+  "sentence": "Mans darbs ir interesants.",
+  "sentence_translation": "Mano darbas įdomus."
+ },
+ {
+  "word": "nauda",
+  "translation": "pinigai",
+  "sentence": "Man nav daudz naudas.",
+  "sentence_translation": "Neturiu daug pinigų."
+ },
+ {
+  "word": "laiks",
+  "translation": "laikas",
+  "sentence": "Man nav laika.",
+  "sentence_translation": "Neturiu laiko."
+ },
+ {
+  "word": "gads",
+  "translation": "metai",
+  "sentence": "Tas bija labs gads.",
+  "sentence_translation": "Tai buvo geri metai."
+ },
+ {
+  "word": "nedēļa",
+  "translation": "savaitė",
+  "sentence": "Šonedēļ es daudz strādāju.",
+  "sentence_translation": "Šią savaitę aš daug dirbu."
+ },
+ {
+  "word": "šodien",
+  "translation": "šiandien",
+  "sentence": "Šodien ir auksti.",
+  "sentence_translation": "Šiandien šalta."
+ },
+ {
+  "word": "rīt",
+  "translation": "rytoj",
+  "sentence": "Rīt es eju pie ārsta.",
+  "sentence_translation": "Rytoj aš einu pas gydytoją."
+ },
+ {
+  "word": "vakar",
+  "translation": "vakar",
+  "sentence": "Vakar es biju mājās.",
+  "sentence_translation": "Vakar buvau namie."
+ },
+ {
+  "word": "tagad",
+  "translation": "dabar",
+  "sentence": "Tagad es ēdu pusdienas.",
+  "sentence_translation": "Dabar aš valgau pietus."
+ },
+ {
+  "word": "vienmēr",
+  "translation": "visada",
+  "sentence": "Es vienmēr dzeru kafiju no rīta.",
+  "sentence_translation": "Aš visada geriu kavą ryte."
+ },
+ {
+  "word": "bieži",
+  "translation": "dažnai",
+  "sentence": "Es bieži eju pastaigā.",
+  "sentence_translation": "Aš dažnai einu pasivaikščioti."
+ },
+ {
+  "word": "dažreiz",
+  "translation": "kartais",
+  "sentence": "Dažreiz es spēlēju futbolu.",
+  "sentence_translation": "Kartais aš žaidžiu futbolą."
+ },
+ {
+  "word": "ļoti",
+  "translation": "labai",
+  "sentence": "Tas ir ļoti labi.",
+  "sentence_translation": "Tai labai gerai."
+ },
+ {
+  "word": "daudz",
+  "translation": "daug",
+  "sentence": "Es daudz strādāju.",
+  "sentence_translation": "Aš daug dirbu."
+ },
+ {
+  "word": "mazliet",
+  "translation": "truputį",
+  "sentence": "Es mazliet runāju latviski.",
+  "sentence_translation": "Aš truputį kalbu latviškai."
+ },
+ {
+  "word": "jau",
+  "translation": "jau",
+  "sentence": "Es jau esmu mājās.",
+  "sentence_translation": "Aš jau namie."
+ },
+ {
+  "word": "vēl",
+  "translation": "dar",
+  "sentence": "Es vēl neēdu.",
+  "sentence_translation": "Aš dar nevalgau."
+ },
+ {
+  "word": "šeit",
+  "translation": "čia",
+  "sentence": "Es dzīvoju šeit.",
+  "sentence_translation": "Aš gyvenu čia."
+ },
+ {
+  "word": "tur",
+  "translation": "ten",
+  "sentence": "Tur ir veikals.",
+  "sentence_translation": "Ten yra parduotuvė."
+ },
+ {
+  "word": "kur",
+  "translation": "kur",
+  "sentence": "Kur ir stacija?",
+  "sentence_translation": "Kur yra stotis?"
+ },
+ {
+  "word": "kad",
+  "translation": "kada",
+  "sentence": "Kad tu brauc?",
+  "sentence_translation": "Kada tu važiuoji?"
+ },
+ {
+  "word": "kāpēc",
+  "translation": "kodėl",
+  "sentence": "Kāpēc tu raudi?",
+  "sentence_translation": "Kodėl tu verki?"
+ },
+ {
+  "word": "kā",
+  "translation": "kaip",
+  "sentence": "Kā tev iet?",
+  "sentence_translation": "Kaip tau sekasi?"
+ },
+ {
+  "word": "kas",
+  "translation": "kas",
+  "sentence": "Kas tas ir?",
+  "sentence_translation": "Kas tai?"
+ },
+ {
+  "word": "bet",
+  "translation": "bet",
+  "sentence": "Man garšo kafija, bet negaršo tēja.",
+  "sentence_translation": "Man skanu kava, bet neskanu arbata."
+ },
+ {
+  "word": "vai",
+  "translation": "ar",
+  "sentence": "Vai tu gribi kafiju vai tēju?",
+  "sentence_translation": "Ar nori kavos, ar arbatos?"
+ },
+ {
+  "word": "jo",
+  "translation": "nes",
+  "sentence": "Es eju gulēt, jo esmu noguris.",
+  "sentence_translation": "Aš einu miegoti, nes esu pavargęs."
+ },
+ {
+  "word": "draugs",
+  "translation": "draugas",
+  "sentence": "Mans draugs dzīvo Rīgā.",
+  "sentence_translation": "Mano draugas gyvena Rygoje."
+ },
+ {
+  "word": "ģimene",
+  "translation": "šeima",
+  "sentence": "Mana ģimene ir liela.",
+  "sentence_translation": "Mano šeima didelė."
+ },
+ {
+  "word": "bērns",
+  "translation": "vaikas",
+  "sentence": "Bērns guļ.",
+  "sentence_translation": "Vaikas miega."
+ },
+ {
+  "word": "mašīna",
+  "translation": "automobilis",
+  "sentence": "Man ir jauna mašīna.",
+  "sentence_translation": "Aš turiu naują automobilį."
+ },
+ {
+  "word": "iela",
+  "translation": "gatvė",
+  "sentence": "Es dzīvoju šajā ielā.",
+  "sentence_translation": "Aš gyvenu šioje gatvėje."
+ },
+ {
+  "word": "veikals",
+  "translation": "parduotuvė",
+  "sentence": "Veikals ir atvērts.",
+  "sentence_translation": "Parduotuvė atidaryta."
+ },
+ {
+  "word": "durvis",
+  "translation": "durys",
+  "sentence": "Aizver durvis, lūdzu.",
+  "sentence_translation": "Uždaryk duris, prašau."
+ },
+ {
+  "word": "logs",
+  "translation": "langas",
+  "sentence": "Atver logu, lūdzu.",
+  "sentence_translation": "Atidaryk langą, prašau."
+ },
+ {
+  "word": "galds",
+  "translation": "stalas",
+  "sentence": "Grāmata ir uz galda.",
+  "sentence_translation": "Knyga yra ant stalo."
+ },
+ {
+  "word": "istaba",
+  "translation": "kambarys",
+  "sentence": "Mana istaba ir maza.",
+  "sentence_translation": "Mano kambarys mažas."
+ },
+ {
+  "word": "grūts",
+  "translation": "sunkus",
+  "sentence": "Šis tests ir grūts.",
+  "sentence_translation": "Šis testas sunkus."
+ },
+ {
+  "word": "viegls",
+  "translation": "lengvas",
+  "sentence": "Šis uzdevums ir viegls.",
+  "sentence_translation": "Ši užduotis lengva."
+ },
+ {
+  "word": "auksts",
+  "translation": "šaltas",
+  "sentence": "Ūdens ir auksts.",
+  "sentence_translation": "Vanduo šaltas."
+ },
+ {
+  "word": "silts",
+  "translation": "šiltas",
+  "sentence": "Zupa ir silta.",
+  "sentence_translation": "Sriuba šilta."
+ }
+]

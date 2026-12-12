@@ -29,7 +29,7 @@ FR_ADJ_FORMS = ("ms", "fs", "mp", "fp")
 def language_of(deck: str) -> str:
     """"fr" for French decks, "lv" for Latvian decks, "pl" (the original table format) for everything else."""
     code = str(deck).split("-")[0]
-    return code if code in ("fr", "lv") else "pl"
+    return code if code in ("fr", "lv", "en") else "pl"
 GENDERS = ("m", "f", "n", "pl", "num")
 # Latvian (language "lv"): tenses of 5 persons, nouns with 7 cases (+ declension number), adjectives with a definite set.
 LV_TENSES = ("present", "past", "future")
@@ -107,7 +107,7 @@ def validate(data: Any, existing_cards: set[str] | None = None, language: str = 
     """Every problem found in `data`; an empty list means it can be merged. `language` picks the table format."""
     french = language == "fr"
     latvian = language == "lv"
-    a, b = keys or (language, "lt" if language == "lv" else "en")
+    a, b = keys or (language, {"lv": "lt", "en": "pl"}.get(language, "en"))
     if not isinstance(data, dict):
         return ["The answer must be one JSON object with the keys words, verbs, nouns, adjectives, examples, sentences."]
     errors: list[str] = []

@@ -1,0 +1,230 @@
+[
+    {
+        "word": "hello",
+        "translation": "cześć / dzień dobry",
+        "sentence": "Hello, my name is Anna.",
+        "sentence_translation": "Cześć, mam na imię Anna."
+    },
+    {
+        "word": "goodbye",
+        "translation": "do widzenia / pa",
+        "sentence": "Goodbye, see you tomorrow.",
+        "sentence_translation": "Do widzenia, do zobaczenia jutro."
+    },
+    {
+        "word": "please",
+        "translation": "proszę",
+        "sentence": "Water, please.",
+        "sentence_translation": "Wodę, proszę."
+    },
+    {
+        "word": "thank you",
+        "translation": "dziękuję",
+        "sentence": "Thank you very much.",
+        "sentence_translation": "Dziękuję bardzo."
+    },
+    {
+        "word": "sorry",
+        "translation": "przepraszam",
+        "sentence": "Sorry, I do not understand.",
+        "sentence_translation": "Przepraszam, nie rozumiem."
+    },
+    {
+        "word": "yes",
+        "translation": "tak",
+        "sentence": "Yes, I have a cat.",
+        "sentence_translation": "Tak, mam kota."
+    },
+    {
+        "word": "no",
+        "translation": "nie",
+        "sentence": "No, I do not have a dog.",
+        "sentence_translation": "Nie, nie mam psa."
+    },
+    {
+        "word": "good morning",
+        "translation": "dzień dobry (rano)",
+        "sentence": "Good morning, teacher!",
+        "sentence_translation": "Dzień dobry, proszę pani!"
+    },
+    {
+        "word": "be",
+        "translation": "być",
+        "sentence": "I am at home.",
+        "sentence_translation": "Jestem w domu."
+    },
+    {
+        "word": "have",
+        "translation": "mieć",
+        "sentence": "I have a big house.",
+        "sentence_translation": "Mam duży dom."
+    },
+    {
+        "word": "go",
+        "translation": "iść / chodzić / jechać",
+        "sentence": "I go to school every day.",
+        "sentence_translation": "Chodzę do szkoły codziennie."
+    },
+    {
+        "word": "like",
+        "translation": "lubić",
+        "sentence": "I like coffee.",
+        "sentence_translation": "Lubię kawę."
+    },
+    {
+        "word": "eat",
+        "translation": "jeść",
+        "sentence": "I eat bread in the morning.",
+        "sentence_translation": "Rano jem chleb."
+    },
+    {
+        "word": "drink",
+        "translation": "pić",
+        "sentence": "I drink water.",
+        "sentence_translation": "Piję wodę."
+    },
+    {
+        "word": "live",
+        "translation": "mieszkać",
+        "sentence": "I live in a small city.",
+        "sentence_translation": "Mieszkam w małym mieście."
+    },
+    {
+        "word": "want",
+        "translation": "chcieć",
+        "sentence": "I want a coffee.",
+        "sentence_translation": "Chcę kawę."
+    },
+    {
+        "word": "work",
+        "translation": "pracować",
+        "sentence": "I work in a school.",
+        "sentence_translation": "Pracuję w szkole."
+    },
+    {
+        "word": "speak",
+        "translation": "mówić",
+        "sentence": "I speak a little English.",
+        "sentence_translation": "Mówię trochę po angielsku."
+    },
+    {
+        "word": "house",
+        "translation": "dom",
+        "sentence": "This is a new house.",
+        "sentence_translation": "To jest nowy dom."
+    },
+    {
+        "word": "cat",
+        "translation": "kot",
+        "sentence": "I have a small cat.",
+        "sentence_translation": "Mam małego kota."
+    },
+    {
+        "word": "dog",
+        "translation": "pies",
+        "sentence": "The dog is big.",
+        "sentence_translation": "Pies jest duży."
+    },
+    {
+        "word": "water",
+        "translation": "woda",
+        "sentence": "Water, please.",
+        "sentence_translation": "Wodę, proszę."
+    },
+    {
+        "word": "bread",
+        "translation": "chleb",
+        "sentence": "I eat good bread.",
+        "sentence_translation": "Jem dobry chleb."
+    },
+    {
+        "word": "mother",
+        "translation": "matka / mama",
+        "sentence": "My mother lives in the city.",
+        "sentence_translation": "Moja mama mieszka w mieście."
+    },
+    {
+        "word": "father",
+        "translation": "ojciec / tata",
+        "sentence": "My father works in a school.",
+        "sentence_translation": "Mój tata pracuje w szkole."
+    },
+    {
+        "word": "school",
+        "translation": "szkoła",
+        "sentence": "I go to school.",
+        "sentence_translation": "Chodzę do szkoły."
+    },
+    {
+        "word": "city",
+        "translation": "miasto",
+        "sentence": "I live in a big city.",
+        "sentence_translation": "Mieszkam w dużym mieście."
+    },
+    {
+        "word": "book",
+        "translation": "książka",
+        "sentence": "This is a good book.",
+        "sentence_translation": "To jest dobra książka."
+    },
+    {
+        "word": "coffee",
+        "translation": "kawa",
+        "sentence": "I like coffee in the morning.",
+        "sentence_translation": "Lubię kawę rano."
+    },
+    {
+        "word": "day",
+        "translation": "dzień",
+        "sentence": "This is a good day.",
+        "sentence_translation": "To jest dobry dzień."
+    },
+    {
+        "word": "friend",
+        "translation": "przyjaciel / kolega",
+        "sentence": "My friend lives in Warsaw.",
+        "sentence_translation": "Mój przyjaciel mieszka w Warszawie."
+    },
+    {
+        "word": "name",
+        "translation": "imię / nazwa",
+        "sentence": "My name is Anna.",
+        "sentence_translation": "Mam na imię Anna."
+    },
+    {
+        "word": "good",
+        "translation": "dobry",
+        "sentence": "This is good coffee.",
+        "sentence_translation": "To jest dobra kawa."
+    },
+    {
+        "word": "big",
+        "translation": "duży",
+        "sentence": "I live in a big house.",
+        "sentence_translation": "Mieszkam w dużym domu."
+    },
+    {
+        "word": "small",
+        "translation": "mały",
+        "sentence": "I have a small cat.",
+        "sentence_translation": "Mam małego kota."
+    },
+    {
+        "word": "new",
+        "translation": "nowy",
+        "sentence": "I have a new book.",
+        "sentence_translation": "Mam nową książkę."
+    },
+    {
+        "word": "happy",
+        "translation": "szczęśliwy / zadowolony",
+        "sentence": "I am happy today.",
+        "sentence_translation": "Jestem dziś szczęśliwy."
+    },
+    {
+        "word": "cold",
+        "translation": "zimny / zimno",
+        "sentence": "The water is cold.",
+        "sentence_translation": "Woda jest zimna."
+    }
+]

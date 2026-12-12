@@ -194,6 +194,7 @@ class GamesMixin:
             "E       Switch English-first / foreign-language-first\n"
             "H       Hear the word read aloud\n"
             "Ctrl+E  Edit the card (Card menu: also Delete card)\n"
+            "Ctrl+Z  Undo the last delete\n"
             "Ctrl+O  Open JSON\n"
             "Ctrl+Q  Quit",
         )

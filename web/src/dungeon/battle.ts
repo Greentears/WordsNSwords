@@ -4,6 +4,7 @@ import * as config from "./config";
 import { check, primary } from "./answers";
 import { Monster, type Player } from "./models";
 import type { MissedWords, VocabularySelector } from "./selector";
+import { BURN_FRACTION, BURN_TURNS, WATER_FRACTION, type HazardKind } from "./hazards";
 import { GameError, choiceIndex, pyInt, pyRound, uniform, type Rng } from "./util";
 
 export const ACTIVE = "active", VICTORY = "victory", DEFEAT = "defeat";
@@ -43,6 +44,8 @@ export class Battle {
   consecutive_wrong = 0;
   consecutive_correct = 0;
   poison_turns = 0;           // answers left that cost poison damage
+  hazard: HazardKind | null = null;   // water or fire hurts in this fight (set by the manager when you came without the potion)
+  burn_turns = 0;             // questions left that burn
   stolen = 0;                 // coins a thief took (returned on victory)
   // set by the manager from equipment / items
   ward = false;               // the next monster hit is absorbed
@@ -187,6 +190,30 @@ export class Battle {
     return lost ? `The poison burns you for ${lost} HP.` : "";
   }
 
+  /** The environment bites after a question: water drains you, fire burns for a while after a wrong answer. Returns notes. */
+  private hazardTick(wrong: boolean): string[] {
+    if (this.hazard === null || !this.player.is_alive) return [];
+    const notes: string[] = [];
+    const hit = (fraction: number, text: (lost: number) => string): void => {
+      const lost = this.player.take_damage(Math.max(1, pyRound(this.player.max_hp * fraction)));
+      if (lost) notes.push(text(lost));
+      if (!this.player.is_alive && this.phoenix) {
+        this.phoenix = false;
+        this.player.hp = Math.max(1, pyRound(this.player.max_hp * config.PHOENIX_REVIVE_FRACTION));
+        notes.push("The Phoenix Feather burns and you rise again!");
+      }
+    };
+    if (this.hazard === "water") hit(WATER_FRACTION, (n) => `The water drains ${n} HP from you.`);
+    else if (this.hazard === "fire") {
+      if (this.burn_turns > 0) { this.burn_turns -= 1; hit(BURN_FRACTION, (n) => `The flames burn you for ${n} HP.`); }
+      if (wrong && this.player.is_alive) {
+        if (this.burn_turns === 0) notes.push("You catch fire!");
+        this.burn_turns = BURN_TURNS;
+      }
+    }
+    return notes;
+  }
+
   private playerHits(q: Question, exact: boolean): AnswerResult {
     const poisonNote = this.poisonTick();
     const spec = this.monster.spec;
@@ -211,6 +238,7 @@ export class Battle {
     }
     if (poisonNote) message += " " + poisonNote;
     if (!this.monster.is_alive) message += ` The ${this.monster.name} is defeated!`;
+    else for (const note of this.hazardTick(false)) message += " " + note;
     return result({ correct: true, skipped: false, expected: q.answer, exact, damage_dealt: dealt, damage_taken: 0, message,
       state: this.state, word, cleared_from_missed: cleared });
   }
@@ -272,6 +300,7 @@ export class Battle {
       const healed = this.healMonster(spec.regen);
       if (healed) notes.push(`The ${this.monster.name} regenerates ${healed} HP.`);
     }
+    notes.push(...this.hazardTick(true));
     this.consecutive_wrong += 1;
 
     const word = this.selector.deck.words[q.word_id].word;

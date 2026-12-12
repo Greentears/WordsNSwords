@@ -7,10 +7,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+# Nothing can write by default; only the deploy job gets the two extra rights it needs.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -19,6 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,6 +30,10 @@ jobs:
       - name: Install the phone app's tools
         run: npm install --no-audit --no-fund
         working-directory: web
+      - name: "Known problems in the tools (informational, it does not stop the build)"
+        run: npm audit --audit-level=high || echo "::warning::npm audit found problems in the build tools, see the log"
+        working-directory: web
+        continue-on-error: true
       - name: Rules tests (PC / Python)
         run: |
           python -m pip install pytest
@@ -40,13 +44,13 @@ jobs:
       - name: Type check
         run: npm run typecheck
         working-directory: web
-      - name: Build the site (app + users/ word lists)
-        run: npm run build
-        working-directory: web
-      - name: Browser tests (an emulated phone)
+      - name: Browser tests (an emulated phone; they build their own copy with test names)
         run: |
           npx playwright install --with-deps chromium
           npm run e2e
+        working-directory: web
+      - name: Build the site (app + starter decks), the one that is published
+        run: npm run build
         working-directory: web
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -55,6 +59,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

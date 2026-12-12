@@ -451,6 +451,10 @@ class BuildMixin:
         delete_action = QAction("&Delete card…", self)
         delete_action.triggered.connect(self.delete_card)
         card_menu.addAction(delete_action)
+        undo_action = QAction("&Undo delete", self)
+        undo_action.setShortcut(QKeySequence("Ctrl+Z"))
+        undo_action.triggered.connect(self.undo_delete_card)
+        card_menu.addAction(undo_action)
 
         help_menu = menu.addMenu("&Help")
 

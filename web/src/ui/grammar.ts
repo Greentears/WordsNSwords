@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 // Grammar quiz (Review tab): fill in the blank with the right ending, case or tense. Port of desktop/grammar_ui.py.
 import { h, clear } from "./h";
 import { CATEGORIES, CATEGORY_NAMES, buildPool, check, pick, type Category, type Question } from "../core/grammar";
@@ -34,7 +35,7 @@ export function grammarScreen(shell: Shell, host: ReviewHost): HTMLElement {
       h("div", { class: "group" }, CATEGORIES.map((c) => {
         const box = h("input", { type: "checkbox", checked: chosen.has(c), disabled: !p[c].length, "aria-label": CATEGORY_NAMES[c],
           onchange: (e: Event) => { if ((e.target as HTMLInputElement).checked) chosen.add(c); else chosen.delete(c); } });
-        return h("label", { class: "row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, CATEGORY_NAMES[c]), h("span", { class: "row-hint" }, `${p[c].length} questions`)), box);
+        return h("label", { class: "row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, CATEGORY_NAMES[c]), h("span", { class: "row-hint" }, `Questions: ${p[c].length}`)), box);
       })),
       h("div", { class: "group" }, h("div", { class: "row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, "Number of questions")), countIn)),
       start));
@@ -52,12 +53,12 @@ export function grammarScreen(shell: Shell, host: ReviewHost): HTMLElement {
     clear(root);
     const leave = async () => { if (pos > 0 && !(await shell.confirm("Leave the quiz?", "Your score so far will be lost.", "Leave"))) return; setup(); };
     root.append(
-      h("header", { class: "top" }, h("div", { class: "top-row" }, h("button", { class: "btn small", onclick: leave }, "✕ Exit"), counter), h("div", { class: "bar" }, bar)),
+      h("header", { class: "top" }, h("div", { class: "top-row" }, h("button", { class: "btn small", onclick: leave }, "✕ Exit"), counter), h("div", { class: "pbar" }, bar)),
       h("div", { class: "run" }, body, answerbar));
 
     function show() {
       const q = questions[pos];
-      counter.textContent = `${pos + 1} of ${questions.length}`;
+      counter.textContent = t(`${pos + 1} of ${questions.length}`);
       bar.style.width = `${(pos / questions.length) * 100}%`;
       body.replaceChildren(h("div", { class: "qcard" },
         h("span", { class: "pill" }, q.label),

@@ -1,140 +1,232 @@
 [
- {
-  "card": "ostry / ostro",
-  "adjectives": [
-   {
-    "lemma": "ostry",
-    "forms": {
-     "m": [
-      "ostry",
-      "ostrego",
-      "ostremu",
-      "ostry / ostrego",
-      "ostrym",
-      "ostrym",
-      "ostry"
-     ],
-     "f": [
-      "ostra",
-      "ostrej",
-      "ostrej",
-      "ostrą",
-      "ostrą",
-      "ostrej",
-      "ostra"
-     ],
-     "n": [
-      "ostre",
-      "ostrego",
-      "ostremu",
-      "ostre",
-      "ostrym",
-      "ostrym",
-      "ostre"
-     ],
-     "pl": [
-      "ostrzy / ostre",
-      "ostrych",
-      "ostrym",
-      "ostrych / ostre",
-      "ostrymi",
-      "ostrych",
-      "ostrzy / ostre"
-     ]
-    }
-   }
-  ]
- },
- {
-  "card": "pikantny / pikantnie",
-  "adjectives": [
-   {
-    "lemma": "pikantny",
-    "forms": {
-     "m": [
-      "pikantny",
-      "pikantnego",
-      "pikantnemu",
-      "pikantny / pikantnego",
-      "pikantnym",
-      "pikantnym",
-      "pikantny"
-     ],
-     "f": [
-      "pikantna",
-      "pikantnej",
-      "pikantnej",
-      "pikantną",
-      "pikantną",
-      "pikantnej",
-      "pikantna"
-     ],
-     "n": [
-      "pikantne",
-      "pikantnego",
-      "pikantnemu",
-      "pikantne",
-      "pikantnym",
-      "pikantnym",
-      "pikantne"
-     ],
-     "pl": [
-      "pikantni / pikantne",
-      "pikantnych",
-      "pikantnym",
-      "pikantnych / pikantne",
-      "pikantnymi",
-      "pikantnych",
-      "pikantni / pikantne"
-     ]
-    }
-   }
-  ]
- },
- {
-  "card": "słodki / słodko",
-  "adjectives": [
-   {
-    "lemma": "słodki",
-    "forms": {
-     "m": [
-      "słodki",
-      "słodkiego",
-      "słodkiemu",
-      "słodki / słodkiego",
-      "słodkim",
-      "słodkim",
-      "słodki"
-     ],
-     "f": [
-      "słodka",
-      "słodkiej",
-      "słodkiej",
-      "słodką",
-      "słodką",
-      "słodkiej",
-      "słodka"
-     ],
-     "n": [
-      "słodkie",
-      "słodkiego",
-      "słodkiemu",
-      "słodkie",
-      "słodkim",
-      "słodkim",
-      "słodkie"
-     ],
-     "pl": [
-      "słodcy / słodkie",
-      "słodkich",
-      "słodkim",
-      "słodkich / słodkie",
-      "słodkimi",
-      "słodkich",
-      "słodcy / słodkie"
-     ]
-    }
-   }
-  ]
- }
+  {
+    "card": "dobry",
+    "adjectives": [
+      {
+        "lemma": "dobry",
+        "forms": {
+          "m": [
+            "dobry",
+            "dobrego",
+            "dobremu",
+            "dobry / dobrego",
+            "dobrym",
+            "dobrym",
+            "dobry"
+          ],
+          "f": [
+            "dobra",
+            "dobrej",
+            "dobrej",
+            "dobrą",
+            "dobrą",
+            "dobrej",
+            "dobra"
+          ],
+          "n": [
+            "dobre",
+            "dobrego",
+            "dobremu",
+            "dobre",
+            "dobrym",
+            "dobrym",
+            "dobre"
+          ],
+          "pl": [
+            "dobrzy / dobre",
+            "dobrych",
+            "dobrym",
+            "dobrych / dobre",
+            "dobrymi",
+            "dobrych",
+            "dobrzy / dobre"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "duży",
+    "adjectives": [
+      {
+        "lemma": "duży",
+        "forms": {
+          "m": [
+            "duży",
+            "dużego",
+            "dużemu",
+            "duży / dużego",
+            "dużym",
+            "dużym",
+            "duży"
+          ],
+          "f": [
+            "duża",
+            "dużej",
+            "dużej",
+            "dużą",
+            "dużą",
+            "dużej",
+            "duża"
+          ],
+          "n": [
+            "duże",
+            "dużego",
+            "dużemu",
+            "duże",
+            "dużym",
+            "dużym",
+            "duże"
+          ],
+          "pl": [
+            "duzi / duże",
+            "dużych",
+            "dużym",
+            "dużych / duże",
+            "dużymi",
+            "dużych",
+            "duzi / duże"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "mały",
+    "adjectives": [
+      {
+        "lemma": "mały",
+        "forms": {
+          "m": [
+            "mały",
+            "małego",
+            "małemu",
+            "mały / małego",
+            "małym",
+            "małym",
+            "mały"
+          ],
+          "f": [
+            "mała",
+            "małej",
+            "małej",
+            "małą",
+            "małą",
+            "małej",
+            "mała"
+          ],
+          "n": [
+            "małe",
+            "małego",
+            "małemu",
+            "małe",
+            "małym",
+            "małym",
+            "małe"
+          ],
+          "pl": [
+            "mali / małe",
+            "małych",
+            "małym",
+            "małych / małe",
+            "małymi",
+            "małych",
+            "mali / małe"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "nowy",
+    "adjectives": [
+      {
+        "lemma": "nowy",
+        "forms": {
+          "m": [
+            "nowy",
+            "nowego",
+            "nowemu",
+            "nowy / nowego",
+            "nowym",
+            "nowym",
+            "nowy"
+          ],
+          "f": [
+            "nowa",
+            "nowej",
+            "nowej",
+            "nową",
+            "nową",
+            "nowej",
+            "nowa"
+          ],
+          "n": [
+            "nowe",
+            "nowego",
+            "nowemu",
+            "nowe",
+            "nowym",
+            "nowym",
+            "nowe"
+          ],
+          "pl": [
+            "nowi / nowe",
+            "nowych",
+            "nowym",
+            "nowych / nowe",
+            "nowymi",
+            "nowych",
+            "nowi / nowe"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "ładny",
+    "adjectives": [
+      {
+        "lemma": "ładny",
+        "forms": {
+          "m": [
+            "ładny",
+            "ładnego",
+            "ładnemu",
+            "ładny / ładnego",
+            "ładnym",
+            "ładnym",
+            "ładny"
+          ],
+          "f": [
+            "ładna",
+            "ładnej",
+            "ładnej",
+            "ładną",
+            "ładną",
+            "ładnej",
+            "ładna"
+          ],
+          "n": [
+            "ładne",
+            "ładnego",
+            "ładnemu",
+            "ładne",
+            "ładnym",
+            "ładnym",
+            "ładne"
+          ],
+          "pl": [
+            "ładni / ładne",
+            "ładnych",
+            "ładnym",
+            "ładnych / ładne",
+            "ładnymi",
+            "ładnych",
+            "ładni / ładne"
+          ]
+        }
+      }
+    ]
+  }
 ]

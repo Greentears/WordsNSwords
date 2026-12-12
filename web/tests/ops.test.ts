@@ -55,3 +55,38 @@ test("removeWord / restoreWord keep the lists in step", () => {
   d.restoreWord(last);
   assert.equal(d.current.word, "d");
 });
+
+test("a card edited in the middle of a quiz is checked against the new meaning", async () => {
+  const { QuizSession } = await import("../src/core/quiz");
+  const d = new FlashcardDeck([w("a", "old"), w("b", "bee")]);
+  const q = new QuizSession(d, [0, 1], false, true);   // the word is shown, the meaning is typed
+  // what App.editCard does: the card in the deck is replaced by the edited one
+  d.words[0] = applyOps([d.words[0]], [{ t: 1, op: "edit", word: "a", translation: "new" }])[0];
+  assert.equal(q.submit("old")?.ok, false, "the old meaning is wrong now");
+  q.next();
+  d.words[1] = applyOps([d.words[1]], [{ t: 2, op: "edit", word: "b", translation: "wasp" }])[0];
+  assert.equal(q.submit("wasp")?.ok, true, "the new meaning is accepted");
+});
+
+test("clearing the failed marks: one card, all cards, and the way back", () => {
+  const f = (word: string, fails: number): Word => ({ ...w(word), fails });
+  const d = new FlashcardDeck([f("a", 3), f("b", 1), f("c", 0)]);
+  let saved = 0; d.onSave = () => { saved++; };
+  d.setMode("failed");
+  assert.deepEqual(d.order, [0, 1], "worst first");
+  assert.equal(d.clearFails(2), null, "a card without failures has nothing to clear");
+  const undo = d.clearFails(0)!;
+  assert.equal(d.words[0].fails, 0);
+  assert.deepEqual(d.order, [1], "it leaves the Failed list");
+  assert.ok(saved > 0, "the change is saved");
+  undo();
+  assert.equal(d.words[0].fails, 3);
+  assert.deepEqual(d.order, [0, 1], "and comes back in the same place");
+  const undoAll = d.clearAllFails()!;
+  assert.deepEqual(d.words.map((x) => x.fails), [0, 0, 0]);
+  assert.deepEqual(d.order, []);
+  undoAll();
+  assert.deepEqual(d.words.map((x) => x.fails), [3, 1, 0]);
+  assert.deepEqual(d.order, [0, 1]);
+  assert.equal(new FlashcardDeck([f("z", 0)]).clearAllFails(), null);
+});

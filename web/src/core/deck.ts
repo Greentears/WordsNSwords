@@ -1,20 +1,22 @@
+import { t } from "../i18n";
 // Deck logic: port of flashcards.FlashcardDeck (levels, filters, search, quick set, smart mix).
 import { fold, sample, shuffle, type Rng } from "./text";
 
 export const MIX_WEIGHTS: [number, number][] = [[2, 45], [1, 35], [0, 20]];
 
+// (`name` is read when it is shown, so it follows the menu language)
 export const LEVELS: { level: number; name: string; icon: string }[] = [
-  { level: 0, name: "To verify", icon: "✕" },
-  { level: 1, name: "Learning", icon: "◔" },
-  { level: 2, name: "Almost there", icon: "◑" },
-  { level: 3, name: "Known", icon: "✓" },
+  { level: 0, get name() { return t("To verify"); }, icon: "✕" },
+  { level: 1, get name() { return t("Learning"); }, icon: "◔" },
+  { level: 2, get name() { return t("Almost there"); }, icon: "◑" },
+  { level: 3, get name() { return t("Known"); }, icon: "✓" },
 ];
 export const TOP_LEVEL = 3;
 export const ARCHIVED = 4;
 
 export function levelName(level: number | null): string {
-  if (level === null) return "new";
-  if (level === ARCHIVED) return "archived";
+  if (level === null) return t("new");
+  if (level === ARCHIVED) return t("archived");
   return LEVELS.find((l) => l.level === level)!.name.toLowerCase();
 }
 
@@ -33,6 +35,20 @@ export interface Word {
   fails: number;
   extra: Record<string, unknown>;
 }
+
+/** The categories of the Study screen in their default order; the learner can move them (the order is kept in the settings). */
+export const CATEGORY_MODES = ["all", "level0", "level1", "level2", "level3", "new", "level4", "failed"] as const;
+export type Category = (typeof CATEGORY_MODES)[number];
+/** `chosen` (saved order, may be old or partial) completed with the categories it lacks, in default order. */
+export function orderedCategories(chosen: readonly string[] = []): Category[] {
+  const known = new Set<string>(CATEGORY_MODES);
+  const out: Category[] = [];
+  for (const m of chosen) if (known.has(m) && !out.includes(m as Category)) out.push(m as Category);
+  for (const m of CATEGORY_MODES) if (!out.includes(m)) out.push(m);
+  return out;
+}
+/** Only these lists keep a shuffled order (the others are made by a rule: failed = worst first, quick, search). */
+const keepsOrder = (m: string) => m === "all" || m === "new" || m.startsWith("level");
 
 export type Mode = "all" | "new" | "level0" | "level1" | "level2" | "level3" | "level4" | "failed" | "quick" | "search";
 
@@ -95,6 +111,9 @@ export class FlashcardDeck {
   private quickIds: number[] = [];
   private searchIds: number[] = [];
   order: number[];
+  /** The shuffled order of each list, as card names: it stays shuffled when you come back later. */
+  savedOrders: Record<string, string[]> = {};
+  onOrders?: (orders: Record<string, string[]>) => void;
   /** Called after every change that must be saved. */
   onSave?: (words: Word[]) => void;
   rng: Rng;
@@ -106,6 +125,15 @@ export class FlashcardDeck {
   }
 
   private buildOrder(): number[] {
+    const base = this.baseOrder();
+    const saved = this.savedOrders[this.mode];
+    if (!saved || !keepsOrder(this.mode)) return base;
+    const at = new Map(saved.map((w, i) => [w, i]));
+    const inSaved = base.filter((i) => at.has(this.words[i].word)).sort((a, b) => at.get(this.words[a].word)! - at.get(this.words[b].word)!);
+    return [...inSaved, ...base.filter((i) => !at.has(this.words[i].word))];   // new cards go to the end
+  }
+
+  private baseOrder(): number[] {
     const ids = this.words.map((_, i) => i);
     if (this.mode === "quick") return [...this.quickIds];
     if (this.mode === "search") return [...this.searchIds];
@@ -224,6 +252,45 @@ export class FlashcardDeck {
 
   recordFail(id: number): void { this.words[id].fails += 1; this.save(); }
 
+  /**
+   * Forget the failures of card `id` (the counter goes back to 0 and the card leaves the Failed list).
+   * Returns the way back, or null when the card had none.
+   */
+  clearFails(id: number): (() => void) | null {
+    const w = this.words[id];
+    if (!w || w.fails <= 0) return null;
+    const before = w.fails, pos = this.mode === "failed" ? this.order.indexOf(id) : -1;
+    w.fails = 0;
+    if (pos !== -1) {
+      this.order.splice(pos, 1);
+      if (pos < this.index) this.index--;
+      if (this.index >= this.order.length) this.index = Math.max(0, this.order.length - 1);
+    }
+    this.save();
+    return () => {
+      const back = this.words[id];
+      if (!back || back.word !== w.word) return;
+      back.fails = before;
+      if (pos !== -1 && !this.order.includes(id)) { this.order.splice(Math.min(pos, this.order.length), 0, id); if (pos <= this.index) this.index++; }
+      this.save();
+    };
+  }
+
+  /** Clear the failures of every card; the way back puts them all back. */
+  clearAllFails(): (() => void) | null {
+    const saved = this.words.map((w) => [w.word, w.fails] as const).filter(([, f]) => f > 0);
+    if (!saved.length) return null;
+    for (const w of this.words) w.fails = 0;
+    if (this.mode === "failed") { this.order = []; this.index = 0; }
+    this.save();
+    return () => {
+      const at = new Map(saved);
+      for (const w of this.words) if (at.has(w.word)) w.fails = at.get(w.word)!;
+      this.setMode(this.mode);
+      this.save();
+    };
+  }
+
   resetProgress(): void {
     for (const w of this.words) { w.level = null; w.fails = 0; }
     this.save();
@@ -253,11 +320,16 @@ export class FlashcardDeck {
   next(): void { if (!this.isLast) this.index++; }
   previous(): void { if (this.index > 0) this.index--; }
   shuffle(): void { this.restart(true); }
+  /** Is the current list in a kept shuffled order? */
+  get isShuffled(): boolean { return keepsOrder(this.mode) && !!this.savedOrders[this.mode]; }
 
   restart(doShuffle = false): void {
     this.index = 0;
     this.results.clear();
     this.order = this.buildOrder();
-    if (doShuffle) shuffle(this.order, this.rng);
+    if (doShuffle) {
+      shuffle(this.order, this.rng);
+      if (keepsOrder(this.mode)) { this.savedOrders[this.mode] = this.order.map((i) => this.words[i].word); this.onOrders?.(this.savedOrders); }
+    }
   }
 }

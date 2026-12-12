@@ -1,0 +1,248 @@
+[
+  {
+    "word": "beginnen",
+    "translation": "commencer",
+    "sentence": "De les begint om negen uur.",
+    "sentence_translation": "Le cours commence à neuf heures."
+  },
+  {
+    "word": "blijven",
+    "translation": "rester",
+    "sentence": "Ik blijf vandaag thuis.",
+    "sentence_translation": "Je reste à la maison aujourd'hui."
+  },
+  {
+    "word": "brengen",
+    "translation": "apporter / amener / emmener",
+    "sentence": "Ik breng mijn zoon naar school.",
+    "sentence_translation": "J'emmène mon fils à l'école."
+  },
+  {
+    "word": "doen",
+    "translation": "faire",
+    "sentence": "Wat doe je morgen?",
+    "sentence_translation": "Que fais-tu demain ?"
+  },
+  {
+    "word": "kennen",
+    "translation": "connaître",
+    "sentence": "Ken je die man?",
+    "sentence_translation": "Connais-tu cet homme ?"
+  },
+  {
+    "word": "kijken",
+    "translation": "regarder",
+    "sentence": "Wij kijken vanavond een film.",
+    "sentence_translation": "Nous regardons un film ce soir."
+  },
+  {
+    "word": "leren",
+    "translation": "apprendre",
+    "sentence": "Ik leer elke dag Nederlands.",
+    "sentence_translation": "J'apprends le néerlandais chaque jour."
+  },
+  {
+    "word": "liggen",
+    "translation": "être couché / se trouver",
+    "sentence": "De sleutels liggen op tafel.",
+    "sentence_translation": "Les clés sont sur la table."
+  },
+  {
+    "word": "staan",
+    "translation": "être debout / se trouver",
+    "sentence": "De auto staat voor het huis.",
+    "sentence_translation": "La voiture est devant la maison."
+  },
+  {
+    "word": "vragen",
+    "translation": "demander",
+    "sentence": "Mag ik iets vragen?",
+    "sentence_translation": "Puis-je demander quelque chose ?"
+  },
+  {
+    "word": "wachten",
+    "translation": "attendre",
+    "sentence": "Wij wachten op de bus.",
+    "sentence_translation": "Nous attendons le bus."
+  },
+  {
+    "word": "zitten",
+    "translation": "être assis",
+    "sentence": "Ze zitten in de tuin.",
+    "sentence_translation": "Ils sont assis dans le jardin."
+  },
+  {
+    "word": "zoeken",
+    "translation": "chercher",
+    "sentence": "Ik zoek mijn telefoon.",
+    "sentence_translation": "Je cherche mon téléphone."
+  },
+  {
+    "word": "betalen",
+    "translation": "payer",
+    "sentence": "Mag ik met de kaart betalen?",
+    "sentence_translation": "Puis-je payer par carte ?"
+  },
+  {
+    "word": "de afspraak",
+    "translation": "le rendez-vous",
+    "sentence": "Ik heb morgen een afspraak met de dokter.",
+    "sentence_translation": "J'ai rendez-vous demain avec le médecin."
+  },
+  {
+    "word": "de baan",
+    "translation": "l'emploi / le travail",
+    "sentence": "Mijn zus zoekt een nieuwe baan.",
+    "sentence_translation": "Ma sœur cherche un nouvel emploi."
+  },
+  {
+    "word": "het bedrijf",
+    "translation": "l'entreprise",
+    "sentence": "Hij werkt bij een groot bedrijf.",
+    "sentence_translation": "Il travaille dans une grande entreprise."
+  },
+  {
+    "word": "de brief",
+    "translation": "la lettre",
+    "sentence": "Ik schrijf een brief aan mijn oma.",
+    "sentence_translation": "J'écris une lettre à ma grand-mère."
+  },
+  {
+    "word": "de buurt",
+    "translation": "le quartier",
+    "sentence": "Er is een leuke bakker in de buurt.",
+    "sentence_translation": "Il y a une bonne boulangerie dans le quartier."
+  },
+  {
+    "word": "de familie",
+    "translation": "la famille",
+    "sentence": "Mijn familie woont in Frankrijk.",
+    "sentence_translation": "Ma famille habite en France."
+  },
+  {
+    "word": "het feest",
+    "translation": "la fête",
+    "sentence": "Zaterdag is er een feest bij Anna.",
+    "sentence_translation": "Samedi il y a une fête chez Anna."
+  },
+  {
+    "word": "het gesprek",
+    "translation": "la conversation / l'entretien",
+    "sentence": "Wij hebben een lang gesprek gehad.",
+    "sentence_translation": "Nous avons eu une longue conversation."
+  },
+  {
+    "word": "de kamer",
+    "translation": "la chambre / la pièce",
+    "sentence": "Mijn kamer is klein, maar gezellig.",
+    "sentence_translation": "Ma chambre est petite, mais agréable."
+  },
+  {
+    "word": "het land",
+    "translation": "le pays",
+    "sentence": "Nederland is een klein land.",
+    "sentence_translation": "Les Pays-Bas sont un petit pays."
+  },
+  {
+    "word": "de reis",
+    "translation": "le voyage",
+    "sentence": "De reis naar Spanje duurt lang.",
+    "sentence_translation": "Le voyage vers l'Espagne est long."
+  },
+  {
+    "word": "het ziekenhuis",
+    "translation": "l'hôpital",
+    "sentence": "Mijn tante werkt in het ziekenhuis.",
+    "sentence_translation": "Ma tante travaille à l'hôpital."
+  },
+  {
+    "word": "de vraag",
+    "translation": "la question",
+    "sentence": "Ik heb een vraag over de les.",
+    "sentence_translation": "J'ai une question sur le cours."
+  },
+  {
+    "word": "het verhaal",
+    "translation": "l'histoire / le récit",
+    "sentence": "Mijn opa vertelt mooie verhalen.",
+    "sentence_translation": "Mon grand-père raconte de belles histoires."
+  },
+  {
+    "word": "belangrijk",
+    "translation": "important",
+    "sentence": "Dit is een belangrijke vergadering.",
+    "sentence_translation": "C'est une réunion importante."
+  },
+  {
+    "word": "moeilijk",
+    "translation": "difficile",
+    "sentence": "Nederlands is soms moeilijk.",
+    "sentence_translation": "Le néerlandais est parfois difficile."
+  },
+  {
+    "word": "makkelijk",
+    "translation": "facile",
+    "sentence": "Deze oefening is makkelijk.",
+    "sentence_translation": "Cet exercice est facile."
+  },
+  {
+    "word": "druk",
+    "translation": "occupé / animé",
+    "sentence": "Ik heb het vandaag erg druk.",
+    "sentence_translation": "Je suis très occupé aujourd'hui."
+  },
+  {
+    "word": "ziek",
+    "translation": "malade",
+    "sentence": "Mijn dochter is ziek.",
+    "sentence_translation": "Ma fille est malade."
+  },
+  {
+    "word": "lang",
+    "translation": "long / grand",
+    "sentence": "Dat is een lange reis.",
+    "sentence_translation": "C'est un long voyage."
+  },
+  {
+    "word": "kort",
+    "translation": "court",
+    "sentence": "De film is kort.",
+    "sentence_translation": "Le film est court."
+  },
+  {
+    "word": "leuk",
+    "translation": "sympa / amusant",
+    "sentence": "Wat een leuk idee!",
+    "sentence_translation": "Quelle chouette idée !"
+  },
+  {
+    "word": "gezellig",
+    "translation": "convivial / agréable",
+    "sentence": "Het café is lekker gezellig.",
+    "sentence_translation": "Le café est vraiment agréable."
+  },
+  {
+    "word": "vol",
+    "translation": "plein",
+    "sentence": "De bus is helemaal vol.",
+    "sentence_translation": "Le bus est complètement plein."
+  },
+  {
+    "word": "misschien",
+    "translation": "peut-être",
+    "sentence": "Misschien komt hij morgen.",
+    "sentence_translation": "Peut-être viendra-t-il demain."
+  },
+  {
+    "word": "eigenlijk",
+    "translation": "en fait",
+    "sentence": "Eigenlijk heb ik geen zin.",
+    "sentence_translation": "En fait, je n'en ai pas envie."
+  },
+  {
+    "word": "ook",
+    "translation": "aussi",
+    "sentence": "Ik ga ook mee.",
+    "sentence_translation": "Je viens aussi."
+  }
+]

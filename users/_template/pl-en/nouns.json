@@ -1,164 +1,299 @@
 [
- {
-  "card": "biletomat",
-  "nouns": [
-   {
-    "lemma": "biletomat",
-    "gender": "m",
-    "singular": [
-     "biletomat",
-     "biletomatu",
-     "biletomatowi",
-     "biletomat",
-     "biletomatem",
-     "biletomacie",
-     "biletomacie"
-    ],
-    "plural": [
-     "biletomaty",
-     "biletomatów",
-     "biletomatom",
-     "biletomaty",
-     "biletomatami",
-     "biletomatach",
-     "biletomaty"
+  {
+    "card": "dom",
+    "nouns": [
+      {
+        "lemma": "dom",
+        "gender": "m",
+        "singular": [
+          "dom",
+          "domu",
+          "domowi",
+          "dom",
+          "domem",
+          "domu",
+          "domu"
+        ],
+        "plural": [
+          "domy",
+          "domów",
+          "domom",
+          "domy",
+          "domami",
+          "domach",
+          "domy"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "chodnik",
-  "nouns": [
-   {
-    "lemma": "chodnik",
-    "gender": "m",
-    "singular": [
-     "chodnik",
-     "chodnika",
-     "chodnikowi",
-     "chodnik",
-     "chodnikiem",
-     "chodniku",
-     "chodniku"
-    ],
-    "plural": [
-     "chodniki",
-     "chodników",
-     "chodnikom",
-     "chodniki",
-     "chodnikami",
-     "chodnikach",
-     "chodniki"
+  },
+  {
+    "card": "kot",
+    "nouns": [
+      {
+        "lemma": "kot",
+        "gender": "m",
+        "singular": [
+          "kot",
+          "kota",
+          "kotu",
+          "kota",
+          "kotem",
+          "kocie",
+          "kocie"
+        ],
+        "plural": [
+          "koty",
+          "kotów",
+          "kotom",
+          "koty",
+          "kotami",
+          "kotach",
+          "koty"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "deska do krojenia",
-  "nouns": [
-   {
-    "lemma": "deska do krojenia",
-    "gender": "f",
-    "singular": [
-     "deska do krojenia",
-     "deski do krojenia",
-     "desce do krojenia",
-     "deskę do krojenia",
-     "deską do krojenia",
-     "desce do krojenia",
-     "deska do krojenia"
-    ],
-    "plural": [
-     "deski do krojenia",
-     "desek do krojenia",
-     "deskom do krojenia",
-     "deski do krojenia",
-     "deskami do krojenia",
-     "deskach do krojenia",
-     "deski do krojenia"
+  },
+  {
+    "card": "pies",
+    "nouns": [
+      {
+        "lemma": "pies",
+        "gender": "m",
+        "singular": [
+          "pies",
+          "psa",
+          "psu",
+          "psa",
+          "psem",
+          "psie",
+          "psie"
+        ],
+        "plural": [
+          "psy",
+          "psów",
+          "psom",
+          "psy",
+          "psami",
+          "psach",
+          "psy"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "kolejka",
-  "nouns": [
-   {
-    "lemma": "kolejka",
-    "gender": "f",
-    "singular": [
-     "kolejka",
-     "kolejki",
-     "kolejce",
-     "kolejkę",
-     "kolejką",
-     "kolejce",
-     "kolejko"
-    ],
-    "plural": [
-     "kolejki",
-     "kolejek",
-     "kolejkom",
-     "kolejki",
-     "kolejkami",
-     "kolejkach",
-     "kolejki"
+  },
+  {
+    "card": "woda",
+    "nouns": [
+      {
+        "lemma": "woda",
+        "gender": "f",
+        "singular": [
+          "woda",
+          "wody",
+          "wodzie",
+          "wodę",
+          "wodą",
+          "wodzie",
+          "wodo"
+        ],
+        "plural": [
+          "wody",
+          "wód",
+          "wodom",
+          "wody",
+          "wodami",
+          "wodach",
+          "wody"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "podróż poślubna",
-  "nouns": [
-   {
-    "lemma": "podróż poślubna",
-    "gender": "f",
-    "singular": [
-     "podróż poślubna",
-     "podróży poślubnej",
-     "podróży poślubnej",
-     "podróż poślubną",
-     "podróżą poślubną",
-     "podróży poślubnej",
-     "podróży poślubna"
-    ],
-    "plural": [
-     "podróże poślubne",
-     "podróży poślubnych",
-     "podróżom poślubnym",
-     "podróże poślubne",
-     "podróżami poślubnymi",
-     "podróżach poślubnych",
-     "podróże poślubne"
+  },
+  {
+    "card": "chleb",
+    "nouns": [
+      {
+        "lemma": "chleb",
+        "gender": "m",
+        "singular": [
+          "chleb",
+          "chleba",
+          "chlebowi",
+          "chleb",
+          "chlebem",
+          "chlebie",
+          "chlebie"
+        ],
+        "plural": [
+          "chleby",
+          "chlebów",
+          "chlebom",
+          "chleby",
+          "chlebami",
+          "chlebach",
+          "chleby"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "reklamówka",
-  "nouns": [
-   {
-    "lemma": "reklamówka",
-    "gender": "f",
-    "singular": [
-     "reklamówka",
-     "reklamówki",
-     "reklamówce",
-     "reklamówkę",
-     "reklamówką",
-     "reklamówce",
-     "reklamówko"
-    ],
-    "plural": [
-     "reklamówki",
-     "reklamówek",
-     "reklamówkom",
-     "reklamówki",
-     "reklamówkami",
-     "reklamówkach",
-     "reklamówki"
+  },
+  {
+    "card": "mama",
+    "nouns": [
+      {
+        "lemma": "mama",
+        "gender": "f",
+        "singular": [
+          "mama",
+          "mamy",
+          "mamie",
+          "mamę",
+          "mamą",
+          "mamie",
+          "mamo"
+        ],
+        "plural": [
+          "mamy",
+          "mam",
+          "mamom",
+          "mamy",
+          "mamami",
+          "mamach",
+          "mamy"
+        ]
+      }
     ]
-   }
-  ]
- }
+  },
+  {
+    "card": "szkoła",
+    "nouns": [
+      {
+        "lemma": "szkoła",
+        "gender": "f",
+        "singular": [
+          "szkoła",
+          "szkoły",
+          "szkole",
+          "szkołę",
+          "szkołą",
+          "szkole",
+          "szkoło"
+        ],
+        "plural": [
+          "szkoły",
+          "szkół",
+          "szkołom",
+          "szkoły",
+          "szkołami",
+          "szkołach",
+          "szkoły"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "miasto",
+    "nouns": [
+      {
+        "lemma": "miasto",
+        "gender": "n",
+        "singular": [
+          "miasto",
+          "miasta",
+          "miastu",
+          "miasto",
+          "miastem",
+          "mieście",
+          "miasto"
+        ],
+        "plural": [
+          "miasta",
+          "miast",
+          "miastom",
+          "miasta",
+          "miastami",
+          "miastach",
+          "miasta"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "książka",
+    "nouns": [
+      {
+        "lemma": "książka",
+        "gender": "f",
+        "singular": [
+          "książka",
+          "książki",
+          "książce",
+          "książkę",
+          "książką",
+          "książce",
+          "książko"
+        ],
+        "plural": [
+          "książki",
+          "książek",
+          "książkom",
+          "książki",
+          "książkami",
+          "książkach",
+          "książki"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "kawa",
+    "nouns": [
+      {
+        "lemma": "kawa",
+        "gender": "f",
+        "singular": [
+          "kawa",
+          "kawy",
+          "kawie",
+          "kawę",
+          "kawą",
+          "kawie",
+          "kawo"
+        ],
+        "plural": [
+          "kawy",
+          "kaw",
+          "kawom",
+          "kawy",
+          "kawami",
+          "kawach",
+          "kawy"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "dzień",
+    "nouns": [
+      {
+        "lemma": "dzień",
+        "gender": "m",
+        "singular": [
+          "dzień",
+          "dnia",
+          "dniowi",
+          "dzień",
+          "dniem",
+          "dniu",
+          "dniu"
+        ],
+        "plural": [
+          "dni",
+          "dni",
+          "dniom",
+          "dni",
+          "dniami",
+          "dniach",
+          "dni"
+        ]
+      }
+    ]
+  }
 ]

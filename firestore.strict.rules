@@ -1,0 +1,99 @@
+rules_version = '2';
+// STRICT rules (use these once everybody has signed in and claimed their name; check in the console that every document
+// of `additions` has an `owner`). Paste in Firebase console -> Firestore Database -> Rules -> Publish.
+// Only the signed-in owner can read or write the documents of a name; nothing can be listed, and only the owner can delete ("delete my account").
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The owner of a name: `names/<name>` is created once (first come, first served) by the account that takes the name;
+    // `profiles/<uid>` says which name an account has (one name per account).
+    function slugOf(id) { return id.split('__')[0]; }
+    function nameIsMine(id) {
+      return request.auth != null
+          && exists(/databases/$(database)/documents/names/$(slugOf(id)))
+          && get(/databases/$(database)/documents/names/$(slugOf(id))).data.uid == request.auth.uid;
+    }
+    function stampedAsMine(id) { return request.resource.data.get('owner', '') == request.auth.uid && nameIsMine(id); }
+
+    match /names/{slug} {
+      allow get: if request.auth != null;
+      allow list, update: if false;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;     // "delete my account" frees the name
+      // one name per account: an account that already has a profile can only (re)reserve the name of that profile
+      allow create: if request.auth != null
+                    && (!exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
+                        || get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.slug == slug)
+                    && request.resource.data.keys().hasOnly(['uid', 'name'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.name is string && request.resource.data.name.size() < 60;
+    }
+    match /profiles/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, update: if false;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['slug', 'name'])
+                    && request.resource.data.slug is string && request.resource.data.name is string;
+    }
+
+    // Reports of mistakes ("report a mistake" on a card): any signed-in account can create one (its id starts with its uid);
+    // nobody can read them from an app, the owner reads them in the Firebase console.
+    match /reports/{id} {
+      allow get, list, update, delete: if false;
+      allow create: if request.auth != null
+                    && id.matches(request.auth.uid + '__.*')
+                    && request.resource.data.keys().hasOnly(['uid', 'deck', 'word', 'what', 'note', 'meaning', 'sentence', 'sentence_translation', 'version', 'created'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.word is string && request.resource.data.word.size() < 120
+                    && request.resource.data.what in ['meaning', 'sentence', 'sentence_translation', 'grammar', 'other']
+                    && request.resource.data.note is string && request.resource.data.note.size() <= 300
+                    && request.resource.data.meaning is string && request.resource.data.meaning.size() <= 400
+                    && request.resource.data.sentence is string && request.resource.data.sentence.size() <= 400
+                    && request.resource.data.sentence_translation is string && request.resource.data.sentence_translation.size() <= 400
+                    && request.resource.data.deck is string && request.resource.data.deck.size() < 40
+                    && request.resource.data.version is string && request.resource.data.version.size() <= 20
+                    && request.resource.data.created is string && request.resource.data.created.size() < 40;
+    }
+
+    // The shared dictionary (words the AI made once for a language pair): apps may only read it; it is filled from the server side.
+    match /dictionary/{id} {
+      allow get: if request.auth != null;
+      allow list, create, update, delete: if false;
+    }
+
+    match /additions/{id} {
+      allow get: if request.auth != null && (resource == null || resource.data.get('owner', '') == request.auth.uid);   // signed in only, so nobody can probe which names exist
+      allow list: if false;
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['data', 'updated', 'ops', 'parts', 'progress', 'stats', 'dungeon', 'owner'])
+                            && request.resource.data.get('data', '') is string
+                            && request.resource.data.get('data', '').size() < 400000
+                            && request.resource.data.get('ops', '') is string
+                            && request.resource.data.get('ops', '').size() < 200000
+                            && request.resource.data.get('parts', '') is string
+                            && request.resource.data.get('parts', '').size() < 100000
+                            && request.resource.data.get('progress', '') is string
+                            && request.resource.data.get('progress', '').size() < 600000
+                            && request.resource.data.get('stats', '') is string
+                            && request.resource.data.get('stats', '').size() < 20000
+                            && request.resource.data.get('dungeon', '') is string
+                            && request.resource.data.get('dungeon', '').size() < 200000
+                            && request.resource.data.get('owner', '') is string
+                    && stampedAsMine(id);
+      allow update: if request.auth != null && request.resource.data.keys().hasOnly(['data', 'updated', 'ops', 'parts', 'progress', 'stats', 'dungeon', 'owner'])
+                            && request.resource.data.get('data', '') is string
+                            && request.resource.data.get('data', '').size() < 400000
+                            && request.resource.data.get('ops', '') is string
+                            && request.resource.data.get('ops', '').size() < 200000
+                            && request.resource.data.get('parts', '') is string
+                            && request.resource.data.get('parts', '').size() < 100000
+                            && request.resource.data.get('progress', '') is string
+                            && request.resource.data.get('progress', '').size() < 600000
+                            && request.resource.data.get('stats', '') is string
+                            && request.resource.data.get('stats', '').size() < 20000
+                            && request.resource.data.get('dungeon', '') is string
+                            && request.resource.data.get('dungeon', '').size() < 200000
+                            && request.resource.data.get('owner', '') is string
+                    && resource.data.get('owner', '') == request.auth.uid && request.resource.data.get('owner', '') == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.get('owner', '') == request.auth.uid;     // only the owner, for "delete my account"
+    }
+  }
+}

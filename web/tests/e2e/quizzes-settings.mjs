@@ -98,6 +98,7 @@ await page.tap(".toggle:has-text('English first') input").catch(() => {});
 await snap("17-more");
 const cards = await ev(() => window.__app.deck.words.length);
 const snapshot = await ev(() => JSON.stringify(window.__app.deck.words.map((w) => [w.word, w.level, w.fails])));
+await page.tap(".row.link:has-text('Profile')");
 const [dl] = await Promise.all([page.waitForEvent("download"), page.tap(".btn:has-text('Export backup')")]);
 const path = await dl.path();
 const backup = JSON.parse(readFileSync(path, "utf8"));

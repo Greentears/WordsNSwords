@@ -9,14 +9,14 @@ import { cleanOps, type Op } from "./ops";
 export const BACKUP_APP = "flashcards-web";
 export interface Backup { app: string; version: 1; exportedAt: string; words: Record<string, unknown>[]; settings: Record<string, unknown>; stats: Stats; dungeon?: unknown;
   /** Language of the cards (e.g. pl-en); the added words and deletions only apply to the same language. */
-  deck?: string; hero?: string; additions?: Json[]; ops?: Op[] }
+  deck?: string; hero?: string; additions?: Json[]; ops?: Op[]; level?: string }
 
-export interface BackupExtras { deck?: string; hero?: string | null; additions?: Json[]; ops?: Op[] }
+export interface BackupExtras { deck?: string; hero?: string | null; additions?: Json[]; ops?: Op[]; level?: string }
 
 export function makeBackup(words: Word[], settings: Record<string, unknown>, stats: Stats, now = new Date(), dungeon: unknown = null, extras: BackupExtras = {}): Backup {
   return {
     app: BACKUP_APP, version: 1, exportedAt: now.toISOString(), words: words.map(wordToJson), settings, stats, ...(dungeon ? { dungeon } : {}),
-    ...(extras.deck ? { deck: extras.deck } : {}), ...(extras.hero ? { hero: extras.hero } : {}),
+    ...(extras.deck ? { deck: extras.deck } : {}), ...(extras.hero ? { hero: extras.hero } : {}), ...(extras.level ? { level: extras.level } : {}),
     ...(extras.additions?.length ? { additions: extras.additions } : {}), ...(extras.ops?.length ? { ops: extras.ops } : {}),
   };
 }
@@ -53,7 +53,7 @@ export function mergeWords(current: Word[], incoming: Word[], strategy: MergeStr
 }
 
 /** Parse the text of an imported file: a backup or a desktop words.json. Throws Error with a readable message. */
-export function parseImport(text: string): { kind: "backup" | "words"; words: Word[]; settings?: Record<string, unknown>; stats?: Stats; dungeon?: unknown; deck?: string; hero?: string; additions: Json[]; ops: Op[] } {
+export function parseImport(text: string): { kind: "backup" | "words"; words: Word[]; settings?: Record<string, unknown>; stats?: Stats; dungeon?: unknown; deck?: string; hero?: string; level?: string; additions: Json[]; ops: Op[] } {
   let data: unknown;
   try { data = JSON.parse(text); } catch { throw new Error("This file is not valid JSON."); }
   if (Array.isArray(data)) return { kind: "words", words: parseWords(data), additions: [], ops: [] };
@@ -61,7 +61,7 @@ export function parseImport(text: string): { kind: "backup" | "words"; words: Wo
     const b = data as Backup;
     const additions = Array.isArray(b.additions) ? (b.additions.filter((x) => x && typeof x === "object") as Json[]) : [];
     return { kind: "backup", words: parseWords(b.words), settings: b.settings, stats: b.stats, dungeon: b.dungeon,
-      deck: typeof b.deck === "string" ? b.deck : undefined, hero: typeof b.hero === "string" ? b.hero : undefined, additions, ops: cleanOps(b.ops) };
+      deck: typeof b.deck === "string" ? b.deck : undefined, hero: typeof b.hero === "string" ? b.hero : undefined, level: typeof b.level === "string" ? b.level : undefined, additions, ops: cleanOps(b.ops) };
   }
   throw new Error("Unrecognised file: expected a flashcards backup or a words.json list.");
 }

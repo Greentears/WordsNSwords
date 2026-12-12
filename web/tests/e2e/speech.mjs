@@ -26,7 +26,7 @@ ok(said.length === 1 && said[0].lang === "pl-PL" && said[0].voice === "Fake Poli
 ok(said[0].text.replace(/\s+/g, " ") === word.replace(/[()]/g, " ").replace(/\s+/g, " ").trim(), "speaks the Polish word");
 ok(!(await page.$(".card.revealed")), "tapping the speaker does not flip the card");
 // English first: the Polish word is still the one spoken
-await page.tap(".tool[aria-pressed]");
+await page.tap(".tools .tool:last-child");
 await page.waitForSelector(".card .speak");
 await page.tap(".card .speak");
 await page.waitForTimeout(200);

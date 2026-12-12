@@ -3,21 +3,26 @@
 // key of a Firebase project is not a secret; what protects the data are the Firestore rules, see README).
 //
 // Layout in the collection `additions`:
-//   <slug>__<deck>            the list: parts (ids of the parts), ops, progress, updated
+//   <slug>__<deck>            the list: parts (ids of the parts), ops, progress, stats, dungeon, updated
 //   <slug>__<deck>__p<hash>   one part = one checked AI answer (immutable: its id is a hash of its content)
 // A phone downloads only the parts it does not have yet, so a name can grow without any document getting too big.
 import type { Json } from "./newwords";
+import { stable } from "./stable";
+import { cleanDungeon, cleanStatsMap, newerDungeon, sameDungeon, sameStatsMap, type DungeonDoc, type StatsMap } from "./extras";
 import { compactOps, sameOps, unionOps, cleanOps, type Op } from "./ops";
 import { cleanProgress, mergeProgress, sameProgress, type Progress } from "./progress";
 
-export interface CloudConfig { projectId: string; apiKey: string }
+/** `googleClientId` (optional): the OAuth web client of the Firebase project's Google sign-in; without it there is no Google button. */
+export interface CloudConfig { projectId: string; apiKey: string; googleClientId?: string }
 export type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
 
 export function parseConfig(data: unknown): CloudConfig | null {
   if (!data || typeof data !== "object") return null;
-  const { projectId, apiKey } = data as Record<string, unknown>;
-  return typeof projectId === "string" && projectId.trim() && typeof apiKey === "string" && apiKey.trim()
-    ? { projectId: projectId.trim(), apiKey: apiKey.trim() } : null;
+  const { projectId, apiKey, googleClientId } = data as Record<string, unknown>;
+  if (!(typeof projectId === "string" && projectId.trim() && typeof apiKey === "string" && apiKey.trim())) return null;
+  const out: CloudConfig = { projectId: projectId.trim(), apiKey: apiKey.trim() };
+  if (typeof googleClientId === "string" && googleClientId.trim()) out.googleClientId = googleClientId.trim();
+  return out;
 }
 
 export async function loadConfig(fetchFn: FetchFn = fetch): Promise<CloudConfig | null> {
@@ -27,12 +32,7 @@ export async function loadConfig(fetchFn: FetchFn = fetch): Promise<CloudConfig 
 /** The list of a name and language: additions/<slug>__<deck>. */
 export const docId = (slug: string, deck: string): string => `${slug}__${deck}`;
 
-/** JSON with sorted keys, so the same content gives the same text on every phone. */
-export function stable(v: unknown): string {
-  if (Array.isArray(v)) return `[${v.map(stable).join(",")}]`;
-  if (v && typeof v === "object") return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`).join(",")}}`;
-  return JSON.stringify(v) ?? "null";
-}
+export { stable };
 
 /** 53-bit hash of a text (cyrb53), as 14 hex characters. */
 export function hashText(s: string): string {
@@ -49,19 +49,31 @@ export function hashText(s: string): string {
 export const partId = (addition: Json): string => hashText(stable(addition));
 const partDoc = (id: string, part: string) => `${id}__p${part}`;
 
-const url = (c: CloudConfig, doc: string, extra = "") =>
-  `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/additions/${encodeURIComponent(doc)}?key=${encodeURIComponent(c.apiKey)}${extra}`;
+/** Who is signed in (set by the app): requests carry the token, and what is written is stamped with the uid. */
+export interface CloudAuth { uid: string; token(): Promise<string | null> }
+let auth: CloudAuth | null = null;
+export const setCloudAuth = (a: CloudAuth | null): void => { auth = a; };
+export const cloudUid = (): string | null => auth?.uid ?? null;
+
+const url = (c: CloudConfig, doc: string, extra = "", collection = "additions") =>
+  `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/${collection}/${encodeURIComponent(doc)}?key=${encodeURIComponent(c.apiKey)}${extra}`;
+
+/** A request to Firestore, with the signed-in token when there is one. */
+async function call(fetchFn: FetchFn, u: string, init: RequestInit = {}): Promise<Response> {
+  const token = auth ? await auth.token() : null;
+  return fetchFn(u, token ? { ...init, headers: { ...(init.headers as Record<string, string> | undefined), authorization: `Bearer ${token}` } } : init);
+}
 
 const parseJson = (v: unknown): unknown => { try { return typeof v === "string" ? JSON.parse(v) : undefined; } catch { return undefined; } };
 const list = (v: unknown): unknown[] => { const x = parseJson(v); return Array.isArray(x) ? x : []; };
 
-export interface Manifest { parts: string[]; legacy: Json[]; ops: Op[]; progress: Progress }
+export interface Manifest { parts: string[]; legacy: Json[]; ops: Op[]; progress: Progress; stats: StatsMap; dungeon: DungeonDoc | null }
 
 /** The list of a name; empty when there is nothing yet; null when it could not be reached. */
 export async function loadManifest(c: CloudConfig, id: string, fetchFn: FetchFn = fetch): Promise<Manifest | null> {
   try {
-    const res = await fetchFn(url(c, id));
-    if (res.status === 404) return { parts: [], legacy: [], ops: [], progress: {} };
+    const res = await call(fetchFn, url(c, id));
+    if (res.status === 404) return { parts: [], legacy: [], ops: [], progress: {}, stats: {}, dungeon: null };
     if (!res.ok) return null;
     const f = (await res.json())?.fields;
     return {
@@ -70,6 +82,8 @@ export async function loadManifest(c: CloudConfig, id: string, fetchFn: FetchFn 
       legacy: list(f?.data?.stringValue).filter((x) => x && typeof x === "object") as Json[],
       ops: cleanOps(list(f?.ops?.stringValue)),
       progress: cleanProgress(parseJson(f?.progress?.stringValue)),
+      stats: cleanStatsMap(parseJson(f?.stats?.stringValue)),
+      dungeon: cleanDungeon(parseJson(f?.dungeon?.stringValue)),
     };
   } catch { return null; }
 }
@@ -77,22 +91,74 @@ export async function loadManifest(c: CloudConfig, id: string, fetchFn: FetchFn 
 /** One part: the answer, or null when it could not be read. */
 export async function loadPart(c: CloudConfig, id: string, part: string, fetchFn: FetchFn = fetch): Promise<Json | null> {
   try {
-    const res = await fetchFn(url(c, partDoc(id, part)));
+    const res = await call(fetchFn, url(c, partDoc(id, part)));
     if (!res.ok) return null;
     const x = parseJson((await res.json())?.fields?.data?.stringValue);
     return x && typeof x === "object" && !Array.isArray(x) ? (x as Json) : null;
   } catch { return null; }
 }
 
-async function patch(c: CloudConfig, doc: string, fields: Record<string, string>, fetchFn: FetchFn): Promise<boolean> {
-  const mask = Object.keys(fields).concat("updated").map((k) => `&updateMask.fieldPaths=${k}`).join("");
+async function patch(c: CloudConfig, doc: string, fields: Record<string, string>, fetchFn: FetchFn, collection = "additions"): Promise<boolean> {
+  // what a signed-in account writes in `additions` is stamped with its uid (that is how a name is owned)
+  const all: Record<string, string> = collection === "additions" && auth ? { ...fields, owner: auth.uid } : fields;
+  const names = collection === "additions" ? [...Object.keys(all), "updated"] : Object.keys(all);
+  const mask = names.map((k) => `&updateMask.fieldPaths=${k}`).join("");
+  const body = Object.entries(collection === "additions" ? { ...all, updated: new Date().toISOString() } : all);
   try {
-    const res = await fetchFn(url(c, doc, mask), {
+    const res = await call(fetchFn, url(c, doc, mask, collection), {
       method: "PATCH", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ fields: Object.fromEntries([...Object.entries(fields), ["updated", new Date().toISOString()]].map(([k, v]) => [k, { stringValue: v }])) }),
+      body: JSON.stringify({ fields: Object.fromEntries(body.map(([k, v]) => [k, { stringValue: v }])) }),
     });
     return res.ok;
   } catch { return false; }
+}
+
+/** One text-only document of another collection (`names`, `profiles`): its fields, null when there is none, "error" when it could not be read. */
+export async function getDoc(c: CloudConfig, collection: string, id: string, fetchFn: FetchFn = fetch): Promise<Record<string, string> | null | "error"> {
+  try {
+    const res = await call(fetchFn, url(c, id, "", collection));
+    if (res.status === 404) return null;
+    if (!res.ok) return "error";
+    const f = (await res.json())?.fields ?? {};
+    return Object.fromEntries(Object.entries(f).map(([k, v]) => [k, (v as { stringValue?: string })?.stringValue ?? ""]));
+  } catch { return "error"; }
+}
+/** Create / replace the fields of a document of another collection. false when it was refused or could not be reached. */
+export const putDoc = (c: CloudConfig, collection: string, id: string, fields: Record<string, string>, fetchFn: FetchFn = fetch): Promise<boolean> => patch(c, id, fields, fetchFn, collection);
+
+/** Delete one document of any collection. true when it is gone (a document that was never there counts), false when it was refused or could not be reached. */
+export async function deleteDoc(c: CloudConfig, collection: string, id: string, fetchFn: FetchFn = fetch): Promise<boolean> {
+  try {
+    const res = await call(fetchFn, url(c, id, "", collection), { method: "DELETE" });
+    if (res.ok || res.status === 404) return true;
+    return (await call(fetchFn, url(c, id, "", collection))).status === 404;   // refused because there was nothing to delete (the rules cannot see an owner there)
+  } catch { return false; }
+}
+
+/** Delete every online document of a name: the parts first, then the list of each of these decks (so a failed try can simply be repeated). */
+export async function deleteNameDocs(c: CloudConfig, slug: string, decks: string[], fetchFn: FetchFn = fetch): Promise<boolean> {
+  for (const deck of decks) {
+    const id = docId(slug, deck);
+    const m = await loadManifest(c, id, fetchFn);
+    if (!m) return false;
+    for (const p of m.parts) if (!(await deleteDoc(c, "additions", partDoc(id, p), fetchFn))) return false;
+    if (!(await deleteDoc(c, "additions", id, fetchFn))) return false;
+  }
+  return true;
+}
+
+/** Stamp the documents of a name (the list and its parts, for these decks) with the signed-in uid: "this name is mine". */
+export async function claimDocs(c: CloudConfig, slug: string, decks: string[], fetchFn: FetchFn = fetch): Promise<boolean> {
+  let ok = true;
+  for (const deck of decks) {
+    const id = docId(slug, deck);
+    const m = await loadManifest(c, id, fetchFn);
+    if (!m) { ok = false; continue; }
+    if (!(m.parts.length || m.legacy.length || m.ops.length || m.dungeon || Object.keys(m.progress).length || Object.keys(m.stats).length)) continue;   // nothing there
+    const done = await Promise.all([id, ...m.parts.map((p) => partDoc(id, p))].map((d) => patch(c, d, {}, fetchFn)));
+    ok = ok && done.every(Boolean);
+  }
+  return ok;
 }
 
 /** Both lists as one, without doubles; the online ones come first. Additions are only ever appended, so this loses nothing. */
@@ -102,7 +168,8 @@ export function unionAdditions(online: Json[], local: Json[]): Json[] {
   return out;
 }
 
-export interface SyncData { additions: Json[]; ops: Op[]; progress: Progress }
+/** `stats`: only this device's counters when sending, every device's when received. `dungeon`: the save, or null. */
+export interface SyncData { additions: Json[]; ops: Op[]; progress: Progress; stats: StatsMap; dungeon: DungeonDoc | null }
 export interface SyncResult {
   /** Everything, online and on this phone put together. */
   data: SyncData;
@@ -131,7 +198,10 @@ export async function syncOnline(c: CloudConfig, id: string, local: SyncData, fe
   const additions = unionAdditions(onlineList, local.additions);
   const ops = compactOps(unionOps(m.ops, local.ops));
   const progress = mergeProgress(m.progress, local.progress);
-  const changed = additions.length > local.additions.length || !sameOps(ops, local.ops) || !sameProgress(progress, local.progress);
+  const stats: StatsMap = { ...m.stats, ...local.stats };
+  const dungeon = newerDungeon(m.dungeon, local.dungeon);
+  const changed = additions.length > local.additions.length || !sameOps(ops, local.ops) || !sameProgress(progress, local.progress)
+    || !sameStatsMap(stats, local.stats) || !sameDungeon(dungeon, local.dungeon);
 
   // send: the parts that are not online yet, then the list
   const have = new Set(m.parts);
@@ -139,8 +209,11 @@ export async function syncOnline(c: CloudConfig, id: string, local: SyncData, fe
   const sent = await Promise.all(toSend.map(([p, a]) => patch(c, partDoc(id, p), { data: JSON.stringify(a) }, fetchFn)));
   const parts = [...m.parts, ...toSend.filter((_, i) => sent[i]).map(([p]) => p)];
   let saved = sent.every(Boolean);
-  if (parts.length !== m.parts.length || !sameOps(ops, m.ops) || !sameProgress(progress, m.progress) || m.legacy.length) {
-    saved = (await patch(c, id, { parts: JSON.stringify(parts), data: "[]", ops: JSON.stringify(ops), progress: JSON.stringify(progress) }, fetchFn)) && saved;
+  if (parts.length !== m.parts.length || !sameOps(ops, m.ops) || !sameProgress(progress, m.progress)
+    || !sameStatsMap(stats, m.stats) || !sameDungeon(dungeon, m.dungeon) || m.legacy.length) {
+    const fields: Record<string, string> = { parts: JSON.stringify(parts), data: "[]", ops: JSON.stringify(ops), progress: JSON.stringify(progress), stats: JSON.stringify(stats) };
+    if (dungeon) fields.dungeon = JSON.stringify(dungeon);
+    saved = (await patch(c, id, fields, fetchFn)) && saved;
   }
-  return { data: { additions, ops, progress }, changed, saved };
+  return { data: { additions, ops, progress, stats, dungeon }, changed, saved };
 }

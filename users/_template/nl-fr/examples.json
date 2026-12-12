@@ -1,0 +1,412 @@
+{
+    "hallo": [
+        {
+            "nl": "Hallo! Hoe gaat het met je?",
+            "fr": "Salut ! Comment vas-tu ?"
+        },
+        {
+            "nl": "Hallo, kan ik u helpen?",
+            "fr": "Bonjour, puis-je vous aider ?"
+        }
+    ],
+    "tot ziens": [
+        {
+            "nl": "Tot ziens en bedankt!",
+            "fr": "Au revoir et merci !"
+        },
+        {
+            "nl": "Ze zeggen tot ziens bij de deur.",
+            "fr": "Ils disent au revoir à la porte."
+        }
+    ],
+    "alsjeblieft": [
+        {
+            "nl": "Alsjeblieft, hier is je koffie.",
+            "fr": "Voilà, ton café."
+        },
+        {
+            "nl": "Kun je de deur sluiten, alsjeblieft?",
+            "fr": "Peux-tu fermer la porte, s'il te plaît ?"
+        }
+    ],
+    "dank je wel": [
+        {
+            "nl": "Dank je wel, dat is lief.",
+            "fr": "Merci, c'est gentil."
+        },
+        {
+            "nl": "Ik zeg dank je wel tegen de buurman.",
+            "fr": "Je dis merci au voisin."
+        }
+    ],
+    "ja": [
+        {
+            "nl": "Ja, ik kom morgen.",
+            "fr": "Oui, je viens demain."
+        },
+        {
+            "nl": "Ja hoor, geen probleem.",
+            "fr": "Oui, pas de problème."
+        }
+    ],
+    "nee": [
+        {
+            "nl": "Nee, ik heb geen honger.",
+            "fr": "Non, je n'ai pas faim."
+        },
+        {
+            "nl": "Nee, dat is niet waar.",
+            "fr": "Non, ce n'est pas vrai."
+        }
+    ],
+    "goedemorgen": [
+        {
+            "nl": "Goedemorgen, meneer!",
+            "fr": "Bonjour, monsieur !"
+        },
+        {
+            "nl": "Ze zegt goedemorgen tegen de bakker.",
+            "fr": "Elle dit bonjour au boulanger."
+        }
+    ],
+    "het water": [
+        {
+            "nl": "Het water is koud.",
+            "fr": "L'eau est froide."
+        },
+        {
+            "nl": "Wil je water of thee?",
+            "fr": "Tu veux de l'eau ou du thé ?"
+        }
+    ],
+    "het brood": [
+        {
+            "nl": "Het brood is vers.",
+            "fr": "Le pain est frais."
+        },
+        {
+            "nl": "Hij koopt brood bij de bakker.",
+            "fr": "Il achète du pain chez le boulanger."
+        }
+    ],
+    "de koffie": [
+        {
+            "nl": "De koffie is heet.",
+            "fr": "Le café est chaud."
+        },
+        {
+            "nl": "Ik drink elke ochtend koffie.",
+            "fr": "Je bois du café chaque matin."
+        }
+    ],
+    "het huis": [
+        {
+            "nl": "Het huis heeft een groene deur.",
+            "fr": "La maison a une porte verte."
+        },
+        {
+            "nl": "Zij komen naar mijn huis.",
+            "fr": "Ils viennent chez moi."
+        }
+    ],
+    "de man": [
+        {
+            "nl": "Die man is mijn buurman.",
+            "fr": "Cet homme est mon voisin."
+        },
+        {
+            "nl": "De man wacht op de bus.",
+            "fr": "L'homme attend le bus."
+        }
+    ],
+    "de vrouw": [
+        {
+            "nl": "Die vrouw is mijn tante.",
+            "fr": "Cette femme est ma tante."
+        },
+        {
+            "nl": "De vrouw heeft een rode jas.",
+            "fr": "La femme a un manteau rouge."
+        }
+    ],
+    "het kind": [
+        {
+            "nl": "Het kind is vijf jaar oud.",
+            "fr": "L'enfant a cinq ans."
+        },
+        {
+            "nl": "Elk kind krijgt een boek.",
+            "fr": "Chaque enfant reçoit un livre."
+        }
+    ],
+    "de vriend": [
+        {
+            "nl": "Hij is een goede vriend van mij.",
+            "fr": "C'est un bon ami à moi."
+        },
+        {
+            "nl": "Ik ga met een vriend naar de film.",
+            "fr": "Je vais au cinéma avec un ami."
+        }
+    ],
+    "de school": [
+        {
+            "nl": "De school begint om half negen.",
+            "fr": "L'école commence à huit heures et demie."
+        },
+        {
+            "nl": "Mijn zus werkt op een school.",
+            "fr": "Ma sœur travaille dans une école."
+        }
+    ],
+    "de stad": [
+        {
+            "nl": "Wij wonen in de stad.",
+            "fr": "Nous habitons en ville."
+        },
+        {
+            "nl": "De stad is 's avonds mooi.",
+            "fr": "La ville est belle le soir."
+        }
+    ],
+    "de dag": [
+        {
+            "nl": "Welke dag is het vandaag?",
+            "fr": "Quel jour sommes-nous aujourd'hui ?"
+        },
+        {
+            "nl": "Ik werk vijf dagen per week.",
+            "fr": "Je travaille cinq jours par semaine."
+        }
+    ],
+    "de tijd": [
+        {
+            "nl": "Het is tijd om te gaan.",
+            "fr": "Il est temps de partir."
+        },
+        {
+            "nl": "Heb je tijd voor een kop koffie?",
+            "fr": "As-tu le temps de prendre un café ?"
+        }
+    ],
+    "het werk": [
+        {
+            "nl": "Hij zoekt nieuw werk.",
+            "fr": "Il cherche un nouveau travail."
+        },
+        {
+            "nl": "Na het werk ga ik naar huis.",
+            "fr": "Après le travail, je rentre à la maison."
+        }
+    ],
+    "zijn": [
+        {
+            "nl": "Wij zijn op school.",
+            "fr": "Nous sommes à l'école."
+        },
+        {
+            "nl": "Het is vandaag koud.",
+            "fr": "Il fait froid aujourd'hui."
+        }
+    ],
+    "hebben": [
+        {
+            "nl": "Heb je honger?",
+            "fr": "As-tu faim ?"
+        },
+        {
+            "nl": "Zij hebben twee kinderen.",
+            "fr": "Ils ont deux enfants."
+        }
+    ],
+    "gaan": [
+        {
+            "nl": "Ik ga morgen naar de markt.",
+            "fr": "Je vais au marché demain."
+        },
+        {
+            "nl": "Gaan jullie mee?",
+            "fr": "Vous venez avec nous ?"
+        }
+    ],
+    "komen": [
+        {
+            "nl": "Kom je vanavond?",
+            "fr": "Viens-tu ce soir ?"
+        },
+        {
+            "nl": "De trein komt om tien uur.",
+            "fr": "Le train arrive à dix heures."
+        }
+    ],
+    "willen": [
+        {
+            "nl": "Wat wil je eten?",
+            "fr": "Que veux-tu manger ?"
+        },
+        {
+            "nl": "Zij willen een nieuw huis.",
+            "fr": "Ils veulent une nouvelle maison."
+        }
+    ],
+    "kunnen": [
+        {
+            "nl": "Ik kan goed zwemmen.",
+            "fr": "Je sais bien nager."
+        },
+        {
+            "nl": "Je kunt hier zitten.",
+            "fr": "Tu peux t'asseoir ici."
+        }
+    ],
+    "moeten": [
+        {
+            "nl": "Wij moeten nu gaan.",
+            "fr": "Nous devons partir maintenant."
+        },
+        {
+            "nl": "Je moet water drinken.",
+            "fr": "Tu dois boire de l'eau."
+        }
+    ],
+    "weten": [
+        {
+            "nl": "Weet je waar hij woont?",
+            "fr": "Sais-tu où il habite ?"
+        },
+        {
+            "nl": "Zij weet alles.",
+            "fr": "Elle sait tout."
+        }
+    ],
+    "zien": [
+        {
+            "nl": "Zie je de zon?",
+            "fr": "Vois-tu le soleil ?"
+        },
+        {
+            "nl": "Wij zien elkaar morgen.",
+            "fr": "Nous nous voyons demain."
+        }
+    ],
+    "eten": [
+        {
+            "nl": "Wat eten we vanavond?",
+            "fr": "Qu'est-ce qu'on mange ce soir ?"
+        },
+        {
+            "nl": "Hij eet graag brood.",
+            "fr": "Il aime manger du pain."
+        }
+    ],
+    "drinken": [
+        {
+            "nl": "Wat wil je drinken?",
+            "fr": "Que veux-tu boire ?"
+        },
+        {
+            "nl": "Ik drink veel water.",
+            "fr": "Je bois beaucoup d'eau."
+        }
+    ],
+    "spreken": [
+        {
+            "nl": "Ik spreek een beetje Nederlands.",
+            "fr": "Je parle un peu néerlandais."
+        },
+        {
+            "nl": "Zij spreken met de leraar.",
+            "fr": "Ils parlent avec le professeur."
+        }
+    ],
+    "groot": [
+        {
+            "nl": "Mijn broer is groot.",
+            "fr": "Mon frère est grand."
+        },
+        {
+            "nl": "Het is een grote stad.",
+            "fr": "C'est une grande ville."
+        }
+    ],
+    "klein": [
+        {
+            "nl": "Ik heb een kleine tuin.",
+            "fr": "J'ai un petit jardin."
+        },
+        {
+            "nl": "Het kind is nog klein.",
+            "fr": "L'enfant est encore petit."
+        }
+    ],
+    "goed": [
+        {
+            "nl": "Dat is een goed idee.",
+            "fr": "C'est une bonne idée."
+        },
+        {
+            "nl": "Het gaat goed met mij.",
+            "fr": "Je vais bien."
+        }
+    ],
+    "mooi": [
+        {
+            "nl": "Het weer is mooi.",
+            "fr": "Il fait beau."
+        },
+        {
+            "nl": "Zij draagt een mooie jurk.",
+            "fr": "Elle porte une jolie robe."
+        }
+    ],
+    "vandaag": [
+        {
+            "nl": "Wat doe je vandaag?",
+            "fr": "Que fais-tu aujourd'hui ?"
+        },
+        {
+            "nl": "Vandaag heb ik vrij.",
+            "fr": "Aujourd'hui, je suis libre."
+        }
+    ],
+    "morgen": [
+        {
+            "nl": "Tot morgen!",
+            "fr": "À demain !"
+        },
+        {
+            "nl": "Wij gaan morgen naar zee.",
+            "fr": "Nous allons à la mer demain."
+        }
+    ],
+    "hier": [
+        {
+            "nl": "Kom hier, alsjeblieft.",
+            "fr": "Viens ici, s'il te plaît."
+        },
+        {
+            "nl": "Is er hier een winkel?",
+            "fr": "Y a-t-il un magasin ici ?"
+        }
+    ],
+    "de hond": [
+        {
+            "nl": "Mijn hond is groot.",
+            "fr": "Mon chien est grand."
+        },
+        {
+            "nl": "De hond loopt naar buiten.",
+            "fr": "Le chien sort."
+        }
+    ],
+    "de kat": [
+        {
+            "nl": "De kat drinkt melk.",
+            "fr": "Le chat boit du lait."
+        },
+        {
+            "nl": "Wij hebben twee katten.",
+            "fr": "Nous avons deux chats."
+        }
+    ]
+}

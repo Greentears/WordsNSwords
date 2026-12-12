@@ -1,0 +1,1541 @@
+[
+  {
+    "word": "pouvoir",
+    "translation": "to be able to / can",
+    "sentence": "Je peux vous aider si vous voulez.",
+    "sentence_translation": "I can help you if you like.",
+    "verb": {
+      "infinitive": "pouvoir",
+      "tenses": {
+        "present": [
+          "je peux",
+          "tu peux",
+          "il/elle peut",
+          "nous pouvons",
+          "vous pouvez",
+          "ils/elles peuvent"
+        ],
+        "passe_compose": [
+          "j'ai pu",
+          "tu as pu",
+          "il/elle a pu",
+          "nous avons pu",
+          "vous avez pu",
+          "ils/elles ont pu"
+        ],
+        "imparfait": [
+          "je pouvais",
+          "tu pouvais",
+          "il/elle pouvait",
+          "nous pouvions",
+          "vous pouviez",
+          "ils/elles pouvaient"
+        ],
+        "futur": [
+          "je pourrai",
+          "tu pourras",
+          "il/elle pourra",
+          "nous pourrons",
+          "vous pourrez",
+          "ils/elles pourront"
+        ],
+        "conditionnel": [
+          "je pourrais",
+          "tu pourrais",
+          "il/elle pourrait",
+          "nous pourrions",
+          "vous pourriez",
+          "ils/elles pourraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "vouloir",
+    "translation": "to want",
+    "sentence": "Je voudrais un café, s'il vous plaît.",
+    "sentence_translation": "I would like a coffee, please.",
+    "verb": {
+      "infinitive": "vouloir",
+      "tenses": {
+        "present": [
+          "je veux",
+          "tu veux",
+          "il/elle veut",
+          "nous voulons",
+          "vous voulez",
+          "ils/elles veulent"
+        ],
+        "passe_compose": [
+          "j'ai voulu",
+          "tu as voulu",
+          "il/elle a voulu",
+          "nous avons voulu",
+          "vous avez voulu",
+          "ils/elles ont voulu"
+        ],
+        "imparfait": [
+          "je voulais",
+          "tu voulais",
+          "il/elle voulait",
+          "nous voulions",
+          "vous vouliez",
+          "ils/elles voulaient"
+        ],
+        "futur": [
+          "je voudrai",
+          "tu voudras",
+          "il/elle voudra",
+          "nous voudrons",
+          "vous voudrez",
+          "ils/elles voudront"
+        ],
+        "conditionnel": [
+          "je voudrais",
+          "tu voudrais",
+          "il/elle voudrait",
+          "nous voudrions",
+          "vous voudriez",
+          "ils/elles voudraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "devoir",
+    "translation": "to have to / must",
+    "sentence": "Je dois partir avant dix-huit heures.",
+    "sentence_translation": "I have to leave before six o'clock.",
+    "verb": {
+      "infinitive": "devoir",
+      "tenses": {
+        "present": [
+          "je dois",
+          "tu dois",
+          "il/elle doit",
+          "nous devons",
+          "vous devez",
+          "ils/elles doivent"
+        ],
+        "passe_compose": [
+          "j'ai dû",
+          "tu as dû",
+          "il/elle a dû",
+          "nous avons dû",
+          "vous avez dû",
+          "ils/elles ont dû"
+        ],
+        "imparfait": [
+          "je devais",
+          "tu devais",
+          "il/elle devait",
+          "nous devions",
+          "vous deviez",
+          "ils/elles devaient"
+        ],
+        "futur": [
+          "je devrai",
+          "tu devras",
+          "il/elle devra",
+          "nous devrons",
+          "vous devrez",
+          "ils/elles devront"
+        ],
+        "conditionnel": [
+          "je devrais",
+          "tu devrais",
+          "il/elle devrait",
+          "nous devrions",
+          "vous devriez",
+          "ils/elles devraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "savoir",
+    "translation": "to know (a fact) / to know how to",
+    "sentence": "Je ne sais pas où il habite.",
+    "sentence_translation": "I don't know where he lives.",
+    "verb": {
+      "infinitive": "savoir",
+      "tenses": {
+        "present": [
+          "je sais",
+          "tu sais",
+          "il/elle sait",
+          "nous savons",
+          "vous savez",
+          "ils/elles savent"
+        ],
+        "passe_compose": [
+          "j'ai su",
+          "tu as su",
+          "il/elle a su",
+          "nous avons su",
+          "vous avez su",
+          "ils/elles ont su"
+        ],
+        "imparfait": [
+          "je savais",
+          "tu savais",
+          "il/elle savait",
+          "nous savions",
+          "vous saviez",
+          "ils/elles savaient"
+        ],
+        "futur": [
+          "je saurai",
+          "tu sauras",
+          "il/elle saura",
+          "nous saurons",
+          "vous saurez",
+          "ils/elles sauront"
+        ],
+        "conditionnel": [
+          "je saurais",
+          "tu saurais",
+          "il/elle saurait",
+          "nous saurions",
+          "vous sauriez",
+          "ils/elles sauraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "voir",
+    "translation": "to see",
+    "sentence": "Je ne vois rien sans mes lunettes.",
+    "sentence_translation": "I can't see anything without my glasses.",
+    "verb": {
+      "infinitive": "voir",
+      "tenses": {
+        "present": [
+          "je vois",
+          "tu vois",
+          "il/elle voit",
+          "nous voyons",
+          "vous voyez",
+          "ils/elles voient"
+        ],
+        "passe_compose": [
+          "j'ai vu",
+          "tu as vu",
+          "il/elle a vu",
+          "nous avons vu",
+          "vous avez vu",
+          "ils/elles ont vu"
+        ],
+        "imparfait": [
+          "je voyais",
+          "tu voyais",
+          "il/elle voyait",
+          "nous voyions",
+          "vous voyiez",
+          "ils/elles voyaient"
+        ],
+        "futur": [
+          "je verrai",
+          "tu verras",
+          "il/elle verra",
+          "nous verrons",
+          "vous verrez",
+          "ils/elles verront"
+        ],
+        "conditionnel": [
+          "je verrais",
+          "tu verrais",
+          "il/elle verrait",
+          "nous verrions",
+          "vous verriez",
+          "ils/elles verraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "prendre",
+    "translation": "to take",
+    "sentence": "Je prends le train tous les matins.",
+    "sentence_translation": "I take the train every morning.",
+    "verb": {
+      "infinitive": "prendre",
+      "tenses": {
+        "present": [
+          "je prends",
+          "tu prends",
+          "il/elle prend",
+          "nous prenons",
+          "vous prenez",
+          "ils/elles prennent"
+        ],
+        "passe_compose": [
+          "j'ai pris",
+          "tu as pris",
+          "il/elle a pris",
+          "nous avons pris",
+          "vous avez pris",
+          "ils/elles ont pris"
+        ],
+        "imparfait": [
+          "je prenais",
+          "tu prenais",
+          "il/elle prenait",
+          "nous prenions",
+          "vous preniez",
+          "ils/elles prenaient"
+        ],
+        "futur": [
+          "je prendrai",
+          "tu prendras",
+          "il/elle prendra",
+          "nous prendrons",
+          "vous prendrez",
+          "ils/elles prendront"
+        ],
+        "conditionnel": [
+          "je prendrais",
+          "tu prendrais",
+          "il/elle prendrait",
+          "nous prendrions",
+          "vous prendriez",
+          "ils/elles prendraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "venir",
+    "translation": "to come",
+    "sentence": "Tu viens à la fête samedi ?",
+    "sentence_translation": "Are you coming to the party on Saturday?",
+    "verb": {
+      "infinitive": "venir",
+      "tenses": {
+        "present": [
+          "je viens",
+          "tu viens",
+          "il/elle vient",
+          "nous venons",
+          "vous venez",
+          "ils/elles viennent"
+        ],
+        "passe_compose": [
+          "je suis venu(e)",
+          "tu es venu(e)",
+          "il/elle est venu(e)",
+          "nous sommes venu(e)s",
+          "vous êtes venu(e)(s)",
+          "ils/elles sont venu(e)s"
+        ],
+        "imparfait": [
+          "je venais",
+          "tu venais",
+          "il/elle venait",
+          "nous venions",
+          "vous veniez",
+          "ils/elles venaient"
+        ],
+        "futur": [
+          "je viendrai",
+          "tu viendras",
+          "il/elle viendra",
+          "nous viendrons",
+          "vous viendrez",
+          "ils/elles viendront"
+        ],
+        "conditionnel": [
+          "je viendrais",
+          "tu viendrais",
+          "il/elle viendrait",
+          "nous viendrions",
+          "vous viendriez",
+          "ils/elles viendraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "penser",
+    "translation": "to think",
+    "sentence": "Je pense que c'est une bonne idée.",
+    "sentence_translation": "I think it's a good idea.",
+    "verb": {
+      "infinitive": "penser",
+      "tenses": {
+        "present": [
+          "je pense",
+          "tu penses",
+          "il/elle pense",
+          "nous pensons",
+          "vous pensez",
+          "ils/elles pensent"
+        ],
+        "passe_compose": [
+          "j'ai pensé",
+          "tu as pensé",
+          "il/elle a pensé",
+          "nous avons pensé",
+          "vous avez pensé",
+          "ils/elles ont pensé"
+        ],
+        "imparfait": [
+          "je pensais",
+          "tu pensais",
+          "il/elle pensait",
+          "nous pensions",
+          "vous pensiez",
+          "ils/elles pensaient"
+        ],
+        "futur": [
+          "je penserai",
+          "tu penseras",
+          "il/elle pensera",
+          "nous penserons",
+          "vous penserez",
+          "ils/elles penseront"
+        ],
+        "conditionnel": [
+          "je penserais",
+          "tu penserais",
+          "il/elle penserait",
+          "nous penserions",
+          "vous penseriez",
+          "ils/elles penseraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "trouver",
+    "translation": "to find",
+    "sentence": "Je n'arrive pas à trouver mes clés.",
+    "sentence_translation": "I can't find my keys.",
+    "verb": {
+      "infinitive": "trouver",
+      "tenses": {
+        "present": [
+          "je trouve",
+          "tu trouves",
+          "il/elle trouve",
+          "nous trouvons",
+          "vous trouvez",
+          "ils/elles trouvent"
+        ],
+        "passe_compose": [
+          "j'ai trouvé",
+          "tu as trouvé",
+          "il/elle a trouvé",
+          "nous avons trouvé",
+          "vous avez trouvé",
+          "ils/elles ont trouvé"
+        ],
+        "imparfait": [
+          "je trouvais",
+          "tu trouvais",
+          "il/elle trouvait",
+          "nous trouvions",
+          "vous trouviez",
+          "ils/elles trouvaient"
+        ],
+        "futur": [
+          "je trouverai",
+          "tu trouveras",
+          "il/elle trouvera",
+          "nous trouverons",
+          "vous trouverez",
+          "ils/elles trouveront"
+        ],
+        "conditionnel": [
+          "je trouverais",
+          "tu trouverais",
+          "il/elle trouverait",
+          "nous trouverions",
+          "vous trouveriez",
+          "ils/elles trouveraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "attendre",
+    "translation": "to wait (for)",
+    "sentence": "J'attends le bus depuis vingt minutes.",
+    "sentence_translation": "I've been waiting for the bus for twenty minutes.",
+    "verb": {
+      "infinitive": "attendre",
+      "tenses": {
+        "present": [
+          "j'attends",
+          "tu attends",
+          "il/elle attend",
+          "nous attendons",
+          "vous attendez",
+          "ils/elles attendent"
+        ],
+        "passe_compose": [
+          "j'ai attendu",
+          "tu as attendu",
+          "il/elle a attendu",
+          "nous avons attendu",
+          "vous avez attendu",
+          "ils/elles ont attendu"
+        ],
+        "imparfait": [
+          "j'attendais",
+          "tu attendais",
+          "il/elle attendait",
+          "nous attendions",
+          "vous attendiez",
+          "ils/elles attendaient"
+        ],
+        "futur": [
+          "j'attendrai",
+          "tu attendras",
+          "il/elle attendra",
+          "nous attendrons",
+          "vous attendrez",
+          "ils/elles attendront"
+        ],
+        "conditionnel": [
+          "j'attendrais",
+          "tu attendrais",
+          "il/elle attendrait",
+          "nous attendrions",
+          "vous attendriez",
+          "ils/elles attendraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "comprendre",
+    "translation": "to understand",
+    "sentence": "Je ne comprends pas cette question.",
+    "sentence_translation": "I don't understand this question.",
+    "verb": {
+      "infinitive": "comprendre",
+      "tenses": {
+        "present": [
+          "je comprends",
+          "tu comprends",
+          "il/elle comprend",
+          "nous comprenons",
+          "vous comprenez",
+          "ils/elles comprennent"
+        ],
+        "passe_compose": [
+          "j'ai compris",
+          "tu as compris",
+          "il/elle a compris",
+          "nous avons compris",
+          "vous avez compris",
+          "ils/elles ont compris"
+        ],
+        "imparfait": [
+          "je comprenais",
+          "tu comprenais",
+          "il/elle comprenait",
+          "nous comprenions",
+          "vous compreniez",
+          "ils/elles comprenaient"
+        ],
+        "futur": [
+          "je comprendrai",
+          "tu comprendras",
+          "il/elle comprendra",
+          "nous comprendrons",
+          "vous comprendrez",
+          "ils/elles comprendront"
+        ],
+        "conditionnel": [
+          "je comprendrais",
+          "tu comprendrais",
+          "il/elle comprendrait",
+          "nous comprendrions",
+          "vous comprendriez",
+          "ils/elles comprendraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "connaître",
+    "translation": "to know (a person or place)",
+    "sentence": "Tu connais bien cette ville ?",
+    "sentence_translation": "Do you know this city well?",
+    "verb": {
+      "infinitive": "connaître",
+      "tenses": {
+        "present": [
+          "je connais",
+          "tu connais",
+          "il/elle connaît",
+          "nous connaissons",
+          "vous connaissez",
+          "ils/elles connaissent"
+        ],
+        "passe_compose": [
+          "j'ai connu",
+          "tu as connu",
+          "il/elle a connu",
+          "nous avons connu",
+          "vous avez connu",
+          "ils/elles ont connu"
+        ],
+        "imparfait": [
+          "je connaissais",
+          "tu connaissais",
+          "il/elle connaissait",
+          "nous connaissions",
+          "vous connaissiez",
+          "ils/elles connaissaient"
+        ],
+        "futur": [
+          "je connaîtrai",
+          "tu connaîtras",
+          "il/elle connaîtra",
+          "nous connaîtrons",
+          "vous connaîtrez",
+          "ils/elles connaîtront"
+        ],
+        "conditionnel": [
+          "je connaîtrais",
+          "tu connaîtrais",
+          "il/elle connaîtrait",
+          "nous connaîtrions",
+          "vous connaîtriez",
+          "ils/elles connaîtraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "croire",
+    "translation": "to believe",
+    "sentence": "Je ne crois pas ce qu'il dit.",
+    "sentence_translation": "I don't believe what he says.",
+    "verb": {
+      "infinitive": "croire",
+      "tenses": {
+        "present": [
+          "je crois",
+          "tu crois",
+          "il/elle croit",
+          "nous croyons",
+          "vous croyez",
+          "ils/elles croient"
+        ],
+        "passe_compose": [
+          "j'ai cru",
+          "tu as cru",
+          "il/elle a cru",
+          "nous avons cru",
+          "vous avez cru",
+          "ils/elles ont cru"
+        ],
+        "imparfait": [
+          "je croyais",
+          "tu croyais",
+          "il/elle croyait",
+          "nous croyions",
+          "vous croyiez",
+          "ils/elles croyaient"
+        ],
+        "futur": [
+          "je croirai",
+          "tu croiras",
+          "il/elle croira",
+          "nous croirons",
+          "vous croirez",
+          "ils/elles croiront"
+        ],
+        "conditionnel": [
+          "je croirais",
+          "tu croirais",
+          "il/elle croirait",
+          "nous croirions",
+          "vous croiriez",
+          "ils/elles croiraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "laisser",
+    "translation": "to leave / to let",
+    "sentence": "Laisse-moi finir ma phrase.",
+    "sentence_translation": "Let me finish my sentence.",
+    "verb": {
+      "infinitive": "laisser",
+      "tenses": {
+        "present": [
+          "je laisse",
+          "tu laisses",
+          "il/elle laisse",
+          "nous laissons",
+          "vous laissez",
+          "ils/elles laissent"
+        ],
+        "passe_compose": [
+          "j'ai laissé",
+          "tu as laissé",
+          "il/elle a laissé",
+          "nous avons laissé",
+          "vous avez laissé",
+          "ils/elles ont laissé"
+        ],
+        "imparfait": [
+          "je laissais",
+          "tu laissais",
+          "il/elle laissait",
+          "nous laissions",
+          "vous laissiez",
+          "ils/elles laissaient"
+        ],
+        "futur": [
+          "je laisserai",
+          "tu laisseras",
+          "il/elle laissera",
+          "nous laisserons",
+          "vous laisserez",
+          "ils/elles laisseront"
+        ],
+        "conditionnel": [
+          "je laisserais",
+          "tu laisserais",
+          "il/elle laisserait",
+          "nous laisserions",
+          "vous laisseriez",
+          "ils/elles laisseraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "rester",
+    "translation": "to stay",
+    "sentence": "Je reste à la maison ce week-end.",
+    "sentence_translation": "I'm staying at home this weekend.",
+    "verb": {
+      "infinitive": "rester",
+      "tenses": {
+        "present": [
+          "je reste",
+          "tu restes",
+          "il/elle reste",
+          "nous restons",
+          "vous restez",
+          "ils/elles restent"
+        ],
+        "passe_compose": [
+          "je suis resté(e)",
+          "tu es resté(e)",
+          "il/elle est resté(e)",
+          "nous sommes resté(e)s",
+          "vous êtes resté(e)(s)",
+          "ils/elles sont resté(e)s"
+        ],
+        "imparfait": [
+          "je restais",
+          "tu restais",
+          "il/elle restait",
+          "nous restions",
+          "vous restiez",
+          "ils/elles restaient"
+        ],
+        "futur": [
+          "je resterai",
+          "tu resteras",
+          "il/elle restera",
+          "nous resterons",
+          "vous resterez",
+          "ils/elles resteront"
+        ],
+        "conditionnel": [
+          "je resterais",
+          "tu resterais",
+          "il/elle resterait",
+          "nous resterions",
+          "vous resteriez",
+          "ils/elles resteraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "partir",
+    "translation": "to leave",
+    "sentence": "Le train part à huit heures.",
+    "sentence_translation": "The train leaves at eight o'clock.",
+    "verb": {
+      "infinitive": "partir",
+      "tenses": {
+        "present": [
+          "je pars",
+          "tu pars",
+          "il/elle part",
+          "nous partons",
+          "vous partez",
+          "ils/elles partent"
+        ],
+        "passe_compose": [
+          "je suis parti(e)",
+          "tu es parti(e)",
+          "il/elle est parti(e)",
+          "nous sommes parti(e)s",
+          "vous êtes parti(e)(s)",
+          "ils/elles sont parti(e)s"
+        ],
+        "imparfait": [
+          "je partais",
+          "tu partais",
+          "il/elle partait",
+          "nous partions",
+          "vous partiez",
+          "ils/elles partaient"
+        ],
+        "futur": [
+          "je partirai",
+          "tu partiras",
+          "il/elle partira",
+          "nous partirons",
+          "vous partirez",
+          "ils/elles partiront"
+        ],
+        "conditionnel": [
+          "je partirais",
+          "tu partirais",
+          "il/elle partirait",
+          "nous partirions",
+          "vous partiriez",
+          "ils/elles partiraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "sortir",
+    "translation": "to go out",
+    "sentence": "Nous sortons ce soir avec des amis.",
+    "sentence_translation": "We are going out tonight with friends.",
+    "verb": {
+      "infinitive": "sortir",
+      "tenses": {
+        "present": [
+          "je sors",
+          "tu sors",
+          "il/elle sort",
+          "nous sortons",
+          "vous sortez",
+          "ils/elles sortent"
+        ],
+        "passe_compose": [
+          "je suis sorti(e)",
+          "tu es sorti(e)",
+          "il/elle est sorti(e)",
+          "nous sommes sorti(e)s",
+          "vous êtes sorti(e)(s)",
+          "ils/elles sont sorti(e)s"
+        ],
+        "imparfait": [
+          "je sortais",
+          "tu sortais",
+          "il/elle sortait",
+          "nous sortions",
+          "vous sortiez",
+          "ils/elles sortaient"
+        ],
+        "futur": [
+          "je sortirai",
+          "tu sortiras",
+          "il/elle sortira",
+          "nous sortirons",
+          "vous sortirez",
+          "ils/elles sortiront"
+        ],
+        "conditionnel": [
+          "je sortirais",
+          "tu sortirais",
+          "il/elle sortirait",
+          "nous sortirions",
+          "vous sortiriez",
+          "ils/elles sortiraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "ouvrir",
+    "translation": "to open",
+    "sentence": "Pouvez-vous ouvrir la fenêtre, s'il vous plaît ?",
+    "sentence_translation": "Can you open the window, please?",
+    "verb": {
+      "infinitive": "ouvrir",
+      "tenses": {
+        "present": [
+          "j'ouvre",
+          "tu ouvres",
+          "il/elle ouvre",
+          "nous ouvrons",
+          "vous ouvrez",
+          "ils/elles ouvrent"
+        ],
+        "passe_compose": [
+          "j'ai ouvert",
+          "tu as ouvert",
+          "il/elle a ouvert",
+          "nous avons ouvert",
+          "vous avez ouvert",
+          "ils/elles ont ouvert"
+        ],
+        "imparfait": [
+          "j'ouvrais",
+          "tu ouvrais",
+          "il/elle ouvrait",
+          "nous ouvrions",
+          "vous ouvriez",
+          "ils/elles ouvraient"
+        ],
+        "futur": [
+          "j'ouvrirai",
+          "tu ouvriras",
+          "il/elle ouvrira",
+          "nous ouvrirons",
+          "vous ouvrirez",
+          "ils/elles ouvriront"
+        ],
+        "conditionnel": [
+          "j'ouvrirais",
+          "tu ouvrirais",
+          "il/elle ouvrirait",
+          "nous ouvririons",
+          "vous ouvririez",
+          "ils/elles ouvriraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "fermer",
+    "translation": "to close",
+    "sentence": "N'oublie pas de fermer la porte à clé.",
+    "sentence_translation": "Don't forget to lock the door.",
+    "verb": {
+      "infinitive": "fermer",
+      "tenses": {
+        "present": [
+          "je ferme",
+          "tu fermes",
+          "il/elle ferme",
+          "nous fermons",
+          "vous fermez",
+          "ils/elles ferment"
+        ],
+        "passe_compose": [
+          "j'ai fermé",
+          "tu as fermé",
+          "il/elle a fermé",
+          "nous avons fermé",
+          "vous avez fermé",
+          "ils/elles ont fermé"
+        ],
+        "imparfait": [
+          "je fermais",
+          "tu fermais",
+          "il/elle fermait",
+          "nous fermions",
+          "vous fermiez",
+          "ils/elles fermaient"
+        ],
+        "futur": [
+          "je fermerai",
+          "tu fermeras",
+          "il/elle fermera",
+          "nous fermerons",
+          "vous fermerez",
+          "ils/elles fermeront"
+        ],
+        "conditionnel": [
+          "je fermerais",
+          "tu fermerais",
+          "il/elle fermerait",
+          "nous fermerions",
+          "vous fermeriez",
+          "ils/elles fermeraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "appeler",
+    "translation": "to call",
+    "sentence": "Je t'appelle demain matin.",
+    "sentence_translation": "I'll call you tomorrow morning.",
+    "verb": {
+      "infinitive": "appeler",
+      "tenses": {
+        "present": [
+          "j'appelle",
+          "tu appelles",
+          "il/elle appelle",
+          "nous appelons",
+          "vous appelez",
+          "ils/elles appellent"
+        ],
+        "passe_compose": [
+          "j'ai appelé",
+          "tu as appelé",
+          "il/elle a appelé",
+          "nous avons appelé",
+          "vous avez appelé",
+          "ils/elles ont appelé"
+        ],
+        "imparfait": [
+          "j'appelais",
+          "tu appelais",
+          "il/elle appelait",
+          "nous appelions",
+          "vous appeliez",
+          "ils/elles appelaient"
+        ],
+        "futur": [
+          "j'appellerai",
+          "tu appelleras",
+          "il/elle appellera",
+          "nous appellerons",
+          "vous appellerez",
+          "ils/elles appelleront"
+        ],
+        "conditionnel": [
+          "j'appellerais",
+          "tu appellerais",
+          "il/elle appellerait",
+          "nous appellerions",
+          "vous appelleriez",
+          "ils/elles appelleraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "demander",
+    "translation": "to ask",
+    "sentence": "Je vais demander mon chemin.",
+    "sentence_translation": "I'm going to ask for directions.",
+    "verb": {
+      "infinitive": "demander",
+      "tenses": {
+        "present": [
+          "je demande",
+          "tu demandes",
+          "il/elle demande",
+          "nous demandons",
+          "vous demandez",
+          "ils/elles demandent"
+        ],
+        "passe_compose": [
+          "j'ai demandé",
+          "tu as demandé",
+          "il/elle a demandé",
+          "nous avons demandé",
+          "vous avez demandé",
+          "ils/elles ont demandé"
+        ],
+        "imparfait": [
+          "je demandais",
+          "tu demandais",
+          "il/elle demandait",
+          "nous demandions",
+          "vous demandiez",
+          "ils/elles demandaient"
+        ],
+        "futur": [
+          "je demanderai",
+          "tu demanderas",
+          "il/elle demandera",
+          "nous demanderons",
+          "vous demanderez",
+          "ils/elles demanderont"
+        ],
+        "conditionnel": [
+          "je demanderais",
+          "tu demanderais",
+          "il/elle demanderait",
+          "nous demanderions",
+          "vous demanderiez",
+          "ils/elles demanderaient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "répondre",
+    "translation": "to answer",
+    "sentence": "Il n'a pas répondu à mon message.",
+    "sentence_translation": "He didn't answer my message.",
+    "verb": {
+      "infinitive": "répondre",
+      "tenses": {
+        "present": [
+          "je réponds",
+          "tu réponds",
+          "il/elle répond",
+          "nous répondons",
+          "vous répondez",
+          "ils/elles répondent"
+        ],
+        "passe_compose": [
+          "j'ai répondu",
+          "tu as répondu",
+          "il/elle a répondu",
+          "nous avons répondu",
+          "vous avez répondu",
+          "ils/elles ont répondu"
+        ],
+        "imparfait": [
+          "je répondais",
+          "tu répondais",
+          "il/elle répondait",
+          "nous répondions",
+          "vous répondiez",
+          "ils/elles répondaient"
+        ],
+        "futur": [
+          "je répondrai",
+          "tu répondras",
+          "il/elle répondra",
+          "nous répondrons",
+          "vous répondrez",
+          "ils/elles répondront"
+        ],
+        "conditionnel": [
+          "je répondrais",
+          "tu répondrais",
+          "il/elle répondrait",
+          "nous répondrions",
+          "vous répondriez",
+          "ils/elles répondraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "chercher",
+    "translation": "to look for",
+    "sentence": "Je cherche un appartement près du centre.",
+    "sentence_translation": "I'm looking for a flat near the centre.",
+    "verb": {
+      "infinitive": "chercher",
+      "tenses": {
+        "present": [
+          "je cherche",
+          "tu cherches",
+          "il/elle cherche",
+          "nous cherchons",
+          "vous cherchez",
+          "ils/elles cherchent"
+        ],
+        "passe_compose": [
+          "j'ai cherché",
+          "tu as cherché",
+          "il/elle a cherché",
+          "nous avons cherché",
+          "vous avez cherché",
+          "ils/elles ont cherché"
+        ],
+        "imparfait": [
+          "je cherchais",
+          "tu cherchais",
+          "il/elle cherchait",
+          "nous cherchions",
+          "vous cherchiez",
+          "ils/elles cherchaient"
+        ],
+        "futur": [
+          "je chercherai",
+          "tu chercheras",
+          "il/elle cherchera",
+          "nous chercherons",
+          "vous chercherez",
+          "ils/elles chercheront"
+        ],
+        "conditionnel": [
+          "je chercherais",
+          "tu chercherais",
+          "il/elle chercherait",
+          "nous chercherions",
+          "vous chercheriez",
+          "ils/elles chercheraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "commencer",
+    "translation": "to begin",
+    "sentence": "Le film commence à vingt heures.",
+    "sentence_translation": "The film starts at eight p.m.",
+    "verb": {
+      "infinitive": "commencer",
+      "tenses": {
+        "present": [
+          "je commence",
+          "tu commences",
+          "il/elle commence",
+          "nous commençons",
+          "vous commencez",
+          "ils/elles commencent"
+        ],
+        "passe_compose": [
+          "j'ai commencé",
+          "tu as commencé",
+          "il/elle a commencé",
+          "nous avons commencé",
+          "vous avez commencé",
+          "ils/elles ont commencé"
+        ],
+        "imparfait": [
+          "je commençais",
+          "tu commençais",
+          "il/elle commençait",
+          "nous commencions",
+          "vous commenciez",
+          "ils/elles commençaient"
+        ],
+        "futur": [
+          "je commencerai",
+          "tu commenceras",
+          "il/elle commencera",
+          "nous commencerons",
+          "vous commencerez",
+          "ils/elles commenceront"
+        ],
+        "conditionnel": [
+          "je commencerais",
+          "tu commencerais",
+          "il/elle commencerait",
+          "nous commencerions",
+          "vous commenceriez",
+          "ils/elles commenceraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "finir",
+    "translation": "to finish",
+    "sentence": "J'ai fini mon travail très tard hier.",
+    "sentence_translation": "I finished my work very late yesterday.",
+    "verb": {
+      "infinitive": "finir",
+      "tenses": {
+        "present": [
+          "je finis",
+          "tu finis",
+          "il/elle finit",
+          "nous finissons",
+          "vous finissez",
+          "ils/elles finissent"
+        ],
+        "passe_compose": [
+          "j'ai fini",
+          "tu as fini",
+          "il/elle a fini",
+          "nous avons fini",
+          "vous avez fini",
+          "ils/elles ont fini"
+        ],
+        "imparfait": [
+          "je finissais",
+          "tu finissais",
+          "il/elle finissait",
+          "nous finissions",
+          "vous finissiez",
+          "ils/elles finissaient"
+        ],
+        "futur": [
+          "je finirai",
+          "tu finiras",
+          "il/elle finira",
+          "nous finirons",
+          "vous finirez",
+          "ils/elles finiront"
+        ],
+        "conditionnel": [
+          "je finirais",
+          "tu finirais",
+          "il/elle finirait",
+          "nous finirions",
+          "vous finiriez",
+          "ils/elles finiraient"
+        ]
+      }
+    }
+  },
+  {
+    "word": "le travail",
+    "translation": "work / job",
+    "sentence": "Mon travail est très intéressant.",
+    "sentence_translation": "My job is very interesting.",
+    "noun": {
+      "lemma": "travail",
+      "gender": "m",
+      "singular": "le travail",
+      "plural": "les travaux"
+    }
+  },
+  {
+    "word": "l'argent",
+    "translation": "money",
+    "sentence": "Je n'ai pas beaucoup d'argent sur moi.",
+    "sentence_translation": "I don't have much money on me.",
+    "noun": {
+      "lemma": "argent",
+      "gender": "m",
+      "singular": "l'argent",
+      "plural": null
+    }
+  },
+  {
+    "word": "le temps",
+    "translation": "time / weather",
+    "sentence": "Je n'ai pas le temps aujourd'hui.",
+    "sentence_translation": "I don't have time today.",
+    "noun": {
+      "lemma": "temps",
+      "gender": "m",
+      "singular": "le temps",
+      "plural": "les temps"
+    }
+  },
+  {
+    "word": "l'année",
+    "translation": "year",
+    "sentence": "C'était une très bonne année.",
+    "sentence_translation": "It was a very good year.",
+    "noun": {
+      "lemma": "année",
+      "gender": "f",
+      "singular": "l'année",
+      "plural": "les années"
+    }
+  },
+  {
+    "word": "la semaine",
+    "translation": "week",
+    "sentence": "Cette semaine, je travaille beaucoup.",
+    "sentence_translation": "This week I'm working a lot.",
+    "noun": {
+      "lemma": "semaine",
+      "gender": "f",
+      "singular": "la semaine",
+      "plural": "les semaines"
+    }
+  },
+  {
+    "word": "aujourd'hui",
+    "translation": "today",
+    "sentence": "Aujourd'hui, il fait très froid.",
+    "sentence_translation": "Today it is very cold."
+  },
+  {
+    "word": "demain",
+    "translation": "tomorrow",
+    "sentence": "Demain, j'ai rendez-vous chez le médecin.",
+    "sentence_translation": "Tomorrow I have an appointment at the doctor's."
+  },
+  {
+    "word": "hier",
+    "translation": "yesterday",
+    "sentence": "Hier, nous sommes allés au cinéma.",
+    "sentence_translation": "Yesterday we went to the cinema."
+  },
+  {
+    "word": "maintenant",
+    "translation": "now",
+    "sentence": "Maintenant, je dois vraiment partir.",
+    "sentence_translation": "Now I really have to go."
+  },
+  {
+    "word": "toujours",
+    "translation": "always / still",
+    "sentence": "Il est toujours en retard le lundi.",
+    "sentence_translation": "He is always late on Mondays."
+  },
+  {
+    "word": "souvent",
+    "translation": "often",
+    "sentence": "Je vais souvent au marché le samedi.",
+    "sentence_translation": "I often go to the market on Saturdays."
+  },
+  {
+    "word": "parfois",
+    "translation": "sometimes",
+    "sentence": "Parfois, je prends le vélo pour aller au travail.",
+    "sentence_translation": "Sometimes I take the bike to go to work."
+  },
+  {
+    "word": "beaucoup",
+    "translation": "a lot",
+    "sentence": "Il mange beaucoup de légumes.",
+    "sentence_translation": "He eats a lot of vegetables."
+  },
+  {
+    "word": "déjà",
+    "translation": "already",
+    "sentence": "J'ai déjà mangé, merci.",
+    "sentence_translation": "I've already eaten, thank you."
+  },
+  {
+    "word": "encore",
+    "translation": "again / still / more",
+    "sentence": "Tu veux encore un peu de café ?",
+    "sentence_translation": "Do you want a little more coffee?"
+  },
+  {
+    "word": "pourquoi",
+    "translation": "why",
+    "sentence": "Pourquoi tu ne viens pas avec nous ?",
+    "sentence_translation": "Why aren't you coming with us?"
+  },
+  {
+    "word": "parce que",
+    "translation": "because",
+    "sentence": "Je reste ici parce que je suis fatigué.",
+    "sentence_translation": "I'm staying here because I'm tired."
+  },
+  {
+    "word": "quand",
+    "translation": "when",
+    "sentence": "Quand est-ce que tu arrives ?",
+    "sentence_translation": "When are you arriving?"
+  },
+  {
+    "word": "l'ami",
+    "translation": "friend (male)",
+    "sentence": "Mon ami habite à Lyon.",
+    "sentence_translation": "My friend lives in Lyon.",
+    "noun": {
+      "lemma": "ami",
+      "gender": "m",
+      "singular": "l'ami",
+      "plural": "les amis"
+    }
+  },
+  {
+    "word": "la famille",
+    "translation": "family",
+    "sentence": "Ma famille est assez grande.",
+    "sentence_translation": "My family is quite big.",
+    "noun": {
+      "lemma": "famille",
+      "gender": "f",
+      "singular": "la famille",
+      "plural": "les familles"
+    }
+  },
+  {
+    "word": "l'enfant",
+    "translation": "child",
+    "sentence": "L'enfant dort dans sa chambre.",
+    "sentence_translation": "The child is sleeping in his room.",
+    "noun": {
+      "lemma": "enfant",
+      "gender": "m",
+      "singular": "l'enfant",
+      "plural": "les enfants"
+    }
+  },
+  {
+    "word": "la voiture",
+    "translation": "car",
+    "sentence": "Ma voiture est en panne depuis lundi.",
+    "sentence_translation": "My car has been broken down since Monday.",
+    "noun": {
+      "lemma": "voiture",
+      "gender": "f",
+      "singular": "la voiture",
+      "plural": "les voitures"
+    }
+  },
+  {
+    "word": "la rue",
+    "translation": "street",
+    "sentence": "J'habite dans une petite rue calme.",
+    "sentence_translation": "I live in a small quiet street.",
+    "noun": {
+      "lemma": "rue",
+      "gender": "f",
+      "singular": "la rue",
+      "plural": "les rues"
+    }
+  },
+  {
+    "word": "le magasin",
+    "translation": "shop",
+    "sentence": "Le magasin ferme à dix-neuf heures.",
+    "sentence_translation": "The shop closes at seven p.m.",
+    "noun": {
+      "lemma": "magasin",
+      "gender": "m",
+      "singular": "le magasin",
+      "plural": "les magasins"
+    }
+  },
+  {
+    "word": "la porte",
+    "translation": "door",
+    "sentence": "Quelqu'un frappe à la porte.",
+    "sentence_translation": "Someone is knocking at the door.",
+    "noun": {
+      "lemma": "porte",
+      "gender": "f",
+      "singular": "la porte",
+      "plural": "les portes"
+    }
+  },
+  {
+    "word": "la fenêtre",
+    "translation": "window",
+    "sentence": "La fenêtre de ma chambre donne sur le jardin.",
+    "sentence_translation": "My bedroom window looks onto the garden.",
+    "noun": {
+      "lemma": "fenêtre",
+      "gender": "f",
+      "singular": "la fenêtre",
+      "plural": "les fenêtres"
+    }
+  },
+  {
+    "word": "difficile",
+    "translation": "difficult",
+    "sentence": "Cet examen était vraiment difficile.",
+    "sentence_translation": "This exam was really difficult.",
+    "adjective": {
+      "lemma": "difficile",
+      "forms": {
+        "ms": "difficile",
+        "fs": "difficile",
+        "mp": "difficiles",
+        "fp": "difficiles"
+      }
+    }
+  },
+  {
+    "word": "facile",
+    "translation": "easy",
+    "sentence": "Ce n'est pas facile, mais c'est possible.",
+    "sentence_translation": "It's not easy, but it's possible.",
+    "adjective": {
+      "lemma": "facile",
+      "forms": {
+        "ms": "facile",
+        "fs": "facile",
+        "mp": "faciles",
+        "fp": "faciles"
+      }
+    }
+  }
+]

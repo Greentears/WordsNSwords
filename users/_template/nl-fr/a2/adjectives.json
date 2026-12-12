@@ -1,0 +1,142 @@
+[
+  {
+    "card": "belangrijk",
+    "adjectives": [
+      {
+        "lemma": "belangrijk",
+        "forms": {
+          "base": "belangrijk",
+          "inflected": "belangrijke",
+          "comparative": "belangrijker",
+          "superlative": "belangrijkst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "moeilijk",
+    "adjectives": [
+      {
+        "lemma": "moeilijk",
+        "forms": {
+          "base": "moeilijk",
+          "inflected": "moeilijke",
+          "comparative": "moeilijker",
+          "superlative": "moeilijkst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "makkelijk",
+    "adjectives": [
+      {
+        "lemma": "makkelijk",
+        "forms": {
+          "base": "makkelijk",
+          "inflected": "makkelijke",
+          "comparative": "makkelijker",
+          "superlative": "makkelijkst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "druk",
+    "adjectives": [
+      {
+        "lemma": "druk",
+        "forms": {
+          "base": "druk",
+          "inflected": "drukke",
+          "comparative": "drukker",
+          "superlative": "drukst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "ziek",
+    "adjectives": [
+      {
+        "lemma": "ziek",
+        "forms": {
+          "base": "ziek",
+          "inflected": "zieke",
+          "comparative": "zieker",
+          "superlative": "ziekst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "lang",
+    "adjectives": [
+      {
+        "lemma": "lang",
+        "forms": {
+          "base": "lang",
+          "inflected": "lange",
+          "comparative": "langer",
+          "superlative": "langst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "kort",
+    "adjectives": [
+      {
+        "lemma": "kort",
+        "forms": {
+          "base": "kort",
+          "inflected": "korte",
+          "comparative": "korter",
+          "superlative": "kortst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "leuk",
+    "adjectives": [
+      {
+        "lemma": "leuk",
+        "forms": {
+          "base": "leuk",
+          "inflected": "leuke",
+          "comparative": "leuker",
+          "superlative": "leukst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "gezellig",
+    "adjectives": [
+      {
+        "lemma": "gezellig",
+        "forms": {
+          "base": "gezellig",
+          "inflected": "gezellige",
+          "comparative": "gezelliger",
+          "superlative": "gezelligst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "vol",
+    "adjectives": [
+      {
+        "lemma": "vol",
+        "forms": {
+          "base": "vol",
+          "inflected": "volle",
+          "comparative": "voller",
+          "superlative": "volst"
+        }
+      }
+    ]
+  }
+]

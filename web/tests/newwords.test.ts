@@ -55,3 +55,34 @@ test("over 8 words the prompt asks for a text file", async () => {
   assert.equal(fileNote(8), "");
   assert.match(fileNote(9), /LONG LIST \(9 words\).*new_words\.txt/);
 });
+
+import { dropWords, reviewAnswer } from "../src/core/newwords";
+const Q7 = ["a", "b", "c", "d", "e", "f", "g"];
+const answer = { words: [{ word: "kot", translation: "cat" }, { word: "pić", translation: "to drink" }, { word: "pies", translation: "dog" }],
+  verbs: [{ card: "pić", verbs: [{ infinitive: "pić", aspect: "imperfective", forms: ["1", "2", "3", "4", "5", "6"] }] }],
+  nouns: [{ card: "kot", nouns: [{ lemma: "kot", gender: "m", singular: Q7, plural: Q7 }] }],
+  examples: { kot: [{ pl: "Kot śpi.", en: "The cat sleeps." }], pies: [{ pl: "Pies biega.", en: "The dog runs." }] },
+  sentences: [{ pl: "Kot pije.", en: "The cat drinks.", words: ["kot", "pić"] }] };
+
+test("review: lists the new cards, counts the ones already there, adds nothing", () => {
+  const r = reviewAnswer(["pies"], JSON.stringify(answer));
+  assert.ok("data" in r);
+  if (!("data" in r)) return;
+  assert.deepEqual(r.fresh, [{ word: "kot", translation: "cat" }, { word: "pić", translation: "to drink" }]);
+  assert.equal(r.skipped, 1);
+  const bad = reviewAnswer([], "not json");
+  assert.ok(bad.errors.length && !("data" in bad));
+  assert.ok(reviewAnswer([], JSON.stringify({ ...answer, verbs: [{ card: "nope", verbs: [] }] })).errors.length, "the same checks as adding");
+});
+
+test("review: a removed card takes its table and examples with it, the rest still passes the check", () => {
+  const rest = dropWords(answer, ["kot"]) as Record<string, unknown>;
+  assert.deepEqual((rest.words as { word: string }[]).map((w) => w.word), ["pić", "pies"]);
+  assert.deepEqual(rest.nouns, []);
+  assert.deepEqual(Object.keys(rest.examples as object), ["pies"]);
+  assert.deepEqual(rest.sentences, [], "the sentence that uses the card goes too");
+  assert.equal(reviewAnswer([], JSON.stringify(rest)).errors.length, 0, "no table is left without its card");
+  assert.equal(dropWords(answer, []), answer);
+  const none = dropWords(answer, ["kot", "pić", "pies"]) as Record<string, unknown>;
+  assert.deepEqual(none.words, []);
+});

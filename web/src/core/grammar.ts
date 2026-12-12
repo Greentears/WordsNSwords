@@ -1,6 +1,6 @@
 // Grammar quiz: fill in the blank with the right ending, case or tense (Polish and French). Port of desktop/grammar.py.
-import { FR_ADJ_LABELS, FR_TENSES, FR_TENSE_LABELS, LV_ADJ_KEYS, LV_CASES, LV_CASE_NAMES, LV_IMPERATIVE, LV_PERSONS, LV_TENSES, LV_TENSE_LABELS, expandOptional } from "./tables";
-import type { Adjective, FrAdjective, FrNoun, FrVerb, LvAdjective, LvNoun, LvVerb, Noun, Verb } from "./tables";
+import { plPastPersons, FR_SET, grammarSet, LV_ADJ_KEYS, LV_CASES, LV_CASE_NAMES, LV_IMPERATIVE, LV_PERSONS, LV_TENSES, LV_TENSE_LABELS, expandOptional } from "./tables";
+import type { GrammarSet, Adjective, FrAdjective, FrNoun, FrVerb, LvAdjective, LvNoun, LvVerb, Noun, Verb } from "./tables";
 
 export const CATEGORIES = ["verbs", "nouns", "adjectives"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -12,8 +12,6 @@ const PL_IMPERATIVE = ["ty", "my", "wy"];
 const PL_CASES: [string, string][] = [["nominative", "kto? co?"], ["genitive", "kogo? czego?"], ["dative", "komu? czemu?"],
   ["accusative", "kogo? co?"], ["instrumental", "z kim? z czym?"], ["locative", "o kim? o czym?"], ["vocative", "o!"]];
 const PL_ADJ: ["m" | "f" | "n" | "pl", string][] = [["m", "masculine"], ["f", "feminine"], ["n", "neuter"], ["pl", "plural"]];
-const FR_SUBJECT = /^(?:j'|je |tu |il\/elle |ils\/elles |nous |vous )/i;
-const FR_ARTICLE = /^(?:l'|la |le |les |un |une |des )/i;
 
 export interface Question {
   category: Category;
@@ -57,6 +55,8 @@ function plVerbs(verbs: Record<string, Verb[]>): Question[] {
       pronouns.forEach((p, i) => { const f = forms?.[i]; if (f) out.push(q("verbs", card, `${p} ___`, `${inf} · ${what}`, "", answersOf([f]))); });
     add(PL_PRONOUNS, v.forms, tense);
     add(PL_PAST, v.past, "past tense");
+    const persons = plPastPersons(v);
+    if (persons) [0, 1, 3, 4].forEach((i) => { const f = persons[i]; if (f) out.push(q("verbs", card, `${PL_PRONOUNS[i]} ___`, `${inf} · past tense`, "", answersOf(slashes(f)))); });
     add(PL_IMPERATIVE, v.imperative, "imperative");
   }
   return out;
@@ -88,40 +88,45 @@ function plAdjectives(adjs: Record<string, Adjective[]>): Question[] {
   return out;
 }
 
-function frVerbs(verbs: Record<string, FrVerb[]>): Question[] {
+function frVerbs(verbs: Record<string, FrVerb[]>, set: GrammarSet = FR_SET): Question[] {
   const out: Question[] = [];
   for (const [card, entries] of Object.entries(verbs)) for (const v of entries) {
     const inf = v.infinitive ?? card;
-    for (const tense of FR_TENSES) {
+    for (const tense of set.tenses) {
       const forms = v.tenses[tense];
       if (!(Array.isArray(forms) && forms.length === 6)) continue;
       for (const form of forms) {
-        const m = FR_SUBJECT.exec(form);
+        const m = set.subject.exec(form);
         const subject = m ? m[0] : "";
         const answers = expandOptional(form.slice(subject.length)).filter(Boolean);
-        if (answers.length) out.push(q("verbs", card, `${subject}___`, `${inf} · ${FR_TENSE_LABELS[tense]}`, "", answers));
+        if (answers.length) out.push(q("verbs", card, `${subject}___`, `${inf} · ${set.tenseLabels[tense]}`, "", answers));
       }
     }
   }
   return out;
 }
 
-function frNouns(nouns: Record<string, FrNoun[]>): Question[] {
+function frNouns(nouns: Record<string, FrNoun[]>, set: GrammarSet = FR_SET): Question[] {
   const out: Question[] = [];
   for (const [card, entries] of Object.entries(nouns)) for (const n of entries) {
     const { singular: sing, plural: plur } = n;
     if (sing && plur && sing !== plur) {
-      const prefix = FR_ARTICLE.exec(plur)?.[0] ?? "";
+      const prefix = set.article.exec(plur)?.[0] ?? "";
       out.push(q("nouns", card, `${sing} → ${prefix}___`, "plural", "", [...new Set([plur.slice(prefix.length), plur].filter(Boolean))]));
+    }
+    if (n.diminutive) {
+      const prefix = set.article.exec(n.diminutive)?.[0] ?? "";
+      out.push(q("nouns", card, `${sing} → ${prefix}___`, "diminutive", "", [...new Set([n.diminutive.slice(prefix.length), n.diminutive])]));
     }
   }
   return out;
 }
 
-function frAdjectives(adjs: Record<string, FrAdjective[]>): Question[] {
+function frAdjectives(adjs: Record<string, FrAdjective[]>, set: GrammarSet = FR_SET): Question[] {
   const out: Question[] = [];
   for (const [card, entries] of Object.entries(adjs)) for (const a of entries) {
-    for (const [key, name] of FR_ADJ_LABELS) if (key !== "ms" && a.forms[key]) out.push(q("adjectives", card, `${a.forms.ms} → ___`, name, "", [a.forms[key]]));
+    const first = set.adj[0][0];
+    for (const [key, name] of set.adj) if (key !== first && a.forms[key]) out.push(q("adjectives", card, `${a.forms[first]} → ___`, name, "", [a.forms[key]]));
   }
   return out;
 }
@@ -183,8 +188,9 @@ export interface Tables {
 /** Every question the tables can make, by category. `language` is "pl", "fr" or "lv". */
 export function buildPool(language: string, t: Tables): Pool {
   if (language === "lv") return { verbs: lvVerbs(t.lvConj), nouns: lvNouns(t.lvDecl), adjectives: lvAdjectives(t.lvAdj) };
-  return language === "fr"
-    ? { verbs: frVerbs(t.frConj), nouns: frNouns(t.frDecl), adjectives: frAdjectives(t.frAdj) }
+  const set = grammarSet(language);
+  return language === "fr" || language === "nl"
+    ? { verbs: frVerbs(t.frConj, set), nouns: frNouns(t.frDecl, set), adjectives: frAdjectives(t.frAdj, set) }
     : { verbs: plVerbs(t.conj), nouns: plNouns(t.decl), adjectives: plAdjectives(t.adj) };
 }
 
@@ -206,7 +212,7 @@ export function pick(pool: Pool, categories: readonly Category[], count: number,
 export type Verdict = "correct" | "accents" | "wrong";
 export function check(question: Question, text: string, language = "pl"): Verdict {
   const given = [norm(text)];
-  if (language === "fr") given.push(norm(given[0].replace(FR_SUBJECT, "")));
+  if (language === "fr" || language === "nl") given.push(norm(given[0].replace(grammarSet(language).subject, "")));
   const g = given.filter(Boolean);
   if (g.some((x) => question.answers.some((a) => x === norm(a)))) return "correct";
   if (g.some((x) => question.answers.some((a) => fold(x) === fold(a)))) return "accents";

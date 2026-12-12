@@ -1,0 +1,179 @@
+[
+  {
+    "card": "het water",
+    "nouns": [
+      {
+        "lemma": "water",
+        "gender": "het",
+        "singular": "het water",
+        "plural": null
+      }
+    ]
+  },
+  {
+    "card": "het brood",
+    "nouns": [
+      {
+        "lemma": "brood",
+        "gender": "het",
+        "singular": "het brood",
+        "plural": "de broden",
+        "diminutive": "het broodje"
+      }
+    ]
+  },
+  {
+    "card": "de koffie",
+    "nouns": [
+      {
+        "lemma": "koffie",
+        "gender": "de",
+        "singular": "de koffie",
+        "plural": "de koffies",
+        "diminutive": "het koffietje"
+      }
+    ]
+  },
+  {
+    "card": "het huis",
+    "nouns": [
+      {
+        "lemma": "huis",
+        "gender": "het",
+        "singular": "het huis",
+        "plural": "de huizen",
+        "diminutive": "het huisje"
+      }
+    ]
+  },
+  {
+    "card": "de man",
+    "nouns": [
+      {
+        "lemma": "man",
+        "gender": "de",
+        "singular": "de man",
+        "plural": "de mannen",
+        "diminutive": "het mannetje"
+      }
+    ]
+  },
+  {
+    "card": "de vrouw",
+    "nouns": [
+      {
+        "lemma": "vrouw",
+        "gender": "de",
+        "singular": "de vrouw",
+        "plural": "de vrouwen",
+        "diminutive": "het vrouwtje"
+      }
+    ]
+  },
+  {
+    "card": "het kind",
+    "nouns": [
+      {
+        "lemma": "kind",
+        "gender": "het",
+        "singular": "het kind",
+        "plural": "de kinderen",
+        "diminutive": "het kindje"
+      }
+    ]
+  },
+  {
+    "card": "de vriend",
+    "nouns": [
+      {
+        "lemma": "vriend",
+        "gender": "de",
+        "singular": "de vriend",
+        "plural": "de vrienden",
+        "diminutive": "het vriendje"
+      }
+    ]
+  },
+  {
+    "card": "de school",
+    "nouns": [
+      {
+        "lemma": "school",
+        "gender": "de",
+        "singular": "de school",
+        "plural": "de scholen",
+        "diminutive": "het schooltje"
+      }
+    ]
+  },
+  {
+    "card": "de stad",
+    "nouns": [
+      {
+        "lemma": "stad",
+        "gender": "de",
+        "singular": "de stad",
+        "plural": "de steden",
+        "diminutive": "het stadje"
+      }
+    ]
+  },
+  {
+    "card": "de dag",
+    "nouns": [
+      {
+        "lemma": "dag",
+        "gender": "de",
+        "singular": "de dag",
+        "plural": "de dagen",
+        "diminutive": "het dagje"
+      }
+    ]
+  },
+  {
+    "card": "de tijd",
+    "nouns": [
+      {
+        "lemma": "tijd",
+        "gender": "de",
+        "singular": "de tijd",
+        "plural": "de tijden"
+      }
+    ]
+  },
+  {
+    "card": "het werk",
+    "nouns": [
+      {
+        "lemma": "werk",
+        "gender": "het",
+        "singular": "het werk",
+        "plural": "de werken"
+      }
+    ]
+  },
+  {
+    "card": "de hond",
+    "nouns": [
+      {
+        "lemma": "hond",
+        "gender": "de",
+        "singular": "de hond",
+        "plural": "de honden",
+        "diminutive": "het hondje"
+      }
+    ]
+  },
+  {
+    "card": "de kat",
+    "nouns": [
+      {
+        "lemma": "kat",
+        "gender": "de",
+        "singular": "de kat",
+        "plural": "de katten",
+        "diminutive": "het katje"
+      }
+    ]
+  }
+]

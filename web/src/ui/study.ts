@@ -1,11 +1,13 @@
 import { speak, speechSupported } from "../core/speech";
 import { h, clear } from "./h";
-import { ARCHIVED, LEVELS, TOP_LEVEL, levelIcon, levelName, type Mode } from "../core/deck";
+import { ARCHIVED, LEVELS, orderedCategories, TOP_LEVEL, levelIcon, levelName, type Mode } from "../core/deck";
 import type { Shell } from "./shell";
 import { extras } from "./tables";
 import { moreButton, openCardMenu } from "./cardmenu";
+import { wordListSheet } from "./wordlist";
 
-const CHIPS: { mode: Mode; label: string; count: (d: Shell["app"]["deck"]) => number }[] = [
+type Chip = { mode: Mode; label: string; count: (d: Shell["app"]["deck"]) => number };
+const CHIPS: Chip[] = [
   { mode: "all", label: "All", count: (d) => d.activeCount },
   { mode: "level0", label: "To verify", count: (d) => d.levelCount(0) },
   { mode: "level1", label: "Learning", count: (d) => d.levelCount(1) },
@@ -13,6 +15,7 @@ const CHIPS: { mode: Mode; label: string; count: (d: Shell["app"]["deck"]) => nu
   { mode: "level3", label: "Known", count: (d) => d.levelCount(3) },
   { mode: "new", label: "New", count: (d) => d.newCount },
   { mode: "level4", label: "Archived", count: (d) => d.levelCount(ARCHIVED) },
+  { mode: "failed", label: "Failed", count: (d) => d.words.filter((w) => w.fails > 0 && w.level !== ARCHIVED).length },
 ];
 
 const fontClass = (t: string) => (t.length <= 24 ? "f-l" : t.length <= 45 ? "f-m" : "f-s");
@@ -23,8 +26,7 @@ export function studyScreen(shell: Shell): HTMLElement {
   const root = h("section", { class: "screen study" });
   let revealed = false;
   let finished = false;
-  let label = ""; // shown for quick sets and searches
-  let dismissedNudge = false;
+  let label = ""; // shown for searches
 
   const resetCard = () => { revealed = false; };
 
@@ -63,18 +65,23 @@ export function studyScreen(shell: Shell): HTMLElement {
 
   function restart(doShuffle = false) { deck.restart(doShuffle); finished = false; resetCard(); render(); }
 
-  function quickSheet() {
-    const options: [string, Set<number | null> | null, number][] = [
-      ...LEVELS.map((l): [string, Set<number | null> | null, number] => [`${l.icon}  ${l.name}`, new Set([l.level]), deck.levelCount(l.level)]),
-      ["●  New", new Set([null]), deck.newCount],
-      ["All cards", null, deck.activeCount],
-    ];
-    const close = shell.sheet(h("div", { class: "sheet-body" }, h("h2", null, "Quick set"), h("p", { class: "muted" }, "10 random cards from…"),
-      h("div", { class: "list" }, options.map(([name, levels, n]) =>
-        h("button", { class: "list-btn", onclick: () => {
-          if (!deck.pool(levels).length) { shell.toast("There are no cards in that level yet."); return; }
-          close(); deck.quickSet(levels); finished = false; label = "Quick set"; resetCard(); render();
-        } }, h("span", null, name), h("span", { class: "count" }, String(n)))))));
+  /** Move the categories up or down; the order is saved and its first one is what opens with the app. */
+  function orderSheet() {
+    const byMode = new Map(CHIPS.map((c) => [c.mode, c]));
+    const body = h("div", { class: "sheet-body" });
+    const close = shell.sheet(body);
+    const draw = () => {
+      const order = orderedCategories(app.settings.categoryOrder);
+      const move = (i: number, d: number) => { const j = i + d; if (j < 0 || j >= order.length) return; [order[i], order[j]] = [order[j], order[i]]; app.settings.categoryOrder = order; app.saveSettings(); render(); };
+      clear(body);
+      body.append(h("h2", null, "Order of the categories"),
+        h("p", { class: "muted" }, "The first one is shown when the app opens."),
+        h("div", { class: "list" }, order.map((m, i) => h("div", { class: "row" }, h("span", { style: { flex: "1" } }, byMode.get(m)!.label),
+          h("button", { class: "btn small", type: "button", disabled: i === 0, "aria-label": `Move ${byMode.get(m)!.label} up`, onclick: () => { move(i, -1); draw(); } }, "↑"),
+          h("button", { class: "btn small", type: "button", disabled: i === order.length - 1, "aria-label": `Move ${byMode.get(m)!.label} down`, onclick: () => { move(i, 1); draw(); } }, "↓")))),
+        h("button", { class: "btn primary", type: "button", onclick: () => close() }, "Done"));
+    };
+    draw();
   }
 
   // --- swipe + tap on the card --------------------------------------------------
@@ -106,30 +113,24 @@ export function studyScreen(shell: Shell): HTMLElement {
     const total = deck.total;
     root.append(h("header", { class: "top" },
       h("div", { class: "top-row" }, h("h1", null, label || "Study"), h("span", { class: "counter" }, total ? `${deck.currentNumber} / ${total}` : "0 / 0")),
-      h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(deck.currentNumber) }, h("div", { style: { width: total ? `${(deck.currentNumber / total) * 100}%` : "0%" } }))));
-
-    if (app.needsBackup && !dismissedNudge) {
-      root.append(h("div", { class: "nudge" }, h("span", null, "Back up your progress"),
-        h("button", { class: "btn small", onclick: () => shell.go("more") }, "Open More"),
-        h("button", { class: "btn small ghost", "aria-label": "Dismiss", onclick: () => { dismissedNudge = true; render(); } }, "✕")));
-    }
+      h("div", { class: "pbar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(deck.currentNumber) }, h("div", { style: { width: total ? `${(deck.currentNumber / total) * 100}%` : "0%" } }))));
 
     // chips (counters that act as filters)
     const chips = h("div", { class: "chips", role: "tablist" });
-    const list = [...CHIPS];
-    const failedCount = deck.words.filter((w) => w.fails > 0 && w.level !== ARCHIVED).length;
-    if (failedCount) list.push({ mode: "failed", label: "Failed", count: () => failedCount });
+    // in the learner's order; "Failed" only shows when there are failed cards
+    const byMode = new Map(CHIPS.map((c) => [c.mode, c]));
+    const list = orderedCategories(app.settings.categoryOrder).map((m) => byMode.get(m)!).filter((c) => c.mode !== "failed" || c.count(deck) > 0);
     for (const c of list) {
       const on = deck.mode === c.mode && !label;
       chips.append(h("button", { class: "chip" + (on ? " on" : ""), "aria-pressed": String(on), onclick: () => setMode(c.mode) }, c.label, h("b", null, String(c.count(deck)))));
     }
+    chips.append(h("button", { class: "chip", "aria-label": "Change the order of the categories", title: "Change the order of the categories", onclick: orderSheet }, "⇅"));
     root.append(chips);
 
     // tools
     root.append(h("div", { class: "tools" },
       h("button", { class: "tool", onclick: () => { deck.shuffle(); finished = false; resetCard(); render(); } }, "⤮ Shuffle"),
-      h("button", { class: "tool", onclick: () => restart() }, "↺ Restart"),
-      h("button", { class: "tool", onclick: quickSheet }, "⚡ Quick 10"),
+      h("button", { class: "tool narrow", "aria-label": "All words", title: "All words", onclick: () => wordListSheet(shell) }, "☰"),
       h("button", { class: "tool", "aria-pressed": String(eng), onclick: () => { app.settings.englishFirst = !eng; app.saveSettings(); resetCard(); render(); } }, (() => { const l = app.deckId.split("-")[0].toUpperCase(), m = (app.deckId.split("-")[1] ?? "en").toUpperCase(); return eng ? `${m} → ${l}` : `${l} → ${m}`; })())));
 
     // card

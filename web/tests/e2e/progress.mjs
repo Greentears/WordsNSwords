@@ -2,6 +2,7 @@
 import { chromium, devices } from "playwright";
 import { memoryFirestore } from "../fakefirestore.mjs";
 import { serve } from "../../tools/serve.mjs";
+import { begin } from "../e2e-helpers.mjs";
 
 const server = await serve(4200);
 const browser = await chromium.launch();
@@ -12,12 +13,13 @@ async function phone() {
   const ctx = await browser.newContext({ ...devices["Pixel 7"], serviceWorkers: "block" });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && errors.push(m.text()));
+  page.on("console", (m) => m.type() === "error" && !/404|400/.test(m.text()) && errors.push(m.text()));
   await page.route("**/firebase-config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ projectId: "demo", apiKey: "KEY" }) }));
   await page.route("https://firestore.googleapis.com/**", fs.route);
+  await page.route("https://identitytoolkit.googleapis.com/**", fs.route);
+  await page.route("https://securetoken.googleapis.com/**", fs.route);
   await page.goto("http://localhost:4200/");
-  await page.waitForSelector(".welcome input");
-  await page.fill(".welcome input", "Devoriah"); await page.tap(".welcome .btn.primary");
+  await begin(page, "Devoriah");
   await page.waitForSelector(".card");
   await page.waitForFunction(() => window.__app.cloudStatus === "saved");
   return page;

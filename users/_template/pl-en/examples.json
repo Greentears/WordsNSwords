@@ -1,202 +1,322 @@
 {
- "bać się": [
-  {
-   "pl": "Nie bój się, ten pies jest bardzo łagodny.",
-   "en": "Don't be afraid, this dog is very gentle."
-  },
-  {
-   "pl": "Boję się latać samolotem.",
-   "en": "I'm afraid of flying."
-  }
- ],
- "bardzo mi smakuje": [
-  {
-   "pl": "Dziękuję za obiad, bardzo mi smakuje.",
-   "en": "Thank you for the dinner, I like it very much."
-  },
-  {
-   "pl": "Ta pizza jest pyszna, bardzo mi smakuje!",
-   "en": "This pizza is delicious, I really like it!"
-  }
- ],
- "biletomat": [
-  {
-   "pl": "Biletomat nie przyjmuje kart, tylko monety.",
-   "en": "The ticket machine doesn't accept cards, only coins."
-  },
-  {
-   "pl": "Gdzie jest najbliższy biletomat?",
-   "en": "Where is the nearest ticket machine?"
-  }
- ],
- "chodnik": [
-  {
-   "pl": "Na chodniku leży dużo liści.",
-   "en": "There are a lot of leaves lying on the sidewalk."
-  },
-  {
-   "pl": "Proszę nie parkować na chodniku.",
-   "en": "Please don't park on the sidewalk."
-  }
- ],
- "co mogę zrobić?": [
-  {
-   "pl": "Mam problem z kontem. Co mogę zrobić?",
-   "en": "I have a problem with my account. What can I do?"
-  },
-  {
-   "pl": "Wszystko się zepsuło. Co mogę zrobić, żeby to naprawić?",
-   "en": "Everything broke. What can I do to fix it?"
-  }
- ],
- "co mam pokroić?": [
-  {
-   "pl": "Mam pomidory i ogórki. Co mam pokroić najpierw?",
-   "en": "I have tomatoes and cucumbers. What should I cut first?"
-  },
-  {
-   "pl": "Dziś gotuję pierwszy raz. Co mam pokroić?",
-   "en": "Today I'm cooking for the first time. What should I cut?"
-  }
- ],
- "denerwować się": [
-  {
-   "pl": "Zawsze denerwuję się przed egzaminem.",
-   "en": "I always get nervous before an exam."
-  },
-  {
-   "pl": "Nie ma sensu denerwować się takimi drobiazgami.",
-   "en": "There's no point getting annoyed over such trifles."
-  }
- ],
- "deska do krojenia": [
-  {
-   "pl": "Ta deska do krojenia jest wykonana z drewna.",
-   "en": "This cutting board is made of wood."
-  },
-  {
-   "pl": "Umyj deskę do krojenia po mięsie.",
-   "en": "Wash the cutting board after the meat."
-  }
- ],
- "dla profesjonalnych graczy": [
-  {
-   "pl": "To specjalna klawiatura dla profesjonalnych graczy.",
-   "en": "This is a special keyboard for professional players."
-  },
-  {
-   "pl": "Organizują darmowe szkolenia dla profesjonalnych graczy.",
-   "en": "They organise free training for professional players."
-  }
- ],
- "dla wielu ludzi": [
-  {
-   "pl": "Dla wielu ludzi praca jest bardzo stresująca.",
-   "en": "For many people work is very stressful."
-  },
-  {
-   "pl": "Ten park jest ważnym miejscem dla wielu ludzi.",
-   "en": "This park is an important place for many people."
-  }
- ],
- "dobre / ładne pachnie": [
-  {
-   "pl": "Z piekarni dobrze pachnie świeżym chlebem.",
-   "en": "It smells good of fresh bread from the bakery."
-  },
-  {
-   "pl": "Twoje perfumy ładnie pachną.",
-   "en": "Your perfume smells lovely."
-  }
- ],
- "gotować": [
-  {
-   "pl": "Mój brat bardzo lubi gotować.",
-   "en": "My brother really likes to cook."
-  },
-  {
-   "pl": "Wieczorem będę gotować zupę z dyni.",
-   "en": "In the evening I'll cook a pumpkin soup."
-  }
- ],
- "robić": [
-  {
-   "pl": "Nie wiem, co robić w taki dzień.",
-   "en": "I don't know what to do on a day like this."
-  },
-  {
-   "pl": "Wieczorem lubię robić zdjęcia.",
-   "en": "In the evening I like taking photos."
-  }
- ],
- "kolejka": [
-  {
-   "pl": "Stoję w kolejce do lekarza.",
-   "en": "I'm standing in the queue to see the doctor."
-  },
-  {
-   "pl": "Kolejka na lotnisku posuwa się bardzo wolno.",
-   "en": "The queue at the airport is moving very slowly."
-  }
- ],
- "ostry / ostro": [
-  {
-   "pl": "Nie lubię ostrych potraw.",
-   "en": "I don't like spicy dishes."
-  },
-  {
-   "pl": "Ten nóż jest bardzo ostry.",
-   "en": "This knife is very sharp."
-  }
- ],
- "pachnieć": [
-  {
-   "pl": "Ta róża pięknie pachnie.",
-   "en": "This rose smells beautiful."
-  },
-  {
-   "pl": "Co tak pachnie w kuchni?",
-   "en": "What smells like that in the kitchen?"
-  }
- ],
- "pikantny / pikantnie": [
-  {
-   "pl": "Lubię pikantne jedzenie.",
-   "en": "I like spicy food."
-  },
-  {
-   "pl": "Ta kiełbasa jest zbyt pikantna dla dzieci.",
-   "en": "This sausage is too spicy for children."
-  }
- ],
- "podróż poślubna": [
-  {
-   "pl": "Dokąd pojedziecie w podróż poślubną?",
-   "en": "Where will you go on your honeymoon?"
-  },
-  {
-   "pl": "Ich podróż poślubna trwała dwa tygodnie.",
-   "en": "Their honeymoon lasted two weeks."
-  }
- ],
- "reklamówka": [
-  {
-   "pl": "Czy mogę dostać dużą reklamówkę?",
-   "en": "Can I have a big plastic bag?"
-  },
-  {
-   "pl": "Zakupy niosłem w reklamówce.",
-   "en": "I carried the shopping in a plastic bag."
-  }
- ],
- "słodki / słodko": [
-  {
-   "pl": "Ta herbata jest za słodka.",
-   "en": "This tea is too sweet."
-  },
-  {
-   "pl": "Dziecko słodko śpi w łóżeczku.",
-   "en": "The child sleeps sweetly in the cot."
-  }
- ]
+  "cześć": [
+    {
+      "pl": "Cześć! Co słychać?",
+      "en": "Hi! How are you?"
+    },
+    {
+      "pl": "Cześć, do jutra!",
+      "en": "Bye, see you tomorrow!"
+    }
+  ],
+  "dzień dobry": [
+    {
+      "pl": "Dzień dobry, panie Piotrze.",
+      "en": "Good morning, Mr Piotr."
+    },
+    {
+      "pl": "Dzień dobry! Jak się pan ma?",
+      "en": "Hello! How are you?"
+    }
+  ],
+  "dziękuję": [
+    {
+      "pl": "Dziękuję za wodę.",
+      "en": "Thank you for the water."
+    },
+    {
+      "pl": "Dziękuję, to wszystko.",
+      "en": "Thank you, that is all."
+    }
+  ],
+  "proszę": [
+    {
+      "pl": "Poproszę kawę, proszę.",
+      "en": "A coffee, please."
+    },
+    {
+      "pl": "Proszę bardzo!",
+      "en": "You are welcome! / Here you are!"
+    }
+  ],
+  "przepraszam": [
+    {
+      "pl": "Przepraszam, nie rozumiem.",
+      "en": "Sorry, I do not understand."
+    },
+    {
+      "pl": "Przepraszam, czy to jest wolne?",
+      "en": "Excuse me, is this free?"
+    }
+  ],
+  "tak": [
+    {
+      "pl": "Tak, lubię kawę.",
+      "en": "Yes, I like coffee."
+    },
+    {
+      "pl": "Czy to twój dom? Tak.",
+      "en": "Is this your house? Yes."
+    }
+  ],
+  "nie": [
+    {
+      "pl": "Nie lubię mleka.",
+      "en": "I do not like milk."
+    },
+    {
+      "pl": "To nie jest mój dom.",
+      "en": "This is not my house."
+    }
+  ],
+  "być": [
+    {
+      "pl": "Jesteś moim bratem.",
+      "en": "You are my brother."
+    },
+    {
+      "pl": "Dzieci są w szkole.",
+      "en": "The children are at school."
+    }
+  ],
+  "mieć": [
+    {
+      "pl": "Masz książkę?",
+      "en": "Do you have a book?"
+    },
+    {
+      "pl": "Mamy kota i psa.",
+      "en": "We have a cat and a dog."
+    }
+  ],
+  "mieszkać": [
+    {
+      "pl": "Gdzie mieszkasz?",
+      "en": "Where do you live?"
+    },
+    {
+      "pl": "Mama mieszka w Warszawie.",
+      "en": "Mum lives in Warsaw."
+    }
+  ],
+  "jeść": [
+    {
+      "pl": "Co jesz na śniadanie?",
+      "en": "What do you eat for breakfast?"
+    },
+    {
+      "pl": "Pies je dużo.",
+      "en": "The dog eats a lot."
+    }
+  ],
+  "pić": [
+    {
+      "pl": "Czy pijesz wodę?",
+      "en": "Do you drink water?"
+    },
+    {
+      "pl": "Kot pije mleko.",
+      "en": "The cat drinks milk."
+    }
+  ],
+  "lubić": [
+    {
+      "pl": "Lubisz to miasto?",
+      "en": "Do you like this town?"
+    },
+    {
+      "pl": "Mama lubi książki.",
+      "en": "Mum likes books."
+    }
+  ],
+  "iść": [
+    {
+      "pl": "Dokąd idziesz?",
+      "en": "Where are you going?"
+    },
+    {
+      "pl": "Idziemy do domu.",
+      "en": "We are going home."
+    }
+  ],
+  "robić": [
+    {
+      "pl": "Robię kawę.",
+      "en": "I am making coffee."
+    },
+    {
+      "pl": "Mama robi dobry chleb.",
+      "en": "Mum makes good bread."
+    }
+  ],
+  "mówić": [
+    {
+      "pl": "Czy mówisz po angielsku?",
+      "en": "Do you speak English?"
+    },
+    {
+      "pl": "Mama mówi dzień dobry.",
+      "en": "Mum says good morning."
+    }
+  ],
+  "dom": [
+    {
+      "pl": "Jestem w domu.",
+      "en": "I am at home."
+    },
+    {
+      "pl": "Nasz dom jest mały.",
+      "en": "Our house is small."
+    }
+  ],
+  "kot": [
+    {
+      "pl": "Kot pije wodę.",
+      "en": "The cat drinks water."
+    },
+    {
+      "pl": "Czarny kot jest w domu.",
+      "en": "The black cat is at home."
+    }
+  ],
+  "pies": [
+    {
+      "pl": "Mam psa i kota.",
+      "en": "I have a dog and a cat."
+    },
+    {
+      "pl": "Mój pies lubi wodę.",
+      "en": "My dog likes water."
+    }
+  ],
+  "woda": [
+    {
+      "pl": "Piję dużo wody.",
+      "en": "I drink a lot of water."
+    },
+    {
+      "pl": "Woda jest zimna.",
+      "en": "The water is cold."
+    }
+  ],
+  "chleb": [
+    {
+      "pl": "Poproszę chleb i wodę.",
+      "en": "Bread and water, please."
+    },
+    {
+      "pl": "Nie ma chleba w domu.",
+      "en": "There is no bread at home."
+    }
+  ],
+  "mama": [
+    {
+      "pl": "Mama robi kawę.",
+      "en": "Mum is making coffee."
+    },
+    {
+      "pl": "Cześć, mamo!",
+      "en": "Hi, mum!"
+    }
+  ],
+  "szkoła": [
+    {
+      "pl": "Szkoła jest nowa.",
+      "en": "The school is new."
+    },
+    {
+      "pl": "Dzieci są w szkole.",
+      "en": "The children are at school."
+    }
+  ],
+  "miasto": [
+    {
+      "pl": "To miasto jest ładne.",
+      "en": "This city is beautiful."
+    },
+    {
+      "pl": "Lubię małe miasta.",
+      "en": "I like small towns."
+    }
+  ],
+  "książka": [
+    {
+      "pl": "Mam nową książkę.",
+      "en": "I have a new book."
+    },
+    {
+      "pl": "Książka jest w domu.",
+      "en": "The book is at home."
+    }
+  ],
+  "kawa": [
+    {
+      "pl": "Poproszę kawę.",
+      "en": "A coffee, please."
+    },
+    {
+      "pl": "Ta kawa jest dobra.",
+      "en": "This coffee is good."
+    }
+  ],
+  "dzień": [
+    {
+      "pl": "Mam dziś dobry dzień.",
+      "en": "I am having a good day today."
+    },
+    {
+      "pl": "Miłego dnia!",
+      "en": "Have a nice day!"
+    }
+  ],
+  "dobry": [
+    {
+      "pl": "Mam dobrego psa.",
+      "en": "I have a good dog."
+    },
+    {
+      "pl": "Dobre książki są drogie.",
+      "en": "Good books are expensive."
+    }
+  ],
+  "duży": [
+    {
+      "pl": "Pies jest duży.",
+      "en": "The dog is big."
+    },
+    {
+      "pl": "To duże miasto.",
+      "en": "This is a big city."
+    }
+  ],
+  "mały": [
+    {
+      "pl": "To jest mała szkoła.",
+      "en": "This is a small school."
+    },
+    {
+      "pl": "Mały dom jest ładny.",
+      "en": "The small house is nice."
+    }
+  ],
+  "nowy": [
+    {
+      "pl": "To jest nowy dom.",
+      "en": "This is a new house."
+    },
+    {
+      "pl": "Nowe miasto jest duże.",
+      "en": "The new town is big."
+    }
+  ],
+  "ładny": [
+    {
+      "pl": "Masz ładny dom.",
+      "en": "You have a nice house."
+    },
+    {
+      "pl": "Ta książka jest ładna.",
+      "en": "This book is pretty."
+    }
+  ]
 }

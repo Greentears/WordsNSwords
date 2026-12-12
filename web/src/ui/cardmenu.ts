@@ -1,6 +1,13 @@
+import { t } from "../i18n";
 // The "⋯" menu of a card (Study and Search): edit its meaning / example, or delete it (with undo).
 import { h } from "./h";
 import type { Shell } from "./shell";
+import { seg } from "./shell";
+import { sourceOf } from "../core/dictionary";
+import { NOTE_MAX, reportMailto, type ReportKind } from "../core/reports";
+import { APP_VERSION } from "./more";
+
+const SUPPORT_MAIL = "jonathanberrewaerts@hotmail.com";
 
 export function moreButton(label: string, open: () => void): HTMLElement {
   const stop = (e: Event) => e.stopPropagation();
@@ -14,8 +21,17 @@ export function openCardMenu(shell: Shell, id: number, changed: () => void): voi
   if (!w) return;
   const close = shell.sheet(h("div", { class: "sheet-body" },
     h("h2", null, w.word),
+    h("p", { class: "muted", style: { fontSize: "13px" } }, sourceOf(w.extra) === "checked" ? "Checked by a person ✓" : "Made with AI, not checked by a person yet."),
     h("div", { class: "list" },
       h("button", { class: "list-btn", onclick: () => { close(); editCard(shell, id, changed); } }, h("span", null, "✎  Edit card")),
+      w.fails > 0 && h("button", { class: "list-btn", onclick: () => {
+        close();
+        const undo = app.deck.clearFails(id);
+        if (!undo) return;
+        changed();
+        shell.toast(t(`Cleared the failed mark of “${w.word}”`), { label: "Undo", run: () => { undo(); changed(); } });
+      } }, h("span", null, "↺  ", t(`Clear failed mark (${w.fails}×)`))),
+      h("button", { class: "list-btn", onclick: () => { close(); reportSheet(shell, id); } }, h("span", null, "⚑  Report a mistake")),
       h("button", { class: "list-btn danger-text", onclick: () => { close(); void deleteCard(shell, id, changed); } }, h("span", null, "🗑  Delete card")))));
 }
 
@@ -48,8 +64,32 @@ function editCard(shell: Shell, id: number, changed: () => void): void {
     h("div", { class: "btn-row" },
       h("button", { class: "btn", onclick: () => close() }, "Cancel"),
       h("button", { class: "btn primary", onclick: () => {
-        if (!tr.input.value.trim()) { error.textContent = "The meaning can't be empty."; return; }
+        if (!tr.input.value.trim()) { error.textContent = t("The meaning can't be empty."); return; }
         app.editCard(id, { translation: tr.input.value, sentence: sen.input.value, sentence_translation: sentr.input.value });
         close(); changed(); shell.toast("Saved");
       } }, "Save"))));
+}
+
+/** "Report a mistake": what is wrong, an optional note; goes online (or waits, or becomes an e-mail when nobody is signed in). */
+function reportSheet(shell: Shell, id: number): void {
+  const { app } = shell;
+  const w = app.deck.words[id];
+  if (!w) return;
+  let what: ReportKind = "meaning";
+  const note = h("textarea", { class: "field", rows: "3", maxlength: String(NOTE_MAX), placeholder: "What should it say? (optional)", "aria-label": "Note" }) as HTMLTextAreaElement;
+  const message = h("p", { class: "muted", role: "status" });
+  const send = h("button", { class: "btn primary", type: "button" }, "Send report") as HTMLButtonElement;
+  const close = shell.sheet(h("div", { class: "sheet-body" },
+    h("h2", null, "Report a mistake"),
+    h("p", { class: "muted" }, `“${w.word}” · ${w.translation}`),
+    h("p", { class: "field-label" }, "What looks wrong?"),
+    seg<ReportKind>([["meaning", "Meaning"], ["sentence", "Sentence"], ["sentence_translation", "Sentence translation"], ["grammar", "Grammar table"], ["other", "Other"]], what, (v) => { what = v; }),
+    note, message,
+    h("div", { class: "btn-row" }, h("button", { class: "btn", type: "button", onclick: () => close() }, "Cancel"), send)));
+  send.addEventListener("click", async () => {
+    send.disabled = true; message.textContent = "";
+    const r = await app.reportCard(id, what, note.value, APP_VERSION);
+    if (r.result === "mail") { close(); location.href = reportMailto(r.report, SUPPORT_MAIL); return; }
+    close(); shell.toast(r.result === "sent" ? "Thank you! The report was sent." : "No connection: the report is sent as soon as you are online.");
+  });
 }

@@ -185,8 +185,24 @@ class FilesMixin:
         if self.deck and self.deck.total:
             self.deck.index = min(position, self.deck.total - 1)
             self._update_ui()
-        self.statusBar().showMessage(f"Deleted “{word.word}”.", 5000)
-        self.cloud_sync()
+        self.statusBar().showMessage(f"Deleted “{word.word}”. Card → Undo delete (Ctrl+Z) puts it back.", 8000)
+        self._cloud_soon_after_delete()
+
+    def undo_delete_card(self):
+        """Card -> Undo delete: the last deleted card comes back with its tables, examples and sentences."""
+        state = self.cloud_state
+        word = state.undo_delete() if state is not None else None
+        if word is None:
+            self.statusBar().showMessage("Nothing to undo.", 3000)
+            return
+        self._load_file(self.json_path)
+        if self.deck and self.deck.total:
+            for i, w in enumerate(self.deck.words):
+                if w.word == word:
+                    self.deck.index = i
+            self._update_ui()
+        self.statusBar().showMessage(f"“{word}” is back.", 5000)
+        self._cloud_soon_after_delete()
 
     def open_json(self):
         path, _ = QFileDialog.getOpenFileName(

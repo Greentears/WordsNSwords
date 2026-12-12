@@ -2,7 +2,7 @@
 // Every picture is optional: without one the game draws its pixel sprite or an emoji.
 import index from "./art.json";
 
-export type ArtKind = "monsters" | "companions" | "items" | "heroes" | "backgrounds" | "ui";
+export type ArtKind = "monsters" | "companions" | "items" | "heroes" | "backgrounds" | "ui" | "map";
 const have = index as Record<ArtKind, string[]>;
 
 export const hasArt = (kind: ArtKind, key: string): boolean => (have[kind] ?? []).includes(key);
@@ -19,6 +19,9 @@ export function heroArt(gender: string | null, weapon: boolean, armor: boolean):
   if (hasArt("heroes", look)) return artUrl("heroes", look);
   return hasArt("heroes", gender) ? artUrl("heroes", gender) : null;
 }
+
+/** Pictures for the dungeon map (all optional): "map/background" (parchment), "map/<dungeon key>" (a node icon), "map/hero" (the marker). */
+export const mapArt = (name: string): string | null => (hasArt("map", name) ? artUrl("map", name) : null);
 
 const OUTDOOR_DUNGEONS = ["forest", "citadel"]; // every other dungeon is indoors
 /** The picture for a rest or treasure room, indoor or outdoor like its dungeon (null if there is none). */

@@ -341,8 +341,8 @@ class ShopManagerTests(Base):
         gm = self.gm(state={"player": {"coins": 20}})
         entries = {e.item.key: e for e in gm.shop()}
         self.assertIsNone(entries["letter_scroll"].problem)
-        self.assertEqual(entries["fire_bomb"].problem, "Not enough coins")
-        self.assertEqual(entries["iron_sword"].problem, "Requires level 3")
+        self.assertEqual(entries["fire_bomb"].problem, f"Not enough coins: {entries['fire_bomb'].price} needed, you have 20")
+        self.assertEqual(entries["iron_sword"].problem, "Requires level 3, you are level 1")
         with self.assertRaises(ValueError):
             gm.buy("fire_bomb")
         self.assertEqual(gm.player.coins, 20)

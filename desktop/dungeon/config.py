@@ -117,11 +117,11 @@ class MonsterSpec:
         if self.armor:
             out.append(f"Armored: your hits do {self.armor} less")
         if self.regen:
-            out.append(f"Regenerates {self.regen} HP when you err")
+            out.append(f"Regenerates {self.regen} HP each time you answer wrong")
         if self.enrage:
             out.append("Enrages below half HP")
         if self.lifesteal:
-            out.append("Heals when it hits you")
+            out.append("Heals itself by half the damage it deals to you (only when it is hurt)")
         if self.combo:
             out.append("Hits harder after repeated mistakes")
         if self.time_limit:

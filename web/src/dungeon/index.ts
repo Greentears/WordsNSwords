@@ -13,3 +13,6 @@ export * from "./util";
 export * as answers from "./answers";
 export * from "./sprites";
 export * as daily from "./daily";
+export * from "./titles";
+export * from "./pets";
+export * from "./events";

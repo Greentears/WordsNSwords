@@ -6,10 +6,16 @@ export const SCHEMA_VERSION = 2;
 export interface GameState {
   version: number; player: unknown; dungeons: unknown; run: unknown; stats: unknown; missed: unknown;
   inventory: unknown; fight: unknown;
+  titles: unknown;         // { earned: [keys], selected: key }   (the web app only)
+  pets: unknown;           // { pet key: care record }   (the web app only)
+  event: unknown;          // an event waiting between two rooms   (the web app only)
+  bestiary: unknown;       // { monster key: kills }   (the web app only)
+  limits: unknown;         // { item key: Monday of the week it was last bought }   (the web app only)
+  hazard: unknown;         // { dungeon, exposed }: the hazard decision of the run in progress   (the web app only)
 }
 
 export function defaultState(): GameState {
-  return { version: SCHEMA_VERSION, player: {}, dungeons: {}, run: {}, stats: {}, missed: {}, inventory: {}, fight: null };
+  return { version: SCHEMA_VERSION, player: {}, dungeons: {}, run: {}, stats: {}, missed: {}, inventory: {}, fight: null, titles: {}, limits: {}, pets: {}, event: null, bestiary: {}, hazard: null };
 }
 
 /** Saved data merged over the defaults; a fresh state when nothing usable exists. */

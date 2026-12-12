@@ -11,7 +11,8 @@
     "golden": "python3 tools/make_golden.py",
     "golden:cloud": "tsx tools/make_cloud_golden.ts",
     "typecheck": "tsc --noEmit",
-    "e2e": "node tests/e2e/run-all.mjs"
+    "i18n:missing": "tsx tools/i18n-report.ts",
+    "e2e": "USERS_DIR=tests/fixtures/users node tools/build.mjs && node tests/e2e/run-all.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

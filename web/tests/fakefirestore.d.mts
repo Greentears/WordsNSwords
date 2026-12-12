@@ -1,7 +1,10 @@
-export function memoryFirestore(): {
+export function memoryFirestore(options?: { strict?: boolean }): {
   docs: Map<string, Record<string, string>>;
-  stats: { gets: number; patches: number };
+  stats: { gets: number; patches: number; deletes: number };
+  accounts: Map<string, { uid: string; password: string }>;
+  reset: string[];
+  flags: { loginTooOld: boolean };
   fetchFn: (url: string, init?: RequestInit) => Promise<Response>;
   route: (r: any) => unknown;
-  handle: (method: string, url: string, body?: string | null) => { status: number; body: string };
+  handle: (method: string, url: string, body?: string | null, headers?: Record<string, string>) => { status: number; body: string };
 };

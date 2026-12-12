@@ -1,1 +1,119 @@
-[]
+[
+  {
+    "pl": "Mam kota i psa.",
+    "en": "I have a cat and a dog.",
+    "words": [
+      "mieć",
+      "kot",
+      "pies"
+    ]
+  },
+  {
+    "pl": "Mama pije kawę w domu.",
+    "en": "Mum drinks coffee at home.",
+    "words": [
+      "mama",
+      "pić",
+      "kawa",
+      "dom"
+    ]
+  },
+  {
+    "pl": "Idę do szkoły.",
+    "en": "I am going to school.",
+    "words": [
+      "iść",
+      "szkoła"
+    ]
+  },
+  {
+    "pl": "Mieszkam w dużym mieście.",
+    "en": "I live in a big city.",
+    "words": [
+      "mieszkać",
+      "duży",
+      "miasto"
+    ]
+  },
+  {
+    "pl": "Jem chleb i piję wodę.",
+    "en": "I eat bread and drink water.",
+    "words": [
+      "jeść",
+      "chleb",
+      "pić",
+      "woda"
+    ]
+  },
+  {
+    "pl": "Lubię nową książkę.",
+    "en": "I like the new book.",
+    "words": [
+      "lubić",
+      "nowy",
+      "książka"
+    ]
+  },
+  {
+    "pl": "To jest dobry dzień.",
+    "en": "This is a good day.",
+    "words": [
+      "dobry",
+      "dzień"
+    ]
+  },
+  {
+    "pl": "Dzień dobry, proszę kawę.",
+    "en": "Good morning, a coffee please.",
+    "words": [
+      "dzień dobry",
+      "proszę",
+      "kawa"
+    ]
+  },
+  {
+    "pl": "Nie mówię dobrze, przepraszam.",
+    "en": "I do not speak well, sorry.",
+    "words": [
+      "nie",
+      "mówić",
+      "dobry",
+      "przepraszam"
+    ]
+  },
+  {
+    "pl": "Mały pies jest w domu.",
+    "en": "The small dog is at home.",
+    "words": [
+      "mały",
+      "pies",
+      "być",
+      "dom"
+    ]
+  },
+  {
+    "pl": "Co robisz? Dziękuję, nic.",
+    "en": "What are you doing? Thank you, nothing.",
+    "words": [
+      "robić",
+      "dziękuję"
+    ]
+  },
+  {
+    "pl": "Tak, to ładne miasto.",
+    "en": "Yes, it is a pretty city.",
+    "words": [
+      "tak",
+      "ładny",
+      "miasto"
+    ]
+  },
+  {
+    "pl": "Cześć, mamo!",
+    "en": "Hi, mum!",
+    "words": [
+      "cześć",
+      "mama"
+    ]
+  }
+]

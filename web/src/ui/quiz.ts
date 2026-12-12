@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 // Typed quiz and fill-in-the-blank quiz (port of quiz.py), laid out for a phone.
 import { h, clear } from "./h";
 import { LEVELS, levelIcon } from "../core/deck";
@@ -59,7 +60,7 @@ export function quizScreen(shell: Shell, host: ReviewHost): HTMLElement {
       const n = opts.mix
         ? [...MIX_WEIGHTS].reduce((s, [k]) => s + deck.pool(new Set([k]), allowed).length, 0)
         : deck.pool(opts.levels, allowed).length;
-      avail.textContent = opts.mix ? `Mixed from ${n} cards` : `${n} cards available with this selection`;
+      avail.textContent = t(opts.mix ? `Mixed from ${n} cards` : `Cards available with this selection: ${n}`);
       (startBtn as HTMLButtonElement).disabled = n === 0;
     };
 
@@ -131,12 +132,12 @@ export function quizScreen(shell: Shell, host: ReviewHost): HTMLElement {
     root.append(
       h("header", { class: "top" },
         h("div", { class: "top-row" }, h("button", { class: "btn small", onclick: leave }, "✕ Exit"), counter),
-        h("div", { class: "bar" }, bar)),
+        h("div", { class: "pbar" }, bar)),
       h("div", { class: "run" }, body, answerbar));
 
     function showCard() {
       const w = session.word;
-      counter.textContent = `${session.position + 1} of ${session.total}`;
+      counter.textContent = t(`${session.position + 1} of ${session.total}`);
       bar.style.width = `${(session.position / session.total) * 100}%`;
       const text = session.promptText();
       const size = text.length <= 24 ? "f-l" : text.length <= 45 ? "f-m" : "f-s";

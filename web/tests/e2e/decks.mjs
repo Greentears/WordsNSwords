@@ -30,15 +30,15 @@ await page.waitForSelector(".card");
 ok(await page.evaluate(() => window.__app.deckId === "fr-en" && window.__app.deck.words[0].level === 2), "the deck is remembered after a reload");
 
 // the French tables show under a revealed card
-await page.evaluate(() => { const a = window.__app; const i = a.deck.words.findIndex((w) => w.word === "se méfier"); a.deck.words.unshift(...a.deck.words.splice(i, 1)); a.deck.setMode("all"); a.emit(); });
+await page.evaluate(() => { const a = window.__app; const i = a.deck.words.findIndex((w) => w.word === "se méfier"); a.deck.words.unshift(...a.deck.words.splice(i, 1)); a.deck.savedOrders = {}; a.deck.setMode("all"); a.emit(); });
 await page.tap(".card");
 await page.tap("details.fold summary:has-text('Verb forms')");
 const extras = await page.textContent(".extras");
 ok(["Présent", "Passé composé", "Imparfait", "Futur simple", "Conditionnel", "je me suis méfié(e)", "ils/elles se méfieraient"].every((t) => extras.includes(t)), "verb tenses are shown");
-ok((await page.textContent(".tool[aria-pressed]")).includes("FR → EN"), "the direction button says FR → EN");
+ok((await page.textContent(".tools .tool:last-child")).includes("FR → EN"), "the direction button says FR → EN");
 await page.reload();                    // a fresh card, face down
 await page.waitForSelector(".card");
-await page.evaluate(() => { const a = window.__app; const i = a.deck.words.findIndex((w) => w.word === "enjeu"); a.deck.words.unshift(...a.deck.words.splice(i, 1)); a.deck.setMode("all"); a.emit(); });
+await page.evaluate(() => { const a = window.__app; const i = a.deck.words.findIndex((w) => w.word === "enjeu"); a.deck.words.unshift(...a.deck.words.splice(i, 1)); a.deck.savedOrders = {}; a.deck.setMode("all"); a.emit(); });
 await page.tap(".card");
 await page.waitForSelector("details.fold summary:has-text('Noun forms')", { timeout: 5000 }).catch(async () => console.log("DBG", await page.evaluate(() => document.body.innerText.slice(0, 400))));
 await page.tap("details.fold summary:has-text('Noun forms')");
@@ -51,12 +51,13 @@ ok(await page.evaluate(() => !!document.querySelector("[aria-label='French lette
 page = await fresh({ pacixii: ["fr-en", "pl-en"] });
 await sign(page, "pacixii");
 await page.waitForSelector(".welcome .btn:has-text('French')");
-ok((await page.textContent(".welcome")).includes("Polish → English"), "both languages are offered");
+ok((await page.textContent(".welcome")).includes("Polish") && (await page.textContent(".welcome")).includes("French"), "both languages are offered");
 ok(!(await page.isVisible(".welcome .btn.primary:has-text(\"Start\")")), "Start is hidden while the language is being chosen");
 await page.tap(".welcome .btn:has-text('French')");
 await page.waitForSelector(".card");
 ok(await page.evaluate(() => window.__app.deckId === "fr-en"), "choosing French opens French");
 await page.tap(".tab:has-text('More')");
+await page.tap(".row.link:has-text('Profile')");
 await page.waitForSelector("text=Language: French → English");
 ok(true, "More shows the language");
 ok(errors.length === 0, "no page errors " + errors.join("|"));

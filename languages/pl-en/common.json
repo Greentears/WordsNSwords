@@ -1,0 +1,851 @@
+[
+ {
+  "word": "chcieć",
+  "translation": "to want",
+  "sentence": "Chcę wody.",
+  "sentence_translation": "I want some water.",
+  "verb": {
+   "infinitive": "chcieć",
+   "aspect": "imperfective",
+   "forms": [
+    "chcę",
+    "chcesz",
+    "chce",
+    "chcemy",
+    "chcecie",
+    "chcą"
+   ],
+   "past": [
+    "chciał",
+    "chciała",
+    "chciało",
+    "chcieli",
+    "chciały"
+   ],
+   "imperative": [
+    "chciej",
+    "chciejmy",
+    "chciejcie"
+   ],
+   "past_all": [
+    "chciałem",
+    "chciałam",
+    "chciałeś",
+    "chciałaś",
+    "chcieliśmy",
+    "chciałyśmy",
+    "chcieliście",
+    "chciałyście"
+   ]
+  }
+ },
+ {
+  "word": "móc",
+  "translation": "can / to be able to",
+  "sentence": "Mogę ci pomóc.",
+  "sentence_translation": "I can help you.",
+  "verb": {
+   "infinitive": "móc",
+   "aspect": "imperfective",
+   "forms": [
+    "mogę",
+    "możesz",
+    "może",
+    "możemy",
+    "możecie",
+    "mogą"
+   ],
+   "past": [
+    "mógł",
+    "mogła",
+    "mogło",
+    "mogli",
+    "mogły"
+   ],
+   "past_all": [
+    "mogłem",
+    "mogłam",
+    "mogłeś",
+    "mogłaś",
+    "mogliśmy",
+    "mogłyśmy",
+    "mogliście",
+    "mogłyście"
+   ]
+  }
+ },
+ {
+  "word": "musieć",
+  "translation": "must / to have to",
+  "sentence": "Muszę iść do pracy.",
+  "sentence_translation": "I have to go to work.",
+  "verb": {
+   "infinitive": "musieć",
+   "aspect": "imperfective",
+   "forms": [
+    "muszę",
+    "musisz",
+    "musi",
+    "musimy",
+    "musicie",
+    "muszą"
+   ],
+   "past": [
+    "musiał",
+    "musiała",
+    "musiało",
+    "musieli",
+    "musiały"
+   ],
+   "past_all": [
+    "musiałem",
+    "musiałam",
+    "musiałeś",
+    "musiałaś",
+    "musieliśmy",
+    "musiałyśmy",
+    "musieliście",
+    "musiałyście"
+   ]
+  }
+ },
+ {
+  "word": "wiedzieć",
+  "translation": "to know (a fact)",
+  "sentence": "Nie wiem, gdzie on jest.",
+  "sentence_translation": "I don't know where he is.",
+  "verb": {
+   "infinitive": "wiedzieć",
+   "aspect": "imperfective",
+   "forms": [
+    "wiem",
+    "wiesz",
+    "wie",
+    "wiemy",
+    "wiecie",
+    "wiedzą"
+   ],
+   "past": [
+    "wiedział",
+    "wiedziała",
+    "wiedziało",
+    "wiedzieli",
+    "wiedziały"
+   ],
+   "imperative": [
+    "wiedz",
+    "wiedzmy",
+    "wiedzcie"
+   ],
+   "past_all": [
+    "wiedziałem",
+    "wiedziałam",
+    "wiedziałeś",
+    "wiedziałaś",
+    "wiedzieliśmy",
+    "wiedziałyśmy",
+    "wiedzieliście",
+    "wiedziałyście"
+   ]
+  }
+ },
+ {
+  "word": "widzieć",
+  "translation": "to see",
+  "sentence": "Widzę dużego psa.",
+  "sentence_translation": "I see a big dog.",
+  "verb": {
+   "infinitive": "widzieć",
+   "aspect": "imperfective",
+   "forms": [
+    "widzę",
+    "widzisz",
+    "widzi",
+    "widzimy",
+    "widzicie",
+    "widzą"
+   ],
+   "past": [
+    "widział",
+    "widziała",
+    "widziało",
+    "widzieli",
+    "widziały"
+   ],
+   "past_all": [
+    "widziałem",
+    "widziałam",
+    "widziałeś",
+    "widziałaś",
+    "widzieliśmy",
+    "widziałyśmy",
+    "widzieliście",
+    "widziałyście"
+   ]
+  }
+ },
+ {
+  "word": "dawać",
+  "translation": "to give",
+  "sentence": "Daję ci książkę.",
+  "sentence_translation": "I give you a book.",
+  "verb": {
+   "infinitive": "dawać",
+   "aspect": "imperfective",
+   "forms": [
+    "daję",
+    "dajesz",
+    "daje",
+    "dajemy",
+    "dajecie",
+    "dają"
+   ],
+   "past": [
+    "dawał",
+    "dawała",
+    "dawało",
+    "dawali",
+    "dawały"
+   ],
+   "imperative": [
+    "dawaj",
+    "dawajmy",
+    "dawajcie"
+   ],
+   "past_all": [
+    "dawałem",
+    "dawałam",
+    "dawałeś",
+    "dawałaś",
+    "dawaliśmy",
+    "dawałyśmy",
+    "dawaliście",
+    "dawałyście"
+   ]
+  }
+ },
+ {
+  "word": "brać",
+  "translation": "to take",
+  "sentence": "Biorę klucze.",
+  "sentence_translation": "I take the keys.",
+  "verb": {
+   "infinitive": "brać",
+   "aspect": "imperfective",
+   "forms": [
+    "biorę",
+    "bierzesz",
+    "bierze",
+    "bierzemy",
+    "bierzecie",
+    "biorą"
+   ],
+   "past": [
+    "brał",
+    "brała",
+    "brało",
+    "brali",
+    "brały"
+   ],
+   "imperative": [
+    "bierz",
+    "bierzmy",
+    "bierzcie"
+   ],
+   "past_all": [
+    "brałem",
+    "brałam",
+    "brałeś",
+    "brałaś",
+    "braliśmy",
+    "brałyśmy",
+    "braliście",
+    "brałyście"
+   ]
+  }
+ },
+ {
+  "word": "kupować",
+  "translation": "to buy",
+  "sentence": "Kupuję chleb w sklepie.",
+  "sentence_translation": "I buy bread at the shop.",
+  "verb": {
+   "infinitive": "kupować",
+   "aspect": "imperfective",
+   "forms": [
+    "kupuję",
+    "kupujesz",
+    "kupuje",
+    "kupujemy",
+    "kupujecie",
+    "kupują"
+   ],
+   "past": [
+    "kupował",
+    "kupowała",
+    "kupowało",
+    "kupowali",
+    "kupowały"
+   ],
+   "imperative": [
+    "kupuj",
+    "kupujmy",
+    "kupujcie"
+   ],
+   "past_all": [
+    "kupowałem",
+    "kupowałam",
+    "kupowałeś",
+    "kupowałaś",
+    "kupowaliśmy",
+    "kupowałyśmy",
+    "kupowaliście",
+    "kupowałyście"
+   ]
+  }
+ },
+ {
+  "word": "pracować",
+  "translation": "to work",
+  "sentence": "Pracuję w biurze.",
+  "sentence_translation": "I work in an office.",
+  "verb": {
+   "infinitive": "pracować",
+   "aspect": "imperfective",
+   "forms": [
+    "pracuję",
+    "pracujesz",
+    "pracuje",
+    "pracujemy",
+    "pracujecie",
+    "pracują"
+   ],
+   "past": [
+    "pracował",
+    "pracowała",
+    "pracowało",
+    "pracowali",
+    "pracowały"
+   ],
+   "imperative": [
+    "pracuj",
+    "pracujmy",
+    "pracujcie"
+   ],
+   "past_all": [
+    "pracowałem",
+    "pracowałam",
+    "pracowałeś",
+    "pracowałaś",
+    "pracowaliśmy",
+    "pracowałyśmy",
+    "pracowaliście",
+    "pracowałyście"
+   ]
+  }
+ },
+ {
+  "word": "czytać",
+  "translation": "to read",
+  "sentence": "Czytam książkę.",
+  "sentence_translation": "I am reading a book.",
+  "verb": {
+   "infinitive": "czytać",
+   "aspect": "imperfective",
+   "forms": [
+    "czytam",
+    "czytasz",
+    "czyta",
+    "czytamy",
+    "czytacie",
+    "czytają"
+   ],
+   "past": [
+    "czytał",
+    "czytała",
+    "czytało",
+    "czytali",
+    "czytały"
+   ],
+   "imperative": [
+    "czytaj",
+    "czytajmy",
+    "czytajcie"
+   ],
+   "past_all": [
+    "czytałem",
+    "czytałam",
+    "czytałeś",
+    "czytałaś",
+    "czytaliśmy",
+    "czytałyśmy",
+    "czytaliście",
+    "czytałyście"
+   ]
+  }
+ },
+ {
+  "word": "pisać",
+  "translation": "to write",
+  "sentence": "Piszę list do mamy.",
+  "sentence_translation": "I am writing a letter to my mum.",
+  "verb": {
+   "infinitive": "pisać",
+   "aspect": "imperfective",
+   "forms": [
+    "piszę",
+    "piszesz",
+    "pisze",
+    "piszemy",
+    "piszecie",
+    "piszą"
+   ],
+   "past": [
+    "pisał",
+    "pisała",
+    "pisało",
+    "pisali",
+    "pisały"
+   ],
+   "imperative": [
+    "pisz",
+    "piszmy",
+    "piszcie"
+   ],
+   "past_all": [
+    "pisałem",
+    "pisałam",
+    "pisałeś",
+    "pisałaś",
+    "pisaliśmy",
+    "pisałyśmy",
+    "pisaliście",
+    "pisałyście"
+   ]
+  }
+ },
+ {
+  "word": "rozumieć",
+  "translation": "to understand",
+  "sentence": "Nie rozumiem tego słowa.",
+  "sentence_translation": "I don't understand this word.",
+  "verb": {
+   "infinitive": "rozumieć",
+   "aspect": "imperfective",
+   "forms": [
+    "rozumiem",
+    "rozumiesz",
+    "rozumie",
+    "rozumiemy",
+    "rozumiecie",
+    "rozumieją"
+   ],
+   "past": [
+    "rozumiał",
+    "rozumiała",
+    "rozumiało",
+    "rozumieli",
+    "rozumiały"
+   ],
+   "imperative": [
+    "rozumiej",
+    "rozumiejmy",
+    "rozumiejcie"
+   ],
+   "past_all": [
+    "rozumiałem",
+    "rozumiałam",
+    "rozumiałeś",
+    "rozumiałaś",
+    "rozumieliśmy",
+    "rozumiałyśmy",
+    "rozumieliście",
+    "rozumiałyście"
+   ]
+  }
+ },
+ {
+  "word": "pomagać",
+  "translation": "to help",
+  "sentence": "Pomagam bratu.",
+  "sentence_translation": "I help my brother.",
+  "verb": {
+   "infinitive": "pomagać",
+   "aspect": "imperfective",
+   "forms": [
+    "pomagam",
+    "pomagasz",
+    "pomaga",
+    "pomagamy",
+    "pomagacie",
+    "pomagają"
+   ],
+   "past": [
+    "pomagał",
+    "pomagała",
+    "pomagało",
+    "pomagali",
+    "pomagały"
+   ],
+   "imperative": [
+    "pomagaj",
+    "pomagajmy",
+    "pomagajcie"
+   ],
+   "past_all": [
+    "pomagałem",
+    "pomagałam",
+    "pomagałeś",
+    "pomagałaś",
+    "pomagaliśmy",
+    "pomagałyśmy",
+    "pomagaliście",
+    "pomagałyście"
+   ]
+  }
+ },
+ {
+  "word": "czekać",
+  "translation": "to wait",
+  "sentence": "Czekam na autobus.",
+  "sentence_translation": "I am waiting for the bus.",
+  "verb": {
+   "infinitive": "czekać",
+   "aspect": "imperfective",
+   "forms": [
+    "czekam",
+    "czekasz",
+    "czeka",
+    "czekamy",
+    "czekacie",
+    "czekają"
+   ],
+   "past": [
+    "czekał",
+    "czekała",
+    "czekało",
+    "czekali",
+    "czekały"
+   ],
+   "imperative": [
+    "czekaj",
+    "czekajmy",
+    "czekajcie"
+   ],
+   "past_all": [
+    "czekałem",
+    "czekałam",
+    "czekałeś",
+    "czekałaś",
+    "czekaliśmy",
+    "czekałyśmy",
+    "czekaliście",
+    "czekałyście"
+   ]
+  }
+ },
+ {
+  "word": "kochać",
+  "translation": "to love",
+  "sentence": "Kocham moją rodzinę.",
+  "sentence_translation": "I love my family.",
+  "verb": {
+   "infinitive": "kochać",
+   "aspect": "imperfective",
+   "forms": [
+    "kocham",
+    "kochasz",
+    "kocha",
+    "kochamy",
+    "kochacie",
+    "kochają"
+   ],
+   "past": [
+    "kochał",
+    "kochała",
+    "kochało",
+    "kochali",
+    "kochały"
+   ],
+   "imperative": [
+    "kochaj",
+    "kochajmy",
+    "kochajcie"
+   ],
+   "past_all": [
+    "kochałem",
+    "kochałam",
+    "kochałeś",
+    "kochałaś",
+    "kochaliśmy",
+    "kochałyśmy",
+    "kochaliście",
+    "kochałyście"
+   ]
+  }
+ },
+ {
+  "word": "praca",
+  "translation": "work / job",
+  "sentence": "Moja praca jest ciekawa.",
+  "sentence_translation": "My job is interesting."
+ },
+ {
+  "word": "pieniądze",
+  "translation": "money",
+  "sentence": "Nie mam dużo pieniędzy.",
+  "sentence_translation": "I don't have much money."
+ },
+ {
+  "word": "czas",
+  "translation": "time",
+  "sentence": "Nie mam czasu.",
+  "sentence_translation": "I don't have time."
+ },
+ {
+  "word": "rok",
+  "translation": "year",
+  "sentence": "To był dobry rok.",
+  "sentence_translation": "It was a good year."
+ },
+ {
+  "word": "tydzień",
+  "translation": "week",
+  "sentence": "W tym tygodniu pracuję dużo.",
+  "sentence_translation": "I work a lot this week."
+ },
+ {
+  "word": "dziś",
+  "translation": "today",
+  "sentence": "Dziś jest zimno.",
+  "sentence_translation": "It is cold today."
+ },
+ {
+  "word": "jutro",
+  "translation": "tomorrow",
+  "sentence": "Jutro idę do lekarza.",
+  "sentence_translation": "Tomorrow I am going to the doctor."
+ },
+ {
+  "word": "wczoraj",
+  "translation": "yesterday",
+  "sentence": "Wczoraj byłem w domu.",
+  "sentence_translation": "Yesterday I was at home."
+ },
+ {
+  "word": "teraz",
+  "translation": "now",
+  "sentence": "Teraz jem obiad.",
+  "sentence_translation": "I am having lunch now."
+ },
+ {
+  "word": "zawsze",
+  "translation": "always",
+  "sentence": "Zawsze piję kawę rano.",
+  "sentence_translation": "I always drink coffee in the morning."
+ },
+ {
+  "word": "często",
+  "translation": "often",
+  "sentence": "Często chodzę na spacer.",
+  "sentence_translation": "I often go for a walk."
+ },
+ {
+  "word": "czasem",
+  "translation": "sometimes",
+  "sentence": "Czasem gram w piłkę.",
+  "sentence_translation": "Sometimes I play football."
+ },
+ {
+  "word": "bardzo",
+  "translation": "very",
+  "sentence": "To jest bardzo dobre.",
+  "sentence_translation": "This is very good."
+ },
+ {
+  "word": "dużo",
+  "translation": "a lot",
+  "sentence": "Dużo pracuję.",
+  "sentence_translation": "I work a lot."
+ },
+ {
+  "word": "trochę",
+  "translation": "a little",
+  "sentence": "Mówię trochę po polsku.",
+  "sentence_translation": "I speak a little Polish."
+ },
+ {
+  "word": "już",
+  "translation": "already",
+  "sentence": "Już jestem w domu.",
+  "sentence_translation": "I am already at home."
+ },
+ {
+  "word": "jeszcze",
+  "translation": "still / yet",
+  "sentence": "Jeszcze nie jem.",
+  "sentence_translation": "I am not eating yet."
+ },
+ {
+  "word": "tutaj",
+  "translation": "here",
+  "sentence": "Mieszkam tutaj.",
+  "sentence_translation": "I live here."
+ },
+ {
+  "word": "tam",
+  "translation": "there",
+  "sentence": "Tam jest sklep.",
+  "sentence_translation": "There is a shop over there."
+ },
+ {
+  "word": "gdzie",
+  "translation": "where",
+  "sentence": "Gdzie jest dworzec?",
+  "sentence_translation": "Where is the station?"
+ },
+ {
+  "word": "kiedy",
+  "translation": "when",
+  "sentence": "Kiedy jedziesz?",
+  "sentence_translation": "When are you going?"
+ },
+ {
+  "word": "dlaczego",
+  "translation": "why",
+  "sentence": "Dlaczego płaczesz?",
+  "sentence_translation": "Why are you crying?"
+ },
+ {
+  "word": "jak",
+  "translation": "how",
+  "sentence": "Jak się masz?",
+  "sentence_translation": "How are you?"
+ },
+ {
+  "word": "co",
+  "translation": "what",
+  "sentence": "Co robisz?",
+  "sentence_translation": "What are you doing?"
+ },
+ {
+  "word": "kto",
+  "translation": "who",
+  "sentence": "Kto to jest?",
+  "sentence_translation": "Who is that?"
+ },
+ {
+  "word": "ale",
+  "translation": "but",
+  "sentence": "Lubię kawę, ale nie lubię herbaty.",
+  "sentence_translation": "I like coffee, but I don't like tea."
+ },
+ {
+  "word": "albo",
+  "translation": "or",
+  "sentence": "Chcesz kawę albo herbatę?",
+  "sentence_translation": "Do you want coffee or tea?"
+ },
+ {
+  "word": "bo",
+  "translation": "because",
+  "sentence": "Idę spać, bo jestem zmęczony.",
+  "sentence_translation": "I am going to sleep because I am tired."
+ },
+ {
+  "word": "człowiek",
+  "translation": "person / man",
+  "sentence": "To dobry człowiek.",
+  "sentence_translation": "He is a good person."
+ },
+ {
+  "word": "przyjaciel",
+  "translation": "friend",
+  "sentence": "Mój przyjaciel mieszka w Krakowie.",
+  "sentence_translation": "My friend lives in Kraków."
+ },
+ {
+  "word": "rodzina",
+  "translation": "family",
+  "sentence": "Moja rodzina jest duża.",
+  "sentence_translation": "My family is big."
+ },
+ {
+  "word": "dziecko",
+  "translation": "child",
+  "sentence": "Dziecko śpi.",
+  "sentence_translation": "The child is sleeping."
+ },
+ {
+  "word": "samochód",
+  "translation": "car",
+  "sentence": "Mam nowy samochód.",
+  "sentence_translation": "I have a new car."
+ },
+ {
+  "word": "ulica",
+  "translation": "street",
+  "sentence": "Mieszkam na tej ulicy.",
+  "sentence_translation": "I live on this street."
+ },
+ {
+  "word": "sklep",
+  "translation": "shop",
+  "sentence": "Sklep jest otwarty.",
+  "sentence_translation": "The shop is open."
+ },
+ {
+  "word": "drzwi",
+  "translation": "door",
+  "sentence": "Zamknij drzwi, proszę.",
+  "sentence_translation": "Close the door, please."
+ },
+ {
+  "word": "okno",
+  "translation": "window",
+  "sentence": "Otwórz okno.",
+  "sentence_translation": "Open the window."
+ },
+ {
+  "word": "stół",
+  "translation": "table",
+  "sentence": "Książka leży na stole.",
+  "sentence_translation": "The book is on the table."
+ },
+ {
+  "word": "pokój",
+  "translation": "room",
+  "sentence": "Mój pokój jest mały.",
+  "sentence_translation": "My room is small."
+ },
+ {
+  "word": "zły",
+  "translation": "bad",
+  "sentence": "Pogoda jest zła.",
+  "sentence_translation": "The weather is bad."
+ },
+ {
+  "word": "trudny",
+  "translation": "difficult",
+  "sentence": "Ten test jest trudny.",
+  "sentence_translation": "This test is difficult."
+ },
+ {
+  "word": "łatwy",
+  "translation": "easy",
+  "sentence": "To zadanie jest łatwe.",
+  "sentence_translation": "This task is easy."
+ },
+ {
+  "word": "zimny",
+  "translation": "cold",
+  "sentence": "Woda jest zimna.",
+  "sentence_translation": "The water is cold."
+ },
+ {
+  "word": "ciepły",
+  "translation": "warm",
+  "sentence": "Zupa jest ciepła.",
+  "sentence_translation": "The soup is warm."
+ }
+]

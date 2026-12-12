@@ -19,18 +19,22 @@ const GENDERS = ["m", "f", "n", "pl", "num"];
 const FR_TENSES = ["present", "passe_compose", "imparfait", "futur", "conditionnel"];
 const FR_GENDERS = ["m", "f"];
 const FR_ADJ_FORMS = ["ms", "fs", "mp", "fp"];
+// Dutch (language "nl"): the French layout with tenses present / past / perfect, "de" / "het" and four adjective forms (+ an optional diminutive).
+const NL_TENSES = ["present", "past", "perfect"];
+const NL_GENDERS = ["de", "het"];
+const NL_ADJ_FORMS = ["base", "inflected", "comparative", "superlative"];
 // Latvian (language "lv"): tenses of 5 persons, nouns with 7 cases (+ declension number), adjectives with a definite set.
 const LV_TENSES = ["present", "past", "future"];
 const LV_GROUPS = ["1", "2", "3", "irregular"];
 const LV_GENDERS = ["m", "f", "pron"];
 const LV_ADJ = ["m", "f", "mp", "fp"];
-/** "fr" for French decks, "lv" for Latvian decks, "pl" (the original table format) for everything else. */
-export const languageOf = (deck: string): string => { const c = deck.split("-")[0]; return c === "fr" || c === "lv" ? c : "pl"; };
+/** "fr" for French decks, "lv" for Latvian decks, "en" and "nl" (cards only, no tables), "pl" (the original table format) for everything else. */
+export const languageOf = (deck: string): string => { const c = deck.split("-")[0]; return c === "fr" || c === "lv" || c === "en" || c === "nl" ? c : "pl"; };
 
 /** ["lv", "lt"] for "lv-lt": the keys of the sentences in examples.json and sentences.json. */
 export const textKeys = (deck: string): [string, string] => { const p = deck.split("-"); return p.length === 2 && p.every((x) => /^[a-z]{2,3}$/.test(x)) ? [p[0], p[1]] : ["pl", "en"]; };
 /** The keys when only the language code is known (every deck so far: Latvian is explained in Lithuanian, the rest in English). */
-const keysOfLanguage = (language: string): [string, string] => [language, language === "lv" ? "lt" : "en"];
+const keysOfLanguage = (language: string): [string, string] => [language, language === "lv" ? "lt" : language === "en" ? "pl" : language === "nl" ? "fr" : "en"];
 
 /** Rename the old sentence keys "pl" / "en" to the deck's own (an answer made with an older prompt). */
 export function normaliseKeys(data: Json, keys: [string, string]): Json {
@@ -78,7 +82,10 @@ function dictionaryFormProblems(words: unknown[], verbs: unknown, existing: Set<
 
 export function validate(data: unknown, existingCards: Iterable<string> = [], language = "pl", keys: [string, string] = keysOfLanguage(language)): string[] {
   const [ka, kb] = keys;
-  const french = language === "fr";
+  const french = language === "fr" || language === "nl";
+  const dutch = language === "nl";
+  const tenseKeys = dutch ? NL_TENSES : FR_TENSES, genderKeys = dutch ? NL_GENDERS : FR_GENDERS, adjKeys = dutch ? NL_ADJ_FORMS : FR_ADJ_FORMS;
+  const personsText = dutch ? "ik, jij, hij/zij/het, wij, jullie, zij" : "je, tu, il/elle, nous, vous, ils/elles";
   const latvian = language === "lv";
   if (!isObj(data)) return ["The answer must be one JSON object with the keys words, verbs, nouns, adjectives, examples, sentences."];
   const errors: string[] = [];
@@ -127,19 +134,22 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
         } else if (part === "verbs" && french) {
           if (!isText(item.infinitive)) errors.push(`${where}: needs an "infinitive".`);
           const tenses = item.tenses;
-          if (!isObj(tenses)) errors.push(`${where}: needs "tenses" with ${FR_TENSES.join(", ")} (6 forms each: je, tu, il/elle, nous, vous, ils/elles).`);
-          else for (const t of FR_TENSES) if (!forms(tenses[t], 6)) errors.push(`${where}: "tenses.${t}" must be 6 forms (je, tu, il/elle, nous, vous, ils/elles).`);
+          if (!isObj(tenses)) errors.push(`${where}: needs "tenses" with ${tenseKeys.join(", ")} (6 forms each: ${personsText}).`);
+          else for (const t of tenseKeys) if (!forms(tenses[t], 6)) errors.push(`${where}: "tenses.${t}" must be 6 forms (${personsText}).`);
         } else if (part === "nouns" && french) {
-          if (!isText(item.lemma) || !FR_GENDERS.includes(item.gender as string) || !isText(item.singular) || !(item.plural === null || isText(item.plural))) {
-            errors.push(`${where}: needs "lemma", "gender" (m or f), "singular" (with its article, e.g. "l'enjeu") and "plural" (or null).`);
+          if (!isText(item.lemma) || !genderKeys.includes(item.gender as string) || !isText(item.singular) || !(item.plural === null || isText(item.plural))) {
+            errors.push(dutch ? `${where}: needs "lemma", "gender" (de or het), "singular" (with its article, e.g. "het huis") and "plural" (or null).`
+              : `${where}: needs "lemma", "gender" (m or f), "singular" (with its article, e.g. "l'enjeu") and "plural" (or null).`);
           }
+          if (dutch && item.diminutive !== undefined && item.diminutive !== null && !isText(item.diminutive)) errors.push(`${where}: "diminutive" must be text (or null).`);
         } else if (part === "adjectives" && french) {
           const f = item.forms;
-          if (!isText(item.lemma) || !isObj(f) || !FR_ADJ_FORMS.every((k) => isText(f[k]))) errors.push(`${where}: needs "lemma" and "forms" with ms, fs, mp, fp (one text each).`);
+          if (!isText(item.lemma) || !isObj(f) || !adjKeys.every((k) => isText(f[k]))) errors.push(`${where}: needs "lemma" and "forms" with ${adjKeys.join(", ")} (one text each).`);
         } else if (part === "verbs") {
           if (!isText(item.infinitive) || !ASPECTS.includes(item.aspect as string)) errors.push(`${where}: needs "infinitive" and "aspect" (${ASPECTS.join(" or ")}).`);
           if (!forms(item.forms, 6)) errors.push(`${where}: "forms" must be 6 forms (ja, ty, on/ona/ono, my, wy, oni/one).`);
           if ("past" in item && !forms(item.past, 5)) errors.push(`${where}: "past" must be 5 forms (m, f, n, men plural, other plural).`);
+          if ("past_all" in item && !forms(item.past_all, 8)) errors.push(`${where}: "past_all" must be 8 forms (ja m, ja f, ty m, ty f, my men, my women, wy men, wy women).`);
           if ("imperative" in item && !forms(item.imperative, 3)) errors.push(`${where}: "imperative" must be 3 forms (ty, my, wy).`);
         } else if (part === "nouns") {
           if (!isText(item.lemma) || !GENDERS.includes(item.gender as string)) errors.push(`${where}: needs "lemma" and "gender" (${GENDERS.join(", ")}).`);
@@ -290,6 +300,41 @@ export function checkAndMerge(deck: DeckData, text: string, language = "pl", key
   if (errors.length) return { errors };
   const r = merge(deck, data, keys);
   return { errors: [], deck: r.deck, counts: r.counts, data };
+}
+
+/** A card of the answer, as the review list shows it. */
+export interface ReviewWord { word: string; translation: string }
+
+/** Check an answer WITHOUT adding it: the new cards (not in the deck yet) to show in a list, how many were there already, and the parsed answer. */
+export function reviewAnswer(existingCards: string[], text: string, language = "pl", keys: [string, string] = keysOfLanguage(language)): { errors: string[] } | { errors: []; data: Json; fresh: ReviewWord[]; skipped: number } {
+  const parsed = parseAnswer(text);
+  if (parsed.error || !parsed.data) return { errors: [parsed.error ?? "Empty answer."] };
+  const data = normaliseKeys(parsed.data as Json, keys);
+  const errors = validate(data, existingCards, language, keys);
+  if (errors.length) return { errors };
+  const have = new Set(existingCards.map((w) => w.trim()));
+  const fresh: ReviewWord[] = [];
+  let skipped = 0;
+  for (const w of (data.words ?? []) as Json[]) {
+    const word = (w.word as string).trim();
+    if (have.has(word) || fresh.some((f) => f.word === word)) { skipped++; continue; }
+    fresh.push({ word, translation: (w.translation as string).trim() });
+  }
+  return { errors: [], data, fresh, skipped };
+}
+
+/** The answer without some cards: their entries, grammar tables, examples and the sentences that use them go too. */
+export function dropWords(data: Json, remove: Iterable<string>): Json {
+  const drop = new Set([...remove].map((w) => w.trim()));
+  if (!drop.size) return data;
+  const out: Json = { ...data };
+  const keep = (list: unknown, key: string) => (Array.isArray(list) ? list.filter((e) => !(isObj(e) && typeof e[key] === "string" && drop.has((e[key] as string).trim()))) : list);
+  if ("words" in out) out.words = keep(out.words, "word");
+  for (const part of ["verbs", "nouns", "adjectives"]) if (part in out) out[part] = keep(out[part], "card");
+  if (isObj(out.examples)) out.examples = Object.fromEntries(Object.entries(out.examples).filter(([card]) => !drop.has(card.trim())));
+  // a sentence is built from cards: one that uses a removed card cannot stay
+  if (Array.isArray(out.sentences)) out.sentences = out.sentences.filter((x) => !(isObj(x) && Array.isArray(x.words) && x.words.some((w) => typeof w === "string" && drop.has(w.trim()))));
+  return out;
 }
 
 export function emptyDeck(): DeckData { return { words: [], verbs: [], nouns: [], adjectives: [], examples: {}, sentences: [] }; }

@@ -1,0 +1,248 @@
+[
+    {
+        "word": "hallo",
+        "translation": "bonjour / salut",
+        "sentence": "Hallo, ik heet Anna.",
+        "sentence_translation": "Bonjour, je m'appelle Anna."
+    },
+    {
+        "word": "tot ziens",
+        "translation": "au revoir",
+        "sentence": "Tot ziens, tot morgen!",
+        "sentence_translation": "Au revoir, à demain !"
+    },
+    {
+        "word": "alsjeblieft",
+        "translation": "s'il te plaît / voilà",
+        "sentence": "Een glas water, alsjeblieft.",
+        "sentence_translation": "Un verre d'eau, s'il te plaît."
+    },
+    {
+        "word": "dank je wel",
+        "translation": "merci",
+        "sentence": "Dank je wel voor je hulp.",
+        "sentence_translation": "Merci pour ton aide."
+    },
+    {
+        "word": "ja",
+        "translation": "oui",
+        "sentence": "Ja, dat is goed.",
+        "sentence_translation": "Oui, c'est bien."
+    },
+    {
+        "word": "nee",
+        "translation": "non",
+        "sentence": "Nee, dank je.",
+        "sentence_translation": "Non, merci."
+    },
+    {
+        "word": "goedemorgen",
+        "translation": "bonjour (le matin)",
+        "sentence": "Goedemorgen, hoe gaat het?",
+        "sentence_translation": "Bonjour, comment ça va ?"
+    },
+    {
+        "word": "het water",
+        "translation": "l'eau",
+        "sentence": "Ik drink een glas water.",
+        "sentence_translation": "Je bois un verre d'eau."
+    },
+    {
+        "word": "het brood",
+        "translation": "le pain",
+        "sentence": "Ik eet brood met kaas.",
+        "sentence_translation": "Je mange du pain avec du fromage."
+    },
+    {
+        "word": "de koffie",
+        "translation": "le café",
+        "sentence": "Wil je een kop koffie?",
+        "sentence_translation": "Tu veux une tasse de café ?"
+    },
+    {
+        "word": "het huis",
+        "translation": "la maison",
+        "sentence": "Ons huis is klein.",
+        "sentence_translation": "Notre maison est petite."
+    },
+    {
+        "word": "de man",
+        "translation": "l'homme",
+        "sentence": "De man leest de krant.",
+        "sentence_translation": "L'homme lit le journal."
+    },
+    {
+        "word": "de vrouw",
+        "translation": "la femme",
+        "sentence": "De vrouw werkt in een winkel.",
+        "sentence_translation": "La femme travaille dans un magasin."
+    },
+    {
+        "word": "het kind",
+        "translation": "l'enfant",
+        "sentence": "Het kind speelt buiten.",
+        "sentence_translation": "L'enfant joue dehors."
+    },
+    {
+        "word": "de vriend",
+        "translation": "l'ami",
+        "sentence": "Mijn vriend woont in Gent.",
+        "sentence_translation": "Mon ami habite à Gand."
+    },
+    {
+        "word": "de school",
+        "translation": "l'école",
+        "sentence": "De kinderen gaan naar school.",
+        "sentence_translation": "Les enfants vont à l'école."
+    },
+    {
+        "word": "de stad",
+        "translation": "la ville",
+        "sentence": "Brussel is een grote stad.",
+        "sentence_translation": "Bruxelles est une grande ville."
+    },
+    {
+        "word": "de dag",
+        "translation": "le jour / la journée",
+        "sentence": "Het is een mooie dag.",
+        "sentence_translation": "C'est une belle journée."
+    },
+    {
+        "word": "de tijd",
+        "translation": "le temps / l'heure",
+        "sentence": "Ik heb geen tijd.",
+        "sentence_translation": "Je n'ai pas le temps."
+    },
+    {
+        "word": "het werk",
+        "translation": "le travail",
+        "sentence": "Mijn werk begint om acht uur.",
+        "sentence_translation": "Mon travail commence à huit heures."
+    },
+    {
+        "word": "zijn",
+        "translation": "être",
+        "sentence": "Ik ben moe.",
+        "sentence_translation": "Je suis fatigué(e)."
+    },
+    {
+        "word": "hebben",
+        "translation": "avoir",
+        "sentence": "Ik heb een hond.",
+        "sentence_translation": "J'ai un chien."
+    },
+    {
+        "word": "gaan",
+        "translation": "aller",
+        "sentence": "Wij gaan naar huis.",
+        "sentence_translation": "Nous rentrons à la maison."
+    },
+    {
+        "word": "komen",
+        "translation": "venir",
+        "sentence": "Hij komt uit België.",
+        "sentence_translation": "Il vient de Belgique."
+    },
+    {
+        "word": "willen",
+        "translation": "vouloir",
+        "sentence": "Ik wil graag koffie.",
+        "sentence_translation": "Je voudrais du café."
+    },
+    {
+        "word": "kunnen",
+        "translation": "pouvoir",
+        "sentence": "Kun je me helpen?",
+        "sentence_translation": "Peux-tu m'aider ?"
+    },
+    {
+        "word": "moeten",
+        "translation": "devoir",
+        "sentence": "Ik moet vandaag werken.",
+        "sentence_translation": "Je dois travailler aujourd'hui."
+    },
+    {
+        "word": "weten",
+        "translation": "savoir",
+        "sentence": "Ik weet het niet.",
+        "sentence_translation": "Je ne sais pas."
+    },
+    {
+        "word": "zien",
+        "translation": "voir",
+        "sentence": "Ik zie een vogel.",
+        "sentence_translation": "Je vois un oiseau."
+    },
+    {
+        "word": "eten",
+        "translation": "manger",
+        "sentence": "Wij eten om zes uur.",
+        "sentence_translation": "Nous mangeons à six heures."
+    },
+    {
+        "word": "drinken",
+        "translation": "boire",
+        "sentence": "Zij drinkt thee.",
+        "sentence_translation": "Elle boit du thé."
+    },
+    {
+        "word": "spreken",
+        "translation": "parler",
+        "sentence": "Spreek je Frans?",
+        "sentence_translation": "Parles-tu français ?"
+    },
+    {
+        "word": "groot",
+        "translation": "grand",
+        "sentence": "Dat is een groot huis.",
+        "sentence_translation": "C'est une grande maison."
+    },
+    {
+        "word": "klein",
+        "translation": "petit",
+        "sentence": "De kat is klein.",
+        "sentence_translation": "Le chat est petit."
+    },
+    {
+        "word": "goed",
+        "translation": "bon / bien",
+        "sentence": "Het eten is goed.",
+        "sentence_translation": "La nourriture est bonne."
+    },
+    {
+        "word": "mooi",
+        "translation": "beau / joli",
+        "sentence": "Wat een mooie tuin!",
+        "sentence_translation": "Quel beau jardin !"
+    },
+    {
+        "word": "vandaag",
+        "translation": "aujourd'hui",
+        "sentence": "Vandaag is het zonnig.",
+        "sentence_translation": "Aujourd'hui, il fait beau."
+    },
+    {
+        "word": "morgen",
+        "translation": "demain",
+        "sentence": "Morgen heb ik vrij.",
+        "sentence_translation": "Demain, je suis libre."
+    },
+    {
+        "word": "hier",
+        "translation": "ici",
+        "sentence": "Ik woon hier.",
+        "sentence_translation": "J'habite ici."
+    },
+    {
+        "word": "de hond",
+        "translation": "le chien",
+        "sentence": "De hond slaapt in de tuin.",
+        "sentence_translation": "Le chien dort dans le jardin."
+    },
+    {
+        "word": "de kat",
+        "translation": "le chat",
+        "sentence": "De kat zit op de stoel.",
+        "sentence_translation": "Le chat est assis sur la chaise."
+    }
+]

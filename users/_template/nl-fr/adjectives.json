@@ -1,0 +1,58 @@
+[
+  {
+    "card": "groot",
+    "adjectives": [
+      {
+        "lemma": "groot",
+        "forms": {
+          "base": "groot",
+          "inflected": "grote",
+          "comparative": "groter",
+          "superlative": "grootst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "klein",
+    "adjectives": [
+      {
+        "lemma": "klein",
+        "forms": {
+          "base": "klein",
+          "inflected": "kleine",
+          "comparative": "kleiner",
+          "superlative": "kleinst"
+        }
+      }
+    ]
+  },
+  {
+    "card": "goed",
+    "adjectives": [
+      {
+        "lemma": "goed",
+        "forms": {
+          "base": "goed",
+          "inflected": "goede",
+          "comparative": "beter",
+          "superlative": "best"
+        }
+      }
+    ]
+  },
+  {
+    "card": "mooi",
+    "adjectives": [
+      {
+        "lemma": "mooi",
+        "forms": {
+          "base": "mooi",
+          "inflected": "mooie",
+          "comparative": "mooier",
+          "superlative": "mooist"
+        }
+      }
+    ]
+  }
+]

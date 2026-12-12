@@ -16,14 +16,24 @@ await build({ define: { __APP_VERSION__: JSON.stringify(appVersion) }, entryPoin
 const css = readFileSync(join(root, "src/styles.css"), "utf8");
 writeFileSync(join(dist, "styles.css"), (await transform(css, { loader: "css", minify: true })).code);
 cpSync(join(root, "public"), dist, { recursive: true });
+// whether the big map picture is there (art/map/layout.json), so the app does not ask for a file that does not exist
+writeFileSync(join(dist, "art-map.json"), JSON.stringify({ layout: existsSync(join(root, "public", "art", "map", "layout.json")) }));
+// the browser tests (USERS_DIR) run without the real online project; the tests that need one write their own config
+if (process.env.USERS_DIR) writeFileSync(join(dist, "firebase-config.json"), '{ "projectId": "", "apiKey": "" }');
 const users = join(root, "..", "users");
 if (existsSync(users)) {
-  cpSync(users, join(dist, "users"), { recursive: true });
+  // Only the starter decks go on the site: the words of a name live in the online copy (they would be public here).
+  // USERS_DIR (the browser tests) adds folders of test names.
+  mkdirSync(join(dist, "users"), { recursive: true });
+  cpSync(join(users, "_template"), join(dist, "users", "_template"), { recursive: true });
+  const extra = process.env.USERS_DIR ? join(process.cwd(), process.env.USERS_DIR) : null;
+  if (extra) cpSync(extra, join(dist, "users"), { recursive: true });
   // users/index.json: which languages (deck folders) each name has, so the app can pick the right one
   const index = {};
-  for (const name of readdirSync(users)) {
-    if ((name.startsWith("_") && name !== "_template") || !statSync(join(users, name)).isDirectory()) continue;
-    index[name] = readdirSync(join(users, name)).filter((d) => existsSync(join(users, name, d, "words.json"))).sort();
+  const shown = join(dist, "users");
+  for (const name of readdirSync(shown)) {
+    if (!statSync(join(shown, name)).isDirectory()) continue;
+    index[name] = readdirSync(join(shown, name)).filter((d) => existsSync(join(shown, name, d, "words.json"))).sort();
   }
   writeFileSync(join(dist, "users", "index.json"), JSON.stringify(index));
 }

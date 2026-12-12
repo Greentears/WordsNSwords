@@ -3,36 +3,47 @@
 Vocabulary flashcards with a small dungeon game, as a PC app and as a phone app, sharing one set of word lists.
 
 ```
-users/<name>/<deck>/     your cards: words.json, verbs.json, nouns.json, adjectives.json, sentences.json, examples.json
-users/_template/<deck>/  the starter deck a new name begins with
+users/<name>/<deck>/     your cards on THIS computer (words.json, verbs.json, …). Not in git: the words live online
+users/_template/<deck>/  the starter deck a new name begins with (the only words in git)
 desktop/                 the PC app (Python, PySide6)
 web/                     the phone app (TypeScript, installable PWA)
 tests/fixtures/pl-en/    a frozen copy of a word list, used by the tests of both apps
 local/                   your progress on THIS computer (levels, dungeon save). Not in git.
 ```
 
-* **Names.** Both apps ask for a name on first start. It is your hero's name and picks the folder `users/<name>`
-  (lower case, no accents or spaces: "Devoriah" -> `users/devoriah`). A name without a folder can start from the
-  starter deck.
+* **Names.** Both apps ask for a name on first start. It is your hero's name and picks your words and your folder
+  `users/<name>` on the PC (lower case, no accents or spaces: "Devoriah" -> `users/devoriah`). A name with words
+  online starts from the starter deck and gets the rest by itself; a new name starts from the starter deck.
+* **New name.** Two steps: *I speak* (phone's language first) and *I want to learn* (the decks whose meanings are in that language). A deck id is `<learned>-<meanings>`, so `en-pl` is for Polish speakers learning English.
+* **Level.** A new name is asked its level (A1 beginner … C2 proficient; skip if you like). It is kept per name and
+  language (More -> Profile -> Level), is in the backup, and only shapes the AI prompts for new words.
 * **Decks.** `pl-en` (Polish -> English) and `fr-en` (French -> English). A deck is a folder; a name with several
-  decks is asked which language to open (More -> Language to switch).
+  decks is asked which language to open (More -> Profile -> Language to switch).
 * **Progress stays local.** Levels, fail counts, statistics and the dungeon save (each deck has its own hero) live
-  on each device. To move them between phone and PC: *More -> Export backup* on one, then
-  *More -> Import* (phone) or *File -> Import backup* (PC) on the other. The two use the same file format.
-* **Words come from the repository.** Edit `users/<name>/pl-en/words.json`, commit, push. The phone shows the new
-  version after the next publish: *More -> Update words from the repository*; levels are kept.
+  on each device. To move them between phone and PC: *More -> Profile -> Export backup* on one, then
+  *More -> Profile -> Import* (phone) or *File -> Import backup* (PC) on the other. The two use the same file format.
+* **Words live online (Firebase), not in git.** Add words (AI answers), edit and delete cards in the apps: every
+  device with the name gets them. Do not edit `words.json` by hand and expect it to travel: use *Edit card…* /
+  *Add words…*. The first time the PC app syncs a deck, it sends the words of the files (all except the starter
+  deck's) online. Only the starter decks (`users/_template`) are published with the site, so nobody can read your
+  words from the site.
+* **Moving away from git for your words (once).** 1) Open the PC app and let it sync (status bar: Synced). 2) In
+  GitHub Desktop commit the new `.gitignore`, then in a terminal in the repo: `git rm -r --cached users/devoriah users/pacixii`
+  (your names) and commit: the files stay on your computer, git just stops tracking them. 3) Publish the site.
+  Before this, a phone keeps its own copy anyway. Keep making backups (*More -> Profile -> Export backup*): the online copy has no history.
 
 ## Keep your words online (Firebase)
 
 What you do on a phone or on the PC is saved there and, once this is set up, also online, so it follows the name to every
 device: **words added with AI** (with their tables and sentences), **deleted and edited cards**, and **progress** (levels
-and fails; when two devices disagree, the newer change of each card wins). Nothing to press: it happens by itself when
+and fails; when two devices disagree, the newer change of each card wins), **statistics** (added up over the devices)
+and the **dungeon save** with the hero (the newer save wins: play on one device at a time). Nothing to press: it happens by itself when
 the app opens, a little after you answer cards, when you leave the app and after adding words, and it waits for a
 connection when offline. Until it is set up, everything simply stays on the device.
 
 1. Go to <https://console.firebase.google.com>, **Add project** (no Analytics needed).
 2. **Build -> Firestore Database -> Create database** (production mode, any region).
-3. **Rules** tab: paste the content of `firestore.rules` and **Publish** (publish it again after an update of the app
+3. **Rules** tab: paste the content of `firestore.rules` (see *Accounts* below for the stricter file) and **Publish** (publish it again after an update of the app
    that changes the rules, like 1.15.0).
 4. **Project settings -> General -> Your apps -> Web app (</>)**: register an app, copy `projectId` and `apiKey`.
 5. Put them in `web/public/firebase-config.json`: `{ "projectId": "...", "apiKey": "..." }`, rebuild, deploy.
@@ -42,9 +53,26 @@ cards, the progress) and one document per added answer (`<name>__<language>__p<h
 it does not have, so a name can grow without any document getting too big. Answers saved by older versions in one big
 field are moved into parts the first time a newer app syncs.
 
-The apiKey of a web app is not a secret (the rules are what protect the data), so it can live in the site. Anyone who
-knows a name can read and change that name's data; for a group of friends that is the trade-off for having no
-sign-in.
+The apiKey of a web app is not a secret (the rules are what protect the data), so it can live in the site.
+
+### Accounts (1.29.0)
+
+Each name belongs to one account (e-mail + password, and Google if you set it up). Only the owner can read or change
+the name's online data. Apple sign-in is not included.
+
+1. Firebase console -> **Build -> Authentication -> Sign-in method**: enable **Email/Password** and, for the Google
+   button, **Google**. Under **Settings -> Authorized domains** add the domain of the site.
+2. For Google, copy the **web client ID** (Google provider -> Web SDK configuration) into
+   `web/public/firebase-config.json` as `"googleClientId"`. Without it there is simply no Google button.
+3. **Migration of the existing names** (make a backup first):
+   1. Publish `firestore.rules` (transition: documents without an owner stay open, owned ones are private).
+   2. Every person opens the new app, signs in (Profile -> Account, or the reminder) and their existing name is
+      claimed: the documents get an `owner` stamp, nothing is lost. One name per account.
+   3. In the console check that every document of `additions` has an `owner`.
+   4. Publish `firestore.strict.rules`: from now on only owners have access.
+
+The PC app is not changed and cannot sign in: with the strict rules its online sync is refused. Real Firebase sign-in
+and the rules were tested only against a simulation, so try them with one account first.
 
 **The PC app uses the same online copy** (it reads `web/public/firebase-config.json`, or `local/firebase-config.json`
 if you want a different one on this computer). It syncs when it opens, about 20 seconds after you answer cards, every
@@ -52,18 +80,30 @@ if you want a different one on this computer). It syncs when it opens, about 20 
 words in the files of `users/`, what comes from the phones is **written into those files**: words added on a phone
 (with their tables, examples and sentences) are added, cards deleted on a phone are removed (with their tables,
 examples and sentences), edits are applied, and progress is merged into `local/<name>/<deck>/progress.json` (newer
-change per card). Words you add on the PC (File -> Add words…) are sent online, so the phone has them without waiting
-for a publish. The PC remembers what it already applied in `local/<name>/<deck>/cloud.json` (not in git). After a sync
-that changed the word files, look at the changes in GitHub Desktop, commit and push as usual. On the PC use **Card -> Edit card…** (Ctrl+E: meaning and example sentence) and **Card -> Delete card…**; they change the
-files of `users/` right away (a deleted card goes with its tables, examples and sentences, and GitHub keeps the old
-version) and reach the phones through the online copy. If you need a deleted card back, add it again (File -> Add words…)
-or restore the file from git.
+change per card), statistics are added up in `stats.json` and a newer dungeon save replaces `dungeon_progress.json`. Words you add on the PC (File -> Add words…) are sent online, so the phone has them without waiting
+for a publish. The PC remembers what it already applied in `local/<name>/<deck>/cloud.json` (not in git). The word files are no longer in git, so there is nothing to commit after a sync. On the PC use **Card -> Edit card…** (Ctrl+E: meaning and example sentence) and **Card -> Delete card…** (Ctrl+Z: Undo delete); they change the
+files of `users/` right away (a deleted card goes with its tables, examples and sentences) and reach the phones through the online copy. Undo
+delete works for the last deleted card; later, add the card again (File -> Add words…).
 
 **Edit / delete a card (phone).** The "⋯" button on a card (Study) or a search result opens *Edit card* (meaning,
 example sentence, its translation) and *Delete card* (asks first, then an *Undo* button appears for a few seconds).
 The changes are re-applied after *Update words*, so a deleted card does not come back. The PC app has the same in its
-*Card* menu. The phone's backup file (More → Export backup) includes the added words, the deleted / edited cards
+*Card* menu. The phone's backup file (More → Profile → Export backup) includes the added words, the deleted / edited cards
 and the progress, so a restore loses nothing.
+
+## Menu language (phone)
+
+The phone menu follows the language the deck's meanings are written in: Polish → English shows English, English → Polish
+shows Polish, Latvian → Lithuanian shows Lithuanian. Change it in **More → Profile → Menu language** (Automatic, English, Polski,
+Lietuvių); the app restarts. Texts live in `web/public/i18n/pl.json` and `lt.json` (the English text is the key, `{}` is a
+changing part). To add a language: add a file like `pl.ts`, list it in `web/src/i18n.ts` and add a test row. Cards, the
+game's item / monster names and the PC app stay as they are.
+
+## Common words (phone)
+
+*Add words → Common words* adds a random pick of very useful words that you don't have yet, from `languages/<deck>/common.json`
+(an array of cards: `word`, `translation`, `sentence`, `sentence_translation`, and for Polish / French verbs a `verb` table).
+When a deck's list is used up the tab offers an AI prompt for more. To grow a list yourself, add entries to that file; `npm test` checks that the whole list passes the same validation as an AI answer.
 
 ## Adding words with an AI
 
@@ -85,7 +125,7 @@ composé, imparfait, futur simple, conditionnel) and plain noun / adjective form
    what is new. Words that already exist are skipped, so your own edits stay. If something is wrong it lists the
    problems and changes nothing: paste the list back to the AI and ask for a corrected answer.
 4. On the PC, look at the changes in GitHub Desktop, **skim the grammar tables** (the check looks at the shape, not the
-   grammar: an AI can get a rare declension wrong), then commit and push. On the phone: *More -> Update words*.
+   grammar: an AI can get a rare declension wrong), then commit and push. On the phone: *More -> Profile -> Update words*.
 
 ### Prompt for a Polish -> English deck (`pl-en`)
 
@@ -120,6 +160,10 @@ nouns and adjectives).
   {"card": "<the card text exactly>", "verbs": [{"infinitive": "...", "aspect": "imperfective" or "perfective",
    "forms": [6 strings: ja, ty, on/ona/ono, my, wy, oni/one] (present tense for imperfective, simple future for
    perfective), "past": [5 strings: on, ona, ono, oni (men plural), one (other plural)],
+   "past_all": [8 strings: ja (masculine), ja (feminine), ty (masculine), ty (feminine), my (men), my (women),
+   wy (men), wy (women)] (e.g. byłem, byłam, byłeś, byłaś, byliśmy, byłyśmy, byliście, byłyście; irregular stems
+   included: iść gives szedłem, szłam, ... and móc gives mogłem, mogłam, ...; for reflexive verbs keep "się",
+   e.g. "bałem się"),
    "imperative": [3 strings: ty, my, wy]}]}
   If the card names an aspect pair, list both verbs in "verbs".
 
@@ -331,6 +375,62 @@ WORDS:
 ````
 <!-- /prompt:lv-lt -->
 
+### English → Polish
+
+For a Polish speaker learning English (level A1 starter deck). English has no declension tables here, so the deck is words, example sentences and practice sentences only; the prompt asks for empty `verbs`, `nouns` and `adjectives`.
+
+<!-- prompt:en-pl -->
+````text
+You are helping me build an English -> Polish vocabulary deck (I am a Polish speaker learning English). For the words at the end, write ONE JSON object
+and nothing else: no explanation, no markdown fence.
+
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("goes", "went"), a plural ("children"), a comparative ("better"). Before anything else,
+convert each one to its dictionary form and make the CARD that form:
+  - verb -> the base form without "to" ("goes" -> "go"),
+  - noun -> singular, without an article ("children" -> "child"),
+  - adjective -> the basic form ("better" -> "good").
+The "translation" is the meaning of the dictionary form, in Polish (a Polish infinitive "iść", not "idę"). Never make a card for an inflected form.
+If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's example sentence.
+If I wrote alternatives with " / ", keep them exactly. Fixed phrases ("good morning", "how are you?") are allowed as one card.
+
+"words": one entry per word:
+  {"word": "<English card text>", "translation": "<short Polish meaning>",
+   "sentence": "<one natural English sentence using the word, level A2-B1>",
+   "sentence_translation": "<its Polish translation>"}
+  - translation: concise; alternatives separated by " / "; write verbs as a Polish infinitive (e.g. "być").
+
+"verbs", "nouns", "adjectives": English has no declension tables in this deck, so these three are ALWAYS [] (empty).
+
+"examples": {"<card text exactly>": [two more natural sentences {"en": "<English>", "pl": "<Polish>"} using the word in
+  different situations]}
+
+"sentences": 5 to 10 short practice sentences that combine several of the words:
+  [{"en": "<English>", "pl": "<Polish>", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \].
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
+
+Rules: valid JSON (double quotes, no trailing commas, no comments, Polish letters (ą ć ę ł ń ó ś ź ż) as normal UTF-8 text). Every
+"card" and every item in "words" lists must be written exactly like the "word" of an entry in "words". Do not
+invent forms; if unsure, give the most standard form.
+
+WORDS:
+- go
+- children
+- better
+````
+<!-- /prompt:en-pl -->
+
 ## Publishing the phone app (GitHub Pages)
 
 1. Push this folder to GitHub (GitHub Desktop: *Add local repository*, Commit, Push).
@@ -341,7 +441,7 @@ WORDS:
 The workflow runs all tests first and only publishes if they pass.
 
 **Moving from the Netlify version:** the phone keeps its data per website address, so the new address starts empty.
-In the old app: *More -> Export backup*. In the new app: type your name, then *More -> Import -> Replace everything*.
+In the old app: *More -> Export backup*. In the new app: type your name, then *More -> Profile -> Import -> Replace everything*.
 
 ## Running things
 
@@ -409,3 +509,8 @@ your HP you lose (at 80 % accuracy). Bosses aim at about 50-60 %, ordinary fight
 
 `VERSION` (x.y.z: x major, y big, z small) is the one place to change it; the history is in `CHANGELOG.md`. It shows in the
 PC window title and in the phone under **More → About**. Raise it with every change and add a line to the changelog.
+
+
+## Translations
+
+The menu texts are written in English in the code; `web/public/i18n/pl.json` and `lt.json` hold the translations (English text -> translation, `{}` for a changing part). They are downloaded when a language is first needed and kept by the service worker. To add a language: add `xx.json` next to them and a line in `UI_LANGUAGES` (`web/src/i18n.ts`). A missing translation simply shows the English text. `npm run i18n:missing` (in `web/`) lists what is still untranslated.

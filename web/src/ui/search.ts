@@ -31,7 +31,7 @@ export function searchScreen(shell: Shell): HTMLElement {
     });
     results.append(
       h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", margin: "8px 0" } },
-        h("span", { class: "muted" }, `${n} card${n === 1 ? "" : "s"}${n > MAX_SHOWN ? ` (showing ${MAX_SHOWN})` : ""}`),
+        h("span", { class: "muted" }, `Cards: ${n}${n > MAX_SHOWN ? ` (showing ${MAX_SHOWN})` : ""}`),
         h("button", { class: "btn small primary", onclick: () => open(0) }, "Study these")),
       list);
   }

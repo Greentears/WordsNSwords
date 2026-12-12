@@ -1,147 +1,353 @@
 [
- {
-  "card": "bać się",
-  "verbs": [
-   {
-    "infinitive": "bać się",
-    "aspect": "imperfective",
-    "forms": [
-     "boję się",
-     "boisz się",
-     "boi się",
-     "boimy się",
-     "boicie się",
-     "boją się"
-    ],
-    "past": [
-     "bał się",
-     "bała się",
-     "bało się",
-     "bali się",
-     "bały się"
-    ],
-    "imperative": [
-     "bój się",
-     "bójmy się",
-     "bójcie się"
+  {
+    "card": "być",
+    "verbs": [
+      {
+        "infinitive": "być",
+        "aspect": "imperfective",
+        "forms": [
+          "jestem",
+          "jesteś",
+          "jest",
+          "jesteśmy",
+          "jesteście",
+          "są"
+        ],
+        "past": [
+          "był",
+          "była",
+          "było",
+          "byli",
+          "były"
+        ],
+        "imperative": [
+          "bądź",
+          "bądźmy",
+          "bądźcie"
+        ],
+        "past_all": [
+          "byłem",
+          "byłam",
+          "byłeś",
+          "byłaś",
+          "byliśmy",
+          "byłyśmy",
+          "byliście",
+          "byłyście"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "denerwować się",
-  "verbs": [
-   {
-    "infinitive": "denerwować się",
-    "aspect": "imperfective",
-    "forms": [
-     "denerwuję się",
-     "denerwujesz się",
-     "denerwuje się",
-     "denerwujemy się",
-     "denerwujecie się",
-     "denerwują się"
-    ],
-    "past": [
-     "denerwował się",
-     "denerwowała się",
-     "denerwowało się",
-     "denerwowali się",
-     "denerwowały się"
-    ],
-    "imperative": [
-     "denerwuj się",
-     "denerwujmy się",
-     "denerwujcie się"
+  },
+  {
+    "card": "mieć",
+    "verbs": [
+      {
+        "infinitive": "mieć",
+        "aspect": "imperfective",
+        "forms": [
+          "mam",
+          "masz",
+          "ma",
+          "mamy",
+          "macie",
+          "mają"
+        ],
+        "past": [
+          "miał",
+          "miała",
+          "miało",
+          "mieli",
+          "miały"
+        ],
+        "imperative": [
+          "miej",
+          "miejmy",
+          "miejcie"
+        ],
+        "past_all": [
+          "miałem",
+          "miałam",
+          "miałeś",
+          "miałaś",
+          "mieliśmy",
+          "miałyśmy",
+          "mieliście",
+          "miałyście"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "gotować",
-  "verbs": [
-   {
-    "infinitive": "gotować",
-    "aspect": "imperfective",
-    "forms": [
-     "gotuję",
-     "gotujesz",
-     "gotuje",
-     "gotujemy",
-     "gotujecie",
-     "gotują"
-    ],
-    "past": [
-     "gotował",
-     "gotowała",
-     "gotowało",
-     "gotowali",
-     "gotowały"
-    ],
-    "imperative": [
-     "gotuj",
-     "gotujmy",
-     "gotujcie"
+  },
+  {
+    "card": "mieszkać",
+    "verbs": [
+      {
+        "infinitive": "mieszkać",
+        "aspect": "imperfective",
+        "forms": [
+          "mieszkam",
+          "mieszkasz",
+          "mieszka",
+          "mieszkamy",
+          "mieszkacie",
+          "mieszkają"
+        ],
+        "past": [
+          "mieszkał",
+          "mieszkała",
+          "mieszkało",
+          "mieszkali",
+          "mieszkały"
+        ],
+        "imperative": [
+          "mieszkaj",
+          "mieszkajmy",
+          "mieszkajcie"
+        ],
+        "past_all": [
+          "mieszkałem",
+          "mieszkałam",
+          "mieszkałeś",
+          "mieszkałaś",
+          "mieszkaliśmy",
+          "mieszkałyśmy",
+          "mieszkaliście",
+          "mieszkałyście"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "robić",
-  "verbs": [
-   {
-    "infinitive": "robić",
-    "aspect": "imperfective",
-    "forms": [
-     "robię",
-     "robisz",
-     "robi",
-     "robimy",
-     "robicie",
-     "robią"
-    ],
-    "past": [
-     "robił",
-     "robiła",
-     "robiło",
-     "robili",
-     "robiły"
-    ],
-    "imperative": [
-     "rób",
-     "róbmy",
-     "róbcie"
+  },
+  {
+    "card": "jeść",
+    "verbs": [
+      {
+        "infinitive": "jeść",
+        "aspect": "imperfective",
+        "forms": [
+          "jem",
+          "jesz",
+          "je",
+          "jemy",
+          "jecie",
+          "jedzą"
+        ],
+        "past": [
+          "jadł",
+          "jadła",
+          "jadło",
+          "jedli",
+          "jadły"
+        ],
+        "imperative": [
+          "jedz",
+          "jedzmy",
+          "jedzcie"
+        ],
+        "past_all": [
+          "jadłem",
+          "jadłam",
+          "jadłeś",
+          "jadłaś",
+          "jedliśmy",
+          "jadłyśmy",
+          "jedliście",
+          "jadłyście"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "card": "pachnieć",
-  "verbs": [
-   {
-    "infinitive": "pachnieć",
-    "aspect": "imperfective",
-    "forms": [
-     "pachnę",
-     "pachniesz",
-     "pachnie",
-     "pachniemy",
-     "pachniecie",
-     "pachną"
-    ],
-    "past": [
-     "pachniał",
-     "pachniała",
-     "pachniało",
-     "pachnieli",
-     "pachniały"
-    ],
-    "imperative": [
-     "pachnij",
-     "pachnijmy",
-     "pachnijcie"
+  },
+  {
+    "card": "pić",
+    "verbs": [
+      {
+        "infinitive": "pić",
+        "aspect": "imperfective",
+        "forms": [
+          "piję",
+          "pijesz",
+          "pije",
+          "pijemy",
+          "pijecie",
+          "piją"
+        ],
+        "past": [
+          "pił",
+          "piła",
+          "piło",
+          "pili",
+          "piły"
+        ],
+        "imperative": [
+          "pij",
+          "pijmy",
+          "pijcie"
+        ],
+        "past_all": [
+          "piłem",
+          "piłam",
+          "piłeś",
+          "piłaś",
+          "piliśmy",
+          "piłyśmy",
+          "piliście",
+          "piłyście"
+        ]
+      }
     ]
-   }
-  ]
- }
+  },
+  {
+    "card": "lubić",
+    "verbs": [
+      {
+        "infinitive": "lubić",
+        "aspect": "imperfective",
+        "forms": [
+          "lubię",
+          "lubisz",
+          "lubi",
+          "lubimy",
+          "lubicie",
+          "lubią"
+        ],
+        "past": [
+          "lubił",
+          "lubiła",
+          "lubiło",
+          "lubili",
+          "lubiły"
+        ],
+        "imperative": [
+          "lubij",
+          "lubijmy",
+          "lubijcie"
+        ],
+        "past_all": [
+          "lubiłem",
+          "lubiłam",
+          "lubiłeś",
+          "lubiłaś",
+          "lubiliśmy",
+          "lubiłyśmy",
+          "lubiliście",
+          "lubiłyście"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "iść",
+    "verbs": [
+      {
+        "infinitive": "iść",
+        "aspect": "imperfective",
+        "forms": [
+          "idę",
+          "idziesz",
+          "idzie",
+          "idziemy",
+          "idziecie",
+          "idą"
+        ],
+        "past": [
+          "szedł",
+          "szła",
+          "szło",
+          "szli",
+          "szły"
+        ],
+        "imperative": [
+          "idź",
+          "idźmy",
+          "idźcie"
+        ],
+        "past_all": [
+          "szedłem",
+          "szłam",
+          "szedłeś",
+          "szłaś",
+          "szliśmy",
+          "szłyśmy",
+          "szliście",
+          "szłyście"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "robić",
+    "verbs": [
+      {
+        "infinitive": "robić",
+        "aspect": "imperfective",
+        "forms": [
+          "robię",
+          "robisz",
+          "robi",
+          "robimy",
+          "robicie",
+          "robią"
+        ],
+        "past": [
+          "robił",
+          "robiła",
+          "robiło",
+          "robili",
+          "robiły"
+        ],
+        "imperative": [
+          "rób",
+          "róbmy",
+          "róbcie"
+        ],
+        "past_all": [
+          "robiłem",
+          "robiłam",
+          "robiłeś",
+          "robiłaś",
+          "robiliśmy",
+          "robiłyśmy",
+          "robiliście",
+          "robiłyście"
+        ]
+      }
+    ]
+  },
+  {
+    "card": "mówić",
+    "verbs": [
+      {
+        "infinitive": "mówić",
+        "aspect": "imperfective",
+        "forms": [
+          "mówię",
+          "mówisz",
+          "mówi",
+          "mówimy",
+          "mówicie",
+          "mówią"
+        ],
+        "past": [
+          "mówił",
+          "mówiła",
+          "mówiło",
+          "mówili",
+          "mówiły"
+        ],
+        "imperative": [
+          "mów",
+          "mówmy",
+          "mówcie"
+        ],
+        "past_all": [
+          "mówiłem",
+          "mówiłam",
+          "mówiłeś",
+          "mówiłaś",
+          "mówiliśmy",
+          "mówiłyśmy",
+          "mówiliście",
+          "mówiłyście"
+        ]
+      }
+    ]
+  }
 ]

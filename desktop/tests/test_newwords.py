@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import newwords
 from newwords import check_and_merge, merge, validate
 
 GOOD = {
@@ -131,3 +132,30 @@ class PasteTests(unittest.TestCase):
         data, error = parse_answer('{ "words": [ {"word": "a", "translation": "b", "sentence": "c')
         self.assertIsNone(data)
         self.assertIn("cut off", error)
+
+
+class EnglishDeckTests(unittest.TestCase):
+    """English -> Polish: words, examples and sentences only (no tables)."""
+
+    DECK = Path(__file__).resolve().parents[2] / "users" / "_template" / "en-pl"
+
+    def test_the_starter_deck_is_valid_and_has_no_tables(self):
+        read = lambda n: json.loads((self.DECK / f"{n}.json").read_text(encoding="utf-8"))
+        data = {n: read(n) for n in ("words", "verbs", "nouns", "adjectives", "examples", "sentences")}
+        self.assertEqual(newwords.language_of("en-pl"), "en")
+        self.assertEqual(newwords.validate(data, set(), "en", newwords.text_keys("en-pl")), [])
+        self.assertEqual((data["verbs"], data["nouns"], data["adjectives"]), ([], [], []))
+        cards = {w["word"] for w in data["words"]}
+        self.assertEqual(set(data["examples"]), cards)
+        self.assertTrue(all(set(s["words"]) <= cards for s in data["sentences"]))
+
+    def test_an_answer_for_the_english_deck_is_checked_and_merged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "en-pl"
+            folder.mkdir()
+            answer = json.dumps({"words": [{"word": "dog", "translation": "pies", "sentence": "The dog is big.", "sentence_translation": "Pies jest duży."}],
+                                 "verbs": [], "nouns": [], "adjectives": [],
+                                 "examples": {"dog": [{"en": "A dog.", "pl": "Pies."}, {"en": "My dog.", "pl": "Mój pies."}]},
+                                 "sentences": []})
+            errors, counts = newwords.check_and_merge(folder, answer)
+            self.assertEqual(errors, [])

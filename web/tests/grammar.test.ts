@@ -1,3 +1,4 @@
+import { plPastPersons } from "../src/core/tables";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -15,7 +16,35 @@ const tables = {
 };
 
 test("the questions are the same as the desktop app makes", () => {
-  for (const lang of ["pl", "fr", "lv"]) assert.deepEqual(buildPool(lang, tables), golden[lang], lang);
+  // The web also asks the past tense for ja / ty / my / wy (the desktop only has on / ona / ono / oni / one): leave those out here.
+  const desktopOnly = (lang: string) => {
+    const pool = buildPool(lang, tables);
+    if (lang === "pl") pool.verbs = pool.verbs.filter((x) => !(x.label.endsWith("past tense") && /^(ja|ty|my|wy) ___$/.test(x.stem)));
+    return pool;
+  };
+  for (const lang of ["pl", "fr", "lv"]) assert.deepEqual(desktopOnly(lang), golden[lang], lang);
+});
+
+test("Polish past tense is asked for every person, and the full forms come from past_all or from safe rules", () => {
+  const pool = buildPool("pl", tables).verbs.filter((x) => x.label === "być · past tense");
+  const stems = pool.map((x) => x.stem);
+  for (const p of ["ja ___", "ty ___", "on ___", "ona ___", "ono ___", "my ___", "wy ___", "oni ___", "one ___"]) assert.ok(stems.includes(p), p);
+  const ja = pool.find((x) => x.stem === "ja ___")!.answers;
+  assert.ok(ja.includes("byłem") && ja.includes("byłam"));
+  assert.deepEqual(plPastPersons({ forms: [], past: ["był", "była", "było", "byli", "były"] }),
+    ["byłem / byłam", "byłeś / byłaś", "był / była / było", "byliśmy / byłyśmy", "byliście / byłyście", "byli / były"]);
+  // reflexive: "się" stays after the ending
+  assert.equal(plPastPersons({ forms: [], past: ["bał się", "bała się", "bało się", "bali się", "bały się"] })![0], "bałem się / bałam się");
+  // irregular stems
+  const first = (past: string[]) => plPastPersons({ forms: [], past })![0];
+  assert.equal(first(["mógł", "mogła", "mogło", "mogli", "mogły"]), "mogłem / mogłam");
+  assert.equal(first(["przyniósł", "przyniosła", "przyniosło", "przynieśli", "przyniosły"]), "przyniosłem / przyniosłam");
+  assert.equal(first(["szedł", "szła", "szło", "szli", "szły"]), "szedłem / szłam");
+  assert.equal(first(["osiągnął", "osiągnęła", "osiągnęło", "osiągnęli", "osiągnęły"]), "osiągnąłem / osiągnęłam");
+  assert.equal(first(["wrócił", "wróciła", "wróciło", "wrócili", "wróciły"]), "wróciłem / wróciłam");
+  // the stored full forms win over the rules
+  assert.equal(plPastPersons({ forms: [], past: ["x", "y", "z", "u", "w"], past_all: ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"] })![3], "a5 / a6");
+  assert.equal(plPastPersons({ forms: [] }), null);
 });
 
 test("answers are judged the same as on the desktop", () => {

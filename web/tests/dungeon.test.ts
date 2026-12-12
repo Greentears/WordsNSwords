@@ -8,6 +8,9 @@ import { parseWords } from "../src/core/deck";
 import { loadExamples } from "../src/core/tables";
 import { ACTIVE, GameManager, MemoryRepository, GameError, MONSTERS, abilities, answers, daily, outcomeMessages, tower, xpToNext } from "../src/dungeon";
 
+import { TUNING } from "../src/dungeon/hazards";
+TUNING.replayShare = 1;   // the Python reference pays a replay in full; the web app's half-pay rule is tested in hazards.test.ts
+
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const golden = read("./dungeon_golden.json");
 const wordsJson = read("../../tests/fixtures/pl-en/words.json");
@@ -65,18 +68,20 @@ function snapMini(m: GameManager) {
     },
   };
 }
+// the web app saves a little more than the desktop game (titles, weekly limits): the comparison with the desktop leaves that out
+function webOnlyRemoved(state: unknown): unknown { if (!state) return state; const { titles: _t, limits: _l, pets: _p, event: _e, bestiary: _b, hazard: _h, ...rest } = state as Record<string, unknown>; return rest; }
 function snapFull(m: GameManager, repo: MemoryRepository) {
   return {
     stats: m.stats, run: m.run, missed: m.missed.to_dict(), progress: m.progress, inventory: plain(m.inventory.to_dict()),
     saved_fight: plain(m.saved_fight), outcome: plain(m.outcome), recent: [...m.selector.recent], only_missed: m.selector.only_missed,
-    state: plain(repo.data), missed_count: m.missed_count, has_words: m.has_words,
+    state: webOnlyRemoved(plain(repo.data)), missed_count: m.missed_count, has_words: m.has_words,
   };
 }
 
 function perform(m: GameManager, op: string, args: unknown[]): unknown {
   try {
     switch (op) {
-      case "shop": return m.shop().map((e) => ({ key: e.item.key, count: e.count, owned: e.owned, equipped: e.equipped, problem: e.problem, price: e.price }));
+      case "shop": return m.shop().filter((e) => e.item.key !== "streak_freeze" && e.item.effect !== "pet_food" && e.item.effect !== "name_tag" && e.item.effect !== "hazard_ward").map((e) => ({ key: e.item.key, count: e.count, owned: e.owned, equipped: e.equipped, problem: e.problem, price: e.price }));
       case "sellable": return m.sellable().map((e) => ({ key: e.item.key, count: e.count, value: e.value, equipped: e.equipped }));
       case "usable_items": return m.usable_items().map(([i, n]) => [i.key, n]);
       case "respec_cost": return m.respec_cost;
@@ -96,6 +101,7 @@ for (const sc of golden.scenarios) {
     const rng = () => { assert.ok(used < sc.rng.length, "the game drew more random numbers than Python did"); return sc.rng[used++]; };
     const repo = new MemoryRepository(sc.initial_state ? JSON.parse(JSON.stringify(sc.initial_state)) : null);
     const m = new GameManager({ words }, examples, repo, rng, () => "2026-01-15");
+    m.treatRng = () => 0.99; m.eventRng = () => 0.99;                                  // no events in the recorded desktop games
     assert.deepEqual(snapMini(m), sc.init.snap, "initial state");
     assert.deepEqual(plain(snapFull(m, repo)), { ...sc.init.full, state: plain(sc.init.full.state) }, "initial full state");
     assert.equal(used, sc.init.draws);

@@ -70,3 +70,31 @@ def apply_ops_to_files(folder: str | Path, ops: list[dict]) -> bool:
             _write(folder / "sentences.json", kept, 2)
             changed = True
     return changed
+
+
+def deck_as_additions(folder: str | Path, skip: set[str] = frozenset(), size: int = 50) -> list[dict]:
+    """The words of a deck folder (without the `skip` words, e.g. the starter deck's) as answers of at most `size`
+    cards, each with its grammar tables, examples and practice sentences. The same files always give the same answers
+    (so the same part ids), and merging them again anywhere never changes an existing card."""
+    folder = Path(folder)
+    words = _read(folder / "words.json", [])
+    cards = [w for w in words if isinstance(w, dict) and isinstance(w.get("word"), str) and w["word"] not in skip]
+    chunks = [cards[i:i + size] for i in range(0, len(cards), size)]
+    where = {w["word"]: i for i, c in enumerate(chunks) for w in c}
+    out = [{"words": [dict(w) for w in c]} for c in chunks]
+    for part in ("verbs", "nouns", "adjectives"):
+        for e in _read(folder / f"{part}.json", []):
+            if isinstance(e, dict) and e.get("card") in where:
+                out[where[e["card"]]].setdefault(part, []).append(e)
+    examples = _read(folder / "examples.json", {})
+    if isinstance(examples, dict):
+        for card, items in examples.items():
+            if card in where and items:
+                out[where[card]].setdefault("examples", {})[card] = items
+    sentences = _read(folder / "sentences.json", [])
+    if isinstance(sentences, list):
+        for sent in sentences:
+            used = [where[w] for w in sent.get("words", []) if isinstance(sent, dict) and w in where] if isinstance(sent, dict) else []
+            if used:
+                out[max(used)].setdefault("sentences", []).append(sent)
+    return out

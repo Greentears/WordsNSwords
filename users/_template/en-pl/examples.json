@@ -1,0 +1,382 @@
+{
+  "hello": [
+    {
+      "en": "Hello! How are you?",
+      "pl": "Cześć! Jak się masz?"
+    },
+    {
+      "en": "Hello, can I help you?",
+      "pl": "Dzień dobry, w czym mogę pomóc?"
+    }
+  ],
+  "goodbye": [
+    {
+      "en": "Goodbye, Mum!",
+      "pl": "Pa, mamo!"
+    },
+    {
+      "en": "She says goodbye and goes home.",
+      "pl": "Żegna się i idzie do domu."
+    }
+  ],
+  "please": [
+    {
+      "en": "Please sit down.",
+      "pl": "Proszę usiąść."
+    },
+    {
+      "en": "Coffee, please.",
+      "pl": "Poproszę kawę."
+    }
+  ],
+  "thank you": [
+    {
+      "en": "Thank you for the water.",
+      "pl": "Dziękuję za wodę."
+    },
+    {
+      "en": "Thank you, that is all.",
+      "pl": "Dziękuję, to wszystko."
+    }
+  ],
+  "sorry": [
+    {
+      "en": "Sorry, I am late.",
+      "pl": "Przepraszam za spóźnienie."
+    },
+    {
+      "en": "I am sorry, my friend.",
+      "pl": "Przykro mi, przyjacielu."
+    }
+  ],
+  "yes": [
+    {
+      "en": "Yes, I like coffee.",
+      "pl": "Tak, lubię kawę."
+    },
+    {
+      "en": "Is this your book? Yes.",
+      "pl": "Czy to twoja książka? Tak."
+    }
+  ],
+  "no": [
+    {
+      "en": "No, thank you.",
+      "pl": "Nie, dziękuję."
+    },
+    {
+      "en": "No, this is not my house.",
+      "pl": "Nie, to nie jest mój dom."
+    }
+  ],
+  "good morning": [
+    {
+      "en": "Good morning! Do you want coffee?",
+      "pl": "Dzień dobry! Chcesz kawy?"
+    },
+    {
+      "en": "Good morning, everyone.",
+      "pl": "Dzień dobry wszystkim."
+    }
+  ],
+  "be": [
+    {
+      "en": "You are my friend.",
+      "pl": "Jesteś moim przyjacielem."
+    },
+    {
+      "en": "The children are at school.",
+      "pl": "Dzieci są w szkole."
+    }
+  ],
+  "have": [
+    {
+      "en": "Do you have a book?",
+      "pl": "Czy masz książkę?"
+    },
+    {
+      "en": "We have a cat and a dog.",
+      "pl": "Mamy kota i psa."
+    }
+  ],
+  "go": [
+    {
+      "en": "Where are you going?",
+      "pl": "Dokąd idziesz?"
+    },
+    {
+      "en": "We go home at five.",
+      "pl": "Wracamy do domu o piątej."
+    }
+  ],
+  "like": [
+    {
+      "en": "Do you like this city?",
+      "pl": "Czy lubisz to miasto?"
+    },
+    {
+      "en": "My mother likes books.",
+      "pl": "Moja mama lubi książki."
+    }
+  ],
+  "eat": [
+    {
+      "en": "What do you eat for breakfast?",
+      "pl": "Co jesz na śniadanie?"
+    },
+    {
+      "en": "The dog eats a lot.",
+      "pl": "Pies dużo je."
+    }
+  ],
+  "drink": [
+    {
+      "en": "Do you drink coffee?",
+      "pl": "Czy pijesz kawę?"
+    },
+    {
+      "en": "The cat drinks milk.",
+      "pl": "Kot pije mleko."
+    }
+  ],
+  "live": [
+    {
+      "en": "Where do you live?",
+      "pl": "Gdzie mieszkasz?"
+    },
+    {
+      "en": "My mother lives in Warsaw.",
+      "pl": "Moja mama mieszka w Warszawie."
+    }
+  ],
+  "want": [
+    {
+      "en": "Do you want water?",
+      "pl": "Czy chcesz wodę?"
+    },
+    {
+      "en": "The child wants bread.",
+      "pl": "Dziecko chce chleba."
+    }
+  ],
+  "work": [
+    {
+      "en": "My father works in the city.",
+      "pl": "Mój tata pracuje w mieście."
+    },
+    {
+      "en": "Do you work today?",
+      "pl": "Czy dziś pracujesz?"
+    }
+  ],
+  "speak": [
+    {
+      "en": "Do you speak Polish?",
+      "pl": "Czy mówisz po polsku?"
+    },
+    {
+      "en": "She speaks very well.",
+      "pl": "Ona mówi bardzo dobrze."
+    }
+  ],
+  "house": [
+    {
+      "en": "Our house is small.",
+      "pl": "Nasz dom jest mały."
+    },
+    {
+      "en": "I am in the house.",
+      "pl": "Jestem w domu."
+    }
+  ],
+  "cat": [
+    {
+      "en": "The cat drinks water.",
+      "pl": "Kot pije wodę."
+    },
+    {
+      "en": "The black cat is at home.",
+      "pl": "Czarny kot jest w domu."
+    }
+  ],
+  "dog": [
+    {
+      "en": "I have a dog and a cat.",
+      "pl": "Mam psa i kota."
+    },
+    {
+      "en": "My dog likes water.",
+      "pl": "Mój pies lubi wodę."
+    }
+  ],
+  "water": [
+    {
+      "en": "I drink a lot of water.",
+      "pl": "Piję dużo wody."
+    },
+    {
+      "en": "The water is cold.",
+      "pl": "Woda jest zimna."
+    }
+  ],
+  "bread": [
+    {
+      "en": "Bread and water, please.",
+      "pl": "Chleb i wodę, proszę."
+    },
+    {
+      "en": "There is bread at home.",
+      "pl": "W domu jest chleb."
+    }
+  ],
+  "mother": [
+    {
+      "en": "My mother makes coffee.",
+      "pl": "Moja mama robi kawę."
+    },
+    {
+      "en": "Hello, Mother!",
+      "pl": "Cześć, mamo!"
+    }
+  ],
+  "father": [
+    {
+      "en": "My father is at home.",
+      "pl": "Mój tata jest w domu."
+    },
+    {
+      "en": "Father likes coffee.",
+      "pl": "Tata lubi kawę."
+    }
+  ],
+  "school": [
+    {
+      "en": "The school is new.",
+      "pl": "Szkoła jest nowa."
+    },
+    {
+      "en": "The children are at school.",
+      "pl": "Dzieci są w szkole."
+    }
+  ],
+  "city": [
+    {
+      "en": "This city is beautiful.",
+      "pl": "To miasto jest piękne."
+    },
+    {
+      "en": "I like small cities.",
+      "pl": "Lubię małe miasta."
+    }
+  ],
+  "book": [
+    {
+      "en": "I have a new book.",
+      "pl": "Mam nową książkę."
+    },
+    {
+      "en": "The book is at home.",
+      "pl": "Książka jest w domu."
+    }
+  ],
+  "coffee": [
+    {
+      "en": "Coffee, please.",
+      "pl": "Poproszę kawę."
+    },
+    {
+      "en": "This coffee is good.",
+      "pl": "Ta kawa jest dobra."
+    }
+  ],
+  "day": [
+    {
+      "en": "Have a nice day!",
+      "pl": "Miłego dnia!"
+    },
+    {
+      "en": "I work every day.",
+      "pl": "Pracuję codziennie."
+    }
+  ],
+  "friend": [
+    {
+      "en": "She is my friend.",
+      "pl": "Ona jest moją przyjaciółką."
+    },
+    {
+      "en": "I have a good friend.",
+      "pl": "Mam dobrego przyjaciela."
+    }
+  ],
+  "name": [
+    {
+      "en": "What is your name?",
+      "pl": "Jak masz na imię?"
+    },
+    {
+      "en": "The dog has a funny name.",
+      "pl": "Pies ma śmieszne imię."
+    }
+  ],
+  "good": [
+    {
+      "en": "I have a good dog.",
+      "pl": "Mam dobrego psa."
+    },
+    {
+      "en": "Good books are expensive.",
+      "pl": "Dobre książki są drogie."
+    }
+  ],
+  "big": [
+    {
+      "en": "The dog is big.",
+      "pl": "Pies jest duży."
+    },
+    {
+      "en": "This is a big city.",
+      "pl": "To jest duże miasto."
+    }
+  ],
+  "small": [
+    {
+      "en": "This is a small school.",
+      "pl": "To jest mała szkoła."
+    },
+    {
+      "en": "The small house is nice.",
+      "pl": "Mały dom jest ładny."
+    }
+  ],
+  "new": [
+    {
+      "en": "This is a new house.",
+      "pl": "To jest nowy dom."
+    },
+    {
+      "en": "The new city is big.",
+      "pl": "Nowe miasto jest duże."
+    }
+  ],
+  "happy": [
+    {
+      "en": "The children are happy.",
+      "pl": "Dzieci są szczęśliwe."
+    },
+    {
+      "en": "She is happy at school.",
+      "pl": "Ona jest zadowolona w szkole."
+    }
+  ],
+  "cold": [
+    {
+      "en": "The coffee is cold.",
+      "pl": "Kawa jest zimna."
+    },
+    {
+      "en": "It is cold today.",
+      "pl": "Dziś jest zimno."
+    }
+  ]
+}

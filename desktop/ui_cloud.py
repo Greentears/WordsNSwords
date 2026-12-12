@@ -48,7 +48,8 @@ class CloudMixin:
         try:
             self.cloud_config = cloud.load_config(ws.root)
             if self.cloud_state is None or self.cloud_state.folder != ws.content_dir:
-                self.cloud_state = CloudState(ws.content_dir, ws.slug_name, ws.deck, ws.local_dir / "cloud.json")
+                self.cloud_state = CloudState(ws.content_dir, ws.slug_name, ws.deck, ws.local_dir / "cloud.json",
+                                             stats_path=ws.stats_path, dungeon_path=ws.dungeon_path, hero_path=ws.hero_path)
                 self.cloud_state.on_dirty = self._cloud_schedule
             self.cloud_state.attach(self.deck)
         except Exception:                           # the online copy must never keep the words from loading
@@ -58,6 +59,11 @@ class CloudMixin:
             self._cloud_started = True
             self._cloud_periodic.start(SYNC_EVERY_MS)
             QTimer.singleShot(1500, self.cloud_sync)
+
+    def _cloud_soon_after_delete(self):
+        """A deleted card goes online a few seconds later (an Undo right after then needs one sync, not two)."""
+        if self.cloud_config:
+            self._cloud_soon.start(8000)
 
     def _cloud_schedule(self):
         if self.cloud_config and not self._cloud_soon.isActive():

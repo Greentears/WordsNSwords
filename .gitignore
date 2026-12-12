@@ -1,5 +1,9 @@
 # Your learning progress and dungeon saves stay on each device (copy them with the backup file).
 local/
+# Your words live in the online copy (Firebase); the files on this computer are its local copy, not in git.
+# Only the starter decks (users/_template) are in git.
+users/*
+!users/_template/
 *.tmp
 __pycache__/
 .venv/

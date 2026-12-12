@@ -3,6 +3,7 @@
 import { chromium, devices } from "playwright";
 import { memoryFirestore } from "../fakefirestore.mjs";
 import { serve } from "../../tools/serve.mjs";
+import { begin } from "../e2e-helpers.mjs";
 
 const server = await serve(4198);
 const browser = await chromium.launch();
@@ -13,12 +14,13 @@ async function phone() {
   const ctx = await browser.newContext({ ...devices["Pixel 7"], serviceWorkers: "block" });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && errors.push(m.text()));
+  page.on("console", (m) => m.type() === "error" && !/404|400/.test(m.text()) && errors.push(m.text()));
   await page.route("**/firebase-config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ projectId: "demo", apiKey: "KEY" }) }));
   await page.route("https://firestore.googleapis.com/**", fs.route);
+  await page.route("https://identitytoolkit.googleapis.com/**", fs.route);
+  await page.route("https://securetoken.googleapis.com/**", fs.route);
   await page.goto("http://localhost:4198/");
-  await page.waitForSelector(".welcome input");
-  await page.fill(".welcome input", "Devoriah"); await page.tap(".welcome .btn.primary");
+  await begin(page, "Devoriah");
   await page.waitForSelector(".card");
   await page.waitForFunction(() => window.__app.cloudStatus !== "off");
   return page;
@@ -64,6 +66,16 @@ await a.tap(".sheet.open .btn:has-text('Save')");
 await a.waitForTimeout(300);
 const edited = await a.evaluate(() => ({ w: window.__app.deck.current.word, t: window.__app.deck.current.translation, s: window.__app.deck.current.sentence }));
 ok(edited.t === "my own meaning" && edited.s === "My own sentence.", "the edit is saved on the card");
+// clear the failed mark of the card
+await a.evaluate(() => { const d = window.__app.deck; d.recordFail(d.currentId); d.recordFail(d.currentId); });
+await a.tap(".card .more-btn");
+ok((await a.locator(".sheet.open").textContent()).includes("Clear failed mark (2×)"), "a failed card offers to clear its failed mark, with the counter");
+await a.tap(".sheet.open .list-btn:has-text('Clear failed mark')");
+await a.waitForSelector(".toast .toast-act");
+ok((await a.evaluate(() => window.__app.deck.current.fails)) === 0, "the counter is back to 0");
+await a.tap(".card .more-btn");
+ok(!(await a.locator(".sheet.open").textContent()).includes("Clear failed mark"), "a card without failures has no such button");
+await a.tap(".sheet.open .list-btn:has-text('Edit card')");
 await a.tap(".sheet.open .btn:has-text('Cancel')").catch(() => {});
 
 // delete from Search

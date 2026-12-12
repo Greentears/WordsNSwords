@@ -5,16 +5,25 @@ import * as config from "./config";
 import * as items from "./items";
 import { ACTIVE, DEFEAT, VICTORY, Battle, type AnswerResult, type Question } from "./battle";
 import { ClozeSource } from "./cloze";
-import { DAILY_KEY, DAILY_MAX_TIER, buildDaily, streakBonus, tierFor, yesterday } from "./daily";
+import { DAILY_KEY, DAILY_MAX_TIER, buildDaily, daysBetween, streakBonus, tierFor, weekStart, yesterday } from "./daily";
 import { DUNGEONS } from "./dungeons";
 import { Inventory } from "./inventory";
 import { ITEMS, ITEM_LIST, isEquipment, type Item } from "./items";
 import { Monster, Player, TREASURE, dungeonEndless, dungeonRoom, dungeonRoomCount, isFight, type Dungeon, type Room } from "./models";
 import { SCHEMA_VERSION, mergeState, type Repository } from "./repository";
+import { cleanBestiary, entries as bestiaryEntries, type BestiaryEntry } from "./bestiary";
+import { TUNING } from "./hazards";
+import { COLD_FRACTION, hazardOf, type Hazard } from "./hazards";
 import { RUN_KEYS, STAT_KEYS, RewardManager, cleanCounters, type Reward } from "./rewards";
+import { TITLES, TITLE_BY_KEY, cleanTitles, earnedTitles, type TitleState } from "./titles";
 import { MissedWords, VocabularySelector, type DeckLike } from "./selector";
 import type { Example } from "../core/tables";
 import * as statRules from "./stats";
+import * as pets from "./pets";
+import * as ev from "./events";
+import { check as checkAnswer } from "./answers";
+import { CENTER_MAX_DAYS, centerFee, validName, NAME_MAX, FOODS, TREATS, BOND_WORDS, PETS, TIER_NOTE, petLevel, advance, hungerWord, moodWord, newRecord, tierOf, cleanPets, type PetRecord, type Reaction, type Tier } from "./pets";
+import type { GearTotals } from "./inventory";
 import { GameError, isDict, isInt, pyRound, type Rng } from "./util";
 
 export interface DungeonStatus {
@@ -40,6 +49,15 @@ export function outcomeMessages(o: RoomOutcome): string[] {
   return msgs;
 }
 
+export interface EventOption { id: string; name: string; number: number; gain?: number; disabled: boolean }
+export interface EventView { kind: ev.EventKind; level: number; options: EventOption[]; question?: { prompt: string; reverse: boolean } | null }
+export interface CenterEntry { key: string; name: string; species: string; where: "center" | "with you" | "stash"; days: number; fee: number; capped: boolean; level: number }
+export interface PetView {
+  key: string; name: string; custom: string; blurb: string; hunger: string; mood: string; tier: Tier; tierNote: string; notes: string[];
+  foods: { key: string; name: string; count: number }[];
+  treats: { key: string; name: string; count: number }[];
+  level: number; bond: string; tags: number; gift: boolean;
+}
 export interface ShopEntry { item: Item; count: number; owned: boolean; equipped: boolean; problem: string | null; price: number }
 export interface SellEntry { item: Item; count: number; value: number; equipped: boolean }
 export interface ItemUse { ok: boolean; message: string; state: string; hint: string | null; result: AnswerResult | null }
@@ -50,6 +68,9 @@ interface Progress {
   date?: string; last_done?: string; tier?: number; streak?: number; best_streak?: number;    // daily challenge only
 }
 interface SavedFight { dungeon: unknown; room: unknown; monster_hp: unknown }
+
+export const LOOT_ITEMS = ["letter_scroll", "count_rune", "small_potion"];
+export const LOOT_CHANCE = 0.05, LOOT_CARRY = 3;
 
 export class GameManager {
   player: Player;
@@ -72,6 +93,20 @@ export class GameManager {
   saved_fight: SavedFight | null;
   /** Review fight: card word -> meaning, in order of the first miss. */
   review_failed = new Map<string, string>();
+  titles: TitleState;
+  /** Titles earned since the interface last asked (it shows "New title!"). */
+  private fresh: string[] = [];
+  /** Items with a weekly purchase limit: item key -> the Monday of the week it was bought. */
+  limits: Record<string, string> = {};
+  pets: Record<string, PetRecord> = {};
+  bestiary: Record<string, number> = {};                 // kills per monster kind (the web app only)
+  hazardRun: { dungeon: string; exposed: boolean } | null = null;   // set when a hazard dungeon run starts: did you bring the potion? (the web app only)
+  hazardNote = "";                                       // what just happened at the door, for the screen to show once
+  event: ev.EventState | null = null;            // an event waiting between two rooms (the web app only)
+  eventRng: () => number = () => Math.random();   // its own dice, so the fights stay the same
+  clock: () => number = () => Date.now();
+  treatRng: () => number = () => Math.random();     // treat drops use their own dice, so the fights stay the same
+  private petLevelUps: { name: string; level: number }[] = [];        // the time for the pets (tests set their own)
 
   constructor(public deck: DeckLike, examples: Record<string, Example[]>, public repo: Repository, public rng: Rng,
     today?: () => string) {
@@ -89,12 +124,20 @@ export class GameManager {
       this.player.coins += this.inventory.refund;
       this.inventory.refund = 0;
     }
+    this.titles = cleanTitles(state.titles);
+    this.pets = cleanPets(state.pets);
+    this.bestiary = cleanBestiary(state.bestiary);
+    const hz = state.hazard as { dungeon?: unknown; exposed?: unknown } | null;
+    if (isDict(hz) && typeof hz.dungeon === "string" && hazardOf(hz.dungeon)) this.hazardRun = { dungeon: hz.dungeon, exposed: hz.exposed === true };
+    this.event = ev.cleanEvent(state.event);
+    if (isDict(state.limits)) for (const [k, v] of Object.entries(state.limits)) if (Object.hasOwn(ITEMS, k) && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) this.limits[k] = v;
     this.progress[DAILY_KEY] = GameManager.cleanProgress(state.dungeons, DAILY_KEY, 6);
     for (const [key, dungeon] of Object.entries(DUNGEONS)) {
       this.progress[key] = GameManager.cleanProgress(state.dungeons, key, dungeonRoomCount(dungeon));
     }
     this.saved_fight = isDict(state.fight) ? (state.fight as unknown as SavedFight) : null;
     this.refreshDaily();
+    this.awardTitles();
     this.applyGear();
     if (!this.player.is_alive) {          // saved while dead: come back healthy, fight restarts
       this.player.hp = this.player.max_hp;
@@ -136,23 +179,46 @@ export class GameManager {
     if (this.dungeon && this.dungeon.key === DAILY_KEY) this.dungeon = built;
   }
 
-  /** Days in a row the challenge was finished, counting up to yesterday or today (0 once it is broken). */
+  /** Streak Freezes in the bag. */
+  get freezes(): number { return this.inventory.count(items.STREAK_FREEZE); }
+
+  /** Days since the challenge was last finished (null: never). */
+  private daysSinceDaily(): number | null {
+    const last = this.progress[DAILY_KEY].last_done;
+    return last ? daysBetween(last, this.today()) : null;
+  }
+
+  /** The streak is only saved by Freezes when days were missed: one Freeze for each day. */
+  private freezesNeeded(): number { const gap = this.daysSinceDaily(); return gap === null ? 0 : Math.max(0, gap - 1); }
+
+  /** Days in a row the challenge was finished, counting up to yesterday or today (0 once it is broken, unless Streak Freezes save it). */
   dailyStreak(): number {
-    const p = this.progress[DAILY_KEY];
-    const today = this.today();
-    return p.last_done === today || p.last_done === yesterday(today) ? (p.streak as number) : 0;
+    const gap = this.daysSinceDaily();
+    if (gap === null || gap < 0) return 0;
+    return gap <= 1 || this.freezesNeeded() <= this.freezes ? (this.progress[DAILY_KEY].streak as number) : 0;
   }
 
   private dailyNote(): string {
     const streak = this.dailyStreak();
     const bonus = !this.progress[DAILY_KEY].completed ? pyRound(streakBonus(streak + 1) * 100) : 0;
-    return `Streak: ${streak} day${streak !== 1 ? "s" : ""}` + (bonus ? ` (today's reward +${bonus}%)` : "");
+    const saved = streak > 0 && this.freezesNeeded() > 0;
+    return `Streak: ${streak} day${streak !== 1 ? "s" : ""}` + (saved ? " (a Streak Freeze will save it)" : "") + (bonus ? ` (today's reward +${bonus}%)` : "");
   }
+
+  /** Streak Freezes the last finished challenge used up (for its message). */
+  private freezesUsed = 0;
 
   /** Count today's win in the streak; returns the streak's extra share of the reward. */
   private finishDaily(p: Progress): number {
     const today = this.today();
-    p.streak = p.last_done === yesterday(today) ? (p.streak as number) + 1 : 1;
+    const need = this.freezesNeeded();
+    this.freezesUsed = 0;
+    if (p.last_done === yesterday(today)) p.streak = (p.streak as number) + 1;
+    else if (need > 0 && p.streak && need <= this.freezes) {
+      for (let i = 0; i < need; i++) this.inventory.consume(items.STREAK_FREEZE);
+      this.freezesUsed = need;
+      p.streak = (p.streak as number) + 1;
+    } else p.streak = 1;
     p.best_streak = Math.max(p.best_streak as number, p.streak);
     p.last_done = today;
     return streakBonus(p.streak);
@@ -228,6 +294,7 @@ export class GameManager {
       p.room = 0;
       this.run = cleanCounters({}, RUN_KEYS);
       this.rewards.run = this.run;
+      this.hazardRun = null;
       this.saved_fight = null;
       this.review_failed = new Map();
     } else if (this.saved_fight && this.saved_fight.dungeon !== key) this.saved_fight = null;
@@ -242,16 +309,50 @@ export class GameManager {
   // -- rooms ------------------------------------------------------------------------------------
   /** Enter the current room. Fight rooms start (or resume) a battle and return null; treasure and rest resolve at once. */
   enter_room(): RoomOutcome | null {
+    if (this.event) throw new GameError("Something is in the way.");
     const room = this.current_room();
     if (room === null) throw new GameError("no room to enter");
     this.outcome = null;
+    this.hazardNote = "";
+    const hazard = hazardOf(this.dungeon!.key);
+    if (hazard && this.hazardRun?.dungeon !== this.dungeon!.key) this.atTheDoor(hazard);
     if (isFight(room)) {
+      const resuming = !!this.saved_fight && this.saved_fight.dungeon === this.dungeon!.key && this.saved_fight.room === this.room_index;
+      if (hazard?.kind === "cold" && this.hazardRun?.exposed && !resuming && this.player.hp > 1) {
+        const lost = this.player.take_damage(Math.min(this.player.hp - 1, Math.max(1, pyRound(this.player.max_hp * COLD_FRACTION))));
+        if (lost) this.hazardNote = `The cold bites you for ${lost} HP.`;
+      }
       this.battle = this.newBattle(room);
       return null;
     }
     this.battle = null;
     const reward = room.kind === TREASURE ? this.rewards.treasure(room) : this.rewards.rest(room);
     return this.roomCleared(room, reward);
+  }
+
+  /** The first room of a hazard dungeon: drink the protecting potion if you carry one, otherwise go in unprotected. */
+  private atTheDoor(hazard: Hazard): void {
+    const key = this.dungeon!.key;
+    if (this.room_index > 0) { this.hazardRun = { dungeon: key, exposed: false }; return; }   // a run begun before hazards existed
+    if (this.inventory.count(hazard.item) > 0) {
+      this.inventory.consume(hazard.item);
+      this.hazardRun = { dungeon: key, exposed: false };
+      this.hazardNote = `You drink the ${ITEMS[hazard.item].name}. You are protected for this run.`;
+    } else {
+      this.hazardRun = { dungeon: key, exposed: true };
+      this.hazardNote = `You go in without the ${ITEMS[hazard.item].name}. This place will hurt you.`;
+    }
+    this.save();   // the potion is gone and the decision is made: a reload must not undo that
+  }
+
+  /** What a hazard dungeon asks of you, and how many protecting potions you carry. Null for the other dungeons. */
+  hazardInfo(dungeonKey: string): { hazard: Hazard; have: number; running: boolean; exposed: boolean; atDoor: boolean } | null {
+    const hazard = hazardOf(dungeonKey);
+    if (!hazard) return null;
+    const running = this.hazardRun?.dungeon === dungeonKey;
+    const p = this.progress[dungeonKey], count = dungeonRoomCount(this.defs[dungeonKey]);
+    const atDoor = !running && (p.room === 0 || (count !== null && p.room >= count));   // a new run would start now
+    return { hazard, have: this.inventory.count(hazard.item), running, exposed: running && this.hazardRun!.exposed, atDoor };
   }
 
   private newBattle(room: Room, fresh = false): Battle {
@@ -272,15 +373,17 @@ export class GameManager {
     if (!fresh && fight && fight.dungeon === d.key && fight.room === this.room_index && isInt(fight.monster_hp)) hp = fight.monster_hp;
     const battle = new Battle(this.player, Monster.spawn(spec, hp), this.selector, this.rng);
     battle.language = this.language;
-    const gear = this.inventory.totals();
+    const gear = this.gearTotals();
     battle.phoenix = gear.phoenix;
     battle.time_bonus = gear.time + this.player.effects.time_bonus;
     battle.cloze_source = (id) => this.cloze.call(id);
     battle.ward = gear.start_ward;
-    battle.companion = gear.companion;
+    battle.companion = this.activePet()?.name || gear.companion;
     battle.heal_on_correct = gear.heal_on_correct;
     battle.bonus_damage = gear.bonus_damage;
     battle.dodge_pct = gear.dodge_pct;
+    const hz = hazardOf(d.key);
+    if (hz && this.hazardRun?.dungeon === d.key && this.hazardRun.exposed && (hz.kind === "water" || hz.kind === "fire")) battle.hazard = hz.kind;
     return battle;
   }
 
@@ -308,7 +411,7 @@ export class GameManager {
   /** HP of the Review Guru: about one correct answer per missed word (5 to 10 of them). */
   private reviewHp(): number {
     const words = Math.min(config.REVIEW_MAX_WORDS, Math.max(config.REVIEW_MIN_WORDS, this.missed.size));
-    const perHit = this.player.attack_power + this.inventory.totals().bonus_damage;
+    const perHit = this.player.attack_power + this.gearTotals().bonus_damage;
     return Math.max(1, perHit * words);
   }
 
@@ -322,25 +425,29 @@ export class GameManager {
       }
     }
     if (result.cleared_from_missed) { this.stats.words_cleared += 1; this.run.cleared += 1; }
-    if (result.state === DEFEAT) this.stats.deaths += 1;
+    if (result.state === DEFEAT) { this.stats.deaths += 1; this.petFightEnded(false); }
     this.finishIfWon();
     this.save();
     return result;
   }
 
+  /** A story dungeon you have already cleared pays only part of the XP and coins (boss drops are unchanged). */
+  private replayShare(d: Dungeon): number { return d.kind === "story" && this.progress[d.key].times > 0 ? TUNING.replayShare : 1; }
+
   /** Pay out the monster's rewards once, the moment it is dead. */
   private finishIfWon(): void {
     if (this.battle === null || this.battle.state !== VICTORY || this.outcome !== null) return;
-    const gear = this.inventory.totals();
+    const gear = this.gearTotals();
     const d = this.dungeon!;
     const fx = this.player.effects;
     const b = this.battle;
     let wisdom = 0.0;       // extra XP for answers on words you are still learning (not in the replayable review)
     if (d.kind !== "review" && b.correct_count) wisdom = (fx.wisdom_xp_pct * b.hard_correct) / b.correct_count;
+    const replay = this.replayShare(d);
     const reward = this.rewards.monster_defeated(
       b.monster.spec,
-      (1 + (gear.xp_pct + wisdom) / 100) * b.xp_mult * d.reward_scale,
-      (1 + (gear.coin_pct + fx.coin_pct) / 100) * b.coin_mult * d.reward_scale,
+      (1 + (gear.xp_pct + wisdom) / 100) * b.xp_mult * d.reward_scale * replay,
+      (1 + (gear.coin_pct + fx.coin_pct) / 100) * b.coin_mult * d.reward_scale * replay,
     );
     if (b.stolen) {
       this.player.coins += b.stolen;
@@ -350,6 +457,14 @@ export class GameManager {
       const healed = this.player.heal(pyRound((this.player.max_hp * fx.victory_heal_pct) / 100));
       if (healed) reward.messages.push(`You recover ${healed} HP.`);
     }
+    this.bestiary[b.monster.spec.key] = (this.bestiary[b.monster.spec.key] ?? 0) + 1;
+    this.petFightEnded(true);
+    const found = this.treatDrop(!!b.monster.spec.boss);
+    if (found) reward.messages.push(found);
+    const tag = this.nameTagDrop(!!b.monster.spec.boss);
+    if (tag) reward.messages.push(tag);
+    const spoil = this.monsterLoot();
+    if (spoil) reward.messages.push(spoil);
     this.outcome = this.roomCleared(this.current_room()!, reward);
   }
 
@@ -362,19 +477,24 @@ export class GameManager {
     const outcome: RoomOutcome = { kind: room.kind, title: room.title, reward, dungeon_completed: false, final_reward: null, run: {}, loot: null };
     if (dungeonEndless(d)) p.best = Math.max(p.best, p.room);
     if (room.drop) outcome.loot = this.giveLoot(room);
+    this.event = null;
     const count = dungeonRoomCount(d);
     if (count !== null && p.room >= count) {
+      const replay = this.replayShare(d);   // before this clear is counted
       p.completed = true;
       p.times += 1;
+      this.hazardRun = null;
       outcome.dungeon_completed = true;
       const share = d.kind === "daily" ? 1 + this.finishDaily(p) : 1;
-      outcome.final_reward = this.rewards.dungeon_completed(pyRound(d.complete_xp * d.reward_scale * share), pyRound(d.complete_coins * d.reward_scale * share));
+      outcome.final_reward = this.rewards.dungeon_completed(pyRound(d.complete_xp * d.reward_scale * share * replay), pyRound(d.complete_coins * d.reward_scale * share * replay));
       if (d.kind === "daily") {
         const streak = p.streak as number;
         outcome.final_reward.messages.push(`Daily streak: ${streak} day${streak !== 1 ? "s" : ""}` + (share > 1 ? ` (+${pyRound((share - 1) * 100)}% reward)` : ""));
+        if (this.freezesUsed) outcome.final_reward.messages.push(`Streak Freeze used: ${this.freezesUsed}`);
       }
       outcome.run = { ...this.run };
     }
+    else if (isFight(room)) this.rollEvent(d, p.room);
     this.save();
     return outcome;
   }
@@ -412,11 +532,17 @@ export class GameManager {
 
   // -- items ------------------------------------------------------------------------------------
   /** One-time items the player carries, with their counts. */
-  usable_items(): [Item, number][] { return Object.entries(this.inventory.counts).map(([k, n]) => [ITEMS[k], n]); }
+  usable_items(): [Item, number][] { return this.carried_items().filter(([it]) => it.effect !== items.STREAK_FREEZE && it.effect !== items.PET_FOOD && it.effect !== items.PET_TREAT && it.effect !== items.NAME_TAG && it.effect !== items.HAZARD_WARD); }
+  /** Everything of this kind in the bag, also what is not used in a fight (the Streak Freeze). */
+  carried_items(): [Item, number][] { return Object.entries(this.inventory.counts).map(([k, n]) => [ITEMS[k], n]); }
 
   /** Use a one-time item in the current fight. Unusable items are not consumed. */
   use_item(key: string): ItemUse {
     const item = Object.hasOwn(ITEMS, key) ? ITEMS[key] : undefined;
+    if (item && item.effect === items.STREAK_FREEZE) return itemUse(false, "It is used by itself when you miss a day.");
+    if (item && item.effect === items.NAME_TAG) return itemUse(false, "Use it from the pet screen.");
+    if (item && item.effect === items.HAZARD_WARD) return itemUse(false, "It is used at the door of its dungeon.");
+    if (item && (item.effect === items.PET_FOOD || item.effect === items.PET_TREAT)) return itemUse(false, "Feed it to your companion from the pet screen.");
     const battle = this.battle;
     if (!item || isEquipment(item)) return itemUse(false, "That can't be used.");
     if (battle === null || battle.state !== ACTIVE) return itemUse(false, "You can only use items during a fight.");
@@ -474,10 +600,13 @@ export class GameManager {
     for (const item of ITEM_LIST) {
       if (!item.shop && !this.inventory.has(item.key)) continue;   // loot-only gear appears once you have found it
       out.push({ item, count: this.inventory.count(item.key), owned: this.inventory.has(item.key),
-        equipped: isEquipment(item) && this.inventory.is_equipped(item.key), problem: this.inventory.buy_problem(item, this.player, this.price(item)), price: this.price(item) });
+        equipped: isEquipment(item) && this.inventory.is_equipped(item.key), problem: this.inventory.buy_problem(item, this.player, this.price(item)) ?? this.weeklyProblem(item), price: this.price(item) });
     }
     return out;
   }
+
+  /** Why `item` cannot be bought this week (null: it can). */
+  weeklyProblem(item: Item): string | null { return item.weekly && this.limits[item.key] === weekStart(this.today()) ? "Already bought this week" : null; }
 
   /** What `item` costs this hero: Charisma gives a discount. */
   price(item: Item): number { return Math.max(1, pyRound((item.price * (100 - this.player.effects.discount_pct)) / 100)); }
@@ -489,7 +618,10 @@ export class GameManager {
   buy(key: string): string {
     const item = ITEMS[key];
     const price = this.price(item);
+    const weekly = this.weeklyProblem(item);
+    if (weekly) throw new GameError(weekly);
     this.inventory.buy(item, this.player, price);
+    if (item.weekly) this.limits[item.key] = weekStart(this.today());
     this.stats.items_bought += 1;
     this.stats.coins_spent += price;
     this.applyGear();
@@ -518,6 +650,7 @@ export class GameManager {
   /** Sell one item (equipment is unequipped); throws a GameError if not possible. */
   sell(key: string): string {
     const item = ITEMS[key];
+    if (this.pets[key]?.center) throw new GameError("It is at the care center. Collect it first.");
     const coins = this.inventory.sell(item, this.player, this.sell_fraction);
     this.stats.items_sold += 1;
     this.applyGear();
@@ -525,8 +658,8 @@ export class GameManager {
     return `Sold ${item.name} for ${coins} coins.`;
   }
 
-  equip(key: string): void { this.inventory.equip(key); this.applyGear(); this.save(); }
-  unequip(slot: string): void { this.inventory.unequip(slot); this.applyGear(); this.save(); }
+  equip(key: string): void { if (this.pets[key]?.center) throw new GameError("It is at the care center. Collect it first."); this.syncPet(); this.inventory.equip(key); this.applyGear(); this.syncPet(); this.save(); }
+  unequip(slot: string): void { this.syncPet(); this.inventory.unequip(slot); this.applyGear(); this.syncPet(); this.save(); }
 
   // -- stats ------------------------------------------------------------------------------------
   private checkCanChangeStats(): void {
@@ -562,8 +695,366 @@ export class GameManager {
     return cost;
   }
 
+  // -- titles -----------------------------------------------------------------------------------
+  private titleContext() {
+    const progress = this.progress;
+    return { level: this.player.level, stats: this.stats, best_streak: (progress[DAILY_KEY].best_streak as number) || 0,
+      completed: (key: string) => (progress[key]?.times ?? 0) > 0, tower_best: progress.tower?.best ?? 0,
+      bestiary: Object.keys(this.bestiary).length,
+      pet_level: Math.max(1, ...Object.values(this.pets).map((r) => petLevel(r.bond))), named: Object.values(this.pets).some((r) => r.name !== ""),
+      companions: [...this.inventory.owned].filter((k) => Object.hasOwn(PETS, k)).length, gifts: Object.values(this.pets).reduce((n, r) => n + r.gifts, 0) };
+  }
+
+  /** Give the titles that have just been earned (they are remembered for "New title!"). */
+  awardTitles(): void {
+    const now = new Set(earnedTitles(this.titleContext()));
+    const fresh = TITLES.map((t) => t.key).filter((k) => now.has(k) && !this.titles.earned.includes(k));
+    if (!fresh.length) return;
+    this.titles.earned = TITLES.map((t) => t.key).filter((k) => now.has(k) || this.titles.earned.includes(k));
+    this.fresh.push(...fresh);
+  }
+
+  /** The titles earned since the last call, to announce them. */
+  takeNewTitles(): string[] { const out = this.fresh; this.fresh = []; return out; }
+
+  /** The title shown under the hero's name. */
+  get title(): string { return TITLE_BY_KEY[this.titles.selected].name; }
+
+  selectTitle(key: string): void {
+    if (!this.titles.earned.includes(key)) throw new GameError("You have not earned that title yet.");
+    this.titles.selected = key;
+    this.save();
+  }
+
+  /** Every title with where the player stands: for the list of titles. */
+  titleList(): { key: string; name: string; how: string; need: number; have: number; earned: boolean; selected: boolean }[] {
+    const c = this.titleContext();
+    return TITLES.map((t) => ({ key: t.key, name: t.name, how: t.how, need: t.need, have: Math.min(t.need, t.have(c)),
+      earned: this.titles.earned.includes(t.key), selected: this.titles.selected === t.key }));
+  }
+
+
+  // -- pets -------------------------------------------------------------------------------------
+  /** The equipped companion's key (null: none, or one without care rules). */
+  get petKey(): string | null {
+    const k = this.inventory.equipped[items.COMPANION];
+    return k && Object.hasOwn(PETS, k) ? k : null;
+  }
+
+  /** Bring the records up to date: time passes only for the pet that is with the player. */
+  private syncPet(): void {
+    const now = this.clock();
+    const eq = this.petKey;
+    for (const [k, rec] of Object.entries(this.pets)) {
+      if (k === eq) continue;
+      if (rec.on) { advance(rec, PETS[k], now); rec.on = false; }
+    }
+    if (!eq) return;
+    const rec = this.pets[eq] ?? (this.pets[eq] = newRecord(now));
+    if (!rec.on) { rec.on = true; rec.updated = now; rec.giftAt = Math.max(rec.giftAt, now + 4 * 3_600_000); } else advance(rec, PETS[eq], now);
+    if (rec.giftAt === 0) rec.giftAt = now + pets.GIFT_HOURS * 3_600_000;
+  }
+
+  /** The record of the companion that is with the player, once the player has looked after it (null before). */
+  private activePet(): PetRecord | null {
+    const eq = this.petKey;
+    const rec = eq ? this.pets[eq] : undefined;
+    if (!eq || !rec || !rec.on) return null;
+    advance(rec, PETS[eq], this.clock());
+    return rec;
+  }
+
+  /** Gear totals with the companion's mood applied. A companion nobody has looked after yet works as it always did. */
+  private gearTotals(): GearTotals {
+    const t = this.inventory.totals();
+    const rec = this.activePet();
+    const comp = this.petKey ? ITEMS[this.petKey] : null;
+    if (!rec || !comp) return t;
+    // only the companion's own share changes; the rest of the gear stays as it is
+    const b = pets.adjust({ heal_on_correct: comp.heal_on_correct, bonus_damage: comp.bonus_damage, dodge_pct: comp.dodge_pct,
+      xp_pct: comp.xp_pct, coin_pct: comp.coin_pct, start_ward: comp.start_ward }, tierOf(rec.mood), petLevel(rec.bond));
+    const otherWard = Object.values(this.inventory.equipped).some((k) => k !== comp.key && ITEMS[k].start_ward);
+    return { ...t, heal_on_correct: t.heal_on_correct - comp.heal_on_correct + b.heal_on_correct,
+      bonus_damage: t.bonus_damage - comp.bonus_damage + b.bonus_damage, dodge_pct: t.dodge_pct - comp.dodge_pct + b.dodge_pct,
+      xp_pct: t.xp_pct - comp.xp_pct + b.xp_pct, coin_pct: t.coin_pct - comp.coin_pct + b.coin_pct, start_ward: otherWard || b.start_ward };
+  }
+
+  /** What the pet screen shows (null without a companion). Opening it starts the pet's care. */
+  petView(): PetView | null {
+    const key = this.petKey;
+    if (!key) return null;
+    this.syncPet();
+    const rec = this.pets[key];
+    const spec = PETS[key];
+    const tier = tierOf(rec.mood);
+    return { key, name: ITEMS[key].name, custom: rec.name, blurb: spec.blurb, hunger: hungerWord(rec.satiety, spec.tolerance), mood: moodWord(rec.mood),
+      tier, tierNote: TIER_NOTE[tier], notes: [...rec.notes], foods: FOODS.map((f) => ({ key: f, name: ITEMS[f].name, count: this.inventory.count(f) })),
+      treats: TREATS.map((f) => ({ key: f, name: ITEMS[f].name, count: this.inventory.count(f) })).filter((x) => x.count > 0),
+      level: petLevel(rec.bond), bond: BOND_WORDS[petLevel(rec.bond) - 1], tags: this.inventory.count(items.NAME_TAG), gift: pets.giftReady(rec, spec, this.clock()) };
+  }
+
+  /** Give the companion a meal from the bag. */
+  feedPet(food: string): Reaction {
+    const key = this.petKey;
+    if (!key) throw new GameError("You have no companion.");
+    if (!(FOODS.includes(food) || TREATS.includes(food)) || this.inventory.count(food) < 1) throw new GameError("You have none of that food.");
+    this.syncPet();
+    this.inventory.consume(food);
+    const rec = this.pets[key];
+    const r = TREATS.includes(food) ? pets.treat(rec, PETS[key], food, this.clock()) : pets.feed(rec, PETS[key], food, this.clock());
+    this.earnBond(key, r.bond);
+    this.save();
+    return r;
+  }
+
+
+
+  // -- events between fights ---------------------------------------------------------------------
+  /** Maybe something waits on the way to the next room (only the harder dungeons, only after a fight). */
+  private rollEvent(d: Dungeon, roomsDone: number): void {
+    const chance = dungeonEndless(d) ? (roomsDone >= ev.TOWER_EVENT_FROM ? ev.TOWER_EVENT_CHANCE : 0)
+      : d.kind === "story" && d.min_level >= ev.EVENT_MIN_LEVEL ? ev.EVENT_CHANCE : 0;
+    if (chance <= 0 || this.eventRng() >= chance) return;
+    const kind = ev.EVENT_KINDS[Math.min(ev.EVENT_KINDS.length - 1, Math.floor(this.eventRng() * ev.EVENT_KINDS.length))];
+    const state: ev.EventState = { kind, stock: [], word: -1, reverse: false };
+    if (kind === "merchant") {
+      const pool = Object.values(ITEMS).filter((i) => i.kind === "consumable" && i.shop && !["streak_freeze", "pet_food", "pet_treat", "name_tag"].includes(i.effect ?? ""));
+      while (state.stock.length < 3 && pool.length) {
+        const it = pool.splice(Math.min(pool.length - 1, Math.floor(this.eventRng() * pool.length)), 1)[0];
+        state.stock.push({ key: it.key, price: Math.max(1, Math.round(it.price * ev.MERCHANT_DISCOUNT)) });
+      }
+    }
+    this.event = state;
+  }
+
+  /** What the event screen shows (null: nothing is waiting). Numbers are for the texts; the choices are by id. */
+  eventView(): EventView | null {
+    const e = this.event;
+    if (!e) return null;
+    const lvl = this.player.level;
+    if (e.kind === "merchant") {
+      return { kind: e.kind, level: lvl, options: [...e.stock.map((s) => ({ id: "buy:" + s.key, name: ITEMS[s.key].name, number: s.price, disabled: this.player.coins < s.price || this.inventory.count(s.key) >= this.inventory.carry_limit(ITEMS[s.key]) })),
+        { id: "leave", name: "", number: 0, disabled: false }] };
+    }
+    if (e.kind === "shrine") {
+      const hp = Math.max(1, Math.floor(this.player.hp * ev.BLOOD_HP_FRACTION));
+      return { kind: e.kind, level: lvl, options: [
+        { id: "blood", name: "", number: hp, gain: ev.shrineXp(lvl), disabled: this.player.hp <= hp + 1 },
+        { id: "coins", name: "", number: ev.shrineCost(lvl), disabled: this.player.coins < ev.shrineCost(lvl) || this.player.hp >= this.player.max_hp },
+        { id: "leave", name: "", number: 0, disabled: false }] };
+    }
+    const q = e.word >= 0 && this.deck.words[e.word] ? ev.chestQuestion(this.deck.words[e.word], e.reverse) : null;
+    return { kind: e.kind, level: lvl, question: q ? { prompt: q.prompt, reverse: e.reverse } : null,
+      options: q ? [] : [{ id: "open", name: "", number: 0, disabled: !this.has_words }, { id: "leave", name: "", number: 0, disabled: false }] };
+  }
+
+  /** Pick one of the event's choices. Returns the lines to show. */
+  eventChoose(id: string): string[] {
+    const e = this.event;
+    if (!e) throw new GameError("Nothing is waiting for you.");
+    const out: string[] = [];
+    if (id === "leave") { this.event = null; this.save(); return ["You walk on."]; }
+    if (e.kind === "merchant" && id.startsWith("buy:")) {
+      const key = id.slice(4);
+      const entry = e.stock.find((s) => s.key === key);
+      if (!entry) throw new GameError("The merchant does not have that.");
+      if (this.player.coins < entry.price) throw new GameError(`Not enough coins: ${entry.price} needed, you have ${this.player.coins}`);
+      if (this.inventory.count(key) >= this.inventory.carry_limit(ITEMS[key])) throw new GameError("You can't carry more");
+      this.player.coins -= entry.price;
+      this.inventory.give(key, 1);
+      e.stock = e.stock.filter((s) => s.key !== key);
+      out.push(`Bought ${ITEMS[key].name} for ${entry.price} coins.`);
+      if (!e.stock.length) { this.event = null; out.push("The merchant is sold out and moves on."); }
+    } else if (e.kind === "shrine" && id === "blood") {
+      const hp = Math.max(1, Math.floor(this.player.hp * ev.BLOOD_HP_FRACTION));
+      if (this.player.hp <= hp + 1) throw new GameError("You are too weak for that.");
+      this.player.take_damage(hp);
+      const xp = ev.shrineXp(this.player.level);
+      const levels = this.player.add_xp(xp);
+      out.push(`The shrine takes ${hp} HP and gives you ${xp} XP.`);
+      if (levels) out.push(`You reach level ${this.player.level}!`);
+      this.event = null;
+    } else if (e.kind === "shrine" && id === "coins") {
+      const cost = ev.shrineCost(this.player.level);
+      if (this.player.coins < cost) throw new GameError(`Not enough coins: ${cost} needed, you have ${this.player.coins}`);
+      this.player.coins -= cost;
+      const healed = this.player.heal(this.player.max_hp);
+      out.push(`You leave ${cost} coins and the shrine heals you for ${healed} HP.`);
+      this.event = null;
+    } else if (e.kind === "chest" && id === "open") {
+      const card = this.selector.pick();
+      if (card === null) throw new GameError("No cards to fight with yet. Add some words first.");
+      e.word = card; e.reverse = this.eventRng() < 0.5;
+      this.save();
+      return [];
+    } else throw new GameError("That is not possible here.");
+    this.applyGear();
+    this.save();
+    return out;
+  }
+
+  /** Answer the chest's question. */
+  eventAnswer(text: string): { correct: boolean; lines: string[] } {
+    const e = this.event;
+    if (!e || e.kind !== "chest" || e.word < 0) throw new GameError("There is no question.");
+    const w = this.deck.words[e.word];
+    const q = ev.chestQuestion(w, e.reverse);
+    const [ok] = checkAnswer(text, q.answer, e.reverse);
+    const lines: string[] = [];
+    if (ok) {
+      const coins = ev.chestCoins(this.player.level);
+      this.rewards.bonus_coins(coins);
+      lines.push(`The lock opens! Inside: ${coins} coins.`);
+      this.missed.correct(w.word);
+      if (this.eventRng() < 0.35 && Object.hasOwn(ITEMS, "big_potion") && this.inventory.count("big_potion") < this.inventory.carry_limit(ITEMS["big_potion"])) {
+        this.inventory.give("big_potion", 1);
+        lines.push(`And a ${ITEMS["big_potion"].name}!`);
+      }
+    } else {
+      const hurt = this.player.take_damage(Math.min(Math.max(1, Math.round(this.player.max_hp * ev.TRAP_HP_FRACTION)), this.player.hp - 1));
+      this.missed.miss(w.word);
+      lines.push(`A trap! You lose ${hurt} HP. The answer was: ${q.answer}`);
+    }
+    this.event = null;
+    this.save();
+    return { correct: ok, lines };
+  }
+
+  // -- name tag and care center --------------------------------------------------------------------
+  /** Every companion the player owns, where it is, and what collecting it would cost. */
+  centerList(): CenterEntry[] {
+    const now = this.clock();
+    return [...this.inventory.owned].filter((k) => Object.hasOwn(PETS, k)).map((k) => {
+      const rec = this.pets[k];
+      const away = !!rec && rec.center > 0;
+      const stay = away ? centerFee(now - rec.center) : { days: 0, fee: 0 };
+      return { key: k, name: rec?.name || ITEMS[k].name, species: ITEMS[k].name, where: away ? "center" : this.inventory.is_equipped(k) ? "with you" : "stash",
+        days: stay.days, fee: stay.fee, capped: stay.days > CENTER_MAX_DAYS, level: petLevel(rec?.bond ?? 0) };
+    });
+  }
+
+  /** Leave a companion at the care center: it is taken off, and its needs stand still until you collect it. */
+  leaveAtCenter(key: string): void {
+    if (!this.inventory.has(key) || !Object.hasOwn(PETS, key)) throw new GameError("You do not have that companion.");
+    if (this.pets[key]?.center) throw new GameError("It is at the care center already.");
+    this.syncPet();
+    if (this.inventory.is_equipped(key)) { this.inventory.unequip(items.COMPANION); this.applyGear(); }
+    const rec = this.pets[key] ?? (this.pets[key] = newRecord(this.clock()));
+    advance(rec, PETS[key], this.clock());
+    rec.on = false; rec.center = this.clock();
+    this.syncPet();
+    this.save();
+  }
+
+  /** Pay for the stay and take the companion back (to the stash). Returns what was paid. */
+  collectFromCenter(key: string): number {
+    const rec = this.pets[key];
+    if (!rec || !rec.center) throw new GameError("It is not at the care center.");
+    const { fee } = centerFee(this.clock() - rec.center);
+    if (this.player.coins < fee) throw new GameError(`Not enough coins: ${fee} needed, you have ${this.player.coins}`);
+    this.player.coins -= fee;
+    pets.collect(rec, this.clock());
+    this.save();
+    return fee;
+  }
+
+  /** Take the gift the companion left (coins, or sometimes food). */
+  collectGift(): { coins: number; food: string | null } {
+    const key = this.petKey;
+    if (!key) throw new GameError("You have no companion.");
+    this.syncPet();
+    const rec = this.pets[key], spec = PETS[key], now = this.clock();
+    if (!pets.giftReady(rec, spec, now)) throw new GameError("It has nothing for you right now.");
+    const thriving = tierOf(rec.mood) === "thriving";
+    let food: string | null = null, coins = 0;
+    if (this.treatRng() < 0.4) {
+      food = thriving ? spec.likes[0] : FOODS[Math.min(FOODS.length - 1, Math.floor(this.treatRng() * FOODS.length))];
+      if (this.inventory.count(food) >= this.inventory.carry_limit(ITEMS[food])) food = null;   // a full bag gets coins instead
+    }
+    if (food) this.inventory.give(food, 1);
+    else { coins = Math.round(15 * petLevel(rec.bond) * (thriving ? 1.5 : 1)); this.player.coins += coins; }
+    rec.giftAt = now + (thriving ? pets.GIFT_HOURS_THRIVING : pets.GIFT_HOURS) * 3_600_000;
+    rec.gifts += 1;
+    this.save();
+    return { coins, food };
+  }
+
+  /** Give a companion its name (uses one Name Tag). */
+  namePet(key: string, name: string): void {
+    const n = name.trim().replace(/\s+/g, " ");
+    if (!this.inventory.has(key) || !Object.hasOwn(PETS, key)) throw new GameError("You do not have that companion.");
+    if (!validName(n)) throw new GameError(`Pick a name of 1 to ${NAME_MAX} letters, numbers, spaces, - or '.`);
+    if (this.inventory.count(items.NAME_TAG) < 1) throw new GameError("You need a Name Tag.");
+    this.inventory.consume(items.NAME_TAG);
+    const rec = this.pets[key] ?? (this.pets[key] = { ...newRecord(this.clock()), on: false });
+    rec.name = n;
+    this.save();
+  }
+
+  /** A very rare Name Tag (a companion that is looked after; the dice are the treats' own). */
+  private nameTagDrop(boss: boolean): string | null {
+    if (!this.activePet()) return null;
+    if (this.treatRng() >= (boss ? 0.03 : 0.005)) return null;
+    if (this.inventory.count(items.NAME_TAG) >= this.inventory.carry_limit(ITEMS[items.NAME_TAG])) return null;
+    this.inventory.give(items.NAME_TAG, 1);
+    return `Rare find: ${ITEMS[items.NAME_TAG].name}!`;
+  }
+
+  private earnBond(key: string, amount: number): void {
+    if (pets.addBond(this.pets[key], amount, this.today())) this.petLevelUps.push({ name: this.pets[key].name || ITEMS[key].name, level: petLevel(this.pets[key].bond) });
+  }
+
+  /** Pets that grew a level since the last call, to be announced once. */
+  takePetLevelUps(): { name: string; level: number }[] { const out = this.petLevelUps; this.petLevelUps = []; return out; }
+
+  /** A fight ended: the companion that is being looked after cheers or sulks. */
+  private petFightEnded(won: boolean): void {
+    const key = this.petKey;
+    const rec = this.activePet();
+    if (!key || !rec) return;
+    this.earnBond(key, pets.fightEnded(rec, PETS[key], won, this.clock()));
+  }
+
+  /** A rare treat for a companion that is looked after (the dice are separate from the fight's). */
+  private treatDrop(boss: boolean): string | null {
+    if (!this.activePet()) return null;
+    if (this.treatRng() >= (boss ? 0.25 : 0.04)) return null;
+    const key = TREATS[Math.min(TREATS.length - 1, Math.floor(this.treatRng() * TREATS.length))];
+    if (this.inventory.count(key) >= this.inventory.carry_limit(ITEMS[key])) return null;
+    this.inventory.give(key, 1);
+    return `Rare treat found: ${ITEMS[key].name}!`;
+  }
+
+  /**
+   * A small find after a fight: rarely one of the cheapest consumables. Kept small on purpose so the shop still matters:
+   * a low chance, and nothing drops while you already carry LOOT_CARRY of that kind.
+   */
+  monsterLoot(): string | null {
+    if (this.treatRng() >= LOOT_CHANCE) return null;
+    const pool = LOOT_ITEMS.filter((k) => ITEMS[k] && this.inventory.count(k) < Math.min(LOOT_CARRY, this.inventory.carry_limit(ITEMS[k])));
+    if (!pool.length) return null;
+    const key = pool[Math.min(pool.length - 1, Math.floor(this.treatRng() * pool.length))];
+    this.inventory.give(key, 1);
+    return `Found: ${ITEMS[key].name}!`;
+  }
+
+  /** Every monster kind with its record, in the order of the dungeons. */
+  bestiaryList(): BestiaryEntry[] { return bestiaryEntries(this.bestiary); }
+
+  /** Pat the companion. */
+  patPet(): Reaction {
+    const key = this.petKey;
+    if (!key) throw new GameError("You have no companion.");
+    this.syncPet();
+    const r = pets.pat(this.pets[key], PETS[key], this.clock());
+    this.earnBond(key, r.bond);
+    this.save();
+    return r;
+  }
+
   // -- persistence ------------------------------------------------------------------------------
   save(): void {
+    this.awardTitles();
     let fight: unknown = null;
     if (this.battle !== null && this.battle.state === ACTIVE && this.dungeon !== null) {
       fight = { dungeon: this.dungeon.key, room: this.room_index, monster_hp: this.battle.monster.hp };
@@ -571,7 +1062,7 @@ export class GameManager {
     try {
       this.repo.save({
         version: SCHEMA_VERSION, player: this.player.to_dict(), dungeons: this.progress, run: this.run, stats: this.stats,
-        missed: this.missed.to_dict(), inventory: this.inventory.to_dict(), fight,
+        missed: this.missed.to_dict(), inventory: this.inventory.to_dict(), fight, titles: this.titles, limits: this.limits, pets: this.pets, event: this.event, bestiary: this.bestiary, hazard: this.hazardRun,
       });
     } catch { /* a failed save must never crash the game */ }
   }

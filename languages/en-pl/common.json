@@ -1,0 +1,344 @@
+[
+ {
+  "word": "want",
+  "translation": "chcieć",
+  "sentence": "I want some water.",
+  "sentence_translation": "Chcę wody."
+ },
+ {
+  "word": "can",
+  "translation": "móc / umieć",
+  "sentence": "I can help you.",
+  "sentence_translation": "Mogę ci pomóc."
+ },
+ {
+  "word": "must",
+  "translation": "musieć",
+  "sentence": "I must go to work.",
+  "sentence_translation": "Muszę iść do pracy."
+ },
+ {
+  "word": "know",
+  "translation": "wiedzieć / znać",
+  "sentence": "I don't know where he is.",
+  "sentence_translation": "Nie wiem, gdzie on jest."
+ },
+ {
+  "word": "see",
+  "translation": "widzieć",
+  "sentence": "I see a big dog.",
+  "sentence_translation": "Widzę dużego psa."
+ },
+ {
+  "word": "give",
+  "translation": "dawać / dać",
+  "sentence": "I give you a book.",
+  "sentence_translation": "Daję ci książkę."
+ },
+ {
+  "word": "take",
+  "translation": "brać / wziąć",
+  "sentence": "I take the keys.",
+  "sentence_translation": "Biorę klucze."
+ },
+ {
+  "word": "buy",
+  "translation": "kupować / kupić",
+  "sentence": "I buy bread at the shop.",
+  "sentence_translation": "Kupuję chleb w sklepie."
+ },
+ {
+  "word": "work",
+  "translation": "pracować / praca",
+  "sentence": "I work in an office.",
+  "sentence_translation": "Pracuję w biurze."
+ },
+ {
+  "word": "read",
+  "translation": "czytać",
+  "sentence": "I read a book every week.",
+  "sentence_translation": "Co tydzień czytam książkę."
+ },
+ {
+  "word": "write",
+  "translation": "pisać",
+  "sentence": "I write a letter to my mum.",
+  "sentence_translation": "Piszę list do mamy."
+ },
+ {
+  "word": "understand",
+  "translation": "rozumieć",
+  "sentence": "I don't understand this word.",
+  "sentence_translation": "Nie rozumiem tego słowa."
+ },
+ {
+  "word": "help",
+  "translation": "pomagać / pomóc",
+  "sentence": "I help my brother.",
+  "sentence_translation": "Pomagam bratu."
+ },
+ {
+  "word": "wait",
+  "translation": "czekać",
+  "sentence": "I wait for the bus.",
+  "sentence_translation": "Czekam na autobus."
+ },
+ {
+  "word": "love",
+  "translation": "kochać",
+  "sentence": "I love my family.",
+  "sentence_translation": "Kocham moją rodzinę."
+ },
+ {
+  "word": "money",
+  "translation": "pieniądze",
+  "sentence": "I don't have much money.",
+  "sentence_translation": "Nie mam dużo pieniędzy."
+ },
+ {
+  "word": "time",
+  "translation": "czas",
+  "sentence": "I don't have time.",
+  "sentence_translation": "Nie mam czasu."
+ },
+ {
+  "word": "year",
+  "translation": "rok",
+  "sentence": "It was a good year.",
+  "sentence_translation": "To był dobry rok."
+ },
+ {
+  "word": "week",
+  "translation": "tydzień",
+  "sentence": "I work a lot this week.",
+  "sentence_translation": "W tym tygodniu dużo pracuję."
+ },
+ {
+  "word": "today",
+  "translation": "dzisiaj",
+  "sentence": "It is cold today.",
+  "sentence_translation": "Dzisiaj jest zimno."
+ },
+ {
+  "word": "tomorrow",
+  "translation": "jutro",
+  "sentence": "Tomorrow I am going to the doctor.",
+  "sentence_translation": "Jutro idę do lekarza."
+ },
+ {
+  "word": "yesterday",
+  "translation": "wczoraj",
+  "sentence": "Yesterday I was at home.",
+  "sentence_translation": "Wczoraj byłem w domu."
+ },
+ {
+  "word": "now",
+  "translation": "teraz",
+  "sentence": "I am having lunch now.",
+  "sentence_translation": "Teraz jem obiad."
+ },
+ {
+  "word": "always",
+  "translation": "zawsze",
+  "sentence": "I always drink coffee in the morning.",
+  "sentence_translation": "Zawsze piję kawę rano."
+ },
+ {
+  "word": "often",
+  "translation": "często",
+  "sentence": "I often go for a walk.",
+  "sentence_translation": "Często chodzę na spacer."
+ },
+ {
+  "word": "sometimes",
+  "translation": "czasami",
+  "sentence": "Sometimes I play football.",
+  "sentence_translation": "Czasami gram w piłkę."
+ },
+ {
+  "word": "very",
+  "translation": "bardzo",
+  "sentence": "This is very good.",
+  "sentence_translation": "To jest bardzo dobre."
+ },
+ {
+  "word": "a lot",
+  "translation": "dużo",
+  "sentence": "I work a lot.",
+  "sentence_translation": "Dużo pracuję."
+ },
+ {
+  "word": "a little",
+  "translation": "trochę",
+  "sentence": "I speak a little English.",
+  "sentence_translation": "Mówię trochę po angielsku."
+ },
+ {
+  "word": "already",
+  "translation": "już",
+  "sentence": "I am already at home.",
+  "sentence_translation": "Jestem już w domu."
+ },
+ {
+  "word": "still",
+  "translation": "jeszcze / nadal",
+  "sentence": "I am still at work.",
+  "sentence_translation": "Nadal jestem w pracy."
+ },
+ {
+  "word": "here",
+  "translation": "tutaj",
+  "sentence": "I live here.",
+  "sentence_translation": "Mieszkam tutaj."
+ },
+ {
+  "word": "there",
+  "translation": "tam",
+  "sentence": "There is a shop over there.",
+  "sentence_translation": "Tam jest sklep."
+ },
+ {
+  "word": "where",
+  "translation": "gdzie",
+  "sentence": "Where is the station?",
+  "sentence_translation": "Gdzie jest dworzec?"
+ },
+ {
+  "word": "when",
+  "translation": "kiedy",
+  "sentence": "When are you going?",
+  "sentence_translation": "Kiedy jedziesz?"
+ },
+ {
+  "word": "why",
+  "translation": "dlaczego",
+  "sentence": "Why are you crying?",
+  "sentence_translation": "Dlaczego płaczesz?"
+ },
+ {
+  "word": "how",
+  "translation": "jak",
+  "sentence": "How are you?",
+  "sentence_translation": "Jak się masz?"
+ },
+ {
+  "word": "what",
+  "translation": "co",
+  "sentence": "What are you doing?",
+  "sentence_translation": "Co robisz?"
+ },
+ {
+  "word": "who",
+  "translation": "kto",
+  "sentence": "Who is that?",
+  "sentence_translation": "Kto to jest?"
+ },
+ {
+  "word": "but",
+  "translation": "ale",
+  "sentence": "I like coffee, but I don't like tea.",
+  "sentence_translation": "Lubię kawę, ale nie lubię herbaty."
+ },
+ {
+  "word": "or",
+  "translation": "albo / czy",
+  "sentence": "Do you want coffee or tea?",
+  "sentence_translation": "Chcesz kawę czy herbatę?"
+ },
+ {
+  "word": "because",
+  "translation": "ponieważ / bo",
+  "sentence": "I am going to sleep because I am tired.",
+  "sentence_translation": "Idę spać, bo jestem zmęczony."
+ },
+ {
+  "word": "friend",
+  "translation": "przyjaciel / kolega",
+  "sentence": "My friend lives in Kraków.",
+  "sentence_translation": "Mój przyjaciel mieszka w Krakowie."
+ },
+ {
+  "word": "family",
+  "translation": "rodzina",
+  "sentence": "My family is big.",
+  "sentence_translation": "Moja rodzina jest duża."
+ },
+ {
+  "word": "child",
+  "translation": "dziecko",
+  "sentence": "The child is sleeping.",
+  "sentence_translation": "Dziecko śpi."
+ },
+ {
+  "word": "car",
+  "translation": "samochód",
+  "sentence": "I have a new car.",
+  "sentence_translation": "Mam nowy samochód."
+ },
+ {
+  "word": "street",
+  "translation": "ulica",
+  "sentence": "I live on this street.",
+  "sentence_translation": "Mieszkam na tej ulicy."
+ },
+ {
+  "word": "shop",
+  "translation": "sklep",
+  "sentence": "The shop is open.",
+  "sentence_translation": "Sklep jest otwarty."
+ },
+ {
+  "word": "door",
+  "translation": "drzwi",
+  "sentence": "Close the door, please.",
+  "sentence_translation": "Zamknij drzwi, proszę."
+ },
+ {
+  "word": "window",
+  "translation": "okno",
+  "sentence": "Open the window.",
+  "sentence_translation": "Otwórz okno."
+ },
+ {
+  "word": "table",
+  "translation": "stół",
+  "sentence": "The book is on the table.",
+  "sentence_translation": "Książka leży na stole."
+ },
+ {
+  "word": "room",
+  "translation": "pokój",
+  "sentence": "My room is small.",
+  "sentence_translation": "Mój pokój jest mały."
+ },
+ {
+  "word": "difficult",
+  "translation": "trudny",
+  "sentence": "This test is difficult.",
+  "sentence_translation": "Ten test jest trudny."
+ },
+ {
+  "word": "easy",
+  "translation": "łatwy",
+  "sentence": "This task is easy.",
+  "sentence_translation": "To zadanie jest łatwe."
+ },
+ {
+  "word": "cold",
+  "translation": "zimny",
+  "sentence": "The water is cold.",
+  "sentence_translation": "Woda jest zimna."
+ },
+ {
+  "word": "warm",
+  "translation": "ciepły",
+  "sentence": "The soup is warm.",
+  "sentence_translation": "Zupa jest ciepła."
+ },
+ {
+  "word": "bad",
+  "translation": "zły",
+  "sentence": "The weather is bad.",
+  "sentence_translation": "Pogoda jest zła."
+ }
+]
