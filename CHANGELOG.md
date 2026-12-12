@@ -9,6 +9,10 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.63.0
+- The 🔊 button on study cards is warmed up too: the first touch on the Study screen wakes the speech engine silently.
+- The backup dot on the More tab, "Back up now!" in the Profile row and the backup nagging text are gone. The Backup section now explains that cards, progress, statistics and the dungeon are also kept online, and settings stay on the phone.
+
 ## 1.62.0
 - Audio sentences: the phone's speech engine is woken with a silent sentence when audio is turned on (or the screen opens with it on), so the first sentence starts without the usual first-use delay. Best effort; it depends on the phone's engine.
 

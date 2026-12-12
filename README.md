@@ -443,6 +443,18 @@ The workflow runs all tests first and only publishes if they pass.
 **Moving from the Netlify version:** the phone keeps its data per website address, so the new address starts empty.
 In the old app: *More -> Export backup*. In the new app: type your name, then *More -> Profile -> Import -> Replace everything*.
 
+## Publishing with Firebase Hosting
+
+The repository has `firebase.json` (serves `web/dist`, sets the security headers, no-cache for code files) and `.firebaserc` (project `wordsnswords`).
+
+1. `firebase login`, then from the repository root: `cd web && npm install && npm run build && cd ..`
+2. `firebase deploy --only hosting` -> the app is at `https://wordsnswords.web.app` (and `.firebaseapp.com`).
+3. Google sign-in: in Google Cloud Console -> APIs & Services -> Credentials -> the Web OAuth client, add both addresses under *Authorized JavaScript origins*.
+4. Automatic publishing: add a repository secret `FIREBASE_SERVICE_ACCOUNT_WORDSNSWORDS` (a service account JSON key with the *Firebase Hosting Admin* role). The workflow `firebase-hosting.yml` then tests and deploys on every push to main. Once it works, delete `pages.yml` to stop publishing to GitHub Pages.
+5. Rules are published separately and on purpose: `firebase deploy --only firestore:rules`.
+
+The `Content-Security-Policy-Report-Only` header only reports; open the browser console on the live site, use sign-in, sync and the dungeon, and fix anything it lists before turning it into `Content-Security-Policy`.
+
 ## Running things
 
 * PC: `desktop/run.bat` (Windows) or `python desktop/main.py` (needs `pip install -r desktop/requirements.txt`).

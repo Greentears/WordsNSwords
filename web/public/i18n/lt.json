@@ -277,12 +277,10 @@
  "Missed in a quiz, worst first": "Klaidos viktorinose, blogiausios pirmiausia",
  "Backup": "Atsarginė kopija",
  "Last backup": "Paskutinė kopija",
- "{} changes since. Back up now!": "Pakeitimų nuo to laiko: {}. Sukurkite kopiją dabar!",
  "{} changes since": "Pakeitimų nuo to laiko: {}",
  "never": "niekada",
  "Export backup": "Eksportuoti kopiją",
  "Import…": "Importuoti…",
- "Your progress lives only on this phone. On iPhone, Safari can erase it after weeks without use, so export a backup now and then. Import also accepts a plain words.json from the desktop app.": "Jūsų pažanga saugoma tik šiame telefone. „iPhone“ naršyklė „Safari“ gali ją ištrinti po kelių savaičių nenaudojimo, todėl kartais eksportuokite kopiją. Importuoti galima ir paprastą words.json iš kompiuterio programos.",
  "Danger zone": "Pavojinga zona",
  "Reset saved progress?": "Atstatyti išsaugotą pažangą?",
  "All levels and fail counts are removed. Your cards stay.": "Visi lygiai ir klaidų skaičiai bus pašalinti. Kortelės išliks.",
@@ -514,7 +512,6 @@
  "Profile": "Profilis",
  "You": "Jūs",
  "Progress": "Pažanga",
- "Back up now!": "Padarykite kopiją dabar!",
  "I speak": "Aš kalbu",
  "I speak:": "Aš kalbu:",
  "I want to learn:": "Noriu mokytis:",
@@ -1254,5 +1251,6 @@
  "Open the shop": "Atidaryti parduotuvę",
  "Needs {} words, you have {}.": "Reikia {} žodžių, turi {}.",
  "Next goal: {} words for {}": "Kitas tikslas: {} žodžių – {}",
- "Already cleared: replays pay half the XP and coins. Boss drops stay the same.": "Jau įveiktas: pakartojimai duoda pusę XP ir monetų. Bosų grobis nesikeičia."
+ "Already cleared: replays pay half the XP and coins. Boss drops stay the same.": "Jau įveiktas: pakartojimai duoda pusę XP ir monetų. Bosų grobis nesikeičia.",
+ "Your cards, progress, statistics and dungeon are also kept online whenever you are connected, so a backup file is only an extra copy. Settings stay on this phone. Import also accepts a plain words.json from the desktop app.": "Tavo kortelės, pažanga, statistika ir požemis taip pat saugomi internete, kai esi prisijungęs, todėl atsarginės kopijos failas yra tik papildoma kopija. Nustatymai lieka šiame telefone. Importuoti galima ir paprastą words.json failą iš kompiuterio programos."
 }
