@@ -1,0 +1,45 @@
+You are helping me build an English -> French vocabulary deck (I am a French speaker learning English). For the words at the end, write ONE JSON object
+and nothing else: no explanation, no markdown fence.
+
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("goes", "went"), a plural ("children"), a comparative ("better"). Before anything else,
+convert each one to its dictionary form and make the CARD that form:
+  - verb -> the base form without "to" ("goes" -> "go"),
+  - noun -> singular, without an article ("children" -> "child"),
+  - adjective -> the basic form ("better" -> "good").
+The "translation" is the meaning of the dictionary form, in French (a French infinitive "aller", not "je vais"; a noun WITH its French article: "la maison"). Never make a card for an inflected form.
+If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's example sentence.
+If I wrote alternatives with " / ", keep them exactly. Fixed phrases ("good morning", "how are you?") are allowed as one card.
+
+"words": one entry per word:
+  {"word": "<English card text>", "translation": "<short French meaning>",
+   "sentence": "<one natural English sentence using the word, level A1-A2>",
+   "sentence_translation": "<its French translation>"}
+  - translation: concise; alternatives separated by " / "; write verbs as a French infinitive (e.g. "être") and nouns with their article (e.g. "le chien").
+
+"verbs", "nouns", "adjectives": English has no declension tables in this deck, so these three are ALWAYS [] (empty).
+
+"examples": {"<card text exactly>": [two more natural sentences {"en": "<English>", "fr": "<French>"} using the word in
+  different situations]}
+
+"sentences": 5 to 10 short practice sentences that combine several of the words:
+  [{"en": "<English>", "fr": "<French>", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \].
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
+
+Rules: valid JSON (double quotes, no trailing commas, no comments, French letters (é è ê à â ç î ï ô ù û ë œ) as normal UTF-8 text). Every
+"card" and every item in "words" lists must be written exactly like the "word" of an entry in "words". Do not
+invent forms; if unsure, give the most standard form.
+
+WORDS:
+{WORDS}

@@ -74,6 +74,20 @@ await dutch.waitForSelector(".card");
 ok((await ev(dutch, () => window.__app.deckId)) === "nl-fr" && (await ev(dutch, () => window.__app.deck.words[0].word)) === "hallo", "the Dutch → French deck opens with its first card");
 ok((await ev(dutch, () => window.__app.deck.words.length)) === dutchStarter && dutchStarter >= 20, "all the Dutch cards are there, enough to open the dungeon");
 ok(Object.keys(await ev(dutch, () => window.__app.frConj)).includes("zijn") && Object.keys(await ev(dutch, () => window.__app.frDecl)).includes("het huis"), "the Dutch starter comes with verb and noun tables");
+// French speaker learning English
+const learnEn = await fresh();
+await sign(learnEn, "Zed English");
+await learnEn.waitForSelector(".welcome .btn:text-is('Français')");
+await learnEn.tap(".welcome .btn:text-is('Français')");
+await learnEn.tap(".welcome .btn:has-text('English')");
+await learnEn.tap(".welcome .btn:has-text('Skip')");
+await learnEn.waitForSelector(".welcome .aw-review-row");
+const learnEnStarter = JSON.parse(readFileSync(new URL("../../../users/_template/en-fr/words.json", import.meta.url), "utf8")).length;
+ok((await learnEn.locator(".welcome .aw-review-row").count()) === learnEnStarter, "the English starter words are listed first (French speaker)");
+await learnEn.tap(".welcome .aw-review ~ .btn.primary");
+await learnEn.waitForSelector(".card");
+ok((await ev(learnEn, () => window.__app.deckId)) === "en-fr" && (await ev(learnEn, () => window.__app.deck.words[0].word)) === "need", "the English → French deck opens with its first card");
+ok((await ev(learnEn, () => window.__app.deck.words.length)) === learnEnStarter && learnEnStarter >= 20, "all the English cards are there, enough to open the dungeon");
 // the same, but choosing level A2: the A2 starter list
 const dutchA2 = await fresh();
 await sign(dutchA2, "Zed Dutch Two");
@@ -88,6 +102,21 @@ await dutchA2.tap(".welcome .aw-review ~ .btn.primary");
 await dutchA2.waitForSelector(".card");
 ok((await ev(dutchA2, () => window.__app.level)) === "A2" && (await ev(dutchA2, () => window.__app.deck.words[0].word)) === "beginnen", "the A2 deck opens with its first card and the chosen level");
 ok(Object.keys(await ev(dutchA2, () => window.__app.frAdj)).includes("belangrijk"), "and its adjective tables");
+// French speaker learning English at A2 and at B1: the list that fits the level
+for (const [lvl, dir, first] of [["A2", "a2", "borrow"], ["B1", "b1", "agree"]]) {
+  const p = await fresh();
+  await sign(p, "Zed English " + lvl);
+  await p.waitForSelector(".welcome .btn:text-is('Français')");
+  await p.tap(".welcome .btn:text-is('Français')");
+  await p.tap(".welcome .btn:has-text('English')");
+  await p.tap(`.welcome .btn:has-text('${lvl}')`);
+  await p.waitForSelector(".welcome .aw-review-row");
+  const n = JSON.parse(readFileSync(new URL(`../../../users/_template/en-fr/${dir}/words.json`, import.meta.url), "utf8")).length;
+  ok((await p.locator(".welcome .aw-review-row").count()) === n, `level ${lvl} lists the ${lvl} English starter words`);
+  await p.tap(".welcome .aw-review ~ .btn.primary");
+  await p.waitForSelector(".card");
+  ok((await ev(p, () => window.__app.level)) === lvl && (await ev(p, () => window.__app.deck.words[0].word)) === first, `the ${lvl} English deck opens with "${first}" and the chosen level`);
+}
 // English -> Polish: cards only, no grammar tables
 const english = await fresh();
 await sign(english, "Zed English");

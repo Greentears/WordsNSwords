@@ -42,6 +42,13 @@ await page.context().close();
 page = await open(["pl-PL", "en-GB"]);
 await page.waitForSelector("text=Audio sentences");
 ok(true, "with a Polish voice the audio option is offered");
+// the first touch on the study screen wakes the engine silently (for the 🔊 button)
+await page.tap(".tab:has-text('Study')");
+await page.tap(".study .card");
+await page.waitForFunction(() => window.__warm >= 1);
+ok((await page.evaluate(() => window.__spoken.length)) === 0, "touching a study card wakes the speech engine without saying anything");
+await page.tap(".tab:has-text('Review')");
+await page.waitForSelector("text=Audio sentences");
 await page.fill('input[aria-label="Number of sentences"]', "2");
 await page.tap(".seg-btn:text-is('Listen')");
 ok(!(await page.isVisible(".seg-btn:has-text('→')")), "the direction choice is hidden while audio is on");

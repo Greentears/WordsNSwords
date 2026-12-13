@@ -443,8 +443,8 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .doll.framed .slot.s-armor:not(.filled), .doll.framed .slot.s-companion:not(.filled) { background-size: auto 58%; background-position: center 30%; }
 .streak { color: #f4c95d; font-weight: 600; margin: 4px 0; }
 .dg .answerbar.over { background: transparent; border-top: 0; }
-.doll .doll-hero { gap: 4px; align-items: flex-end; }
-.doll-pet { display: inline-flex; align-items: flex-end; } .doll-pet .item-img { width: 52px; height: 52px; } .doll-pet { font-size: 34px; }
+.doll .doll-hero { position: relative; gap: 4px; align-items: flex-end; }   /* the hero stays in the middle; the companion stands beside it */
+.doll-pet { position: absolute; right: 0; bottom: 0; display: inline-flex; align-items: flex-end; } .doll-pet .item-img { width: 52px; height: 52px; } .doll-pet { font-size: 34px; }
 .companion .item-img { width: 56px; height: 56px; }
 /* the hero is a stack of same-sized pictures (T-shirt hero, armour, head, weapon) */
 .hero-stack { position: relative; display: inline-block; flex: none; }
@@ -481,8 +481,10 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .manual { max-height: 160px; overflow: auto; white-space: pre-wrap; font-size: 13px; user-select: text; -webkit-user-select: text; }
 
 /* honour titles */
-.title-line { display: block; background: none; border: 0; padding: 0; margin: 0 0 4px; font: inherit; font-size: 12px; font-style: italic; color: var(--muted); text-align: left; cursor: pointer; }
-.title-line.inline { display: inline; margin: 0 0 0 6px; }
+.title-line { position: relative; display: inline-block; background: rgba(246, 207, 108, .12); border: 1px solid rgba(246, 207, 108, .45); border-radius: 999px; padding: 3px 10px; margin: 0 0 4px; font: inherit; font-size: 13px; font-style: normal; color: var(--accent, #f6cf6c); text-align: left; cursor: pointer; }
+.title-line.inline { margin: 0 0 0 6px; }
+.title-line .ndot { position: absolute; top: -3px; right: -3px; }
+.new-tag { margin-left: 8px; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent); color: var(--accent-ink); vertical-align: middle; }
 .title-line:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .name-line { display: flex; flex-wrap: wrap; align-items: baseline; }
 .title-row { width: 100%; text-align: left; font: inherit; color: inherit; }
@@ -491,7 +493,9 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 
 .award-ico { font-size: 22px; width: 28px; text-align: center; flex: none; }
 .title-row .pbar { margin-top: 6px; }
-.pet-pic { font-size: 56px; display: flex; justify-content: center; } .pet-pic .item-img { width: 96px; height: 96px; }
+.dg-tools { flex-wrap: wrap; gap: 6px; }
+.dg-tools .btn { flex: 1 1 0; min-width: 44px; padding: 0 4px; font-size: 13px; }
+.pet-pic { position: relative; font-size: 56px; display: flex; justify-content: center; } .pet-pic .item-img { width: 96px; height: 96px; }
 .pet-panel { display: flex; flex-direction: column; gap: 6px; text-align: center; align-items: center; }
 .pet-say { font-style: italic; color: var(--accent); } .pet-notes { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 
@@ -609,3 +613,15 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .hazard { border-left: 3px solid var(--lv-1); padding: 2px 0 2px 10px; margin: 8px 0; }
 .hazard-t { font-weight: 600; margin: 0 0 2px; }
 .hazard p { margin: 4px 0; }
+
+/* a pat or a meal: the companion bounces, sparks fly out, the button squishes; a level-up is bigger */
+.pet-ico { display: inline-block; }
+.pet-pic.pop .pet-ico { animation: pet-bounce .6s ease-out; }
+.pet-pic.up .pet-ico { animation: pet-bounce .9s ease-out; filter: drop-shadow(0 0 10px #f6cf6c); }
+.pet-pic .spark { position: absolute; left: 50%; top: 50%; font-size: 18px; line-height: 1; opacity: 0; pointer-events: none; animation: pet-spark .9s ease-out forwards; animation-delay: var(--d, 0s); }
+.pet-pic.up .spark { font-size: 24px; animation-duration: 1.3s; }
+.btn.pop { animation: btn-squish .45s ease-out; }
+@keyframes pet-bounce { 0% { transform: scale(1); } 30% { transform: scale(.86); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes pet-spark { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2); } }
+@keyframes btn-squish { 0% { transform: scale(1); } 35% { transform: scale(.94); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .pet-pic.pop .pet-ico, .pet-pic.up .pet-ico, .btn.pop { animation: none; } .pet-pic .spark { display: none; } }

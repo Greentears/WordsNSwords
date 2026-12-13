@@ -28,7 +28,7 @@ test("sentences can use the words I already have", () => {
   const sample = knownSample(deck, ["Pies", "nowy"], 5, () => 0.3);
   assert.equal(sample.length, 5);
   assert.ok(!sample.includes("pies") && new Set(sample).size === 5, "no duplicates and not the words being added");
-  for (const deckId of ["pl-en", "fr-en", "en-pl", "lv-lt", "nl-fr"]) {
+  for (const deckId of ["pl-en", "fr-en", "en-pl", "lv-lt", "nl-fr", "en-fr"]) {
     const prompt = readFileSync(new URL(`../../languages/${deckId}/prompt.txt`, import.meta.url), "utf8");
     const out = withKnownWords(prompt, sample.concat(["a", "b", "c"]));
     assert.match(out, /SENTENCES WITH WORDS I ALREADY HAVE:/);

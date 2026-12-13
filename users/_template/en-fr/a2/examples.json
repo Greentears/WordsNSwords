@@ -1,0 +1,462 @@
+{
+  "borrow": [
+    {
+      "en": "He borrows books from the library.",
+      "fr": "Il emprunte des livres à la bibliothèque."
+    },
+    {
+      "en": "I borrowed some money from my sister.",
+      "fr": "J'ai emprunté de l'argent à ma sœur."
+    }
+  ],
+  "carry": [
+    {
+      "en": "She carries her baby in her arms.",
+      "fr": "Elle porte son bébé dans ses bras."
+    },
+    {
+      "en": "We carry the boxes to the car.",
+      "fr": "Nous portons les cartons jusqu'à la voiture."
+    }
+  ],
+  "change": [
+    {
+      "en": "The shop changes its prices every month.",
+      "fr": "Le magasin change ses prix tous les mois."
+    },
+    {
+      "en": "You need to change trains in Lille.",
+      "fr": "Tu dois changer de train à Lille."
+    }
+  ],
+  "choose": [
+    {
+      "en": "Choose a colour, please.",
+      "fr": "Choisissez une couleur, s'il vous plaît."
+    },
+    {
+      "en": "She chose the blue dress.",
+      "fr": "Elle a choisi la robe bleue."
+    }
+  ],
+  "decide": [
+    {
+      "en": "I can't decide what to eat.",
+      "fr": "Je n'arrive pas à décider quoi manger."
+    },
+    {
+      "en": "They decided to stay at home.",
+      "fr": "Ils ont décidé de rester à la maison."
+    }
+  ],
+  "enjoy": [
+    {
+      "en": "Enjoy your meal!",
+      "fr": "Bon appétit !"
+    },
+    {
+      "en": "Did you enjoy the film?",
+      "fr": "Le film t'a-t-il plu ?"
+    }
+  ],
+  "explain": [
+    {
+      "en": "The teacher explains the rule.",
+      "fr": "Le professeur explique la règle."
+    },
+    {
+      "en": "Let me explain the problem.",
+      "fr": "Laisse-moi t'expliquer le problème."
+    }
+  ],
+  "follow": [
+    {
+      "en": "The dog follows the boy.",
+      "fr": "Le chien suit le garçon."
+    },
+    {
+      "en": "Follow this street to the end.",
+      "fr": "Suis cette rue jusqu'au bout."
+    }
+  ],
+  "invite": [
+    {
+      "en": "She invited all her neighbours.",
+      "fr": "Elle a invité tous ses voisins."
+    },
+    {
+      "en": "We invite friends every month.",
+      "fr": "Nous invitons des amis tous les mois."
+    }
+  ],
+  "join": [
+    {
+      "en": "He joins the team on Monday.",
+      "fr": "Il rejoint l'équipe lundi."
+    },
+    {
+      "en": "I joined a gym last week.",
+      "fr": "Je me suis inscrit à une salle de sport la semaine dernière."
+    }
+  ],
+  "miss": [
+    {
+      "en": "Hurry, or we will miss the train.",
+      "fr": "Dépêche-toi, ou nous allons rater le train."
+    },
+    {
+      "en": "She missed the lesson yesterday.",
+      "fr": "Elle a manqué le cours hier."
+    }
+  ],
+  "prefer": [
+    {
+      "en": "Which do you prefer?",
+      "fr": "Lequel préfères-tu ?"
+    },
+    {
+      "en": "He prefers to walk.",
+      "fr": "Il préfère marcher."
+    }
+  ],
+  "prepare": [
+    {
+      "en": "She is preparing for her exam.",
+      "fr": "Elle se prépare pour son examen."
+    },
+    {
+      "en": "Can you prepare the room?",
+      "fr": "Peux-tu préparer la salle ?"
+    }
+  ],
+  "receive": [
+    {
+      "en": "We receive many letters in December.",
+      "fr": "Nous recevons beaucoup de lettres en décembre."
+    },
+    {
+      "en": "Did you receive the package?",
+      "fr": "As-tu reçu le colis ?"
+    }
+  ],
+  "spend": [
+    {
+      "en": "We spend the summer at the beach.",
+      "fr": "Nous passons l'été à la plage."
+    },
+    {
+      "en": "How long do you spend on the train?",
+      "fr": "Combien de temps passes-tu dans le train ?"
+    }
+  ],
+  "visit": [
+    {
+      "en": "I want to visit Scotland.",
+      "fr": "Je veux visiter l'Écosse."
+    },
+    {
+      "en": "They visited the museum yesterday.",
+      "fr": "Ils ont visité le musée hier."
+    }
+  ],
+  "wear": [
+    {
+      "en": "I never wear a tie.",
+      "fr": "Je ne porte jamais de cravate."
+    },
+    {
+      "en": "What should I wear to the party?",
+      "fr": "Que dois-je porter à la fête ?"
+    }
+  ],
+  "worry": [
+    {
+      "en": "I worry about my exam.",
+      "fr": "Je m'inquiète pour mon examen."
+    },
+    {
+      "en": "She worries too much.",
+      "fr": "Elle s'inquiète trop."
+    }
+  ],
+  "appointment": [
+    {
+      "en": "Can I make an appointment for Friday?",
+      "fr": "Puis-je prendre rendez-vous pour vendredi ?"
+    },
+    {
+      "en": "He missed his doctor's appointment.",
+      "fr": "Il a raté son rendez-vous chez le médecin."
+    }
+  ],
+  "bill": [
+    {
+      "en": "The electricity bill is high this month.",
+      "fr": "La facture d'électricité est élevée ce mois-ci."
+    },
+    {
+      "en": "I pay the bills on Monday.",
+      "fr": "Je paie les factures le lundi."
+    }
+  ],
+  "boss": [
+    {
+      "en": "I will ask my boss about it.",
+      "fr": "Je vais en parler à mon chef."
+    },
+    {
+      "en": "The boss is in a meeting.",
+      "fr": "Le patron est en réunion."
+    }
+  ],
+  "colleague": [
+    {
+      "en": "I have lunch with my colleagues.",
+      "fr": "Je déjeune avec mes collègues."
+    },
+    {
+      "en": "A new colleague starts today.",
+      "fr": "Un nouveau collègue commence aujourd'hui."
+    }
+  ],
+  "customer": [
+    {
+      "en": "We have many customers on Saturday.",
+      "fr": "Nous avons beaucoup de clients le samedi."
+    },
+    {
+      "en": "She is a good customer of this shop.",
+      "fr": "C'est une bonne cliente de ce magasin."
+    }
+  ],
+  "guest": [
+    {
+      "en": "The hotel guests have breakfast at eight.",
+      "fr": "Les clients de l'hôtel prennent le petit-déjeuner à huit heures."
+    },
+    {
+      "en": "Every guest brings a gift.",
+      "fr": "Chaque invité apporte un cadeau."
+    }
+  ],
+  "health": [
+    {
+      "en": "Fruit is good for your health.",
+      "fr": "Les fruits sont bons pour la santé."
+    },
+    {
+      "en": "He has problems with his health.",
+      "fr": "Il a des problèmes de santé."
+    }
+  ],
+  "lesson": [
+    {
+      "en": "The lesson is too fast for me.",
+      "fr": "Le cours est trop rapide pour moi."
+    },
+    {
+      "en": "She gives piano lessons.",
+      "fr": "Elle donne des cours de piano."
+    }
+  ],
+  "message": [
+    {
+      "en": "Is there a message for me?",
+      "fr": "Y a-t-il un message pour moi ?"
+    },
+    {
+      "en": "Leave a message after the beep.",
+      "fr": "Laissez un message après le bip."
+    }
+  ],
+  "neighbour": [
+    {
+      "en": "The neighbours are very friendly.",
+      "fr": "Les voisins sont très sympathiques."
+    },
+    {
+      "en": "I know my neighbour well.",
+      "fr": "Je connais bien mon voisin."
+    }
+  ],
+  "passport": [
+    {
+      "en": "My passport is in the bag.",
+      "fr": "Mon passeport est dans le sac."
+    },
+    {
+      "en": "Show your passport at the desk.",
+      "fr": "Montrez votre passeport au comptoir."
+    }
+  ],
+  "plan": [
+    {
+      "en": "We have a plan for the holiday.",
+      "fr": "Nous avons un projet pour les vacances."
+    },
+    {
+      "en": "Do you have any plans tonight?",
+      "fr": "As-tu quelque chose de prévu ce soir ?"
+    }
+  ],
+  "salary": [
+    {
+      "en": "I get my salary on the first of the month.",
+      "fr": "Je reçois mon salaire le premier du mois."
+    },
+    {
+      "en": "He wants a higher salary.",
+      "fr": "Il veut un salaire plus élevé."
+    }
+  ],
+  "suitcase": [
+    {
+      "en": "She packs her suitcase the night before.",
+      "fr": "Elle fait sa valise la veille."
+    },
+    {
+      "en": "Where can I leave my suitcase?",
+      "fr": "Où puis-je laisser ma valise ?"
+    }
+  ],
+  "traffic": [
+    {
+      "en": "I was late because of the traffic.",
+      "fr": "J'étais en retard à cause de la circulation."
+    },
+    {
+      "en": "There is a lot of traffic in the city.",
+      "fr": "Il y a beaucoup de circulation en ville."
+    }
+  ],
+  "angry": [
+    {
+      "en": "Don't be angry, it was a mistake.",
+      "fr": "Ne sois pas fâché, c'était une erreur."
+    },
+    {
+      "en": "The customer looks angry.",
+      "fr": "Le client a l'air en colère."
+    }
+  ],
+  "boring": [
+    {
+      "en": "I have a boring job.",
+      "fr": "J'ai un travail ennuyeux."
+    },
+    {
+      "en": "This book is not boring at all.",
+      "fr": "Ce livre n'est pas du tout ennuyeux."
+    }
+  ],
+  "comfortable": [
+    {
+      "en": "Are you comfortable?",
+      "fr": "Es-tu bien installé ?"
+    },
+    {
+      "en": "I want comfortable shoes.",
+      "fr": "Je veux des chaussures confortables."
+    }
+  ],
+  "dangerous": [
+    {
+      "en": "It is dangerous to swim here.",
+      "fr": "Il est dangereux de nager ici."
+    },
+    {
+      "en": "Some dogs can be dangerous.",
+      "fr": "Certains chiens peuvent être dangereux."
+    }
+  ],
+  "famous": [
+    {
+      "en": "She wants to be famous.",
+      "fr": "Elle veut être célèbre."
+    },
+    {
+      "en": "He is a famous singer.",
+      "fr": "C'est un chanteur célèbre."
+    }
+  ],
+  "healthy": [
+    {
+      "en": "She looks healthy.",
+      "fr": "Elle a l'air en bonne santé."
+    },
+    {
+      "en": "Fruit is a healthy snack.",
+      "fr": "Les fruits sont une collation saine."
+    }
+  ],
+  "polite": [
+    {
+      "en": "It is not polite to be late.",
+      "fr": "Ce n'est pas poli d'être en retard."
+    },
+    {
+      "en": "Be polite to the customers.",
+      "fr": "Sois poli avec les clients."
+    }
+  ],
+  "useful": [
+    {
+      "en": "Thank you, that was useful.",
+      "fr": "Merci, c'était utile."
+    },
+    {
+      "en": "A phone is useful when you travel.",
+      "fr": "Un téléphone est utile quand on voyage."
+    }
+  ],
+  "already": [
+    {
+      "en": "Is it already ten o'clock?",
+      "fr": "Est-il déjà dix heures ?"
+    },
+    {
+      "en": "She already knows the answer.",
+      "fr": "Elle connaît déjà la réponse."
+    }
+  ],
+  "almost": [
+    {
+      "en": "It is almost midnight.",
+      "fr": "Il est presque minuit."
+    },
+    {
+      "en": "I almost forgot my keys.",
+      "fr": "J'ai failli oublier mes clés."
+    }
+  ],
+  "suddenly": [
+    {
+      "en": "He suddenly stopped talking.",
+      "fr": "Il s'est arrêté de parler tout à coup."
+    },
+    {
+      "en": "It suddenly started to rain.",
+      "fr": "Il s'est mis à pleuvoir tout à coup."
+    }
+  ],
+  "probably": [
+    {
+      "en": "She is probably at home.",
+      "fr": "Elle est probablement chez elle."
+    },
+    {
+      "en": "I will probably be late.",
+      "fr": "Je serai probablement en retard."
+    }
+  ],
+  "although": [
+    {
+      "en": "Although it is cheap, I don't like it.",
+      "fr": "Même si c'est bon marché, je n'aime pas ça."
+    },
+    {
+      "en": "We went to the beach although it was cold.",
+      "fr": "Nous sommes allés à la plage même s'il faisait froid."
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "need": [
+    {
+      "en": "Do you need help?",
+      "fr": "As-tu besoin d'aide ?"
+    },
+    {
+      "en": "We need more time.",
+      "fr": "Nous avons besoin de plus de temps."
+    }
+  ],
+  "wait": [
+    {
+      "en": "I am waiting for the bus.",
+      "fr": "J'attends le bus."
+    },
+    {
+      "en": "Wait for me!",
+      "fr": "Attends-moi !"
+    }
+  ],
+  "buy": [
+    {
+      "en": "She buys her shoes online.",
+      "fr": "Elle achète ses chaussures en ligne."
+    },
+    {
+      "en": "Where can I buy a ticket?",
+      "fr": "Où puis-je acheter un billet ?"
+    }
+  ],
+  "pay": [
+    {
+      "en": "He pays for the coffee.",
+      "fr": "Il paie le café."
+    },
+    {
+      "en": "We pay the rent on Monday.",
+      "fr": "Nous payons le loyer le lundi."
+    }
+  ],
+  "leave": [
+    {
+      "en": "The train leaves in five minutes.",
+      "fr": "Le train part dans cinq minutes."
+    },
+    {
+      "en": "Don't leave your bag here.",
+      "fr": "Ne laisse pas ton sac ici."
+    }
+  ],
+  "arrive": [
+    {
+      "en": "The bus arrives late today.",
+      "fr": "Le bus arrive en retard aujourd'hui."
+    },
+    {
+      "en": "When did you arrive?",
+      "fr": "Quand es-tu arrivé ?"
+    }
+  ],
+  "start": [
+    {
+      "en": "I start work at eight.",
+      "fr": "Je commence le travail à huit heures."
+    },
+    {
+      "en": "Let's start now!",
+      "fr": "Commençons maintenant !"
+    }
+  ],
+  "finish": [
+    {
+      "en": "Have you finished your homework?",
+      "fr": "As-tu fini tes devoirs ?"
+    },
+    {
+      "en": "The lesson finishes at noon.",
+      "fr": "Le cours se termine à midi."
+    }
+  ],
+  "open": [
+    {
+      "en": "The shop opens at nine.",
+      "fr": "Le magasin ouvre à neuf heures."
+    },
+    {
+      "en": "Open your book, please.",
+      "fr": "Ouvrez votre livre, s'il vous plaît."
+    }
+  ],
+  "close": [
+    {
+      "en": "The bank closes at four.",
+      "fr": "La banque ferme à seize heures."
+    },
+    {
+      "en": "She closes her eyes.",
+      "fr": "Elle ferme les yeux."
+    }
+  ],
+  "ask": [
+    {
+      "en": "Ask the teacher.",
+      "fr": "Demande au professeur."
+    },
+    {
+      "en": "He asks for the bill.",
+      "fr": "Il demande l'addition."
+    }
+  ],
+  "answer": [
+    {
+      "en": "I can't answer that question.",
+      "fr": "Je ne peux pas répondre à cette question."
+    },
+    {
+      "en": "She never answers my emails.",
+      "fr": "Elle ne répond jamais à mes e-mails."
+    }
+  ],
+  "understand": [
+    {
+      "en": "Do you understand English?",
+      "fr": "Comprends-tu l'anglais ?"
+    },
+    {
+      "en": "Now I understand!",
+      "fr": "Maintenant, je comprends !"
+    }
+  ],
+  "remember": [
+    {
+      "en": "I can't remember the address.",
+      "fr": "Je n'arrive pas à me rappeler l'adresse."
+    },
+    {
+      "en": "Remember to call me.",
+      "fr": "Pense à m'appeler."
+    }
+  ],
+  "forget": [
+    {
+      "en": "Don't forget the tickets!",
+      "fr": "N'oublie pas les billets !"
+    },
+    {
+      "en": "She forgot his name.",
+      "fr": "Elle a oublié son nom."
+    }
+  ],
+  "try": [
+    {
+      "en": "Try this soup, it is good.",
+      "fr": "Goûte cette soupe, elle est bonne."
+    },
+    {
+      "en": "He tries to learn English.",
+      "fr": "Il essaie d'apprendre l'anglais."
+    }
+  ],
+  "find": [
+    {
+      "en": "Did you find the restaurant?",
+      "fr": "As-tu trouvé le restaurant ?"
+    },
+    {
+      "en": "She found a good job.",
+      "fr": "Elle a trouvé un bon travail."
+    }
+  ],
+  "meet": [
+    {
+      "en": "Nice to meet you.",
+      "fr": "Enchanté de faire ta connaissance."
+    },
+    {
+      "en": "I meet my friends on Friday.",
+      "fr": "Je retrouve mes amis le vendredi."
+    }
+  ],
+  "call": [
+    {
+      "en": "Can you call a taxi?",
+      "fr": "Peux-tu appeler un taxi ?"
+    },
+    {
+      "en": "They call me every Sunday.",
+      "fr": "Ils m'appellent tous les dimanches."
+    }
+  ],
+  "bring": [
+    {
+      "en": "Can I bring a friend?",
+      "fr": "Puis-je amener un ami ?"
+    },
+    {
+      "en": "She brings coffee to the office.",
+      "fr": "Elle apporte du café au bureau."
+    }
+  ],
+  "stay": [
+    {
+      "en": "Stay here, I'll be back.",
+      "fr": "Reste ici, je reviens."
+    },
+    {
+      "en": "I want to stay at home today.",
+      "fr": "Je veux rester à la maison aujourd'hui."
+    }
+  ],
+  "travel": [
+    {
+      "en": "They travel a lot for work.",
+      "fr": "Ils voyagent beaucoup pour le travail."
+    },
+    {
+      "en": "We travel to Spain in July.",
+      "fr": "Nous voyageons en Espagne en juillet."
+    }
+  ],
+  "job": [
+    {
+      "en": "What is your job?",
+      "fr": "Quel est ton métier ?"
+    },
+    {
+      "en": "I like my job.",
+      "fr": "J'aime mon travail."
+    }
+  ],
+  "office": [
+    {
+      "en": "She is still at the office.",
+      "fr": "Elle est encore au bureau."
+    },
+    {
+      "en": "The office closes at six.",
+      "fr": "Le bureau ferme à dix-huit heures."
+    }
+  ],
+  "shop": [
+    {
+      "en": "There is a small shop near my house.",
+      "fr": "Il y a une petite boutique près de chez moi."
+    },
+    {
+      "en": "I need to go to the shop.",
+      "fr": "Je dois aller au magasin."
+    }
+  ],
+  "street": [
+    {
+      "en": "I live in this street.",
+      "fr": "J'habite dans cette rue."
+    },
+    {
+      "en": "Cross the street here.",
+      "fr": "Traverse la rue ici."
+    }
+  ],
+  "car": [
+    {
+      "en": "We go to work by car.",
+      "fr": "Nous allons au travail en voiture."
+    },
+    {
+      "en": "Where is your car?",
+      "fr": "Où est ta voiture ?"
+    }
+  ],
+  "train": [
+    {
+      "en": "I take the train every day.",
+      "fr": "Je prends le train tous les jours."
+    },
+    {
+      "en": "The next train leaves at ten.",
+      "fr": "Le prochain train part à dix heures."
+    }
+  ],
+  "ticket": [
+    {
+      "en": "Can I buy a ticket here?",
+      "fr": "Puis-je acheter un billet ici ?"
+    },
+    {
+      "en": "Show your ticket, please.",
+      "fr": "Montrez votre billet, s'il vous plaît."
+    }
+  ],
+  "phone": [
+    {
+      "en": "Where is my phone?",
+      "fr": "Où est mon téléphone ?"
+    },
+    {
+      "en": "Turn off your phone.",
+      "fr": "Éteins ton téléphone."
+    }
+  ],
+  "restaurant": [
+    {
+      "en": "This restaurant is very good.",
+      "fr": "Ce restaurant est très bon."
+    },
+    {
+      "en": "Can you book a table at the restaurant?",
+      "fr": "Peux-tu réserver une table au restaurant ?"
+    }
+  ],
+  "weather": [
+    {
+      "en": "How is the weather in Paris?",
+      "fr": "Quel temps fait-il à Paris ?"
+    },
+    {
+      "en": "I don't like this weather.",
+      "fr": "Je n'aime pas ce temps."
+    }
+  ],
+  "holiday": [
+    {
+      "en": "We go on holiday in August.",
+      "fr": "Nous partons en vacances en août."
+    },
+    {
+      "en": "Monday is a holiday.",
+      "fr": "Lundi est un jour férié."
+    }
+  ],
+  "bag": [
+    {
+      "en": "Her bag is very heavy.",
+      "fr": "Son sac est très lourd."
+    },
+    {
+      "en": "Where did you put the bag?",
+      "fr": "Où as-tu mis le sac ?"
+    }
+  ],
+  "key": [
+    {
+      "en": "Do you have the key?",
+      "fr": "As-tu la clé ?"
+    },
+    {
+      "en": "The key is on the table.",
+      "fr": "La clé est sur la table."
+    }
+  ],
+  "room": [
+    {
+      "en": "This room is too small.",
+      "fr": "Cette pièce est trop petite."
+    },
+    {
+      "en": "There is no room for the bag.",
+      "fr": "Il n'y a pas de place pour le sac."
+    }
+  ],
+  "problem": [
+    {
+      "en": "No problem!",
+      "fr": "Pas de problème !"
+    },
+    {
+      "en": "What is the problem?",
+      "fr": "Quel est le problème ?"
+    }
+  ],
+  "question": [
+    {
+      "en": "That is a good question.",
+      "fr": "C'est une bonne question."
+    },
+    {
+      "en": "Please answer my question.",
+      "fr": "Réponds à ma question, s'il te plaît."
+    }
+  ],
+  "weekend": [
+    {
+      "en": "We stay at home at the weekend.",
+      "fr": "Nous restons à la maison le week-end."
+    },
+    {
+      "en": "Have a nice weekend!",
+      "fr": "Bon week-end !"
+    }
+  ],
+  "money": [
+    {
+      "en": "How much money do you need?",
+      "fr": "De combien d'argent as-tu besoin ?"
+    },
+    {
+      "en": "Money is not everything.",
+      "fr": "L'argent ne fait pas tout."
+    }
+  ],
+  "price": [
+    {
+      "en": "The price is too high.",
+      "fr": "Le prix est trop élevé."
+    },
+    {
+      "en": "Prices are lower in this shop.",
+      "fr": "Les prix sont plus bas dans ce magasin."
+    }
+  ],
+  "library": [
+    {
+      "en": "I borrow books from the library.",
+      "fr": "J'emprunte des livres à la bibliothèque."
+    },
+    {
+      "en": "There is a library in my town.",
+      "fr": "Il y a une bibliothèque dans ma ville."
+    }
+  ],
+  "easy": [
+    {
+      "en": "This book is easy to read.",
+      "fr": "Ce livre est facile à lire."
+    },
+    {
+      "en": "It is not easy to learn a language.",
+      "fr": "Ce n'est pas facile d'apprendre une langue."
+    }
+  ],
+  "difficult": [
+    {
+      "en": "The question is very difficult.",
+      "fr": "La question est très difficile."
+    },
+    {
+      "en": "It is a difficult day for me.",
+      "fr": "C'est une journée difficile pour moi."
+    }
+  ],
+  "cheap": [
+    {
+      "en": "The tickets are cheap today.",
+      "fr": "Les billets sont bon marché aujourd'hui."
+    },
+    {
+      "en": "I want a cheap phone.",
+      "fr": "Je veux un téléphone pas cher."
+    }
+  ],
+  "expensive": [
+    {
+      "en": "Restaurants are expensive here.",
+      "fr": "Les restaurants sont chers ici."
+    },
+    {
+      "en": "It is an expensive car.",
+      "fr": "C'est une voiture chère."
+    }
+  ],
+  "ready": [
+    {
+      "en": "Dinner is ready.",
+      "fr": "Le dîner est prêt."
+    },
+    {
+      "en": "I am not ready to go.",
+      "fr": "Je ne suis pas prêt à partir."
+    }
+  ],
+  "busy": [
+    {
+      "en": "The street is very busy at noon.",
+      "fr": "La rue est très animée à midi."
+    },
+    {
+      "en": "She is too busy to call.",
+      "fr": "Elle est trop occupée pour appeler."
+    }
+  ],
+  "tired": [
+    {
+      "en": "She looks tired.",
+      "fr": "Elle a l'air fatiguée."
+    },
+    {
+      "en": "We are too tired to go out.",
+      "fr": "Nous sommes trop fatigués pour sortir."
+    }
+  ],
+  "late": [
+    {
+      "en": "It is already late.",
+      "fr": "Il est déjà tard."
+    },
+    {
+      "en": "Sorry, I am late!",
+      "fr": "Désolé, je suis en retard !"
+    }
+  ],
+  "early": [
+    {
+      "en": "You are early today.",
+      "fr": "Tu es en avance aujourd'hui."
+    },
+    {
+      "en": "The first train is very early.",
+      "fr": "Le premier train est très tôt."
+    }
+  ],
+  "free": [
+    {
+      "en": "The museum is free on Sundays.",
+      "fr": "Le musée est gratuit le dimanche."
+    },
+    {
+      "en": "Is this seat free?",
+      "fr": "Cette place est-elle libre ?"
+    }
+  ],
+  "maybe": [
+    {
+      "en": "Maybe it will rain.",
+      "fr": "Il va peut-être pleuvoir."
+    },
+    {
+      "en": "Maybe you are right.",
+      "fr": "Tu as peut-être raison."
+    }
+  ],
+  "really": [
+    {
+      "en": "Is it really cheap?",
+      "fr": "C'est vraiment bon marché ?"
+    },
+    {
+      "en": "She is really tired.",
+      "fr": "Elle est vraiment fatiguée."
+    }
+  ],
+  "also": [
+    {
+      "en": "He speaks French and also German.",
+      "fr": "Il parle français et aussi allemand."
+    },
+    {
+      "en": "Can I also pay by card?",
+      "fr": "Puis-je aussi payer par carte ?"
+    }
+  ],
+  "again": [
+    {
+      "en": "I will call again tomorrow.",
+      "fr": "Je rappellerai demain."
+    },
+    {
+      "en": "Try again later.",
+      "fr": "Réessaie plus tard."
+    }
+  ],
+  "enough": [
+    {
+      "en": "That is enough, thank you.",
+      "fr": "Ça suffit, merci."
+    },
+    {
+      "en": "Is this big enough?",
+      "fr": "Est-ce assez grand ?"
+    }
+  ],
+  "something": [
+    {
+      "en": "Do you want something to drink?",
+      "fr": "Veux-tu quelque chose à boire ?"
+    },
+    {
+      "en": "Something is wrong with my phone.",
+      "fr": "Quelque chose ne va pas avec mon téléphone."
+    }
+  ],
+  "never": [
+    {
+      "en": "She is never late.",
+      "fr": "Elle n'est jamais en retard."
+    },
+    {
+      "en": "We never eat in the car.",
+      "fr": "Nous ne mangeons jamais dans la voiture."
+    }
+  ],
+  "actually": [
+    {
+      "en": "Actually, the shop is closed today.",
+      "fr": "En fait, le magasin est fermé aujourd'hui."
+    },
+    {
+      "en": "It is actually quite easy.",
+      "fr": "C'est en fait assez facile."
+    }
+  ]
+}

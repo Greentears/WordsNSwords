@@ -1,7 +1,7 @@
 // Decks (languages), their names and special letters; the folder name of a person.
 
 export const DEFAULT_DECK = "pl-en";
-const DECK_NAMES: Record<string, string> = { "pl-en": "Polish → English", "fr-en": "French → English", "lv-lt": "Latvian → Lithuanian", "en-pl": "English → Polish", "nl-fr": "Dutch → French" };
+const DECK_NAMES: Record<string, string> = { "pl-en": "Polish → English", "fr-en": "French → English", "lv-lt": "Latvian → Lithuanian", "en-pl": "English → Polish", "nl-fr": "Dutch → French", "en-fr": "English → French" };
 const TRANSLATION_NAMES: Record<string, string> = { en: "English", fr: "French", lt: "Lithuanian", pl: "Polish" };
 
 /** The language you learn in a deck (its name, code and the special letters for the answer box) and the language

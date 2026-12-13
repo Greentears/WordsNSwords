@@ -1,0 +1,278 @@
+[
+    {
+        "word": "borrow",
+        "translation": "emprunter",
+        "sentence": "Can I borrow your pen?",
+        "sentence_translation": "Puis-je emprunter ton stylo ?"
+    },
+    {
+        "word": "carry",
+        "translation": "porter",
+        "sentence": "Can you carry this bag for me?",
+        "sentence_translation": "Peux-tu porter ce sac pour moi ?"
+    },
+    {
+        "word": "change",
+        "translation": "changer",
+        "sentence": "I want to change my seat.",
+        "sentence_translation": "Je veux changer de place."
+    },
+    {
+        "word": "choose",
+        "translation": "choisir",
+        "sentence": "It is hard to choose a restaurant.",
+        "sentence_translation": "C'est difficile de choisir un restaurant."
+    },
+    {
+        "word": "decide",
+        "translation": "décider",
+        "sentence": "We decide tomorrow.",
+        "sentence_translation": "Nous décidons demain."
+    },
+    {
+        "word": "enjoy",
+        "translation": "aimer / profiter de / apprécier",
+        "sentence": "I enjoy cooking on Sundays.",
+        "sentence_translation": "J'aime cuisiner le dimanche."
+    },
+    {
+        "word": "explain",
+        "translation": "expliquer",
+        "sentence": "Can you explain this word to me?",
+        "sentence_translation": "Peux-tu m'expliquer ce mot ?"
+    },
+    {
+        "word": "follow",
+        "translation": "suivre",
+        "sentence": "Follow me, please.",
+        "sentence_translation": "Suivez-moi, s'il vous plaît."
+    },
+    {
+        "word": "invite",
+        "translation": "inviter",
+        "sentence": "I want to invite you to dinner.",
+        "sentence_translation": "Je veux t'inviter à dîner."
+    },
+    {
+        "word": "join",
+        "translation": "rejoindre / se joindre à",
+        "sentence": "Do you want to join us?",
+        "sentence_translation": "Veux-tu te joindre à nous ?"
+    },
+    {
+        "word": "miss",
+        "translation": "manquer / rater",
+        "sentence": "I miss my family.",
+        "sentence_translation": "Ma famille me manque."
+    },
+    {
+        "word": "prefer",
+        "translation": "préférer",
+        "sentence": "I prefer tea to coffee.",
+        "sentence_translation": "Je préfère le thé au café."
+    },
+    {
+        "word": "prepare",
+        "translation": "préparer",
+        "sentence": "I prepare dinner at six.",
+        "sentence_translation": "Je prépare le dîner à dix-huit heures."
+    },
+    {
+        "word": "receive",
+        "translation": "recevoir",
+        "sentence": "I received your message.",
+        "sentence_translation": "J'ai reçu ton message."
+    },
+    {
+        "word": "spend",
+        "translation": "dépenser / passer",
+        "sentence": "I spend too much money on food.",
+        "sentence_translation": "Je dépense trop d'argent pour la nourriture."
+    },
+    {
+        "word": "visit",
+        "translation": "visiter / rendre visite à",
+        "sentence": "We visit my aunt on Sundays.",
+        "sentence_translation": "Nous rendons visite à ma tante le dimanche."
+    },
+    {
+        "word": "wear",
+        "translation": "porter",
+        "sentence": "She wears a red coat today.",
+        "sentence_translation": "Elle porte un manteau rouge aujourd'hui."
+    },
+    {
+        "word": "worry",
+        "translation": "s'inquiéter",
+        "sentence": "Don't worry, it is fine.",
+        "sentence_translation": "Ne t'inquiète pas, ça va."
+    },
+    {
+        "word": "appointment",
+        "translation": "le rendez-vous",
+        "sentence": "I have an appointment at ten.",
+        "sentence_translation": "J'ai un rendez-vous à dix heures."
+    },
+    {
+        "word": "bill",
+        "translation": "l'addition / la facture",
+        "sentence": "Can we have the bill, please?",
+        "sentence_translation": "Pouvons-nous avoir l'addition, s'il vous plaît ?"
+    },
+    {
+        "word": "boss",
+        "translation": "le patron / le chef",
+        "sentence": "My boss is very kind.",
+        "sentence_translation": "Mon patron est très gentil."
+    },
+    {
+        "word": "colleague",
+        "translation": "le collègue",
+        "sentence": "My colleague speaks four languages.",
+        "sentence_translation": "Mon collègue parle quatre langues."
+    },
+    {
+        "word": "customer",
+        "translation": "le client",
+        "sentence": "The customer is waiting at the desk.",
+        "sentence_translation": "Le client attend au comptoir."
+    },
+    {
+        "word": "guest",
+        "translation": "l'invité",
+        "sentence": "We have five guests for dinner.",
+        "sentence_translation": "Nous avons cinq invités pour le dîner."
+    },
+    {
+        "word": "health",
+        "translation": "la santé",
+        "sentence": "Health is more important than money.",
+        "sentence_translation": "La santé est plus importante que l'argent."
+    },
+    {
+        "word": "lesson",
+        "translation": "le cours / la leçon",
+        "sentence": "My English lesson starts at six.",
+        "sentence_translation": "Mon cours d'anglais commence à dix-huit heures."
+    },
+    {
+        "word": "message",
+        "translation": "le message",
+        "sentence": "I sent you a message this morning.",
+        "sentence_translation": "Je t'ai envoyé un message ce matin."
+    },
+    {
+        "word": "neighbour",
+        "translation": "le voisin / la voisine",
+        "sentence": "My neighbour has a big dog.",
+        "sentence_translation": "Mon voisin a un gros chien."
+    },
+    {
+        "word": "passport",
+        "translation": "le passeport",
+        "sentence": "Don't forget your passport.",
+        "sentence_translation": "N'oublie pas ton passeport."
+    },
+    {
+        "word": "plan",
+        "translation": "le projet / le plan",
+        "sentence": "What is your plan for the weekend?",
+        "sentence_translation": "Quel est ton plan pour le week-end ?"
+    },
+    {
+        "word": "salary",
+        "translation": "le salaire",
+        "sentence": "Her salary is good.",
+        "sentence_translation": "Son salaire est bon."
+    },
+    {
+        "word": "suitcase",
+        "translation": "la valise",
+        "sentence": "My suitcase is too heavy.",
+        "sentence_translation": "Ma valise est trop lourde."
+    },
+    {
+        "word": "traffic",
+        "translation": "la circulation",
+        "sentence": "The traffic is bad this morning.",
+        "sentence_translation": "La circulation est mauvaise ce matin."
+    },
+    {
+        "word": "angry",
+        "translation": "en colère / fâché",
+        "sentence": "He is angry with me.",
+        "sentence_translation": "Il est en colère contre moi."
+    },
+    {
+        "word": "boring",
+        "translation": "ennuyeux",
+        "sentence": "The film was boring.",
+        "sentence_translation": "Le film était ennuyeux."
+    },
+    {
+        "word": "comfortable",
+        "translation": "confortable",
+        "sentence": "This chair is very comfortable.",
+        "sentence_translation": "Cette chaise est très confortable."
+    },
+    {
+        "word": "dangerous",
+        "translation": "dangereux",
+        "sentence": "This road is dangerous at night.",
+        "sentence_translation": "Cette route est dangereuse la nuit."
+    },
+    {
+        "word": "famous",
+        "translation": "célèbre",
+        "sentence": "This restaurant is famous in Paris.",
+        "sentence_translation": "Ce restaurant est célèbre à Paris."
+    },
+    {
+        "word": "healthy",
+        "translation": "sain / en bonne santé",
+        "sentence": "I try to eat healthy food.",
+        "sentence_translation": "J'essaie de manger des aliments sains."
+    },
+    {
+        "word": "polite",
+        "translation": "poli",
+        "sentence": "The waiter is very polite.",
+        "sentence_translation": "Le serveur est très poli."
+    },
+    {
+        "word": "useful",
+        "translation": "utile",
+        "sentence": "This map is very useful.",
+        "sentence_translation": "Cette carte est très utile."
+    },
+    {
+        "word": "already",
+        "translation": "déjà",
+        "sentence": "I have already eaten.",
+        "sentence_translation": "J'ai déjà mangé."
+    },
+    {
+        "word": "almost",
+        "translation": "presque",
+        "sentence": "We are almost there.",
+        "sentence_translation": "Nous sommes presque arrivés."
+    },
+    {
+        "word": "suddenly",
+        "translation": "soudain / tout à coup",
+        "sentence": "Suddenly, the lights went out.",
+        "sentence_translation": "Soudain, les lumières se sont éteintes."
+    },
+    {
+        "word": "probably",
+        "translation": "probablement",
+        "sentence": "It will probably rain tomorrow.",
+        "sentence_translation": "Il va probablement pleuvoir demain."
+    },
+    {
+        "word": "although",
+        "translation": "bien que / même si",
+        "sentence": "I went out although I was tired.",
+        "sentence_translation": "Je suis sorti bien que je sois fatigué."
+    }
+]

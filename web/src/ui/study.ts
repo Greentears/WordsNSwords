@@ -1,4 +1,4 @@
-import { speak, speechSupported } from "../core/speech";
+import { languageTag, speak, speechSupported, warmUpSpeech } from "../core/speech";
 import { h, clear } from "./h";
 import { ARCHIVED, LEVELS, orderedCategories, TOP_LEVEL, levelIcon, levelName, type Mode } from "../core/deck";
 import type { Shell } from "./shell";
@@ -24,6 +24,8 @@ export function studyScreen(shell: Shell): HTMLElement {
   const { app } = shell;
   const deck = app.deck;
   const root = h("section", { class: "screen study" });
+  // the first touch on this screen wakes the phone's speech engine (silently), so the first 🔊 does not lag
+  if (speechSupported()) root.addEventListener("pointerdown", () => void warmUpSpeech(languageTag(app.deckId)), { once: true, passive: true });
   let revealed = false;
   let finished = false;
   let label = ""; // shown for searches

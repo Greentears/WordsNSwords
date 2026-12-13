@@ -130,7 +130,7 @@ export function moreScreen(shell: Shell): HTMLElement {
     const failed = d.words.filter((w) => w.fails > 0 && w.level !== ARCHIVED).length;
     body.append(
       h("div", { class: "group" },
-        row("Profile", `${app.settings.user} · ${deckLabel(app.deckId)}${app.level ? " · " + app.level : ""}${app.needsBackup ? " · " + t("Back up now!") : ""}`, "", () => { view = "profile"; render(); })),
+        row("Profile", `${app.settings.user} · ${deckLabel(app.deckId)}${app.level ? " · " + app.level : ""}`, "", () => { view = "profile"; render(); })),
 
       h("p", { class: "section-title" }, "Cards"),
       h("div", { class: "group" },
@@ -208,9 +208,9 @@ export function moreScreen(shell: Shell): HTMLElement {
 
       h("p", { class: "section-title" }, "Backup"),
       h("div", { class: "group" },
-        h("div", { class: "row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, "Last backup"), h("span", { class: "row-hint" }, app.needsBackup ? `${app.meta.changes} changes since. Back up now!` : `${app.meta.changes} changes since`)), h("span", { class: "val" }, fmtDate(app.meta.lastBackup))),
+        h("div", { class: "row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, "Last backup"), h("span", { class: "row-hint" }, `${app.meta.changes} changes since`)), h("span", { class: "val" }, fmtDate(app.meta.lastBackup))),
         h("div", { class: "row" }, h("button", { class: "btn primary", style: { flex: "1" }, onclick: exportBackup }, "Export backup"), h("button", { class: "btn", style: { flex: "1" }, onclick: () => fileIn.click() }, "Import…"))),
-      h("p", { class: "muted", style: { fontSize: "13px", padding: "6px 4px" } }, "Your progress lives only on this phone. On iPhone, Safari can erase it after weeks without use, so export a backup now and then. Import also accepts a plain words.json from the desktop app."),
+      h("p", { class: "muted", style: { fontSize: "13px", padding: "6px 4px" } }, "Your cards, progress, statistics and dungeon are also kept online whenever you are connected, so a backup file is only an extra copy. Settings stay on this phone. Import also accepts a plain words.json from the desktop app."),
 
       h("p", { class: "section-title" }, "Danger zone"),
       h("div", { class: "group" },

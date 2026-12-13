@@ -277,12 +277,10 @@
  "Missed in a quiz, worst first": "Pomyłki w quizach, najgorsze najpierw",
  "Backup": "Kopia zapasowa",
  "Last backup": "Ostatnia kopia",
- "{} changes since. Back up now!": "Zmian od tamtej pory: {}. Zrób kopię teraz!",
  "{} changes since": "Zmian od tamtej pory: {}",
  "never": "nigdy",
  "Export backup": "Eksportuj kopię",
  "Import…": "Importuj…",
- "Your progress lives only on this phone. On iPhone, Safari can erase it after weeks without use, so export a backup now and then. Import also accepts a plain words.json from the desktop app.": "Twoje postępy są tylko na tym telefonie. Na iPhonie Safari może je usunąć po tygodniach nieużywania, więc od czasu do czasu eksportuj kopię. Import przyjmuje też zwykły words.json z aplikacji na komputer.",
  "Danger zone": "Strefa zagrożenia",
  "Reset saved progress?": "Zresetować zapisane postępy?",
  "All levels and fail counts are removed. Your cards stay.": "Wszystkie poziomy i liczniki błędów zostaną usunięte. Fiszki zostają.",
@@ -514,7 +512,6 @@
  "Profile": "Profil",
  "You": "Ty",
  "Progress": "Postępy",
- "Back up now!": "Zrób kopię teraz!",
  "I speak": "Mówię po",
  "I speak:": "Mówię po:",
  "I want to learn:": "Chcę się uczyć:",
@@ -1254,5 +1251,9 @@
  "Open the shop": "Otwórz sklep",
  "Needs {} words, you have {}.": "Potrzeba {} słów, masz {}.",
  "Next goal: {} words for {}": "Następny cel: {} słów dla: {}",
- "Already cleared: replays pay half the XP and coins. Boss drops stay the same.": "Już ukończony: powtórki dają połowę XP i monet. Łupy z bossów bez zmian."
+ "Already cleared: replays pay half the XP and coins. Boss drops stay the same.": "Już ukończony: powtórki dają połowę XP i monet. Łupy z bossów bez zmian.",
+ "Your cards, progress, statistics and dungeon are also kept online whenever you are connected, so a backup file is only an extra copy. Settings stay on this phone. Import also accepts a plain words.json from the desktop app.": "Twoje karty, postępy, statystyki i loch są też zapisywane online, gdy masz połączenie, więc plik kopii zapasowej to tylko dodatkowa kopia. Ustawienia zostają na tym telefonie. Import przyjmuje też zwykły plik words.json z aplikacji na komputer.",
+ "Wear it": "Załóż",
+ "Choose": "Wybierz",
+ "New!": "Nowy!"
 }

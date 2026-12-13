@@ -41,12 +41,12 @@ test("titles: a fresh hero has only the first one, achievements add more, the ch
   assert.deepEqual(again.takeNewTitles(), [], "nothing is announced twice");
   const list = again.titleList();
   assert.equal(list.length, TITLES.length);
-  assert.deepEqual(list.find((t) => t.key === "relentless"), { key: "relentless", name: "Relentless", how: "Keep a daily streak of {} days", need: 10, have: 6, earned: false, selected: false });
+  assert.deepEqual(list.find((t) => t.key === "relentless"), { key: "relentless", name: "Relentless", how: "Keep a daily streak of {} days", need: 10, have: 6, earned: false, selected: false, isNew: false });
 });
 
 test("titles: rubbish in the save is cleaned", () => {
-  assert.deepEqual(cleanTitles({ earned: ["knight", "nonsense", 5], selected: "champion" }), { earned: ["novice", "knight"], selected: "novice" });
-  assert.deepEqual(cleanTitles("x"), { earned: ["novice"], selected: "novice" });
+  assert.deepEqual(cleanTitles({ earned: ["knight", "nonsense", 5], selected: "champion" }), { earned: ["novice", "knight"], selected: "novice", seen: ["novice"] });
+  assert.deepEqual(cleanTitles("x"), { earned: ["novice"], selected: "novice", seen: ["novice"] });
 });
 
 test("Streak Freeze: one for every missed day keeps the streak, and they are used up", () => {
@@ -91,4 +91,19 @@ test("Streak Freeze: once a week, at most 3, never used in a fight", () => {
   assert.equal(m.inventory.count("streak_freeze"), 3, "not consumed");
   const again = new GameManager({ words }, examples, (m as any).repo, () => 0.5, () => "2026-01-26");
   assert.throws(() => again.buy("streak_freeze"), /Already bought this week|You can't carry more/, "the weekly limit is saved");
+});
+
+test("titles: an earned title is new until the list is opened or the title is worn", () => {
+  const { m: g } = game({ version: 2, player: { name: "T", level: 20, xp: 0, coins: 0, hp: 50, max_hp: 50 } });
+  g.save();
+  assert.ok(g.titleList().some((t) => t.isNew), "a title earned by level 20 is new");
+  const n = g.newTitleCount;
+  assert.ok(n >= 1);
+  const key = g.titleList().find((t) => t.isNew)!.key;
+  g.selectTitle(key);
+  assert.equal(g.newTitleCount, n - 1, "wearing a title counts as having seen it");
+  g.markTitlesSeen();
+  assert.equal(g.newTitleCount, 0, "opening the list clears the rest");
+  assert.deepEqual(cleanTitles({ earned: ["knight"], seen: ["knight", "ghost", 3] }).seen, ["novice", "knight"], "seen is cleaned like earned");
+  assert.deepEqual(cleanTitles({ earned: ["knight"], seen: ["champion"] }).seen, ["novice"], "a title that is not earned cannot be seen");
 });

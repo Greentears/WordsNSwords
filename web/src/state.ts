@@ -29,7 +29,6 @@ export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "pa
 export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false };
 export interface Meta { lastBackup: number | null; changes: number }
 
-export const NUDGE_AFTER_CHANGES = 40;
 
 /** The dungeon asks questions about the player's words: with fewer cards than this it stays closed. */
 export const DUNGEON_MIN_WORDS = 20;
@@ -529,11 +528,6 @@ export class App {
   /** How many more words the dungeon needs before it opens (0: it is open). */
   get dungeonWordsMissing(): number { return Math.max(0, DUNGEON_MIN_WORDS - this.deck.words.length); }
 
-  /** True when a backup is worth suggesting. */
-  get needsBackup(): boolean {
-    if (this.meta.changes < NUDGE_AFTER_CHANGES) return false;
-    return true;
-  }
 
   emit() { this.listeners.forEach((f) => f()); }
 

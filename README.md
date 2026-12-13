@@ -431,6 +431,62 @@ WORDS:
 ````
 <!-- /prompt:en-pl -->
 
+### English → French
+
+For a French speaker learning English: starter lists of about 60 (A1), 46 (`a2/`) and 46 (`b1/`) cards, chosen by the level picked on the first screen (B2 and above also get the B1 list), plus a list of common words to pick from. The A1 list skips the very first basics. Same layout as the Polish one: no tables, only words, example sentences and practice sentences.
+
+<!-- prompt:en-fr -->
+````text
+You are helping me build an English -> French vocabulary deck (I am a French speaker learning English). For the words at the end, write ONE JSON object
+and nothing else: no explanation, no markdown fence.
+
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: a conjugated verb ("goes", "went"), a plural ("children"), a comparative ("better"). Before anything else,
+convert each one to its dictionary form and make the CARD that form:
+  - verb -> the base form without "to" ("goes" -> "go"),
+  - noun -> singular, without an article ("children" -> "child"),
+  - adjective -> the basic form ("better" -> "good").
+The "translation" is the meaning of the dictionary form, in French (a French infinitive "aller", not "je vais"; a noun WITH its French article: "la maison"). Never make a card for an inflected form.
+If two of my words give the same dictionary form, make ONE card. The form I typed may appear in the card's example sentence.
+If I wrote alternatives with " / ", keep them exactly. Fixed phrases ("good morning", "how are you?") are allowed as one card.
+
+"words": one entry per word:
+  {"word": "<English card text>", "translation": "<short French meaning>",
+   "sentence": "<one natural English sentence using the word, level A1-A2>",
+   "sentence_translation": "<its French translation>"}
+  - translation: concise; alternatives separated by " / "; write verbs as a French infinitive (e.g. "être") and nouns with their article (e.g. "le chien").
+
+"verbs", "nouns", "adjectives": English has no declension tables in this deck, so these three are ALWAYS [] (empty).
+
+"examples": {"<card text exactly>": [two more natural sentences {"en": "<English>", "fr": "<French>"} using the word in
+  different situations]}
+
+"sentences": 5 to 10 short practice sentences that combine several of the words:
+  [{"en": "<English>", "fr": "<French>", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \].
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
+
+Rules: valid JSON (double quotes, no trailing commas, no comments, French letters (é è ê à â ç î ï ô ù û ë œ) as normal UTF-8 text). Every
+"card" and every item in "words" lists must be written exactly like the "word" of an entry in "words". Do not
+invent forms; if unsure, give the most standard form.
+
+WORDS:
+- go
+- children
+- better
+````
+<!-- /prompt:en-fr -->
+
 ## Publishing the phone app (GitHub Pages)
 
 1. Push this folder to GitHub (GitHub Desktop: *Add local repository*, Commit, Push).
@@ -442,6 +498,18 @@ The workflow runs all tests first and only publishes if they pass.
 
 **Moving from the Netlify version:** the phone keeps its data per website address, so the new address starts empty.
 In the old app: *More -> Export backup*. In the new app: type your name, then *More -> Profile -> Import -> Replace everything*.
+
+## Publishing with Firebase Hosting
+
+The repository has `firebase.json` (serves `web/dist`, sets the security headers, no-cache for code files) and `.firebaserc` (project `wordsnswords`).
+
+1. `firebase login`, then from the repository root: `cd web && npm install && npm run build && cd ..`
+2. `firebase deploy --only hosting` -> the app is at `https://wordsnswords.web.app` (and `.firebaseapp.com`).
+3. Google sign-in: in Google Cloud Console -> APIs & Services -> Credentials -> the Web OAuth client, add both addresses under *Authorized JavaScript origins*.
+4. Automatic publishing: add a repository secret `FIREBASE_SERVICE_ACCOUNT_WORDSNSWORDS` (a service account JSON key with the *Firebase Hosting Admin* role). The workflow `firebase-hosting.yml` then tests and deploys on every push to main. Once it works, delete `pages.yml` to stop publishing to GitHub Pages.
+5. Rules are published separately and on purpose: `firebase deploy --only firestore:rules`.
+
+The `Content-Security-Policy-Report-Only` header only reports; open the browser console on the live site, use sign-in, sync and the dungeon, and fix anything it lists before turning it into `Content-Security-Policy`.
 
 ## Running things
 

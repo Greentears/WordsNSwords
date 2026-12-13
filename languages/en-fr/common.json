@@ -1,0 +1,380 @@
+[
+ {
+  "word": "know",
+  "translation": "savoir / connaître",
+  "sentence": "I know where he lives.",
+  "sentence_translation": "Je sais où il habite."
+ },
+ {
+  "word": "say",
+  "translation": "dire",
+  "sentence": "What did you say?",
+  "sentence_translation": "Qu'est-ce que tu as dit ?"
+ },
+ {
+  "word": "tell",
+  "translation": "dire / raconter",
+  "sentence": "Tell me the truth.",
+  "sentence_translation": "Dis-moi la vérité."
+ },
+ {
+  "word": "think",
+  "translation": "penser / croire",
+  "sentence": "I think it is a good idea.",
+  "sentence_translation": "Je pense que c'est une bonne idée."
+ },
+ {
+  "word": "feel",
+  "translation": "se sentir / sentir",
+  "sentence": "I feel better today.",
+  "sentence_translation": "Je me sens mieux aujourd'hui."
+ },
+ {
+  "word": "give",
+  "translation": "donner",
+  "sentence": "Can you give me some water?",
+  "sentence_translation": "Peux-tu me donner de l'eau ?"
+ },
+ {
+  "word": "take",
+  "translation": "prendre",
+  "sentence": "I take the bus to work.",
+  "sentence_translation": "Je prends le bus pour aller au travail."
+ },
+ {
+  "word": "put",
+  "translation": "mettre / poser",
+  "sentence": "Put the bag on the table.",
+  "sentence_translation": "Mets le sac sur la table."
+ },
+ {
+  "word": "keep",
+  "translation": "garder",
+  "sentence": "Keep the change.",
+  "sentence_translation": "Gardez la monnaie."
+ },
+ {
+  "word": "show",
+  "translation": "montrer",
+  "sentence": "Can you show me the way?",
+  "sentence_translation": "Peux-tu me montrer le chemin ?"
+ },
+ {
+  "word": "walk",
+  "translation": "marcher / aller à pied",
+  "sentence": "I walk to school every day.",
+  "sentence_translation": "Je vais à l'école à pied tous les jours."
+ },
+ {
+  "word": "run",
+  "translation": "courir",
+  "sentence": "She runs in the park on Sunday.",
+  "sentence_translation": "Elle court dans le parc le dimanche."
+ },
+ {
+  "word": "drive",
+  "translation": "conduire",
+  "sentence": "He drives to work.",
+  "sentence_translation": "Il va au travail en voiture."
+ },
+ {
+  "word": "sit",
+  "translation": "s'asseoir / être assis",
+  "sentence": "Please sit down.",
+  "sentence_translation": "Asseyez-vous, s'il vous plaît."
+ },
+ {
+  "word": "hope",
+  "translation": "espérer",
+  "sentence": "I hope you like it.",
+  "sentence_translation": "J'espère que ça te plaît."
+ },
+ {
+  "word": "read",
+  "translation": "lire",
+  "sentence": "I read the news every morning.",
+  "sentence_translation": "Je lis les nouvelles tous les matins."
+ },
+ {
+  "word": "write",
+  "translation": "écrire",
+  "sentence": "Please write your name here.",
+  "sentence_translation": "Écris ton nom ici, s'il te plaît."
+ },
+ {
+  "word": "listen",
+  "translation": "écouter",
+  "sentence": "Listen to this song.",
+  "sentence_translation": "Écoute cette chanson."
+ },
+ {
+  "word": "watch",
+  "translation": "regarder",
+  "sentence": "We watch a film on Friday.",
+  "sentence_translation": "Nous regardons un film le vendredi."
+ },
+ {
+  "word": "send",
+  "translation": "envoyer",
+  "sentence": "I send an email to my boss.",
+  "sentence_translation": "J'envoie un e-mail à mon chef."
+ },
+ {
+  "word": "can",
+  "translation": "pouvoir / savoir",
+  "sentence": "I can swim.",
+  "sentence_translation": "Je sais nager."
+ },
+ {
+  "word": "must",
+  "translation": "devoir",
+  "sentence": "You must show your passport.",
+  "sentence_translation": "Tu dois montrer ton passeport."
+ },
+ {
+  "word": "family",
+  "translation": "la famille",
+  "sentence": "My family lives in Lyon.",
+  "sentence_translation": "Ma famille habite à Lyon."
+ },
+ {
+  "word": "child",
+  "translation": "l'enfant",
+  "sentence": "The child is asleep.",
+  "sentence_translation": "L'enfant dort."
+ },
+ {
+  "word": "home",
+  "translation": "la maison / chez soi",
+  "sentence": "I am at home.",
+  "sentence_translation": "Je suis à la maison."
+ },
+ {
+  "word": "country",
+  "translation": "le pays",
+  "sentence": "France is a beautiful country.",
+  "sentence_translation": "La France est un beau pays."
+ },
+ {
+  "word": "food",
+  "translation": "la nourriture",
+  "sentence": "The food is very good here.",
+  "sentence_translation": "La nourriture est très bonne ici."
+ },
+ {
+  "word": "morning",
+  "translation": "le matin",
+  "sentence": "I drink coffee in the morning.",
+  "sentence_translation": "Je bois du café le matin."
+ },
+ {
+  "word": "evening",
+  "translation": "le soir",
+  "sentence": "We eat at seven in the evening.",
+  "sentence_translation": "Nous mangeons à sept heures du soir."
+ },
+ {
+  "word": "night",
+  "translation": "la nuit",
+  "sentence": "I sleep well at night.",
+  "sentence_translation": "Je dors bien la nuit."
+ },
+ {
+  "word": "year",
+  "translation": "l'an / l'année",
+  "sentence": "I have lived here for a year.",
+  "sentence_translation": "J'habite ici depuis un an."
+ },
+ {
+  "word": "time",
+  "translation": "le temps / l'heure / la fois",
+  "sentence": "I don't have time.",
+  "sentence_translation": "Je n'ai pas le temps."
+ },
+ {
+  "word": "hand",
+  "translation": "la main",
+  "sentence": "Give me your hand.",
+  "sentence_translation": "Donne-moi la main."
+ },
+ {
+  "word": "door",
+  "translation": "la porte",
+  "sentence": "The door is open.",
+  "sentence_translation": "La porte est ouverte."
+ },
+ {
+  "word": "table",
+  "translation": "la table",
+  "sentence": "Our table is near the window.",
+  "sentence_translation": "Notre table est près de la fenêtre."
+ },
+ {
+  "word": "window",
+  "translation": "la fenêtre",
+  "sentence": "The window is open.",
+  "sentence_translation": "La fenêtre est ouverte."
+ },
+ {
+  "word": "kitchen",
+  "translation": "la cuisine",
+  "sentence": "I am in the kitchen.",
+  "sentence_translation": "Je suis dans la cuisine."
+ },
+ {
+  "word": "doctor",
+  "translation": "le médecin",
+  "sentence": "I need to see a doctor.",
+  "sentence_translation": "Je dois voir un médecin."
+ },
+ {
+  "word": "bus",
+  "translation": "le bus",
+  "sentence": "The bus stops here.",
+  "sentence_translation": "Le bus s'arrête ici."
+ },
+ {
+  "word": "breakfast",
+  "translation": "le petit-déjeuner",
+  "sentence": "I have breakfast at seven.",
+  "sentence_translation": "Je prends le petit-déjeuner à sept heures."
+ },
+ {
+  "word": "dinner",
+  "translation": "le dîner",
+  "sentence": "Dinner is at eight.",
+  "sentence_translation": "Le dîner est à huit heures."
+ },
+ {
+  "word": "old",
+  "translation": "vieux / âgé",
+  "sentence": "This is an old house.",
+  "sentence_translation": "C'est une vieille maison."
+ },
+ {
+  "word": "young",
+  "translation": "jeune",
+  "sentence": "She is very young.",
+  "sentence_translation": "Elle est très jeune."
+ },
+ {
+  "word": "hot",
+  "translation": "chaud",
+  "sentence": "It is very hot today.",
+  "sentence_translation": "Il fait très chaud aujourd'hui."
+ },
+ {
+  "word": "important",
+  "translation": "important",
+  "sentence": "This is an important meeting.",
+  "sentence_translation": "C'est une réunion importante."
+ },
+ {
+  "word": "different",
+  "translation": "différent",
+  "sentence": "This city is different from Paris.",
+  "sentence_translation": "Cette ville est différente de Paris."
+ },
+ {
+  "word": "same",
+  "translation": "le même / pareil",
+  "sentence": "We have the same phone.",
+  "sentence_translation": "Nous avons le même téléphone."
+ },
+ {
+  "word": "wrong",
+  "translation": "faux / mauvais",
+  "sentence": "This answer is wrong.",
+  "sentence_translation": "Cette réponse est fausse."
+ },
+ {
+  "word": "right",
+  "translation": "juste / correct",
+  "sentence": "You are right.",
+  "sentence_translation": "Tu as raison."
+ },
+ {
+  "word": "near",
+  "translation": "proche / près",
+  "sentence": "The hotel is near the station.",
+  "sentence_translation": "L'hôtel est près de la gare."
+ },
+ {
+  "word": "far",
+  "translation": "loin",
+  "sentence": "Is it far from here?",
+  "sentence_translation": "Est-ce loin d'ici ?"
+ },
+ {
+  "word": "sad",
+  "translation": "triste",
+  "sentence": "She is sad today.",
+  "sentence_translation": "Elle est triste aujourd'hui."
+ },
+ {
+  "word": "sensible",
+  "translation": "raisonnable",
+  "sentence": "That is a sensible idea.",
+  "sentence_translation": "C'est une idée raisonnable."
+ },
+ {
+  "word": "usually",
+  "translation": "d'habitude / généralement",
+  "sentence": "I usually walk to work.",
+  "sentence_translation": "D'habitude, je vais au travail à pied."
+ },
+ {
+  "word": "soon",
+  "translation": "bientôt",
+  "sentence": "See you soon!",
+  "sentence_translation": "À bientôt !"
+ },
+ {
+  "word": "together",
+  "translation": "ensemble",
+  "sentence": "We travel together.",
+  "sentence_translation": "Nous voyageons ensemble."
+ },
+ {
+  "word": "too",
+  "translation": "trop / aussi",
+  "sentence": "It is too late.",
+  "sentence_translation": "Il est trop tard."
+ },
+ {
+  "word": "quite",
+  "translation": "assez / plutôt",
+  "sentence": "The film is quite good.",
+  "sentence_translation": "Le film est plutôt bon."
+ },
+ {
+  "word": "which",
+  "translation": "quel / lequel",
+  "sentence": "Which bus do I take?",
+  "sentence_translation": "Quel bus dois-je prendre ?"
+ },
+ {
+  "word": "eventually",
+  "translation": "finalement / à la fin",
+  "sentence": "Eventually, we found the restaurant.",
+  "sentence_translation": "Finalement, nous avons trouvé le restaurant."
+ },
+ {
+  "word": "until",
+  "translation": "jusqu'à",
+  "sentence": "I work until six.",
+  "sentence_translation": "Je travaille jusqu'à dix-huit heures."
+ },
+ {
+  "word": "before",
+  "translation": "avant",
+  "sentence": "Call me before noon.",
+  "sentence_translation": "Appelle-moi avant midi."
+ },
+ {
+  "word": "after",
+  "translation": "après",
+  "sentence": "We eat after the film.",
+  "sentence_translation": "Nous mangeons après le film."
+ }
+]

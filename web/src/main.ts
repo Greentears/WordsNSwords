@@ -86,8 +86,6 @@ async function boot() {
       (screens.study as any).refresh(label);
     },
     refreshBadges() {
-      tabButtons.more.querySelector(".dot")?.remove();
-      if (app.needsBackup) tabButtons.more.append(h("span", { class: "dot", title: "Back up your progress" }));
     },
   };
 
