@@ -30,7 +30,7 @@ export function memoryRtdb({ skewMs = 0 } = {}) {
   function canWrite(p, value, uid) {
     if (!uid) return false;
     const [root, a, b, c] = p;
-    if (root === "friends" && p.length === 2) return a === uid && (value === null || (only(value, Object.keys(value)) && Object.keys(value).length <= 200 && Object.values(value).every((x) => x === true)));
+    if (root === "friends" && p.length === 2) return a === uid && (value === null || (only(value, Object.keys(value)) && Object.keys(value).every((k) => k.length <= 128) && Object.values(value).every((x) => x === true)));
     if (root === "presence" && p.length === 2) {
       if (a !== uid) return false;
       if (value === null) return true;

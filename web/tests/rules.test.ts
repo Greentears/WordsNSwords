@@ -36,4 +36,17 @@ test("database.rules.json: closed at the root, no bare true, the four places exi
   assert.ok(raw.includes("auth != null") || raw.includes("auth.uid"), "rules use the signed-in account");
   const fb = JSON.parse(readFileSync(new URL("../../firebase.json", import.meta.url), "utf8"));
   assert.equal(fb.database.rules, "database.rules.json");
+  // Realtime Database rules know only these methods; Firebase refused `numChildren` (it is not part of the language) when the file was deployed.
+  const known = new Set(["exists", "val", "child", "hasChild", "hasChildren", "isString", "isNumber", "isBoolean", "parent", "beginsWith", "endsWith", "matches", "contains", "length", "replace", "toLowerCase", "toUpperCase", "hasAny", "hasAll", "getPriority"]);
+  const exprs: string[] = [];
+  (function walk(n: unknown, key = ""): void {
+    if (typeof n === "string" && /^\.(read|write|validate)$/.test(key)) exprs.push(n);
+    else if (n && typeof n === "object") for (const [k, v] of Object.entries(n)) walk(v, k);
+  })(r);
+  assert.ok(exprs.length >= 20, "found " + exprs.length + " rule expressions");
+  for (const e of exprs) {
+    const code = e.replace(/'[^']*'/g, "''").replace(/\/[^/]+\/[a-z]*/g, "re");        // text inside quotes and the regular expression do not count
+    for (const m of code.matchAll(/\.([A-Za-z]+)\s*\(/g)) assert.ok(known.has(m[1]), "unknown rules method: " + m[1] + " in " + e);
+    for (const m of code.matchAll(/\.([A-Za-z]+)\b(?!\s*\()/g)) assert.ok(m[1] === "uid" || m[1] === "length", "unknown rules property: " + m[1] + " in " + e);
+  }
 });

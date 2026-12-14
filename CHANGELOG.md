@@ -9,6 +9,9 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.71.1
+- Fixed `database.rules.json`: Firebase refused it (`numChildren` does not exist in Realtime Database rules). The limit of 200 friends per list is gone; each friend key is still limited to 128 characters. A test now checks every method used in the rules against the language's real list.
+
 ## 1.71.0
 - **Realtime Database** added for live features (config: `databaseURL` in `firebase-config.json`; rules: `database.rules.json`, published with `firebase deploy --only database`). The CSP allows `*.firebasedatabase.app`.
 - **Friends: online dot and activity.** A green dot next to a friend who was active in the last 2.5 minutes, "Online" with what he is doing (studying, reviewing, in the dungeon, in the Endless Tower at floor N, in a duel), online friends first, and "N online" in the heading. The list of friends is refreshed every 15 s while the page is open. "Appear offline" removes your presence and hides the dot.
