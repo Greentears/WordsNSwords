@@ -9,6 +9,47 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.71.0
+- **Realtime Database** added for live features (config: `databaseURL` in `firebase-config.json`; rules: `database.rules.json`, published with `firebase deploy --only database`). The CSP allows `*.firebasedatabase.app`.
+- **Friends: online dot and activity.** A green dot next to a friend who was active in the last 2.5 minutes, "Online" with what he is doing (studying, reviewing, in the dungeon, in the Endless Tower at floor N, in a duel), online friends first, and "N online" in the heading. The list of friends is refreshed every 15 s while the page is open. "Appear offline" removes your presence and hides the dot.
+- **Tower duel.** A friend's ⋯ menu → "Tower duel": pick the **standard hero** (level 20, no gear, fair) or **my hero** (as he is now), invite; the friend accepts or declines; after a 3 s countdown both climb the Endless Tower for 10 minutes and see each other's floor live. The higher floor wins; no coins, XP or loot, no items, and the real hero, coins and tower progress are untouched.
+- Fixed while testing: the next floor was never entered after a won floor in a duel, and the "Give up" confirmation opened under the duel screen.
+- New texts in Polish, Lithuanian and French (own translations, unverified).
+
+## 1.70.0
+- **Word challenges** (More → Friends → a friend's ⋯ menu → "Challenge with a word").
+  - The friend card now also shows the learner's level (`lvl`). The app builds a prompt for that friend's language and level (A2 to B1 when no level is set), asking the AI for 3 useful words from random topics.
+  - You paste the AI's answer, the app checks it, you pick one of the 3 words and send it. The word goes only to the friend, never into your own deck, so you can challenge friends who learn other languages.
+  - One pending challenge per friend: a second one waits until the first is answered. You can cancel yours from the same menu.
+  - The friend sees a sheet when the app opens (and in the Friends page) with Accept, Not now, Decline and Report. Accepting adds the card through the normal word adding. It is marked "From <name>" and has its own purple background. A word they already have is not added twice. If the word is for another language list, the sheet says to switch in More → Profile first.
+  - No XP or coins for sending or accepting. Only friends can send, and the text is size-limited and shown with the AI label.
+  - A card added from a challenge keeps the sender's name (`from`) when it is merged into the deck.
+- The contact e-mail is no longer shown on the Friends page. The page links to the privacy policy.
+- New Firestore collection `challenges`, and the `social` card allows `lvl`: **publish both rules files again.**
+- New Polish, Lithuanian and French texts are my own translations.
+- New browser test with two phones (`challenge.mjs`).
+
+## 1.69.0
+- **Friends** (More → Friends, for signed-in players with a name).
+  - Add a friend by typing their exact name. They get a request and accept or decline; nothing is visible before they accept.
+  - A friend's card shows the hero (dressed as in the game) with the companion, level and title, the language they learn, and "Online" (active in the last 5 minutes) or "Last seen 3 h ago". The card is updated when the app opens and, while it is used, at most every 5 minutes.
+  - "Appear offline" in the Friends page hides the last seen time; friends still see the level and hero.
+  - Remove a friend, block a player (no more requests from them) or report one (reasons: name, behaviour, other). Reports go to the Firebase console (`userreports`). The contact address is in the page.
+  - Rude names are refused when a new name is reserved (a short filter; names from before are not affected).
+  - "Delete my account" now also erases the card, the friendships (both halves) and the blocks.
+- **New Firestore rules to publish** (`friends`, `social`, `blocks`, `userreports`; in both rules files). Until they are published the Friends page says it cannot reach the server.
+- Menus: new texts in Polish, Lithuanian and French (my own translations, not checked by native speakers).
+- Tests: friend flows against a fake Firestore (requests, accepting, who can read a card, blocking, reports, account deletion), the name filter, and a two-phone browser test. The rules themselves are only checked as text; try them in the Firebase Rules Playground or the emulator.
+
+## 1.68.0
+- **French menus.** The whole app (1,257 texts) is available in French. It switches on by itself when a French speaker picks "Français" on the first screen, or opens a deck explained in French (Dutch → French, English → French). It can also be chosen in More → Menu language.
+- The French texts are my own translation and have not been checked by a native speaker.
+- New deck names in the dictionaries: "Dutch → French", "English → French", "Dutch".
+- Tests: French has every text the Polish dictionary has, with the same `{}` parts; a browser test checks the welcome screen in French.
+
+## 1.67.1
+- Build tools: `@types/node` is now listed in `web/package.json`. It was installed on the development machine but missing from the list, so the type check failed on GitHub ("Cannot find type definition file for 'node'").
+
 ## 1.67.0
 - English → French (French speakers): starter lists for A2 (46 cards: everyday verbs, work and travel nouns, adjectives, small words) and B1 (46 cards: opinions, work, decisions, linking words, plus French "false friends" such as attend, support, pretend, advice, disappointed), each with examples and practice sentences. The level chosen on the first screen picks the list: A1 or Skip = the basic list, A2 = A2, B1 and above = B1.
 - The same rule now works for any deck that has an `a2` and/or `b1` folder (Dutch keeps A2 for B1 and above).

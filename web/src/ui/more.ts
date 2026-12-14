@@ -8,6 +8,7 @@ import { kvClearAll } from "../store";
 import type { Shell } from "./shell";
 import { seg, toggleRow } from "./shell";
 import { introSheet, tipsSheet } from "./guide";
+import { friendsSheet } from "./friends";
 import { UI_LANGUAGES, isUiLang, t, uiLang, type UiLang } from "../i18n";
 
 declare const __APP_VERSION__: string;
@@ -158,6 +159,9 @@ export function moreScreen(shell: Shell): HTMLElement {
           const s = seg<Settings["theme"]>([["system", "System"], ["light", "Light"], ["dark", "Dark"], ["dungeon", "Dungeon"], ["parchment", "Parchment"], ["forest", "Forest"], ["comic", "Comic"], ["neon", "Neon"], ["castle", "Castle"], ["candy", "Candy"], ["ornate", "Ornate"]], app.settings.theme, (v) => { app.settings.theme = v; app.saveSettings(); });
           s.classList.add("wrap"); return s;
         })())),
+
+      ...(app.cloud ? [h("p", { class: "section-title" }, "Friends"),
+        h("div", { class: "group" }, row("Friends", app.me ? "Add friends and see how they are doing" : "Sign in and choose your name to use friends", "", () => friendsSheet(shell)))] : []),
 
       h("p", { class: "section-title" }, "Help"),
       h("div", { class: "group" },

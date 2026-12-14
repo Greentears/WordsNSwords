@@ -1,4 +1,5 @@
 import { languageTag, speak, speechSupported, warmUpSpeech } from "../core/speech";
+import { t } from "../i18n";
 import { h, clear } from "./h";
 import { ARCHIVED, LEVELS, orderedCategories, TOP_LEVEL, levelIcon, levelName, type Mode } from "../core/deck";
 import type { Shell } from "./shell";
@@ -143,8 +144,9 @@ export function studyScreen(shell: Shell): HTMLElement {
       const w = deck.current;
       const front = eng ? w.translation : w.word;
       const back = eng ? w.word : w.translation;
-      const card = h("div", { class: "card" + (revealed ? " revealed" : ""), role: "button", tabindex: "0", "aria-label": revealed ? "Card, tap to hide the answer" : "Card, tap to reveal the answer" },
-        h("div", { class: "card-meta" }, h("span", { class: `pill lv-${w.level ?? "n"}` }, `${levelIcon(w.level)} ${levelName(w.level)}`), w.fails > 0 && h("span", { class: "fails" }, `failed ${w.fails}×`),
+      const from = typeof w.extra.from === "string" ? w.extra.from : "";
+      const card = h("div", { class: "card" + (revealed ? " revealed" : "") + (from ? " from-friend" : ""), role: "button", tabindex: "0", "aria-label": revealed ? "Card, tap to hide the answer" : "Card, tap to reveal the answer" },
+        h("div", { class: "card-meta" }, h("span", { class: `pill lv-${w.level ?? "n"}` }, `${levelIcon(w.level)} ${levelName(w.level)}`), from && h("span", { class: "pill from-pill" }, `🎯 ${t("From")} ${from}`), w.fails > 0 && h("span", { class: "fails" }, `failed ${w.fails}×`),
           speechSupported() && h("button", { class: "speak", type: "button", "aria-label": `Hear "${w.word}"`,
             onpointerdown: (e: Event) => e.stopPropagation(), onpointerup: (e: Event) => e.stopPropagation(), onkeydown: (e: Event) => e.stopPropagation(),
             onclick: async (e: Event) => { e.stopPropagation(); const problem = await speak(w.word, app.deckId); if (problem) shell.toast(problem); } }, "🔊"),

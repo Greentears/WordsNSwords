@@ -45,6 +45,7 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
     // with an account the name is the account's; a name that has none yet is reserved first (it fails when somebody has it)
     if (app.cloud && app.session && !app.profile) {
       const claimed = await app.claimOwnName(name);
+      if (claimed === "rude") { busy(false); showStart(true); message.textContent = t("This name is not allowed. Please choose another one."); return; }
       if (claimed === "taken") { busy(false); showStart(true); message.textContent = t("This name already belongs to another account. Choose another name."); return; }
       if (claimed === "error") { busy(false); showStart(true); message.textContent = t("Could not reach the online storage. Check the connection and try again."); return; }
     }

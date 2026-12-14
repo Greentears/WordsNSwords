@@ -15,5 +15,3 @@ desktop/build/
 dungeon_progress.json
 progress.json
 .DS_Store
-firebase-debug.log
-*-debug.log

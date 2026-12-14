@@ -39,11 +39,11 @@ function sprite(pixels: Pixels, cls = ""): HTMLCanvasElement {
   if (ctx) pixels.forEach((row, y) => row.forEach((col, x) => { if (col) { ctx.fillStyle = col; ctx.fillRect(x, y, 1, 1); } }));
   return c;
 }
-const monsterSprite = (key: string, cls = ""): HTMLElement =>
+export const monsterSprite = (key: string, cls = ""): HTMLElement =>
   hasArt("monsters", key) ? h("img", { class: "sprite-img " + cls, src: artUrl("monsters", key), alt: MONSTERS[key]?.name ?? "", draggable: false })
     : sprite(spritePixels(SPRITE_KEYS.includes(key) ? key : "slime"), cls);
 
-function bar(value: number, max: number, cls: string, label?: string): HTMLElement {
+export function bar(value: number, max: number, cls: string, label?: string): HTMLElement {
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
   return h("div", { class: "bar " + cls, role: "progressbar", "aria-valuenow": value, "aria-valuemax": max },
     h("div", { class: "bar-fill", style: { width: pct + "%" } }), h("span", { class: "bar-text" }, label ?? `${value} / ${max}`));

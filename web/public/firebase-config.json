@@ -1,1 +1,6 @@
-{ "projectId": "wordsnswords", "apiKey": "AIzaSyArOOwIQQvMWhCxbm2TOWKNlT15BwEkQRw", "googleClientId": "1097359824442-1t9e3hee9kcd1ekehiai5j2ba8rekd9a.apps.googleusercontent.com" }
+{
+  "projectId": "wordsnswords",
+  "apiKey": "AIzaSyArOOwIQQvMWhCxbm2TOWKNlT15BwEkQRw",
+  "googleClientId": "1097359824442-1t9e3hee9kcd1ekehiai5j2ba8rekd9a.apps.googleusercontent.com",
+  "databaseURL": "https://wordsnswords-default-rtdb.europe-west1.firebasedatabase.app"
+}

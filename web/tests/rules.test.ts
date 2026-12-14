@@ -23,3 +23,17 @@ test("both rule files: one name per account, and strict additions can't be probe
   for (const f of ["firestore.rules", "firestore.strict.rules"]) assert.ok(/names\/\{slug\}[\s\S]*?documents\/profiles\/\$\(request\.auth\.uid\)/.test(rules(f)), `${f}: names create checks the profile`);
   assert.ok(rules("firestore.strict.rules").includes("allow get: if request.auth != null && (resource == null"));
 });
+
+// The Realtime Database rules are JSON with expressions: check the shape, and that nothing is readable or writable by everybody.
+test("database.rules.json: closed at the root, no bare true, the four places exist", () => {
+  const raw = readFileSync(new URL("../../database.rules.json", import.meta.url), "utf8");
+  const r = JSON.parse(raw).rules;
+  assert.equal(r[".read"], false);
+  assert.equal(r[".write"], false);
+  for (const k of ["friends", "presence", "inbox", "duels"]) assert.ok(r[k], k);
+  const conds = [...raw.matchAll(/"\.(read|write|validate)":\s*(true|"[^"]*")/g)].map((m) => m[2]);
+  for (const c of conds) assert.ok(c !== "true" && c !== '"true"', "a bare true rule");
+  assert.ok(raw.includes("auth != null") || raw.includes("auth.uid"), "rules use the signed-in account");
+  const fb = JSON.parse(readFileSync(new URL("../../firebase.json", import.meta.url), "utf8"));
+  assert.equal(fb.database.rules, "database.rules.json");
+});

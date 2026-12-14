@@ -20,13 +20,16 @@ import { checkAndMerge, emptyDeck, reviewAnswer, languageOf, textKeys, type Coun
 import { decksOf, loadRepoTables, repoCards, seedCards, templateDecks } from "./repo";
 import { CloudSync, type SyncHost } from "./sync";
 import { AuthError, cleanSession, deleteAuthAccount, isFresh, refreshSession, signInEmail, signInGoogle, signUpEmail, type Session } from "./core/auth";
+import type { Live } from "./core/live";
+import { publishCard, type Card, type Me } from "./core/friends";
+import { isRudeName } from "./core/namefilter";
 import { claimName, deleteAccountData, getProfile, type ClaimResult, type Profile } from "./core/account";
 import { setCloudAuth, type CloudConfig } from "./core/cloud";
 import { cleanPending, flushReports, makeReport, sendReport, PENDING_MAX, type PendingReport, type ReportKind } from "./core/reports";
 import { lookupWord, type DictCache, type DictEntry, type Lookup } from "./core/dictionary";
 
-export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean }
-export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false };
+export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean; friendsHidden: boolean }
+export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false, friendsHidden: false };
 export interface Meta { lastBackup: number | null; changes: number }
 
 
@@ -193,12 +196,36 @@ export class App {
   }
 
   /** Make `name` the name of the signed-in account (an existing name gets its online documents stamped). */
-  async claimOwnName(name: string): Promise<ClaimResult> {
+  async claimOwnName(name: string, checkRude = true): Promise<ClaimResult | "rude"> {
     const slug = userSlug(name);
     if (!this.cloud || !this.session || !slug) return "error";
+    if (checkRude && isRudeName(name)) return "rude";   // a new name is shown to friends: no rude or hateful names
     const r = await claimName(this.cloud, this.session.uid, name.trim(), slug, await templateDecks());
     if (r === "ok") { this.profile = { slug, name: name.trim() }; await kvSet(`profile/${this.session.uid}`, this.profile); }
     return r;
+  }
+
+  /** Who I am for the friends feature: the signed-in account with its one name (null when there is none, or no way to reach the cloud). */
+  get me(): Me | null { return this.cloud && this.session && this.profile ? { uid: this.session.uid, slug: this.profile.slug, name: this.profile.name } : null; }
+  /** What my friends see: the level, the hero and its companion, what I learn and when I was last here (empty when I appear offline). */
+  myCard(now: number = Date.now()): Card | null {
+    const me = this.me;
+    if (!me) return null;
+    const g = this.game, worn = g.inventory.equipped;
+    return { name: me.name, level: g.player.level, title: g.title, hero: this.hero === "f" ? "f" : this.hero === "m" ? "m" : "", weapon: !!worn.weapon, armor: !!worn.armor,
+      pet: worn.companion ?? "", learning: this.deckId, lvl: this.level, seen: this.settings.friendsHidden ? "" : new Date(now).toISOString() };
+  }
+  /** Live presence and duel invitations (set up by main.ts; null when the config has no Realtime Database). */
+  live: Live | null = null;
+  private lastPresence = 0;
+  /** Let friends see an up-to-date card. At most once in 5 minutes unless `force` (the visit itself is what "last seen" says). */
+  async touchPresence(force = false): Promise<void> {
+    const now = Date.now();
+    if (!this.cloud || !this.me || (!force && now - this.lastPresence < 5 * 60000)) return;
+    const card = this.myCard(now);
+    if (!card) return;
+    this.lastPresence = now;
+    if (!(await publishCard(this.cloud, this.me.uid, card))) this.lastPresence = 0;   // try again at the next touch
   }
 
   /**

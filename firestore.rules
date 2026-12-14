@@ -58,6 +58,98 @@ service cloud.firestore {
                     && request.resource.data.created is string && request.resource.data.created.size() < 40;
     }
 
+    // Friends (see web/src/core/friends.ts). `friends/<ownerUid>__<otherUid>` is one person's half of a friendship: when both halves exist
+    // the two are friends. Either of the two can delete both halves (say no, cancel, remove). Nobody can list people: only your own halves
+    // and the halves that point at you.
+    match /friends/{id} {
+      allow get: if request.auth != null && (resource == null || resource.data.owner == request.auth.uid || resource.data.other == request.auth.uid);
+      allow list: if request.auth != null && (resource.data.owner == request.auth.uid || resource.data.other == request.auth.uid);
+      allow update: if false;
+      allow delete: if request.auth != null && (resource.data.owner == request.auth.uid || resource.data.other == request.auth.uid);
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['owner', 'other', 'slug', 'name', 'otherSlug', 'otherName', 'created'])
+                    && request.resource.data.owner == request.auth.uid
+                    && request.resource.data.other is string && request.resource.data.other != request.auth.uid
+                    && id == request.auth.uid + '__' + request.resource.data.other
+                    && request.resource.data.slug is string && request.resource.data.slug.size() < 60
+                    && request.resource.data.name is string && request.resource.data.name.size() < 60
+                    && request.resource.data.otherSlug is string && request.resource.data.otherSlug.size() < 60
+                    && request.resource.data.otherName is string && request.resource.data.otherName.size() < 60
+                    && request.resource.data.created is string && request.resource.data.created.size() < 40
+                    && get(/databases/$(database)/documents/names/$(request.resource.data.slug)).data.uid == request.auth.uid
+                    && get(/databases/$(database)/documents/names/$(request.resource.data.otherSlug)).data.uid == request.resource.data.other
+                    && !exists(/databases/$(database)/documents/blocks/$(request.resource.data.other + '__' + request.auth.uid));
+    }
+
+    // The card friends see. Only its owner and the accepted friends (both halves exist) can read it.
+    match /social/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid
+                    || (exists(/databases/$(database)/documents/friends/$(request.auth.uid + '__' + uid))
+                        && exists(/databases/$(database)/documents/friends/$(uid + '__' + request.auth.uid))));
+      allow list: if false;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['name', 'level', 'title', 'hero', 'weapon', 'armor', 'pet', 'learning', 'lvl', 'seen'])
+                    && request.resource.data.name is string && request.resource.data.name.size() < 61
+                    && request.resource.data.level is string && request.resource.data.level.size() < 6
+                    && request.resource.data.title is string && request.resource.data.title.size() < 61
+                    && request.resource.data.hero in ['', 'm', 'f']
+                    && request.resource.data.weapon in ['0', '1'] && request.resource.data.armor in ['0', '1']
+                    && request.resource.data.pet is string && request.resource.data.pet.size() < 41
+                    && request.resource.data.learning is string && request.resource.data.learning.size() < 21
+                    && request.resource.data.get('lvl', '') is string && request.resource.data.get('lvl', '').size() < 4
+                    && request.resource.data.seen is string && request.resource.data.seen.size() < 41;
+    }
+
+    // Players you blocked: only you can see and change your own list.
+    match /blocks/{id} {
+      allow get: if request.auth != null && (resource == null || resource.data.owner == request.auth.uid);
+      allow list: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['owner', 'other', 'name', 'created'])
+                    && request.resource.data.owner == request.auth.uid
+                    && request.resource.data.other is string && id == request.auth.uid + '__' + request.resource.data.other
+                    && request.resource.data.name is string && request.resource.data.name.size() < 61
+                    && request.resource.data.created is string && request.resource.data.created.size() < 40;
+    }
+
+    // "Report this player": create-only (its id starts with the reporter's uid); the owner reads these in the Firebase console.
+    match /userreports/{id} {
+      allow get, list, update, delete: if false;
+      allow create: if request.auth != null
+                    && id.matches(request.auth.uid + '__.*')
+                    && request.resource.data.keys().hasOnly(['uid', 'target', 'targetName', 'reason', 'note', 'created'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.target is string && request.resource.data.target.size() < 60
+                    && request.resource.data.targetName is string && request.resource.data.targetName.size() < 61
+                    && request.resource.data.reason in ['name', 'behaviour', 'other']
+                    && request.resource.data.note is string && request.resource.data.note.size() <= 300
+                    && request.resource.data.created is string && request.resource.data.created.size() < 40;
+    }
+
+    // Word challenges: `challenges/<fromUid>__<toUid>` is one card (the answer of the AI for ONE word) sent to a friend. The id lets a
+    // pair have only one pending challenge at a time: nothing can be created over an existing one. Only friends (both halves exist)
+    // can send; the receiver answers by deleting it, the sender can cancel by deleting it.
+    match /challenges/{id} {
+      allow get: if request.auth != null && (resource == null || resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow list: if request.auth != null && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow update: if false;
+      allow delete: if request.auth != null && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['from', 'to', 'fromName', 'deck', 'data', 'created'])
+                    && request.resource.data.from == request.auth.uid
+                    && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+                    && id == request.auth.uid + '__' + request.resource.data.to
+                    && request.resource.data.fromName is string && request.resource.data.fromName.size() < 61
+                    && request.resource.data.deck is string && request.resource.data.deck.size() < 20
+                    && request.resource.data.data is string && request.resource.data.data.size() < 8001
+                    && request.resource.data.created is string && request.resource.data.created.size() < 40
+                    && exists(/databases/$(database)/documents/friends/$(request.auth.uid + '__' + request.resource.data.to))
+                    && exists(/databases/$(database)/documents/friends/$(request.resource.data.to + '__' + request.auth.uid));
+    }
+
     // The shared dictionary (words the AI made once for a language pair): apps may only read it; it is filled from the server side.
     match /dictionary/{id} {
       allow get: if request.auth != null;

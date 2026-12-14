@@ -1,5 +1,6 @@
 // One name per account. `names/<slug>` says which account owns a name (created once, never changed); `profiles/<uid>` says which
 // name an account has. An existing name (from before accounts) is claimed: its documents are stamped with the uid.
+import { deleteFriendData } from "./friends";
 import { claimDocs, deleteDoc, deleteNameDocs, getDoc, putDoc, type CloudConfig, type FetchFn } from "./cloud";
 
 export interface Profile { slug: string; name: string }
@@ -39,6 +40,7 @@ export async function claimName(c: CloudConfig, uid: string, name: string, slug:
 export async function deleteAccountData(c: CloudConfig, uid: string, profile: Profile | null, decks: string[], fetchFn: FetchFn = fetch): Promise<boolean> {
   const slug = profile?.slug ?? (await getProfile(c, uid, fetchFn));
   if (slug === "error") return false;
+  await deleteFriendData(c, uid, fetchFn);
   const name = typeof slug === "string" ? slug : slug?.slug;
   if (name) {
     if (!(await deleteNameDocs(c, name, decks, fetchFn))) return false;

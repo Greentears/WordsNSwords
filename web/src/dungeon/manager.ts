@@ -82,6 +82,8 @@ export class GameManager {
   cloze: ClozeSource;
   rewards: RewardManager;
   progress: Record<string, Progress> = {};
+  /** A tower duel runs on a copy of the hero that is never saved: the tower is open and nothing waits between floors. */
+  duelMode = false;
   /** The dungeons of today (the daily one changes with the date). */
   defs: Record<string, Dungeon> = {};
   /** The language being learned, for texts (the interface sets it). */
@@ -251,6 +253,7 @@ export class GameManager {
 
   /** Why a dungeon can't be entered right now (null = it can). */
   unavailable_reason(key: string): string | null {
+    if (this.duelMode && key === "tower") return null;
     this.refreshDaily();
     const d = this.defs[key];
     if (this.player.level < d.min_level) return `Requires level ${d.min_level}`;
@@ -823,6 +826,7 @@ export class GameManager {
   // -- events between fights ---------------------------------------------------------------------
   /** Maybe something waits on the way to the next room (only the harder dungeons, only after a fight). */
   private rollEvent(d: Dungeon, roomsDone: number): void {
+    if (this.duelMode) return;       // a tower duel has no events between floors
     const chance = dungeonEndless(d) ? (roomsDone >= ev.TOWER_EVENT_FROM ? ev.TOWER_EVENT_CHANCE : 0)
       : d.kind === "story" && d.min_level >= ev.EVENT_MIN_LEVEL ? ev.EVENT_CHANCE : 0;
     if (chance <= 0 || this.eventRng() >= chance) return;

@@ -199,6 +199,7 @@ export function merge(deck: DeckData, rawData: Json, keys: [string, string] = ["
     if (have.has(word)) { counts.skipped++; continue; }
     const card: Json = { word, translation: (w.translation as string).trim() };
     for (const key of ["sentence", "sentence_translation"]) if (w[key]) card[key] = (w[key] as string).trim();
+    if (typeof w.from === "string" && w.from.trim()) card.from = w.from.trim().slice(0, 40);      // a word challenge from a friend: the card shows who sent it
     out.words.push(card);
     have.add(word);
     counts.words++;

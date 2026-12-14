@@ -4,8 +4,8 @@
 //    {1}, {2} … (or {} in order), and a part that is itself a known text ("Polish", "To verify") is translated too.
 //  * Leading symbols (🔴, ✎, ●) stay as they are.
 
-export type UiLang = "en" | "pl" | "lt";
-export const UI_LANGUAGES: Record<UiLang, string> = { en: "English", pl: "Polski", lt: "Lietuvių" };
+export type UiLang = "en" | "pl" | "lt" | "fr";
+export const UI_LANGUAGES: Record<UiLang, string> = { en: "English", pl: "Polski", lt: "Lietuvių", fr: "Français" };
 const DICTS: Partial<Record<UiLang, Record<string, string>>> = {};
 /** Use these translations for `lang` (what `ensureDict` does with a downloaded file; the tests use it directly). */
 export function registerDict(lang: UiLang, dict: Record<string, string>): void { DICTS[lang] = dict; if (lang === current) patterns = null; }

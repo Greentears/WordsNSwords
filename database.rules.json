@@ -1,0 +1,71 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "friends": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.numChildren() <= 200",
+        "$other": { ".validate": "newData.val() === true" }
+      }
+    },
+
+    "presence": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('friends').child($uid).child(auth.uid).val() === true)",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['t', 'on'])",
+        "t": { ".validate": "newData.val() === now" },
+        "on": { ".validate": "newData.isString() && newData.val().matches(/^(study|review|dungeon|tower|duel|other)$/)" },
+        "f": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "inbox": {
+      "$to": {
+        ".read": "auth != null && auth.uid === $to",
+        "$from": {
+          ".write": "auth != null && (auth.uid === $to || (auth.uid === $from && root.child('friends').child($to).child($from).val() === true))",
+          ".validate": "newData.hasChildren(['id', 'name', 'mode', 't'])",
+          "id": { ".validate": "newData.isString() && newData.val() === $from + '__' + $to" },
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+          "mode": { ".validate": "newData.val() === 'standard' || newData.val() === 'own'" },
+          "t": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "duels": {
+      "$id": {
+        ".read": "auth != null && ($id.beginsWith(auth.uid + '__') || $id.endsWith('__' + auth.uid))",
+        ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('a').val() === auth.uid && $id === auth.uid + '__' + newData.child('b').val() && newData.child('state').val() === 'invited' && root.child('friends').child(newData.child('b').val()).child(auth.uid).val() === true) || (data.exists() && !newData.exists() && ($id.beginsWith(auth.uid + '__') || $id.endsWith('__' + auth.uid))))",
+        ".validate": "newData.hasChildren(['a', 'b', 'aName', 'bName', 'mode', 'state', 'created'])",
+        "a": { ".validate": "newData.isString() && newData.val().length <= 128" },
+        "b": { ".validate": "newData.isString() && newData.val().length <= 128" },
+        "aName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "bName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "mode": { ".validate": "newData.val() === 'standard' || newData.val() === 'own'" },
+        "created": { ".validate": "newData.val() === now || data.exists()" },
+        "state": {
+          ".write": "auth != null && $id.endsWith('__' + auth.uid) && data.val() === 'invited' && (newData.val() === 'go' || newData.val() === 'declined')",
+          ".validate": "newData.val() === 'invited' || newData.val() === 'go' || newData.val() === 'declined'"
+        },
+        "p": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('duels').child($id).child('state').val() === 'go' && data.child('done').val() !== true",
+            ".validate": "newData.hasChildren(['floor', 't']) && (!data.exists() || newData.child('floor').val() === data.child('floor').val() || now - data.child('t').val() >= 2500)",
+            "floor": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() : 0) + 1" },
+            "t": { ".validate": "newData.val() === now" },
+            "done": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

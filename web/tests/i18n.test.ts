@@ -4,8 +4,9 @@ import { readFileSync } from "node:fs";
 import { ensureDict, langOfDeck, missingTexts, registerDict, setUiLang, t } from "../src/i18n";
 
 const load = (n: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../public/i18n/${n}.json`, import.meta.url), "utf8"));
-const PL = load("pl"), LT = load("lt");
-registerDict("pl", PL); registerDict("lt", LT);
+const FR_SAME = new Set(["Novice", "Champion", "Boss", "Stats", "Constitution", "Intelligence", "Pause", "Introduction", "sessions"]);   // the same word in French
+const PL = load("pl"), LT = load("lt"), FR = load("fr");
+registerDict("pl", PL); registerDict("lt", LT); registerDict("fr", FR);
 
 test("English stays as it is", () => { setUiLang("en"); assert.equal(t("Add words"), "Add words"); });
 
@@ -24,7 +25,7 @@ test("exact texts, symbols in front, changing parts and ' · ' lists", () => {
 
 test("the dictionaries keep the same changing parts as their English text", () => {
   const holes = (s: string) => (s.match(/\{\d*\}/g) ?? []).length;
-  for (const [name, dict] of [["pl", PL], ["lt", LT]] as const) {
+  for (const [name, dict] of [["pl", PL], ["lt", LT], ["fr", FR]] as const) {
     for (const [en, tr] of Object.entries(dict)) {
       assert.ok(tr.trim(), `${name}: "${en}" is empty`);
       assert.equal(holes(tr), holes(en), `${name}: "${en}" has a different number of {} parts`);
@@ -32,10 +33,11 @@ test("the dictionaries keep the same changing parts as their English text", () =
     }
   }
   assert.deepEqual(Object.keys(PL).sort(), Object.keys(LT).sort(), "both languages have the same texts");
+  for (const k of Object.keys(PL)) assert.ok(k in FR, `French is missing "${k}"`);   // French may also name the Dutch and English decks
 });
 
 test("a deck suggests the language of its meanings", () => {
-  assert.equal(langOfDeck("pl-en"), "en"); assert.equal(langOfDeck("en-pl"), "pl"); assert.equal(langOfDeck("lv-lt"), "lt"); assert.equal(langOfDeck("fr-en"), "en");
+  assert.equal(langOfDeck("pl-en"), "en"); assert.equal(langOfDeck("en-pl"), "pl"); assert.equal(langOfDeck("lv-lt"), "lt"); assert.equal(langOfDeck("fr-en"), "en"); assert.equal(langOfDeck("nl-fr"), "fr"); assert.equal(langOfDeck("en-fr"), "fr");
 });
 
 test("the whole dungeon speaks Polish and Lithuanian: data, abilities and the messages of a fight", async () => {
@@ -75,9 +77,9 @@ test("the whole dungeon speaks Polish and Lithuanian: data, abilities and the me
     "Take 1 point back from Strength", "Add 5 points to Strength", "Tap to unequip", "nothing equipped",
     "+30% coins · -10% shop prices · sells for 50%", "Missed words to review: 3 · Monsters defeated: 4 · Right 5 / wrong 6 · Dungeons cleared: 1",
   ]) texts.add(s);
-  for (const lang of ["pl", "lt"] as const) {
+  for (const lang of ["pl", "lt", "fr"] as const) {
     setUiLang(lang);
-    for (const x of texts) { const out = t(x); assert.ok(out && (out !== x || !/[A-Za-z]{4}/.test(x)), `${lang}: "${x}" is not translated`); }
+    for (const x of texts) { const out = t(x); assert.ok(out && (out !== x || !/[A-Za-z]{4}/.test(x) || (lang === "fr" && FR_SAME.has(x))), `${lang}: "${x}" is not translated`); }
     const left = missingTexts().filter((x) => !/^(Pixie|Goblin|k|kot|pies|to be)$/.test(x));
     assert.deepEqual(left, [], `${lang}: parts without a translation`);
   }

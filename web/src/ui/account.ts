@@ -72,7 +72,7 @@ export function signInScreen(root: HTMLElement, app: App): Promise<void> {
 export async function finishLegacySignIn(shell: Shell): Promise<"ok" | "taken" | "error"> {
   const { app } = shell;
   if (app.profile) return "ok";
-  const r = await app.claimOwnName(app.settings.user);
+  const r = await app.claimOwnName(app.settings.user, false) as "ok" | "taken" | "error";   // names from before accounts are not filtered
   if (r === "ok") { shell.toast(`${t("Signed in.")} ${t("Your words are now yours.")}`); void app.syncCloud(); }
   else if (r === "taken") { await app.signOut(); shell.toast(t(`The name "${app.settings.user}" already belongs to another account. Signed out.`)); }
   else shell.toast("Signed in, but the name could not be linked yet (no connection). It is tried again the next time the app opens.");

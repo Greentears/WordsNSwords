@@ -1,3 +1,7 @@
+import { challengeInbox } from "./ui/challenge";
+import { Live } from "./core/live";
+import { loadLinks } from "./core/friends";
+import { duelInvitationSheet } from "./ui/duel";
 import { App } from "./state";
 import { missingTexts } from "./i18n";
 import { requestPersistence } from "./store";
@@ -34,7 +38,7 @@ async function boot() {
       app.settings.user = app.profile.name; app.saveSettings();
       if ((await app.openUser(app.profile.name, false)) !== "ok") app.deck = undefined as never;
     } else if (app.session && !app.profile && app.settings.user) {
-      await app.claimOwnName(app.settings.user);          // a name from before accounts becomes this account's (tried again at every start until it works)
+      await app.claimOwnName(app.settings.user, false);          // a name from before accounts becomes this account's (tried again at every start until it works)
     }
   }
   const returning = !!app.deck;                                                        // opened with a name already: not the first start
@@ -61,6 +65,7 @@ async function boot() {
       if (tab === "search") (screens.search as any).render();
       if (tab === "dungeon") (screens.dungeon as any).show();
       if (tab === "study" || tab === "more") shell.fullscreen(false);
+      void app.live?.beat();
     },
     toast(msg, action) {
       document.querySelector(".toast")?.remove();
@@ -111,7 +116,32 @@ async function boot() {
   void app.syncCloud().then(() => shell.refreshBadges());
   addEventListener("online", () => void app.syncCloud().then(() => shell.refreshBadges()));
   // leaving the app: send the progress of this session right away
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && app.settings.user) void app.syncCloud(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && app.settings.user) void app.syncCloud();
+    if (document.visibilityState === "visible") { void app.touchPresence(); void app.live?.beat(true); void app.live?.pollInbox(); }
+  });
+  // friends see "last seen": once at the start, and while the app is used, at most every 5 minutes
+  void app.touchPresence(true);
+  // live presence for friends (who is online and what they do) and tower duel invitations; only with a Realtime Database in the config
+  const live = new Live({
+    cloud: () => app.cloud,
+    me: () => (app.me ? { uid: app.me.uid, name: app.me.name } : null),
+    hidden: () => !!app.settings.friendsHidden,
+    visible: () => document.visibilityState === "visible",
+    activity: () => {
+      if (current === "study") return { on: "study" };
+      if (current === "review") return { on: "review" };
+      if (current === "dungeon") { const g = app.game; return g.dungeon?.key === "tower" && g.battle ? { on: "tower", f: (g.progress.tower?.room ?? 0) + 1 } : { on: "dungeon" }; }
+      return { on: "other" };
+    },
+    friendUids: async () => { const m = app.me; if (!m || !app.cloud) return null; const l = await loadLinks(app.cloud, m); return l ? l.friends.map((f) => f.uid) : null; },
+  });
+  app.live = live;
+  live.onInvite = (inv) => duelInvitationSheet(shell, inv);
+  live.start();
+  // a friend's challenge waits on the next open
+  setTimeout(() => void challengeInbox(shell), 4000);
+  document.addEventListener("pointerdown", () => void app.touchPresence(), { passive: true });
 
   // Keep the layout above the on-screen keyboard (iOS does not resize the page for it).
   const vv = window.visualViewport;

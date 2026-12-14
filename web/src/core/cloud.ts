@@ -13,15 +13,20 @@ import { compactOps, sameOps, unionOps, cleanOps, type Op } from "./ops";
 import { cleanProgress, mergeProgress, sameProgress, type Progress } from "./progress";
 
 /** `googleClientId` (optional): the OAuth web client of the Firebase project's Google sign-in; without it there is no Google button. */
-export interface CloudConfig { projectId: string; apiKey: string; googleClientId?: string }
+export interface CloudConfig { projectId: string; apiKey: string; googleClientId?: string; databaseURL?: string }
 export type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
 
 export function parseConfig(data: unknown): CloudConfig | null {
   if (!data || typeof data !== "object") return null;
-  const { projectId, apiKey, googleClientId } = data as Record<string, unknown>;
+  const { projectId, apiKey, googleClientId, databaseURL } = data as Record<string, unknown>;
   if (!(typeof projectId === "string" && projectId.trim() && typeof apiKey === "string" && apiKey.trim())) return null;
   const out: CloudConfig = { projectId: projectId.trim(), apiKey: apiKey.trim() };
   if (typeof googleClientId === "string" && googleClientId.trim()) out.googleClientId = googleClientId.trim();
+  // The Realtime Database (live presence and tower duels). The sign-in token is sent to this address, so only Firebase hosts are accepted.
+  if (typeof databaseURL === "string") {
+    const u = databaseURL.trim().replace(/\/+$/, "");
+    if (/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebasedatabase\.app|firebaseio\.com)$/.test(u)) out.databaseURL = u;
+  }
   return out;
 }
 
@@ -54,6 +59,8 @@ export interface CloudAuth { uid: string; token(): Promise<string | null> }
 let auth: CloudAuth | null = null;
 export const setCloudAuth = (a: CloudAuth | null): void => { auth = a; };
 export const cloudUid = (): string | null => auth?.uid ?? null;
+/** A fresh sign-in token (null when nobody is signed in). */
+export const cloudToken = async (): Promise<string | null> => (auth ? auth.token() : null);
 
 const url = (c: CloudConfig, doc: string, extra = "", collection = "additions") =>
   `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/${collection}/${encodeURIComponent(doc)}?key=${encodeURIComponent(c.apiKey)}${extra}`;
@@ -125,6 +132,22 @@ export async function getDoc(c: CloudConfig, collection: string, id: string, fet
 }
 /** Create / replace the fields of a document of another collection. false when it was refused or could not be reached. */
 export const putDoc = (c: CloudConfig, collection: string, id: string, fields: Record<string, string>, fetchFn: FetchFn = fetch): Promise<boolean> => patch(c, id, fields, fetchFn, collection);
+
+/** The documents of a collection whose text field `field` equals `value` (a query; the rules decide what the account may see). null when it could not be reached or was refused. */
+export async function queryDocs(c: CloudConfig, collection: string, field: string, value: string, fetchFn: FetchFn = fetch): Promise<{ id: string; fields: Record<string, string> }[] | null> {
+  try {
+    const res = await call(fetchFn, `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents:runQuery?key=${encodeURIComponent(c.apiKey)}`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: collection }], where: { fieldFilter: { field: { fieldPath: field }, op: "EQUAL", value: { stringValue: value } } }, limit: 200 } }),
+    });
+    if (!res.ok) return null;
+    const rows = (await res.json()) as { document?: { name: string; fields?: Record<string, { stringValue?: string }> } }[];
+    return rows.filter((r) => r.document).map((r) => ({
+      id: decodeURIComponent(r.document!.name.split("/").pop() ?? ""),
+      fields: Object.fromEntries(Object.entries(r.document!.fields ?? {}).map(([k, v]) => [k, v?.stringValue ?? ""])),
+    }));
+  } catch { return null; }
+}
 
 /** Delete one document of any collection. true when it is gone (a document that was never there counts), false when it was refused or could not be reached. */
 export async function deleteDoc(c: CloudConfig, collection: string, id: string, fetchFn: FetchFn = fetch): Promise<boolean> {
