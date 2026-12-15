@@ -76,6 +76,10 @@ NAMES: dict[str, tuple[str, str]] = {
     "iron_sword": ("items", "iron_sword"), "steel_blade": ("items", "steel_blade"),
     "runed_blade": ("items", "runed_blade"), "dragon_fang": ("items", "dragon_fang"),
 }
+ALIASES = {"crystal_quueen": "crystal_queen"}
+# the icons of the main menu (the tab bar): cleaned like monsters, small, phone only
+TABS = {"study_icon": "study", "review_icon": "review", "dungeon_icon": "dungeon", "search_icon": "search",
+        "more_icon": "more"}
 # the hero, by file name: (gender, look). Files are not resized individually: all looks of one
 # hero share one canvas, so he doesn't jump when he puts on a sword.
 HEROES: dict[str, tuple[str, str]] = {
@@ -98,15 +102,17 @@ UI = {"slot_square": "slot_square", "slot_rectangle": "slot_armor", "slot_weapon
       "empty_weapon_slot": "empty_weapon", "empty_armour_slot": "empty_armor",
       "empty_charm_slot": "empty_charm", "empty_companion_slot": "empty_companion"}
 MAX_SIDE = {"monsters": 512, "heroes": 640, "companions": 256, "items": 192,
-            "backgrounds": 1280, "ui": 1024}   # pixels, PC
+            "backgrounds": 1280, "ui": 1024, "tabs": 256}   # pixels, PC
 WEB_SIDE = {"monsters": 384, "heroes": 512, "companions": 192, "items": 128,
-            "backgrounds": 960, "ui": 768}     # pixels, phone
+            "backgrounds": 960, "ui": 768, "tabs": 128}     # pixels, phone
 
 
 def stem_key(path: Path) -> str:
     """'Sword_448' / 'ink_slime_1024-3' / 'Character_F_1024' -> 'sword' / 'ink_slime' / 'character_f'."""
     s = path.stem.lower()
     s = re.sub(r"-\d+$", "", s)          # version suffix
+    s = re.sub(r"_0\d{4}$", "", s)        # a generator's counter (_00001)
+    s = ALIASES.get(s, s)                 # known typos in file names
     s = re.sub(r"_(\d{2,4})(x\d{2,4})?$", "", s)    # size suffix (448 or 1920x1088)
     return s
 
@@ -150,8 +156,19 @@ def clear_haze(im: Image.Image) -> Image.Image:
 
 
 def save(im: Image.Image, kind: str, key: str) -> None:
-    (PC_OUT / kind).mkdir(parents=True, exist_ok=True)
     (WEB_OUT / kind).mkdir(parents=True, exist_ok=True)
+    if kind == "tabs":                 # the menu icons are for the phone only: cropped to the picture, then centred in a square
+        box = im.getchannel("A").getbbox()
+        if box:
+            im = im.crop(box)
+            side = max(im.size)
+            pad = round(side * 0.04)
+            canvas = Image.new("RGBA", (side + 2 * pad, side + 2 * pad), (0, 0, 0, 0))
+            canvas.paste(im, ((canvas.width - im.width) // 2, (canvas.height - im.height) // 2))
+            im = canvas
+        im.resize((WEB_SIDE[kind], WEB_SIDE[kind]), Image.LANCZOS).save(WEB_OUT / kind / f"{key}.webp", quality=90, method=6)
+        return
+    (PC_OUT / kind).mkdir(parents=True, exist_ok=True)
     if kind == "backgrounds":          # big scenery: JPEG on the PC, lighter WebP on the phone
         resized(im, MAX_SIDE[kind]).save(PC_OUT / kind / f"{key}.jpg", quality=88)
         resized(im, WEB_SIDE[kind]).save(WEB_OUT / kind / f"{key}.webp", quality=78, method=6)
@@ -166,7 +183,7 @@ def main(folders: list[str]) -> int:
         print("No PNG files found.")
         return 1
     index: dict[str, list[str]] = {"monsters": [], "companions": [], "items": [], "heroes": [],
-                                   "backgrounds": [], "ui": []}
+                                   "backgrounds": [], "ui": [], "tabs": []}
     if INDEX.exists():                  # adding a few pictures keeps the ones imported earlier
         for kind, keys in json.loads(INDEX.read_text(encoding="utf-8")).items():
             index.setdefault(kind, []).extend(keys)
@@ -192,6 +209,11 @@ def main(folders: list[str]) -> int:
             save(im, "ui", UI[name])
             if UI[name] not in index["ui"]:
                 index["ui"].append(UI[name])
+            continue
+        if name in TABS:
+            save(clean(Image.open(path)), "tabs", TABS[name])
+            if TABS[name] not in index["tabs"]:
+                index["tabs"].append(TABS[name])
             continue
         if name not in NAMES:
             unknown.append(path.name)

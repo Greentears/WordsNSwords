@@ -76,6 +76,7 @@ export function challengeSheet(shell: Shell, friend: Link, deck: string, level: 
 }
 
 const dismissed = new Set<string>();     // "not now": not shown again until the app is opened again
+const showing = new Set<string>();       // a challenge already on screen is not opened a second time (the start-up check and the Friends page can meet)
 
 /** Show the challenges waiting for me, one after another (the app calls this when it opens; the Friends page calls it with `force`). */
 export async function challengeInbox(shell: Shell, force = false): Promise<void> {
@@ -88,6 +89,8 @@ export async function challengeInbox(shell: Shell, force = false): Promise<void>
 
 function challengeCard(shell: Shell, ch: Challenge, done: () => void): void {
   const app = shell.app, m = app.me, cloud = app.cloud;
+  if (showing.has(ch.id)) return;
+  showing.add(ch.id);
   const p = previewOf(ch.data);
   const mine = ch.deck === app.deckId;
   const finish = async (what: "accept" | "decline") => {
@@ -116,5 +119,5 @@ function challengeCard(shell: Shell, ch: Challenge, done: () => void): void {
     h("button", { class: "link-btn", type: "button", onclick: () => {
       if (!cloud || !m) return;
       void reportPlayer(cloud, m, { id: "", uid: ch.fromUid, slug: "", name: ch.fromName }, "other", `Challenge: ${p?.word ?? "?"} = ${p?.translation ?? "?"}`).then((ok) => shell.toast(ok ? "Thank you. The report was sent." : "Could not do that. Try again."));
-    } }, "Report this challenge")), { onClose: () => { dismissed.add(ch.id); } });
+    } }, "Report this challenge")), { onClose: () => { dismissed.add(ch.id); showing.delete(ch.id); } });
 }

@@ -487,18 +487,6 @@ WORDS:
 ````
 <!-- /prompt:en-fr -->
 
-## Publishing the phone app (GitHub Pages)
-
-1. Push this folder to GitHub (GitHub Desktop: *Add local repository*, Commit, Push).
-2. Repository *Settings -> Pages -> Source: GitHub Actions*.
-3. After the first run of *Publish the phone app* (Actions tab) the app is at
-   `https://<your-account>.github.io/<repository>/`. Open it on the phone and choose *Install app* / *Add to Home screen*.
-
-The workflow runs all tests first and only publishes if they pass.
-
-**Moving from the Netlify version:** the phone keeps its data per website address, so the new address starts empty.
-In the old app: *More -> Export backup*. In the new app: type your name, then *More -> Profile -> Import -> Replace everything*.
-
 ## Publishing with Firebase Hosting
 
 The repository has `firebase.json` (serves `web/dist`, sets the security headers, no-cache for code files) and `.firebaserc` (project `wordsnswords`).
@@ -506,8 +494,8 @@ The repository has `firebase.json` (serves `web/dist`, sets the security headers
 1. `firebase login`, then from the repository root: `cd web && npm install && npm run build && cd ..`
 2. `firebase deploy --only hosting` -> the app is at `https://wordsnswords.web.app` (and `.firebaseapp.com`).
 3. Google sign-in: in Google Cloud Console -> APIs & Services -> Credentials -> the Web OAuth client, add both addresses under *Authorized JavaScript origins*.
-4. Automatic publishing: add a repository secret `FIREBASE_SERVICE_ACCOUNT_WORDSNSWORDS` (a service account JSON key with the *Firebase Hosting Admin* role). The workflow `firebase-hosting.yml` then tests and deploys on every push to main. Once it works, delete `pages.yml` to stop publishing to GitHub Pages.
-5. Rules are published separately and on purpose: `firebase deploy --only firestore:rules`.
+4. Automatic publishing: add a repository secret `FIREBASE_SERVICE_ACCOUNT_WORDSNSWORDS` (a service account JSON key with the *Firebase Hosting Admin* role). The workflow `firebase-hosting.yml` then tests and deploys on every push to main or master (and from the Actions tab: *Run workflow*). The secret is created for you by `firebase init hosting:github`; if the deploy step says the secret is empty, add it again under Settings -> Secrets and variables -> Actions.
+5. Rules are published separately and on purpose: `firebase deploy --only firestore:rules` and `firebase deploy --only database` (the Realtime Database rules, `database.rules.json`).
 
 The `Content-Security-Policy-Report-Only` header only reports; open the browser console on the live site, use sign-in, sync and the dungeon, and fix anything it lists before turning it into `Content-Security-Policy`.
 

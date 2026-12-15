@@ -92,6 +92,7 @@ await bob.tap(".fr-page .btn:text-is('Open')");
 await bob.waitForSelector(".sheet.open h2:has-text('challenges you with a word')");
 ok((await top(bob).textContent()).includes(picked.word) && (await top(bob).textContent()).includes("Ann"), "Bob sees the word and who sent it");
 if (process.argv[2]) await bob.screenshot({ path: process.argv[2] + "/challenge.png" });
+ok((await bob.locator(".sheet.open h2:has-text('challenges you with a word')").count()) === 1, "one challenge sheet, even when the start-up check and the Friends page both open it");
 await bob.tap(".sheet.open .btn:text-is('Accept')");
 await bob.waitForSelector(".toast:has-text('Added')");
 const got = await bob.evaluate((w) => { const c = window.__app.deck.words.find((x) => x.word === w); return c ? { from: c.extra.from, ai: c.extra } : null; }, picked.word);

@@ -5,6 +5,7 @@ import { duelInvitationSheet } from "./ui/duel";
 import { App } from "./state";
 import { missingTexts } from "./i18n";
 import { requestPersistence } from "./store";
+import { artUrl, hasArt } from "./art";
 import { h } from "./ui/h";
 import { makeSheet, type Shell, type Tab } from "./ui/shell";
 import { studyScreen } from "./ui/study";
@@ -102,7 +103,7 @@ async function boot() {
   for (const [tab, label, ico] of TABS) {
     screensHost.append(screens[tab]);
     const b = h("button", { class: "tab", type: "button", onclick: () => { if (tab === current && tab === "review") (screens[tab] as any).reset(); shell.go(tab); } },
-      h("span", { class: "ico", "aria-hidden": "true" }, ico), label);
+      hasArt("tabs", tab) ? h("img", { class: `ico ico-img ico-${tab}`, src: artUrl("tabs", tab), alt: "", "aria-hidden": "true", draggable: "false" }) : h("span", { class: "ico", "aria-hidden": "true" }, ico), label);
     tabButtons[tab] = b;
     tabbar.append(b);
   }

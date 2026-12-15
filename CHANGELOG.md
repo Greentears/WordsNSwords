@@ -9,6 +9,18 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.72.1
+- The main menu icons are bigger (38 px instead of 30, the bar is 8 px taller), and each picture is cropped to its drawing and centred before it is shrunk, so the Study book, which was drawn small on its canvas, now fills its space like the others.
+
+## 1.72.0
+- **New art:** 12 monsters of the Ember Forge (ember imp, magma hound, forge golem, forge overlord), the Crystal Caverns (crystal spider, shard wisp, geode crab, crystal queen) and the Void Observatory (void walker, comet wisp, astral knight, void sovereign), and **picture icons for the main menu** (Study, Review, Dungeon, Search, More). The menu keeps its emoji when a picture is missing.
+- Stray specks are removed when the art is imported (the import tool did this already; it now also copes with the `_00001` counter in file names and the typo `crystal_quueen`). A check after import found no loose specks left.
+- Fixed: a word challenge could open twice (the start-up check and the Friends page), leaving two identical sheets on top of each other.
+- Still missing: the backgrounds of the Ember Forge, the Crystal Caverns and the Void Observatory.
+
+## 1.71.2
+- Removed the old GitHub Pages workflow (`pages.yml`) and its README section; Firebase Hosting is the only publishing route.
+
 ## 1.71.1
 - Fixed `database.rules.json`: Firebase refused it (`numChildren` does not exist in Realtime Database rules). The limit of 200 friends per list is gone; each friend key is still limited to 128 characters. A test now checks every method used in the rules against the language's real list.
 
