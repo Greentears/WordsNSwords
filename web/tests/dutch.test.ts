@@ -130,3 +130,29 @@ test("Dutch verb tables are consistent (catches typos like 'stat' for 'staat')",
   const staan = read("a2/verbs").flatMap((e: any) => e.verbs).find((v: any) => v.infinitive === "staan");
   assert.deepEqual(staan.tenses.present, ["ik sta", "jij staat", "hij/zij/het staat", "wij staan", "jullie staan", "zij staan"]);
 });
+
+for (const level of ["b1", "b2"]) {
+  test(`the Dutch ${level.toUpperCase()} starter set is valid, new, and its tables follow the language`, () => {
+    const rd = (n: string) => JSON.parse(readFileSync(new URL(`../../users/_template/nl-fr/${level}/${n}.json`, import.meta.url), "utf8"));
+    const data = Object.fromEntries(NAMES.map((n) => [n, rd(n)]));
+    assert.deepEqual(validate(data, [], "nl", ["nl", "fr"]), []);
+    assert.ok(data.words.length >= 40);
+    const cards = new Set<string>(data.words.map((w: { word: string }) => w.word));
+    assert.equal(cards.size, data.words.length, "no duplicate cards");
+    assert.deepEqual(new Set(Object.keys(data.examples)), cards);
+    assert.ok(data.sentences.every((s: { words: string[] }) => s.words.every((w) => cards.has(w))));
+    const earlier = new Set<string>(["", "a2", ...(level === "b2" ? ["b1"] : [])].flatMap((d) => JSON.parse(readFileSync(new URL(`../../users/_template/nl-fr/${d ? d + "/" : ""}words.json`, import.meta.url), "utf8")).map((w: { word: string }) => w.word)));
+    assert.ok([...cards].every((c) => !earlier.has(c)), "adds only new cards");
+    assert.ok(data.verbs.length >= 10 && data.nouns.length >= 10 && data.adjectives.length >= 8);
+    for (const e of data.verbs) for (const v of e.verbs) {
+      const p = v.tenses.present, past = v.tenses.past, perf = v.tenses.perfect;
+      assert.ok(p[3].endsWith(v.infinitive) && p[4].endsWith(v.infinitive) && p[5].endsWith(v.infinitive), v.infinitive);
+      assert.equal(past[0].replace(/^ik /, ""), past[1].replace(/^jij /, ""), `${v.infinitive}: past ik = jij`);
+      assert.equal(past[0].replace(/^ik /, ""), past[2].replace(/^hij\/zij\/het /, ""), `${v.infinitive}: past ik = hij`);
+      assert.ok(/ (heb|ben) /.test(perf[0]) && perf[0].split(" ").pop() === perf[5].split(" ").pop(), `${v.infinitive}: perfect`);
+    }
+    const tables = { conj: {}, decl: {}, adj: {}, lvConj: {}, lvDecl: {}, lvAdj: {}, frConj: loadFrVerbs(data.verbs, NL_SET), frDecl: loadFrNouns(data.nouns), frAdj: loadFrAdjectives(data.adjectives, NL_SET) };
+    const pool = buildPool("nl", tables as never);
+    assert.ok([...pool.verbs, ...pool.nouns, ...pool.adjectives].every((q) => q.answers.length > 0 && q.answers.every((a) => a.trim())));
+  });
+}

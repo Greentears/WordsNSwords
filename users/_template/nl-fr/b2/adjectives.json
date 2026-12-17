@@ -1,0 +1,114 @@
+[
+ {
+  "card": "duurzaam",
+  "adjectives": [
+   {
+    "lemma": "duurzaam",
+    "forms": {
+     "base": "duurzaam",
+     "inflected": "duurzame",
+     "comparative": "duurzamer",
+     "superlative": "duurzaamst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "betrouwbaar",
+  "adjectives": [
+   {
+    "lemma": "betrouwbaar",
+    "forms": {
+     "base": "betrouwbaar",
+     "inflected": "betrouwbare",
+     "comparative": "betrouwbaarder",
+     "superlative": "betrouwbaarst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "nauwkeurig",
+  "adjectives": [
+   {
+    "lemma": "nauwkeurig",
+    "forms": {
+     "base": "nauwkeurig",
+     "inflected": "nauwkeurige",
+     "comparative": "nauwkeuriger",
+     "superlative": "nauwkeurigst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "aanzienlijk",
+  "adjectives": [
+   {
+    "lemma": "aanzienlijk",
+    "forms": {
+     "base": "aanzienlijk",
+     "inflected": "aanzienlijke",
+     "comparative": "aanzienlijker",
+     "superlative": "aanzienlijkst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "afhankelijk",
+  "adjectives": [
+   {
+    "lemma": "afhankelijk",
+    "forms": {
+     "base": "afhankelijk",
+     "inflected": "afhankelijke",
+     "comparative": "afhankelijker",
+     "superlative": "afhankelijkst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "tijdelijk",
+  "adjectives": [
+   {
+    "lemma": "tijdelijk",
+    "forms": {
+     "base": "tijdelijk",
+     "inflected": "tijdelijke",
+     "comparative": "tijdelijker",
+     "superlative": "tijdelijkst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "opvallend",
+  "adjectives": [
+   {
+    "lemma": "opvallend",
+    "forms": {
+     "base": "opvallend",
+     "inflected": "opvallende",
+     "comparative": "opvallender",
+     "superlative": "opvallendst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "ruim",
+  "adjectives": [
+   {
+    "lemma": "ruim",
+    "forms": {
+     "base": "ruim",
+     "inflected": "ruime",
+     "comparative": "ruimer",
+     "superlative": "ruimst"
+    }
+   }
+  ]
+ }
+]

@@ -1,5 +1,6 @@
 // The Friends page (More → Friends): your friends with their level, hero and companion, what they learn and when they were last here;
 // requests to answer; adding a friend by typing their exact name; block, report and remove; an "appear offline" switch.
+import { pic } from "./icons";
 import { h } from "./h";
 import { toggleRow, type Shell } from "./shell";
 import { t } from "../i18n";
@@ -18,7 +19,7 @@ export function lookOf(card: Card): HTMLElement {
   const src = heroArt(card.hero || null, card.weapon, card.armor) ?? "hero.png";
   return h("span", { class: "fr-look", "aria-hidden": "true" },
     h("img", { class: "fr-hero", src, alt: "", draggable: false }),
-    card.pet ? (hasArt("companions", card.pet) ? h("img", { class: "fr-pet", src: artUrl("companions", card.pet), alt: "", draggable: false }) : h("span", { class: "fr-pet emoji" }, "🐾")) : null);
+    card.pet ? (hasArt("companions", card.pet) ? h("img", { class: "fr-pet", src: artUrl("companions", card.pet), alt: "", draggable: false }) : h("span", { class: "fr-pet emoji" }, pic("friend_pet", "🐾"))) : null);
 }
 
 /** "Online", "Last seen 3 h ago" or "Offline". */
@@ -88,7 +89,7 @@ export function friendsSheet(shell: Shell): void {
     const now = liveOf(l.uid);
     const seen = now ? { text: `${t("Online")} · ${t(activityText(now))}`, online: true } : card ? seenText(card) : null;
     return h("div", { class: "fr-row" },
-      card ? lookOf(card) : h("span", { class: "fr-look empty", "aria-hidden": "true" }, "🙂"),
+      card ? lookOf(card) : h("span", { class: "fr-look empty", "aria-hidden": "true" }, pic("friend", "🙂")),
       h("div", { class: "fr-text" },
         h("b", null, now ? h("i", { class: "fr-dot name" }) : null, l.name),
         card ? h("span", { class: "muted" }, `${t(`Level ${card.level}`)} · ${card.title}`) : h("span", { class: "muted" }, "No card yet"),
@@ -158,11 +159,11 @@ export function friendsSheet(shell: Shell): void {
     else if (state === "offline") { body.append(h("p", { class: "muted" }, "Could not reach the server."), h("button", { class: "btn", type: "button", onclick: () => void refresh() }, "Try again")); }
     else if (links) {
       if (links.incoming.length) body.append(h("h3", null, "Requests"), h("div", { class: "stack" }, links.incoming.map((l) =>
-        h("div", { class: "fr-row" }, h("span", { class: "fr-look empty", "aria-hidden": "true" }, "🙂"), h("div", { class: "fr-text" }, h("b", null, l.name), h("span", { class: "muted" }, "wants to be your friend")),
+        h("div", { class: "fr-row" }, h("span", { class: "fr-look empty", "aria-hidden": "true" }, pic("friend", "🙂")), h("div", { class: "fr-text" }, h("b", null, l.name), h("span", { class: "muted" }, "wants to be your friend")),
           h("button", { class: "btn small primary", type: "button", onclick: () => void act(() => acceptRequest(app.cloud!, me()!, l), "You are friends now.") }, "Accept"),
           h("button", { class: "btn small", type: "button", onclick: () => playerMenuRequest(l) }, "⋯")))));
       if (challenges.length) body.append(h("h3", null, "Challenges"), h("div", { class: "stack" }, challenges.map((c) =>
-        h("div", { class: "fr-row" }, h("span", { class: "fr-look empty", "aria-hidden": "true" }, "🎯"), h("div", { class: "fr-text" }, h("b", null, c.fromName), h("span", { class: "muted" }, "challenges you with a word")),
+        h("div", { class: "fr-row" }, h("span", { class: "fr-look empty", "aria-hidden": "true" }, pic("levels", "🎯")), h("div", { class: "fr-text" }, h("b", null, c.fromName), h("span", { class: "muted" }, "challenges you with a word")),
           h("button", { class: "btn small primary", type: "button", onclick: () => void challengeInbox(shell, true) }, "Open")))));
       const onlineNow = links.friends.filter((f) => liveOf(f.uid)).length;
       body.append(h("h3", null, "Friends", onlineNow ? h("span", { class: "fr-count" }, ` · ${t(`${onlineNow} online`)}`) : null));

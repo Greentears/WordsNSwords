@@ -1,3 +1,4 @@
+import { pic } from "./icons";
 import { languageTag, speak, speechSupported, warmUpSpeech } from "../core/speech";
 import { t } from "../i18n";
 import { h, clear } from "./h";
@@ -6,6 +7,8 @@ import type { Shell } from "./shell";
 import { extras } from "./tables";
 import { moreButton, openCardMenu } from "./cardmenu";
 import { wordListSheet } from "./wordlist";
+import { pickListSheet } from "./lists";
+import { allLists } from "../core/wordlists";
 
 type Chip = { mode: Mode; label: string; count: (d: Shell["app"]["deck"]) => number };
 const CHIPS: Chip[] = [
@@ -127,13 +130,18 @@ export function studyScreen(shell: Shell): HTMLElement {
       const on = deck.mode === c.mode && !label;
       chips.append(h("button", { class: "chip" + (on ? " on" : ""), "aria-pressed": String(on), onclick: () => setMode(c.mode) }, c.label, h("b", null, String(c.count(deck)))));
     }
-    chips.append(h("button", { class: "chip", "aria-label": "Change the order of the categories", title: "Change the order of the categories", onclick: orderSheet }, "⇅"));
+    const lists = allLists(deck.words);
+    if (lists.length) {
+      const on = deck.mode === "list" && !!label;
+      chips.append(h("button", { class: "chip" + (on ? " on" : ""), "aria-pressed": String(on), onclick: () => pickListSheet(shell, "My lists", (n) => shell.studyView(() => { deck.setList(n); }, n)) }, pic("list", "☰"), " My lists", h("b", null, String(lists.length))));
+    }
+    chips.append(h("button", { class: "chip", "aria-label": "Change the order of the categories", title: "Change the order of the categories", onclick: orderSheet }, pic("sort", "⇅")));
     root.append(chips);
 
     // tools
     root.append(h("div", { class: "tools" },
-      h("button", { class: "tool", onclick: () => { deck.shuffle(); finished = false; resetCard(); render(); } }, "⤮ Shuffle"),
-      h("button", { class: "tool narrow", "aria-label": "All words", title: "All words", onclick: () => wordListSheet(shell) }, "☰"),
+      h("button", { class: "tool", onclick: () => { deck.shuffle(); finished = false; resetCard(); render(); } }, pic("tip_shuffle", "⤮"), " Shuffle"),
+      h("button", { class: "tool narrow", "aria-label": "All words", title: "All words", onclick: () => wordListSheet(shell) }, pic("list", "☰")),
       h("button", { class: "tool", "aria-pressed": String(eng), onclick: () => { app.settings.englishFirst = !eng; app.saveSettings(); resetCard(); render(); } }, (() => { const l = app.deckId.split("-")[0].toUpperCase(), m = (app.deckId.split("-")[1] ?? "en").toUpperCase(); return eng ? `${m} → ${l}` : `${l} → ${m}`; })())));
 
     // card
@@ -146,10 +154,10 @@ export function studyScreen(shell: Shell): HTMLElement {
       const back = eng ? w.word : w.translation;
       const from = typeof w.extra.from === "string" ? w.extra.from : "";
       const card = h("div", { class: "card" + (revealed ? " revealed" : "") + (from ? " from-friend" : ""), role: "button", tabindex: "0", "aria-label": revealed ? "Card, tap to hide the answer" : "Card, tap to reveal the answer" },
-        h("div", { class: "card-meta" }, h("span", { class: `pill lv-${w.level ?? "n"}` }, `${levelIcon(w.level)} ${levelName(w.level)}`), from && h("span", { class: "pill from-pill" }, `🎯 ${t("From")} ${from}`), w.fails > 0 && h("span", { class: "fails" }, `failed ${w.fails}×`),
+        h("div", { class: "card-meta" }, h("span", { class: `pill lv-${w.level ?? "n"}` }, `${levelIcon(w.level)} ${levelName(w.level)}`), from && h("span", { class: "pill from-pill" }, pic("levels", "🎯"), ` ${t("From")} ${from}`), w.fails > 0 && h("span", { class: "fails" }, `failed ${w.fails}×`),
           speechSupported() && h("button", { class: "speak", type: "button", "aria-label": `Hear "${w.word}"`,
             onpointerdown: (e: Event) => e.stopPropagation(), onpointerup: (e: Event) => e.stopPropagation(), onkeydown: (e: Event) => e.stopPropagation(),
-            onclick: async (e: Event) => { e.stopPropagation(); const problem = await speak(w.word, app.deckId); if (problem) shell.toast(problem); } }, "🔊"),
+            onclick: async (e: Event) => { e.stopPropagation(); const problem = await speak(w.word, app.deckId); if (problem) shell.toast(problem); } }, pic("listen", "🔊")),
           moreButton("Card options", () => openCardMenu(shell, deck.currentId, () => { resetCard(); render(); }))),
         h("div", { class: `front ${fontClass(front)}` }, front),
         revealed ? h("div", { class: `back ${fontClass(back)}` }, back) : h("div", { class: "tap-hint" }, "Tap to flip"),

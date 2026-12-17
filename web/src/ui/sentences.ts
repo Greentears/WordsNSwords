@@ -1,8 +1,11 @@
 // Sentence practice: tap to reveal the translation and the cards that were used (port of sentences.py).
+import { pic } from "./icons";
 import { languageInfo } from "../core/languages";
 import { h, clear } from "./h";
 import { levelName } from "../core/deck";
-import { pickSentences } from "../core/sentences";
+import { pickSentences, sentencesWithWords } from "../core/sentences";
+import { allLists, askableOfList } from "../core/wordlists";
+import { listPickerRow } from "./lists";
 import type { SentenceItem } from "../core/tables";
 import type { Shell } from "./shell";
 import { runAutoplay } from "../core/autoplay";
@@ -20,10 +23,14 @@ export function sentencesScreen(shell: Shell, host: ReviewHost): HTMLElement {
   const { app } = shell;
   const root = h("section", { class: "screen" });
   let count = 10;
+  let list = "";                       // practise just the words of this word list
 
   function setup() {
     shell.fullscreen(false);
     clear(root);
+    if (list && !allLists(app.deck.words).some((l) => l.name === list)) list = "";   // deleted or renamed
+    const only = list ? new Set(askableOfList(app.deck.words, list).map((i) => app.deck.words[i].word)) : undefined;
+    const available = only ? sentencesWithWords(app.sentences, only).length : app.sentences.length;
     let english = app.settings.englishFirst;
     const countIn = h("input", { class: "num", type: "number", inputMode: "numeric", min: "1", max: "9999", value: String(count), "aria-label": "Number of sentences" }) as HTMLInputElement;
     countIn.addEventListener("input", () => { count = Math.max(1, parseInt(countIn.value, 10) || 10); });
@@ -43,11 +50,12 @@ export function sentencesScreen(shell: Shell, host: ReviewHost): HTMLElement {
     root.append(h("div", { class: "scroll-body stack" },
       h("header", { class: "top" }, h("h1", null, "Review")),
       seg<ReviewMode>(REVIEW_TABS, "sentences", (v) => { if (v !== "sentences") host.setMode(v); }),
-      h("p", { class: "muted" }, `Practise with new sentences built from your words: mostly Almost there, plus Learning and To verify. ${app.sentences.length} sentences available.`),
+      h("p", { class: "muted" }, only ? t(`Sentences that use the words of this list: ${available}.`) : t(`Practise with new sentences built from your words: mostly Almost there, plus Learning and To verify. ${app.sentences.length} sentences available.`)),
+      listPickerRow(shell, list, (n) => { list = n; setup(); }, list ? t(`${available} sentences use its words`) : undefined),
       h("div", { class: "group" }, h("div", { class: "row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, "Number of sentences")), countIn)),
       dirSeg, audioSlot,
-      h("button", { class: "btn primary wide sticky", disabled: !app.sentences.length, onclick: () => {
-        const items = pickSentences(app.deck, app.sentences, count);
+      h("button", { class: "btn primary wide sticky", disabled: !available, onclick: () => {
+        const items = pickSentences(app.deck, app.sentences, count, Math.random, only);
         if (!items.length) { shell.toast("No sentences available."); return; }
         if (app.settings.audioMode !== "off" && voiceCache.get(languageTag(app.deckId))) runAudio(items, app.settings.audioMode); else run(items, english);
       } }, "Start")));
@@ -134,9 +142,9 @@ export function sentencesScreen(shell: Shell, host: ReviewHost): HTMLElement {
       const used = (it.words ?? []).map((w) => byWord.get(w)).filter((c) => !!c);
       if (mode === "listen" && !revealed && played !== pos) { played = pos; void playOne(); }
       const listenBtn = h("button", { class: "audio-btn" + (mode === "auto" && !revealed && !paused ? " playing" : ""), type: "button", "aria-label": t("Listen again"),
-        onclick: () => { if (mode === "listen") { played = pos; void playOne(); } else go(pos); } }, "🔊");
+        onclick: () => { if (mode === "listen") { played = pos; void playOne(); } else go(pos); } }, pic("listen", "🔊"));
       const slow = h("button", { class: "btn small", type: "button", "aria-pressed": String(app.settings.slowSpeech),
-        onclick: () => { app.settings.slowSpeech = !app.settings.slowSpeech; app.saveSettings(); render(); } }, "🐢 Slow");
+        onclick: () => { app.settings.slowSpeech = !app.settings.slowSpeech; app.saveSettings(); render(); } }, pic("slow", "🐢"), " Slow");
       const card = h("div", { class: "qcard", style: { alignItems: "stretch", textAlign: "left" } },
         h("div", { class: "audio-top" }, h("span", { class: "pill" }, languageInfo(app.deckId).name), slow),
         revealed ? h("p", { class: "sentence-big" }, it.pl) : h("div", { class: "audio-center" }, listenBtn,
@@ -148,7 +156,7 @@ export function sentencesScreen(shell: Shell, host: ReviewHost): HTMLElement {
         ? [h("button", { class: "btn", disabled: pos === 0, onclick: () => go(pos - 1) }, "‹ Previous"),
            h("button", { class: "btn primary", style: { flex: "2" }, onclick: () => { if (!revealed) { token++; stopSpeaking(); revealed = true; render(); } else if (last) exit(); else go(pos + 1); } }, !revealed ? "Reveal" : last ? "Finish" : "Next  →")]
         : [h("button", { class: "btn", disabled: pos === 0, "aria-label": t("Previous"), onclick: () => go(pos - 1) }, "‹"),
-           h("button", { class: "btn primary", style: { flex: "2" }, onclick: () => { if (paused) start(pos); else pause(); } }, paused ? "▶ Play" : "⏸ Pause"),
+           h("button", { class: "btn primary", style: { flex: "2" }, onclick: () => { if (paused) start(pos); else pause(); } }, paused ? [pic("todo_play", "▶"), " Play"] : [pic("pause", "⏸"), " Pause"]),
            h("button", { class: "btn", disabled: last, "aria-label": t("Next"), onclick: () => go(pos + 1) }, "›")];
       root.append(
         h("header", { class: "top" },

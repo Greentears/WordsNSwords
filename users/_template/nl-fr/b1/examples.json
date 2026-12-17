@@ -1,0 +1,422 @@
+{
+ "bedoelen": [
+  {
+   "nl": "Ik bedoelde het niet slecht.",
+   "fr": "Je ne le pensais pas méchamment."
+  },
+  {
+   "nl": "Dat woord bedoelt iets heel anders.",
+   "fr": "Ce mot veut dire tout autre chose."
+  }
+ ],
+ "besluiten": [
+  {
+   "nl": "Zij besloot om in het buitenland te werken.",
+   "fr": "Elle a décidé de travailler à l'étranger."
+  },
+  {
+   "nl": "Heb je al besloten welke baan je neemt?",
+   "fr": "As-tu déjà décidé quel travail tu prends ?"
+  }
+ ],
+ "gebruiken": [
+  {
+   "nl": "Hij gebruikt de fiets elke dag.",
+   "fr": "Il utilise le vélo tous les jours."
+  },
+  {
+   "nl": "Wij hebben te veel plastic gebruikt.",
+   "fr": "Nous avons utilisé trop de plastique."
+  }
+ ],
+ "gebeuren": [
+  {
+   "nl": "Dat gebeurt me bijna nooit.",
+   "fr": "Cela ne m'arrive presque jamais."
+  },
+  {
+   "nl": "Het ongeluk gebeurde vlak bij school.",
+   "fr": "L'accident s'est produit tout près de l'école."
+  }
+ ],
+ "ontvangen": [
+  {
+   "nl": "Zij ontvangen elke week een e-mail.",
+   "fr": "Ils reçoivent un e-mail chaque semaine."
+  },
+  {
+   "nl": "De gasten werden warm ontvangen.",
+   "fr": "Les invités ont été chaleureusement accueillis."
+  }
+ ],
+ "vergelijken": [
+  {
+   "nl": "Ze vergeleek de twee telefoons zorgvuldig.",
+   "fr": "Elle a comparé soigneusement les deux téléphones."
+  },
+  {
+   "nl": "Je kunt dit niet met vroeger vergelijken.",
+   "fr": "On ne peut pas comparer cela avec autrefois."
+  }
+ ],
+ "verwachten": [
+  {
+   "nl": "Wij verwachten veel bezoekers dit weekend.",
+   "fr": "Nous attendons beaucoup de visiteurs ce week-end."
+  },
+  {
+   "nl": "Dat had ik niet verwacht.",
+   "fr": "Je ne m'y attendais pas."
+  }
+ ],
+ "vertellen": [
+  {
+   "nl": "Kun je me iets over je reis vertellen?",
+   "fr": "Peux-tu me raconter quelque chose sur ton voyage ?"
+  },
+  {
+   "nl": "Ze vertelde dat ze gaat verhuizen.",
+   "fr": "Elle a dit qu'elle allait déménager."
+  }
+ ],
+ "veranderen": [
+  {
+   "nl": "Het weer verandert snel in april.",
+   "fr": "Le temps change vite en avril."
+  },
+  {
+   "nl": "Hij wil zijn leven veranderen.",
+   "fr": "Il veut changer sa vie."
+  }
+ ],
+ "bewijzen": [
+  {
+   "nl": "De test bewees dat hij gelijk had.",
+   "fr": "Le test a prouvé qu'il avait raison."
+  },
+  {
+   "nl": "Ze moest haar onschuld bewijzen.",
+   "fr": "Elle a dû prouver son innocence."
+  }
+ ],
+ "overtuigen": [
+  {
+   "nl": "Hij overtuigde me met goede argumenten.",
+   "fr": "Il m'a convaincu avec de bons arguments."
+  },
+  {
+   "nl": "Ik ben er niet van overtuigd.",
+   "fr": "Je n'en suis pas convaincu."
+  }
+ ],
+ "ontdekken": [
+  {
+   "nl": "Ze ontdekte per toeval een oud schilderij.",
+   "fr": "Elle a découvert par hasard un vieux tableau."
+  },
+  {
+   "nl": "Wetenschappers hebben een nieuwe soort ontdekt.",
+   "fr": "Des scientifiques ont découvert une nouvelle espèce."
+  }
+ ],
+ "de mening": [
+  {
+   "nl": "Ik heb een andere mening dan jij.",
+   "fr": "J'ai un autre avis que toi."
+  },
+  {
+   "nl": "Iedereen mag zijn mening geven.",
+   "fr": "Chacun peut donner son avis."
+  }
+ ],
+ "de ervaring": [
+  {
+   "nl": "Zijn ervaring in het buitenland helpt hem.",
+   "fr": "Son expérience à l'étranger l'aide."
+  },
+  {
+   "nl": "Het was een bijzondere ervaring.",
+   "fr": "C'était une expérience particulière."
+  }
+ ],
+ "het gevolg": [
+  {
+   "nl": "Als gevolg van de regen is de wedstrijd afgelast.",
+   "fr": "À cause de la pluie, le match a été annulé."
+  },
+  {
+   "nl": "Hij moest de gevolgen dragen.",
+   "fr": "Il a dû en assumer les conséquences."
+  }
+ ],
+ "de oplossing": [
+  {
+   "nl": "Er is gelukkig een eenvoudige oplossing.",
+   "fr": "Il y a heureusement une solution simple."
+  },
+  {
+   "nl": "We hebben drie oplossingen besproken.",
+   "fr": "Nous avons discuté de trois solutions."
+  }
+ ],
+ "de ontwikkeling": [
+  {
+   "nl": "Er zijn nieuwe ontwikkelingen in de zaak.",
+   "fr": "Il y a de nouveaux développements dans l'affaire."
+  },
+  {
+   "nl": "Ik volg de ontwikkeling van de prijzen.",
+   "fr": "Je suis l'évolution des prix."
+  }
+ ],
+ "de gelegenheid": [
+  {
+   "nl": "Bij deze gelegenheid draag ik een pak.",
+   "fr": "Pour cette occasion, je porte un costume."
+  },
+  {
+   "nl": "Ik heb geen gelegenheid gehad om te bellen.",
+   "fr": "Je n'ai pas eu l'occasion d'appeler."
+  }
+ ],
+ "het onderwerp": [
+  {
+   "nl": "Laten we van onderwerp veranderen.",
+   "fr": "Changeons de sujet."
+  },
+  {
+   "nl": "Er staan vijf onderwerpen op de agenda.",
+   "fr": "Il y a cinq sujets à l'ordre du jour."
+  }
+ ],
+ "de keuze": [
+  {
+   "nl": "Je hebt de keuze tussen thee en koffie.",
+   "fr": "Tu as le choix entre le thé et le café."
+  },
+  {
+   "nl": "Hij maakte een slimme keuze.",
+   "fr": "Il a fait un choix intelligent."
+  }
+ ],
+ "het resultaat": [
+  {
+   "nl": "Ik ben blij met het resultaat.",
+   "fr": "Je suis content du résultat."
+  },
+  {
+   "nl": "Wanneer krijgen we de resultaten?",
+   "fr": "Quand recevrons-nous les résultats ?"
+  }
+ ],
+ "de regering": [
+  {
+   "nl": "De Belgische regering vergadert vandaag.",
+   "fr": "Le gouvernement belge se réunit aujourd'hui."
+  },
+  {
+   "nl": "Veel mensen vertrouwen de regering niet.",
+   "fr": "Beaucoup de gens ne font pas confiance au gouvernement."
+  }
+ ],
+ "de voorwaarde": [
+  {
+   "nl": "Lees eerst de voorwaarden goed.",
+   "fr": "Lis d'abord bien les conditions."
+  },
+  {
+   "nl": "Een goede opleiding is een voorwaarde.",
+   "fr": "Une bonne formation est une condition."
+  }
+ ],
+ "de mogelijkheid": [
+  {
+   "nl": "We onderzoeken alle mogelijkheden.",
+   "fr": "Nous examinons toutes les possibilités."
+  },
+  {
+   "nl": "Dat is helaas geen mogelijkheid.",
+   "fr": "Ce n'est malheureusement pas une possibilité."
+  }
+ ],
+ "duidelijk": [
+  {
+   "nl": "Kun je het duidelijker zeggen?",
+   "fr": "Peux-tu le dire plus clairement ?"
+  },
+  {
+   "nl": "Het is een duidelijke regel.",
+   "fr": "C'est une règle claire."
+  }
+ ],
+ "gevaarlijk": [
+  {
+   "nl": "Het is gevaarlijk om hier te zwemmen.",
+   "fr": "Il est dangereux de nager ici."
+  },
+  {
+   "nl": "Een gevaarlijke hond liep rond.",
+   "fr": "Un chien dangereux rôdait."
+  }
+ ],
+ "nodig": [
+  {
+   "nl": "Heb je hulp nodig?",
+   "fr": "As-tu besoin d'aide ?"
+  },
+  {
+   "nl": "Neem alleen het nodige mee.",
+   "fr": "N'emporte que le nécessaire."
+  }
+ ],
+ "bekend": [
+  {
+   "nl": "Is die naam je bekend?",
+   "fr": "Ce nom t'est-il connu ?"
+  },
+  {
+   "nl": "Het is een bekende winkel.",
+   "fr": "C'est un magasin connu."
+  }
+ ],
+ "vreemd": [
+  {
+   "nl": "Ik hoorde een vreemd geluid.",
+   "fr": "J'ai entendu un bruit étrange."
+  },
+  {
+   "nl": "Ze spreekt twee vreemde talen.",
+   "fr": "Elle parle deux langues étrangères."
+  }
+ ],
+ "gewoon": [
+  {
+   "nl": "Doe maar gewoon, dan is het goed.",
+   "fr": "Fais simplement comme d'habitude, ça ira."
+  },
+  {
+   "nl": "Dat is niet gewoon in dit land.",
+   "fr": "Ce n'est pas courant dans ce pays."
+  }
+ ],
+ "zeker": [
+  {
+   "nl": "Hij heeft een zekere baan.",
+   "fr": "Il a un emploi sûr."
+  },
+  {
+   "nl": "Zeker, ik help je graag.",
+   "fr": "Bien sûr, je t'aide volontiers."
+  }
+ ],
+ "eerlijk": [
+  {
+   "nl": "Dat is geen eerlijke verdeling.",
+   "fr": "Ce n'est pas un partage équitable."
+  },
+  {
+   "nl": "Hij is altijd eerlijk tegen mij.",
+   "fr": "Il est toujours honnête avec moi."
+  }
+ ],
+ "bovendien": [
+  {
+   "nl": "Bovendien heb ik geen tijd.",
+   "fr": "De plus, je n'ai pas le temps."
+  },
+  {
+   "nl": "Hij is slim en bovendien vriendelijk.",
+   "fr": "Il est intelligent et en plus gentil."
+  }
+ ],
+ "echter": [
+  {
+   "nl": "Het plan is goed, het is echter te duur.",
+   "fr": "Le plan est bon, mais il est cependant trop cher."
+  },
+  {
+   "nl": "Ze probeerde het echter nog een keer.",
+   "fr": "Elle a pourtant réessayé une fois."
+  }
+ ],
+ "daarom": [
+  {
+   "nl": "Hij is ziek, daarom komt hij niet.",
+   "fr": "Il est malade, c'est pourquoi il ne vient pas."
+  },
+  {
+   "nl": "Daarom heb ik je gebeld.",
+   "fr": "C'est pour cela que je t'ai appelé."
+  }
+ ],
+ "meestal": [
+  {
+   "nl": "Het is hier meestal rustig.",
+   "fr": "C'est généralement calme ici."
+  },
+  {
+   "nl": "Ze komt meestal te laat.",
+   "fr": "Elle arrive généralement en retard."
+  }
+ ],
+ "inmiddels": [
+  {
+   "nl": "Hij is inmiddels naar huis gegaan.",
+   "fr": "Il est entre-temps rentré chez lui."
+  },
+  {
+   "nl": "Inmiddels weet iedereen het.",
+   "fr": "Entre-temps, tout le monde le sait."
+  }
+ ],
+ "namelijk": [
+  {
+   "nl": "Ze is moe, ze heeft namelijk slecht geslapen.",
+   "fr": "Elle est fatiguée, elle a en effet mal dormi."
+  },
+  {
+   "nl": "Het is namelijk al laat.",
+   "fr": "Il est en effet déjà tard."
+  }
+ ],
+ "ondanks": [
+  {
+   "nl": "Ondanks zijn leeftijd is hij fit.",
+   "fr": "Malgré son âge, il est en forme."
+  },
+  {
+   "nl": "Ondanks alles blijft ze positief.",
+   "fr": "Malgré tout, elle reste positive."
+  }
+ ],
+ "tenminste": [
+  {
+   "nl": "Het kost tenminste niet veel.",
+   "fr": "Au moins, ça ne coûte pas cher."
+  },
+  {
+   "nl": "Ik hoop tenminste dat hij belt.",
+   "fr": "J'espère au moins qu'il appellera."
+  }
+ ],
+ "bijna": [
+  {
+   "nl": "Het is bijna middernacht.",
+   "fr": "Il est presque minuit."
+  },
+  {
+   "nl": "Hij viel bijna van zijn stoel.",
+   "fr": "Il est presque tombé de sa chaise."
+  }
+ ],
+ "vooral": [
+  {
+   "nl": "Vooral in de zomer is het druk.",
+   "fr": "C'est surtout occupé en été."
+  },
+  {
+   "nl": "Let vooral op de tijd.",
+   "fr": "Fais surtout attention à l'heure."
+  }
+ ]
+}

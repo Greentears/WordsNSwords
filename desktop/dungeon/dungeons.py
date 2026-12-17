@@ -109,6 +109,8 @@ EMBER_FORGE = Dungeon(
                 "Fire can't be dodged here: bring armour and healing.",
     min_level=16,
     requires="cathedral",
+    hp_scale=1.1,
+    damage_scale=1.15,
     complete_xp=700,
     complete_coins=550,
     rooms=(
@@ -131,6 +133,8 @@ CRYSTAL_CAVERNS = Dungeon(
                 "of living crystal. Hard shells and thieving lights.",
     min_level=21,
     requires="ember_forge",
+    hp_scale=1.1,
+    damage_scale=1.15,
     complete_xp=950,
     complete_coins=750,
     rooms=(
@@ -153,6 +157,8 @@ VOID_OBSERVATORY = Dungeon(
                 "and the sovereign has all of them.",
     min_level=26,
     requires="crystal_caverns",
+    hp_scale=1.1,
+    damage_scale=1.15,
     complete_xp=1300,
     complete_coins=1000,
     rooms=(

@@ -157,7 +157,7 @@ MONSTERS: dict[str, MonsterSpec] = {
                     reverse_chance=0.25),
         MonsterSpec("forgotten_scribe", "Forgotten Scribe", max_hp=70, damage=7, xp=50, coins=18,
                     reverse_chance=0.4, armor=2),
-        MonsterSpec("dust_moth", "Dust Moth", max_hp=150, damage=7, xp=120, coins=60, boss=True,
+        MonsterSpec("dust_moth", "Dust Moth", max_hp=130, damage=6, xp=120, coins=60, boss=True,
                     reverse_chance=0.4, enrage=True),
         # The Whispering Forest
         MonsterSpec("bat", "Vampire Bat", max_hp=40, damage=6, xp=25, coins=10,

@@ -46,3 +46,24 @@ test("deletions and edits are kept in their shortest form", () => {
   assert.deepEqual(ops, [{ t: 3, op: "del", word: "a" }, { t: 5, op: "edit", word: "b", translation: "y", sentence: "s" }]);
   assert.ok(sameOps(ops, [{ t: 5, op: "edit", word: "b", translation: "y", sentence: "s" }, { t: 3, op: "del", word: "a" }]));
 });
+
+test("word lists travel with the card: set, changed and removed on one phone, they follow on the other", () => {
+  const a = [w("x"), w("y", 2)], b = [w("x"), w("y", 2)];
+  const ta = new ProgressTracker(a, { y: 1 }), tb = new ProgressTracker(b, { y: 1 });
+  a[0].extra = { lists: ["Unit 5", "Test"] };
+  assert.equal(ta.update(a, 100), true, "a new list on a card is a change");
+  const snap = ta.snapshot(a);
+  assert.deepEqual(snap.x, [null, 0, 100, ["Unit 5", "Test"]]);
+  assert.deepEqual(snap.y, [2, 0, 1], "a card in no list keeps the short form");
+  assert.equal(tb.merge(b, snap), true);
+  assert.deepEqual(b[0].extra.lists, ["Unit 5", "Test"]);
+  assert.equal(tb.update(b, 999), false, "what came from the other phone is not a local change");
+  a[0].extra = {};
+  assert.equal(ta.update(a, 200), true, "leaving every list is a change too");
+  assert.equal(tb.merge(b, ta.snapshot(a)), true);
+  assert.ok(!("lists" in b[0].extra));
+});
+
+test("progress with lists is cleaned, and an old three-part entry still reads", () => {
+  assert.deepEqual(cleanProgress({ a: [1, 0, 3, ["L"]], b: [1, 0, 3], c: [1, 0, 3, [5]], d: [1, 0, 3, "L"] }), { a: [1, 0, 3, ["L"]], b: [1, 0, 3] });
+});

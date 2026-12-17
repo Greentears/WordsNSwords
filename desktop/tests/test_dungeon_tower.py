@@ -231,7 +231,7 @@ class CompanionTests(Base):
         self.assertIn("dodge", r.message)
 
     def test_turtle_starts_every_fight_with_a_ward(self):
-        gm = self.gm(self.strong(coins=3000))
+        gm = self.gm(self.strong(coins=4000))
         gm.buy("stone_turtle")
         gm.select_dungeon("cellar"); gm.enter_room()
         self.assertTrue(gm.battle.ward)

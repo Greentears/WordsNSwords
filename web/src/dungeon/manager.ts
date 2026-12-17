@@ -13,6 +13,7 @@ import { Monster, Player, TREASURE, dungeonEndless, dungeonRoom, dungeonRoomCoun
 import { SCHEMA_VERSION, mergeState, type Repository } from "./repository";
 import { cleanBestiary, entries as bestiaryEntries, type BestiaryEntry } from "./bestiary";
 import { TUNING } from "./hazards";
+import { LIST_BOSS, LIST_BOSS_KEY, LIST_BOSS_MAX, LIST_BOSS_MIN, isRevisionKind } from "./listboss";
 import { COLD_FRACTION, hazardOf, type Hazard } from "./hazards";
 import { RUN_KEYS, STAT_KEYS, RewardManager, cleanCounters, type Reward } from "./rewards";
 import { TITLES, TITLE_BY_KEY, cleanTitles, earnedTitles, type TitleState } from "./titles";
@@ -24,6 +25,7 @@ import * as ev from "./events";
 import { check as checkAnswer } from "./answers";
 import { CENTER_MAX_DAYS, centerFee, validName, NAME_MAX, FOODS, TREATS, BOND_WORDS, PETS, TIER_NOTE, petLevel, advance, hungerWord, moodWord, newRecord, tierOf, cleanPets, type PetRecord, type Reaction, type Tier } from "./pets";
 import type { GearTotals } from "./inventory";
+import { fold } from "../core/text";
 import { GameError, isDict, isInt, pyRound, type Rng } from "./util";
 
 export interface DungeonStatus {
@@ -103,6 +105,8 @@ export class GameManager {
   pets: Record<string, PetRecord> = {};
   bestiary: Record<string, number> = {};                 // kills per monster kind (the web app only)
   hazardRun: { dungeon: string; exposed: boolean } | null = null;   // set when a hazard dungeon run starts: did you bring the potion? (the web app only)
+  /** The word list of the List Boss fight (the card words are looked up when the fight starts). */
+  list_boss = "";
   hazardNote = "";                                       // what just happened at the door, for the screen to show once
   event: ev.EventState | null = null;            // an event waiting between two rooms (the web app only)
   eventRng: () => number = () => Math.random();   // its own dice, so the fights stay the same
@@ -132,6 +136,8 @@ export class GameManager {
     const hz = state.hazard as { dungeon?: unknown; exposed?: unknown } | null;
     if (isDict(hz) && typeof hz.dungeon === "string" && hazardOf(hz.dungeon)) this.hazardRun = { dungeon: hz.dungeon, exposed: hz.exposed === true };
     this.event = ev.cleanEvent(state.event);
+    this.list_boss = typeof state.listboss === "string" ? state.listboss : "";
+    this.progress[LIST_BOSS_KEY] = GameManager.cleanProgress(state.dungeons, LIST_BOSS_KEY, 1);
     if (isDict(state.limits)) for (const [k, v] of Object.entries(state.limits)) if (Object.hasOwn(ITEMS, k) && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) this.limits[k] = v;
     this.progress[DAILY_KEY] = GameManager.cleanProgress(state.dungeons, DAILY_KEY, 6);
     for (const [key, dungeon] of Object.entries(DUNGEONS)) {
@@ -177,7 +183,7 @@ export class GameManager {
     }
     if ((p.room === 0 && !p.completed) || !p.tier) p.tier = tierFor(this.player.level);   // the strength is fixed once the run starts
     const built = buildDaily(today, p.tier as number);
-    this.defs = { [DAILY_KEY]: built, ...DUNGEONS };
+    this.defs = { [DAILY_KEY]: built, ...DUNGEONS, [LIST_BOSS_KEY]: LIST_BOSS };
     if (this.dungeon && this.dungeon.key === DAILY_KEY) this.dungeon = built;
   }
 
@@ -228,6 +234,7 @@ export class GameManager {
 
   /** Bring the player's stats in line with what is equipped. */
   private applyGear(): void {
+    for (const [slot, key] of Object.entries(this.inventory.equipped)) if (!ITEMS[key].shop && ITEMS[key].level > this.player.level) this.inventory.unequip(slot);   // gear above your level stays in the bag
     const t = this.inventory.totals();
     const p = this.player;
     const delta = t.hp - p.gear_hp;
@@ -262,20 +269,35 @@ export class GameManager {
     if (d.kind === "daily" && p.completed) return "Done today. Come back tomorrow!";
     const inProgress = 0 < p.room && p.room < (dungeonRoomCount(d) ?? 0);
     if (d.kind === "review" && !this.missed.size && !inProgress) return "No missed words to review";
+    if (d.kind === "listboss" && this.list_boss && this.listBossWords().size < LIST_BOSS_MIN) return `The list needs at least ${LIST_BOSS_MIN} cards`;
     return null;
   }
 
+  private statusOf(key: string, d: Dungeon): DungeonStatus {
+    const p = this.progress[key];
+    const count = dungeonRoomCount(d);
+    const started = p.room > 0 && (count === null || p.room < count);
+    return { key, name: d.name, description: d.description, room: p.room, total_rooms: count ?? 0, completed: p.completed,
+      times: p.times, in_progress: started, min_level: d.min_level, locked: this.player.level < d.min_level || this.gated(d), kind: d.kind,
+      endless: dungeonEndless(d), best: p.best, unavailable: this.unavailable_reason(key),
+      note: d.kind === "daily" ? this.dailyNote() : "" };
+  }
+
+  /** The story dungeons, the tower, the daily challenge and the Review Guru. (The List Boss is separate: `list_boss_status`.) */
   dungeons(): DungeonStatus[] {
     this.refreshDaily();
-    return Object.entries(this.defs).map(([key, d]) => {
-      const p = this.progress[key];
-      const count = dungeonRoomCount(d);
-      const started = p.room > 0 && (count === null || p.room < count);
-      return { key, name: d.name, description: d.description, room: p.room, total_rooms: count ?? 0, completed: p.completed,
-        times: p.times, in_progress: started, min_level: d.min_level, locked: this.player.level < d.min_level || this.gated(d), kind: d.kind,
-        endless: dungeonEndless(d), best: p.best, unavailable: this.unavailable_reason(key),
-        note: d.kind === "daily" ? this.dailyNote() : "" };
-    });
+    return Object.entries(this.defs).filter(([key]) => key !== LIST_BOSS_KEY).map(([key, d]) => this.statusOf(key, d));
+  }
+
+  /** The List Boss as a card of the challenges list. */
+  list_boss_status(): DungeonStatus {
+    this.refreshDaily();
+    return this.statusOf(LIST_BOSS_KEY, LIST_BOSS);
+  }
+
+  /** A List Boss fight that was left half way (so the card can offer to continue it): its list, or null. */
+  get list_boss_resume(): string | null {
+    return this.saved_fight !== null && this.saved_fight.dungeon === LIST_BOSS_KEY && this.list_boss && this.listBossWords().size >= LIST_BOSS_MIN ? this.list_boss : null;
   }
 
   /** The next room to play in the selected dungeon; null when it is finished. */
@@ -301,9 +323,11 @@ export class GameManager {
       this.saved_fight = null;
       this.review_failed = new Map();
     } else if (this.saved_fight && this.saved_fight.dungeon !== key) this.saved_fight = null;
-    if (dungeon.kind === "review" && !this.saved_fight) this.review_failed = new Map();   // a fresh review
+    if (isRevisionKind(dungeon.kind) && !this.saved_fight) this.review_failed = new Map();   // a fresh review
     this.dungeon = dungeon;
     this.selector.only_missed = dungeon.kind === "review";
+    this.selector.only_list = dungeon.kind === "listboss" ? this.listBossWords() : null;
+    this.selector.startListRound();
     this.battle = null;
     this.outcome = null;
     this.save();
@@ -365,6 +389,7 @@ export class GameManager {
       spec = { ...spec, max_hp: Math.max(1, pyRound(spec.max_hp * d.hp_scale)), damage: Math.max(1, pyRound(spec.damage * d.damage_scale)) };
     }
     if (d.kind === "review") spec = { ...spec, max_hp: this.reviewHp() };
+    if (d.kind === "listboss") spec = { ...spec, name: "The Examiner", max_hp: this.listBossHp(), xp: 0, coins: 0 };
     let hp: number | null = null;
     const fight = this.saved_fight;
     this.saved_fight = null;
@@ -418,14 +443,44 @@ export class GameManager {
     return Math.max(1, perHit * words);
   }
 
+  /** The card words of the chosen list that can be asked (empty when no list is chosen or it was deleted). */
+  private listBossWords(): Set<string> {
+    const out = new Set<string>();
+    if (!this.list_boss) return out;
+    const key = fold(this.list_boss);
+    for (const w of this.deck.words) {
+      const lists = Array.isArray(w.extra?.lists) ? (w.extra.lists as unknown[]) : [];
+      if (lists.some((l) => typeof l === "string" && fold(l) === key) && w.word.trim() && w.translation.trim()) out.add(w.word);
+    }
+    return out;
+  }
+
+  /** The number of words one List Boss fight asks (the whole list, up to LIST_BOSS_MAX). */
+  get list_boss_size(): number { return Math.min(LIST_BOSS_MAX, this.listBossWords().size); }
+
+  /** HP of the List Boss: one right answer per word of the list. */
+  private listBossHp(): number {
+    const perHit = this.player.attack_power + this.gearTotals().bonus_damage;
+    return Math.max(1, perHit * Math.max(LIST_BOSS_MIN, this.list_boss_size));
+  }
+
+  /** Start the List Boss on a word list; fighting the same list again where it was left resumes the fight. */
+  select_list_boss(name: string, restart = false): void {
+    const resume = !restart && this.list_boss === name && this.saved_fight !== null && this.saved_fight.dungeon === LIST_BOSS_KEY;
+    const before = this.list_boss;
+    this.list_boss = name;
+    try { this.select_dungeon(LIST_BOSS_KEY, !resume); } catch (e) { this.list_boss = before; throw e; }   // a list that cannot be fought is not kept
+  }
+
   private afterAnswer(result: AnswerResult): AnswerResult {
     if (result.free) { /* neither right nor wrong */ }
     else if (result.correct) { this.stats.correct_answers += 1; this.run.correct += 1; }
     else {
       this.stats.wrong_answers += 1; this.run.wrong += 1;
-      if (this.dungeon !== null && this.dungeon.kind === "review" && result.word && !this.review_failed.has(result.word)) {
+      if (this.dungeon !== null && isRevisionKind(this.dungeon.kind) && result.word && !this.review_failed.has(result.word)) {
         this.review_failed.set(result.word, this.meaning(result.word));
       }
+      if (this.dungeon?.kind === "listboss" && result.word) this.selector.requeue(result.word);
     }
     if (result.cleared_from_missed) { this.stats.words_cleared += 1; this.run.cleared += 1; }
     if (result.state === DEFEAT) { this.stats.deaths += 1; this.petFightEnded(false); }
@@ -445,7 +500,7 @@ export class GameManager {
     const fx = this.player.effects;
     const b = this.battle;
     let wisdom = 0.0;       // extra XP for answers on words you are still learning (not in the replayable review)
-    if (d.kind !== "review" && b.correct_count) wisdom = (fx.wisdom_xp_pct * b.hard_correct) / b.correct_count;
+    if (!isRevisionKind(d.kind) && b.correct_count) wisdom = (fx.wisdom_xp_pct * b.hard_correct) / b.correct_count;
     const replay = this.replayShare(d);
     const reward = this.rewards.monster_defeated(
       b.monster.spec,
@@ -460,14 +515,16 @@ export class GameManager {
       const healed = this.player.heal(pyRound((this.player.max_hp * fx.victory_heal_pct) / 100));
       if (healed) reward.messages.push(`You recover ${healed} HP.`);
     }
-    this.bestiary[b.monster.spec.key] = (this.bestiary[b.monster.spec.key] ?? 0) + 1;
-    this.petFightEnded(true);
-    const found = this.treatDrop(!!b.monster.spec.boss);
-    if (found) reward.messages.push(found);
-    const tag = this.nameTagDrop(!!b.monster.spec.boss);
-    if (tag) reward.messages.push(tag);
-    const spoil = this.monsterLoot();
-    if (spoil) reward.messages.push(spoil);
+    if (d.kind !== "listboss") {      // the List Boss is for revising: no kill counted, no pet XP, nothing dropped
+      this.bestiary[b.monster.spec.key] = (this.bestiary[b.monster.spec.key] ?? 0) + 1;
+      this.petFightEnded(true);
+      const found = this.treatDrop(!!b.monster.spec.boss);
+      if (found) reward.messages.push(found);
+      const tag = this.nameTagDrop(!!b.monster.spec.boss);
+      if (tag) reward.messages.push(tag);
+      const spoil = this.monsterLoot();
+      if (spoil) reward.messages.push(spoil);
+    }
     this.outcome = this.roomCleared(this.current_room()!, reward);
   }
 
@@ -661,7 +718,10 @@ export class GameManager {
     return `Sold ${item.name} for ${coins} coins.`;
   }
 
-  equip(key: string): void { if (this.pets[key]?.center) throw new GameError("It is at the care center. Collect it first."); this.syncPet(); this.inventory.equip(key); this.applyGear(); this.syncPet(); this.save(); }
+  equip(key: string): void {
+    const it = ITEMS[key];
+    if (it && !it.shop && this.inventory.has(key) && it.level > this.player.level) throw new GameError(`Requires level ${it.level}, you are level ${this.player.level}`);
+    if (this.pets[key]?.center) throw new GameError("It is at the care center. Collect it first."); this.syncPet(); this.inventory.equip(key); this.applyGear(); this.syncPet(); this.save(); }
   unequip(slot: string): void { this.syncPet(); this.inventory.unequip(slot); this.applyGear(); this.syncPet(); this.save(); }
 
   // -- stats ------------------------------------------------------------------------------------
@@ -1034,7 +1094,8 @@ export class GameManager {
   private treatDrop(boss: boolean): string | null {
     if (!this.activePet()) return null;
     if (this.treatRng() >= (boss ? 0.25 : 0.04)) return null;
-    const key = TREATS[Math.min(TREATS.length - 1, Math.floor(this.treatRng() * TREATS.length))];
+    const fav = PETS[this.petKey as string]?.treats ?? [];
+    const key = fav.length && this.treatRng() < 0.5 ? fav[0] : TREATS[Math.min(TREATS.length - 1, Math.floor(this.treatRng() * TREATS.length))];   // half of the finds are its favourite
     if (this.inventory.count(key) >= this.inventory.carry_limit(ITEMS[key])) return null;
     this.inventory.give(key, 1);
     return `Rare treat found: ${ITEMS[key].name}!`;
@@ -1077,7 +1138,7 @@ export class GameManager {
     try {
       this.repo.save({
         version: SCHEMA_VERSION, player: this.player.to_dict(), dungeons: this.progress, run: this.run, stats: this.stats,
-        missed: this.missed.to_dict(), inventory: this.inventory.to_dict(), fight, titles: this.titles, limits: this.limits, pets: this.pets, event: this.event, bestiary: this.bestiary, hazard: this.hazardRun,
+        missed: this.missed.to_dict(), inventory: this.inventory.to_dict(), fight, titles: this.titles, limits: this.limits, pets: this.pets, event: this.event, bestiary: this.bestiary, hazard: this.hazardRun, listboss: this.list_boss,
       });
     } catch { /* a failed save must never crash the game */ }
   }

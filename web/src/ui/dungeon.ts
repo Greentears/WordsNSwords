@@ -1,6 +1,9 @@
 import { t as tl } from "../i18n";
 // The Vocabulary Dungeon tab: map, fight, result messages, shop and gear.
 // All rules live in src/dungeon (a port of the desktop game); this file is only the touch interface.
+import { LIST_BOSS_KEY, LIST_BOSS_MIN, isRevisionKind } from "../dungeon/listboss";
+import { pickListSheet } from "./lists";
+import { allLists } from "../core/wordlists";
 import {
   ACTIVE, ARMOR, CENTER_FEE, CENTER_MAX_DAYS, NAME_MAX, CHARM, COMPANION, DEFEAT, GameError, ITEMS, MONSTERS, SELL_FRACTION, SPRITE_KEYS, VICTORY, WEAPON,
   abilities, dungeonEndless, isEquipment, isFight, outcomeMessages, spritePixels, SIZE,
@@ -17,6 +20,7 @@ import { clear, h } from "./h";
 import { seg, type Shell } from "./shell";
 import { addWordsSheet } from "./addwords";
 import { DUNGEON_MIN_WORDS } from "../state";
+import { pic, picIf, setTimer, timerEl } from "./icons";
 import { withWordGate } from "../core/dungeonwords";
 
 const ITEM_ICONS: Record<string, string> = {
@@ -82,7 +86,7 @@ export function dungeonScreen(shell: Shell) {
     timer = window.setInterval(() => {
       fs.remaining -= 1;
       const t = root.querySelector(".timer");
-      if (t) { t.textContent = `⏱ ${Math.max(0, fs.remaining)}s`; t.classList.toggle("low", fs.remaining <= 3); }
+      if (t) { setTimer(t, `${Math.max(0, fs.remaining)}s`); t.classList.toggle("low", fs.remaining <= 3); }
       if (fs.remaining <= 0) { stopTimer(); apply(() => gm().timeout()); }
     }, 1000);
   }
@@ -113,14 +117,14 @@ export function dungeonScreen(shell: Shell) {
   }
 
   /** The dungeon list as the player sees it: a dungeon asking for more words than the deck has is locked. */
-  const statuses = () => withWordGate(gm().dungeons(), app.deck.words.length, gm().player.level);
+  const statuses = () => withWordGate([...gm().dungeons(), gm().list_boss_status()], app.deck.words.length, gm().player.level);
 
   /** Fewer words than the dungeon needs: say how many are missing and where to add them. */
   function renderLocked() {
     const have = app.deck.words.length, need = DUNGEON_MIN_WORDS;
     clear(root);
     root.append(h("div", { class: "panel dg-locked" },
-      h("h1", null, "🔒 Dungeon"),
+      h("h1", null, pic("map_locked", "🔒"), " Dungeon"),
       h("p", null, tl(`The dungeon asks you questions about your words. It opens when you have ${need} words.`)),
       h("div", { class: "pbar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(need), "aria-valuenow": String(have) }, h("div", { style: { width: `${(have / need) * 100}%` } })),
       h("p", { class: "muted" }, tl(`Words: ${have} / ${need} (${need - have} more to go)`)),
@@ -161,17 +165,17 @@ export function dungeonScreen(shell: Shell) {
   }
   /** The title under the name: a small button that opens the list of titles. */
   const titleButton = (cls = "") => h("button", { class: "title-line " + cls, type: "button", "aria-label": `${tl("Honour title")}: ${tl(gm().title)}. ${tl("Tap to change it")}`,
-    onclick: openTitles }, "🎖 ", tl(gm().title), " ▾", gm().newTitleCount ? h("span", { class: "ndot", "aria-hidden": "true" }) : null);
+    onclick: openTitles }, pic("title", "🎖"), " ", tl(gm().title), " ▾", gm().newTitleCount ? h("span", { class: "ndot", "aria-hidden": "true" }) : null);
   function openTitles() {
     const g = gm();
     let close = () => {};
     const rows = g.titleList().filter((t) => t.earned).map((t) => h("button", { class: "shop-item title-row" + (t.selected ? " on" : "") + (t.earned ? "" : " locked"), type: "button", disabled: !t.earned,
         onclick: () => { g.selectTitle(t.key); close(); render(); } },
       h("div", { class: "si-text" }, h("b", null, t.name, t.isNew ? h("span", { class: "new-tag" }, "New!") : null), h("span", { class: "muted" }, t.need > 1 ? tl(t.how).replace("{}", String(t.need)) : tl(t.how))),
-      h("span", { class: "muted" }, t.selected ? "✓" : t.earned ? "" : t.need > 1 ? `${t.have} / ${t.need}` : "🔒")));
+      h("span", { class: "muted" }, t.selected ? "✓" : t.earned ? "" : t.need > 1 ? `${t.have} / ${t.need}` : pic("map_locked", "🔒"))));
     g.markTitlesSeen();
     document.querySelectorAll(".title-line .ndot").forEach((e) => e.remove());
-    close = shell.sheet(h("div", { class: "stack" }, h("h2", null, "Honour titles"), h("p", { class: "muted" }, "Tap a title you have earned to wear it."), rows, h("p", { class: "muted" }, "More titles are waiting to be discovered.")));
+    close = shell.sheet(h("div", { class: "sheet-body" }, h("h2", null, "Honour titles"), h("p", { class: "muted" }, "Tap a title you have earned to wear it."), rows, h("p", { class: "muted" }, "More titles are waiting to be discovered.")));
   }
 
   // ------------------------------------------------------------------ the big map: where every dungeon is
@@ -195,7 +199,7 @@ export function dungeonScreen(shell: Shell) {
       const how = t.need > 1 ? tl(t.how).replace("{}", String(t.need)) : tl(t.how);
       return h("button", { class: "shop-item title-row" + (t.selected ? " on" : "") + (t.earned ? "" : " locked"), type: "button", disabled: !t.earned,
           onclick: () => { g.selectTitle(t.key); render(); } },
-        h("span", { class: "award-ico" }, t.earned ? "🏆" : "🔒"),
+        h("span", { class: "award-ico" }, t.earned ? pic("trophies", "🏆") : pic("map_locked", "🔒")),
         h("div", { class: "si-text" }, h("b", null, t.earned ? t.name : "???", t.isNew ? h("span", { class: "new-tag" }, "New!") : null), h("span", { class: "muted" }, how),
           !t.earned && t.need > 1 ? h("div", { class: "pbar" }, h("div", { style: { width: `${(t.have / t.need) * 100}%` } })) : null),
         h("span", { class: "muted" }, t.selected ? "✓" : t.earned ? "" : t.need > 1 ? `${t.have} / ${t.need}` : ""));
@@ -205,7 +209,7 @@ export function dungeonScreen(shell: Shell) {
       h("div", { class: "panel" }, h("div", { class: "name-line" }, h("b", null, `${g.player.name} · Level ${g.player.level}`), titleButton("inline")),
         h("p", { class: "muted" }, `Earned: ${list.filter((t) => t.earned).length} / ${list.length}`),
         h("p", { class: "muted" }, "Tap a title you have earned to wear it."),
-        h("button", { class: "btn wide", type: "button", onclick: () => go("bestiary") }, "📖  Bestiary", ` (${g.bestiaryList().filter((e) => e.found).length} / ${g.bestiaryList().length})`)),
+        h("button", { class: "btn wide", type: "button", onclick: () => go("bestiary") }, pic("todo_book", "📖"), " Bestiary", ` (${g.bestiaryList().filter((e) => e.found).length} / ${g.bestiaryList().length})`)),
       list.map(row)));
   }
 
@@ -268,7 +272,7 @@ export function dungeonScreen(shell: Shell) {
   const SPARKS = ["✨", "💛", "✨", "⭐", "✨", "💛"];
   const sparkle = (n: number) => SPARKS.slice(0, n).map((ch, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2, r = 46 + (i % 2) * 14;
-    return h("span", { class: "spark", "aria-hidden": "true", style: { "--x": `${Math.round(Math.cos(a) * r)}px`, "--y": `${Math.round(Math.sin(a) * r)}px`, "--d": `${i * 0.05}s` } }, ch);
+    return h("span", { class: "spark", "aria-hidden": "true", style: { "--x": `${Math.round(Math.cos(a) * r)}px`, "--y": `${Math.round(Math.sin(a) * r)}px`, "--d": `${i * 0.05}s` } }, pic("sparks", ch));
   });
 
   function renderPet() {
@@ -286,7 +290,7 @@ export function dungeonScreen(shell: Shell) {
         renderPet(); } }, "Feed"));
     const noFood = v.foods.every((f) => f.count < 1);
     root.append(h("div", { class: "scroll-body stack" },
-      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => { petSay = ""; go("map"); } }, "‹ Map"), h("h1", null, "Pet care"), h("span", { class: "coins" }, `🪙 ${g.player.coins}`)),
+      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => { petSay = ""; go("map"); } }, "‹ Map"), h("h1", null, "Pet care"), h("span", { class: "coins" }, pic("coins", "🪙"), ` ${g.player.coins}`)),
       h("div", { class: "panel pet-panel" },
         h("div", { class: "pet-pic" + (pop ? " pop" : "") + (up ? " up" : "") }, h("span", { class: "pet-ico" }, itemIcon(ITEMS[v.key])), pop ? sparkle(up ? 6 : 4) : null),
         h("b", null, name), v.custom ? h("span", { class: "muted" }, tl(v.name)) : null, h("p", { class: "muted" }, tl(v.blurb)),
@@ -294,17 +298,17 @@ export function dungeonScreen(shell: Shell) {
         h("p", null, `${tl("Hunger")}: ${tl(v.hunger)}`), h("p", null, `${tl("Mood")}: ${tl(v.mood)}`),
         h("p", { class: "muted" }, tl(v.tierNote)),
         petSay ? h("p", { class: "pet-say", role: "status" }, petSay) : null,
-        h("button", { class: "btn primary wide" + (pop ? " pop" : ""), type: "button", onclick: () => { petSay = say(care(() => g.patPet()).message, name); renderPet(); } }, "🤚 Pet"),
+        h("button", { class: "btn primary wide" + (pop ? " pop" : ""), type: "button", onclick: () => { petSay = say(care(() => g.patPet()).message, name); renderPet(); } }, pic("pat", "🤚"), " Pet"),
         v.gift ? h("button", { class: "btn primary wide", type: "button", onclick: () => {
           try { const gf = g.collectGift(); petSay = gf.food ? say("{} left you a gift: {}!", name, ITEMS[gf.food].name) : say("{} left you a gift: {} coins!", name, String(gf.coins)); } catch (e) { fail(e); }
-          renderPet(); } }, "🎁 Collect gift") : null,
-        v.tags > 0 ? h("button", { class: "btn wide", type: "button", onclick: () => openNaming(v.key, v.custom) }, "🏷️ Name it") : null),
+          renderPet(); } }, pic("gift", "🎁"), " Collect gift") : null,
+        v.tags > 0 ? h("button", { class: "btn wide", type: "button", onclick: () => openNaming(v.key, v.custom) }, pic("name_tag", "🏷️", "items"), " Name it") : null),
       h("h2", null, "Food"),
       v.foods.map(feedRow),
       v.treats.length ? h("h2", null, "Treats") : null,
       v.treats.map(feedRow),
       noFood && !v.treats.length ? h("p", { class: "muted" }, "No food in the bag. Buy some in the shop.") : null,
-      h("button", { class: "btn wide", type: "button", onclick: () => go("center") }, "🏡 Care center"),
+      h("button", { class: "btn wide", type: "button", onclick: () => go("center") }, pic("care_center", "🏡"), " Care center"),
       h("h2", null, "What you have noticed"),
       v.notes.length ? h("ul", { class: "pet-notes" }, v.notes.map((n) => h("li", null, noteText(n, name)))) : h("p", { class: "muted" }, "Nothing yet. Watch how it reacts.")));
   }
@@ -316,9 +320,26 @@ export function dungeonScreen(shell: Shell) {
       try { gm().namePet(key, input.value); close(); render(); } catch (e) { fail(e); }
     };
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") save(); });
-    close = shell.sheet(h("div", { class: "stack" }, h("h2", null, "Name your companion"), input,
+    close = shell.sheet(h("div", { class: "sheet-body" }, h("h2", null, "Name your companion"), input,
       h("button", { class: "btn primary wide", type: "button", onclick: save }, "Save")));
     input.focus();
+  }
+
+  /** Before the very first companion is bought: how it works, and a choice to go on or not. */
+  function firstCompanionSheet(price: number, buy: () => void): void {
+    let close = () => {};
+    close = shell.sheet(h("div", { class: "sheet-body" },
+      h("h2", null, "Adopting a companion"),
+      h("p", { class: "muted" }, "A companion fights beside you and gives you a bonus. Here is how it works:"),
+      h("ul", { class: "pet-notes" },
+        h("li", null, "A 🐾 Pet care page appears in the dungeon: pet it, feed it and give it a name there."),
+        h("li", null, "It only gets hungrier when you fight, so feed it from time to time. The food is sold in the shop."),
+        h("li", null, "It has moods. A hungry, overfed or ignored companion sulks and its bonus shrinks."),
+        h("li", null, "Each companion has its own tastes. Watch how it reacts to find out what it likes."),
+        h("li", null, "Going away for a while? The care center looks after it for a few coins.")),
+      h("div", { class: "btn-row" },
+        h("button", { class: "btn", type: "button", onclick: () => close() }, "Not now"),
+        h("button", { class: "btn primary", type: "button", onclick: () => { close(); buy(); } }, "Adopt it", " ", pic("coins", "🪙"), ` ${price}`))));
   }
 
   // ------------------------------------------------------------------ care center: leave a companion while you are away
@@ -346,9 +367,9 @@ export function dungeonScreen(shell: Shell) {
               renderCenter(); } }, "Leave here"));
     };
     root.append(h("div", { class: "scroll-body stack" },
-      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => go("map") }, "‹ Map"), h("h1", null, "Care center"), h("span", { class: "coins" }, `🪙 ${g.player.coins}`)),
+      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => go("map") }, "‹ Map"), h("h1", null, "Care center"), h("span", { class: "coins" }, pic("coins", "🪙"), ` ${g.player.coins}`)),
       h("div", { class: "panel" }, h("p", { class: "muted" },
-        `Leave a companion here while you are away. Its hunger and mood stand still. You pay when you collect it: ${CENTER_FEE} coins per started day, for ${CENTER_MAX_DAYS} days at most. It comes back fed and calm, with its bond and name.`)),
+        `Leave a companion here while you are away. Its mood stands still. You pay when you collect it: ${CENTER_FEE} coins per started day, for ${CENTER_MAX_DAYS} days at most. It comes back fed and calm, with its bond and name.`)),
       list.length ? list.map(row) : h("p", { class: "muted" }, "You have no companions yet. Find them in the shop.")));
   }
 
@@ -379,7 +400,7 @@ export function dungeonScreen(shell: Shell) {
         titleButton(),
         bar(p.hp, p.max_hp, "hp", `HP ${p.hp} / ${p.max_hp}`),
         bar(p.xp, p.xp_needed, "xp", `XP ${p.xp} / ${p.xp_needed}`),
-        h("div", { class: "coins" }, `🪙 ${p.coins}`),
+        h("div", { class: "coins" }, pic("coins", "🪙"), ` ${p.coins}`),
         p.stat_points ? h("div", { class: "points-hint" }, `✨ Stat points to spend: ${p.stat_points}`) : null));
   }
 
@@ -392,22 +413,23 @@ export function dungeonScreen(shell: Shell) {
       : hz.running ? ["warn", tl("You are not protected on this run.")]
       : hz.have > 0 ? ["muted", tl(`You carry ${hz.have} × ${item.name}. It is used at the door.`)]
       : ["warn", tl(`You have no ${item.name}. It costs ${item.price} coins in the shop.`)];
-    return h("div", { class: "hazard" }, h("p", { class: "hazard-t" }, `⚠ ${hz.hazard.title}`), h("p", { class: "muted" }, hz.hazard.intro), h("p", { class: cls }, text));
+    return h("div", { class: "hazard" }, h("p", { class: "hazard-t" }, pic("hazard", "⚠"), ` ${hz.hazard.title}`), h("p", { class: "muted" }, hz.hazard.intro), h("p", { class: cls }, text));
   }
 
   /** One challenge as a card: what it is, where you stand, and a dot while today's daily challenge is still open. */
   function challengeCard(s: DungeonStatus, on: boolean, dot: boolean): HTMLElement {
     const g = gm();
-    const icon = s.kind === "daily" ? "📅" : s.kind === "review" ? "📖" : "🗼";
+    const icon = s.kind === "daily" ? pic("tip_calendar", "📅") : s.kind === "review" ? pic("todo_book", "📖") : s.kind === "listboss" ? pic("list", "📝") : pic("map_tower", "🗼");
     const status: (string | HTMLElement)[] = s.kind === "daily"
       ? [s.completed ? tl("Done today") : s.in_progress ? tl("In progress") : tl("Ready"), s.note ? ` · ${tl(s.note)}` : ""]
       : s.kind === "review" ? [g.missed_count > 0 ? tl(`Missed words to review: ${g.missed_count}`) : tl("No missed words to review")]
+      : s.kind === "listboss" ? [g.list_boss_resume ? tl(`Continue: ${g.list_boss_resume}`) : allLists(app.deck.words).length ? tl("Choose a list") : tl("No word lists yet")]
       : [s.room > 0 ? tl(`Continue: floor ${s.room + 1}`) : s.best ? tl(`Best: floor ${s.best}`) : tl("Not started")];
     const lock = s.locked ? (g.player.level < s.min_level ? tl(`Requires level ${s.min_level}`) : tl(s.unavailable ?? "")) : "";
     return h("button", { class: "ch-card" + (on ? " on" : "") + (s.locked ? " locked" : ""), type: "button", "aria-pressed": String(on), onclick: () => { selected = s.key; renderMap(); } },
       h("span", { class: "ch-title" }, h("span", { "aria-hidden": "true" }, icon), s.name, dot ? h("span", { class: "ndot", role: "img", "aria-label": tl("Today's challenge is waiting") }) : null),
       h("span", { class: "muted ch-desc" }, s.description),
-      h("span", { class: "ch-foot" }, lock ? null : h("span", { class: "ch-pill" }, status), lock ? h("span", { class: "warn" }, `🔒 ${lock}`) : s.min_level > 1 ? h("span", { class: "muted" }, tl(`Level ${s.min_level}+`)) : null));
+      h("span", { class: "ch-foot" }, lock ? null : h("span", { class: "ch-pill" }, status), lock ? h("span", { class: "warn" }, pic("map_locked", "🔒"), ` ${lock}`) : s.min_level > 1 ? h("span", { class: "muted" }, tl(`Level ${s.min_level}+`)) : null));
   }
 
   function renderMap() {
@@ -438,7 +460,7 @@ export function dungeonScreen(shell: Shell) {
     const tabs = h("div", { class: "seg dg-tabs", role: "group" }, tabBtn("story", "Story", false), tabBtn("challenges", "Challenges", pending));
     const chips = h("div", { class: "chips" }, list.filter(isStory).map((s) =>
       h("button", { class: "chip" + (s.key === selected ? " on" : ""), type: "button", onclick: () => { selected = s.key; renderMap(); } },
-        s.locked ? "🔒" : s.completed ? "✔" : "", s.name)));
+        s.locked ? pic("map_locked", "🔒") : s.completed ? pic("map_done", "✔") : "", " ", s.name)));
     chips.addEventListener("scroll", () => { chipsLeft = chips.scrollLeft; }, { passive: true });
     requestAnimationFrame(() => {   // stay where you were, and keep the selected dungeon in view
       chips.scrollLeft = chipsLeft;
@@ -453,21 +475,22 @@ export function dungeonScreen(shell: Shell) {
 
     const rooms = h("div", { class: "rooms" });
     if (dungeonEndless(d)) {
-      rooms.append(h("div", { class: "room cur" }, h("span", { class: "room-ico" }, "🗼"),
+      rooms.append(h("div", { class: "room cur" }, h("span", { class: "room-ico" }, pic("map_tower", "🗼")),
         h("span", { class: "room-title" }, `Floor ${cur.room + 1}`), h("span", { class: "room-state" }, cur.best ? `Best: floor ${cur.best}` : "Not started")));
     } else {
       d.rooms.forEach((r, i) => {
         const done = i < cur.room || (cur.completed && cur.room >= d.rooms.length);
-        const ico = r.kind === "boss" ? "👑" : r.kind === "treasure" ? "💰" : r.kind === "rest" ? "🔥" : "⚔";
+        const ico = r.kind === "boss" ? pic("map_boss", "👑") : r.kind === "treasure" ? pic("map_treasure", "💰") : r.kind === "rest" ? pic("map_rest", "🔥") : pic("map_fight", "⚔");
         rooms.append(h("div", { class: "room" + (i === cur.room && !cur.completed ? " cur" : "") + (done ? " done" : "") },
           h("span", { class: "room-ico" }, ico), h("span", { class: "room-title" }, r.title), h("span", { class: "room-state" }, done ? "✓" : "")));
       });
     }
 
-    const label = dungeonEndless(d) ? (cur.room > 0 ? `Continue: floor ${cur.room + 1}` : "Climb the tower")
+    const label = cur.kind === "listboss" ? (g.list_boss_resume ? tl(`Continue: ${g.list_boss_resume}`) : "Choose a list and fight")
+      : dungeonEndless(d) ? (cur.room > 0 ? `Continue: floor ${cur.room + 1}` : "Climb the tower")
       : cur.kind === "daily" ? (cur.completed ? "Done today" : cur.in_progress ? "Continue" : "Begin today's challenge")
       : cur.completed && cur.room >= d.rooms.length ? "Play again" : cur.in_progress ? "Continue" : "Begin";
-    const go1 = h("button", { class: "btn primary wide sticky", type: "button", disabled: !!cur.unavailable || !g.has_words || !!g.event, onclick: () => begin(cur.key) }, label);
+    const go1 = h("button", { class: "btn primary wide sticky", type: "button", disabled: !!cur.unavailable || !g.has_words || !!g.event || (cur.kind === "listboss" && !g.list_boss_resume && !allLists(app.deck.words).length), onclick: () => (cur.kind === "listboss" ? beginListBoss() : begin(cur.key)) }, label);
     const stats = g.stats;
 
     root.append(
@@ -475,12 +498,12 @@ export function dungeonScreen(shell: Shell) {
         h("header", { class: "top" }, h("h1", null, "Vocabulary Dungeon")),
         playerPanel(),
         h("div", { class: "btn-row dg-tools", style: { marginTop: "0" } },
-          h("button", { class: "btn", type: "button", onclick: () => go("gear") }, "🎒 Gear"),
-          h("button", { class: "btn" + (gm().player.stat_points ? " primary" : ""), type: "button", onclick: () => go("stats") }, `📈 Stats${gm().player.stat_points ? ` (${gm().player.stat_points})` : ""}`),
-          h("button", { class: "btn", type: "button", onclick: () => go("shop") }, "🛒 Shop"),
-          h("button", { class: "btn", type: "button", "aria-label": "World map", onclick: () => go("world") }, "🗺"),
-          h("button", { class: "btn", type: "button", "aria-label": "Achievements", onclick: () => go("awards") }, "🏆"),
-          g.petKey ? h("button", { class: "btn", type: "button", "aria-label": "Pet care", onclick: () => go("pet") }, "🐾") : null),
+          h("button", { class: "btn", type: "button", onclick: () => go("gear") }, pic("gear", "🎒"), " Gear"),
+          h("button", { class: "btn" + (gm().player.stat_points ? " primary" : ""), type: "button", onclick: () => go("stats") }, pic("stats", "📈"), ` Stats${gm().player.stat_points ? ` (${gm().player.stat_points})` : ""}`),
+          h("button", { class: "btn", type: "button", onclick: () => go("shop") }, pic("shop", "🛒"), " Shop"),
+          h("button", { class: "btn", type: "button", "aria-label": "World map", onclick: () => go("world") }, pic("world_map", "🗺")),
+          h("button", { class: "btn", type: "button", "aria-label": "Achievements", onclick: () => go("awards") }, pic("trophies", "🏆")),
+          g.petKey ? h("button", { class: "btn", type: "button", "aria-label": "Pet care", onclick: () => go("pet") }, pic("pet", "🐾")) : null),
         eventPanel(),
         todoStrip(list, g.missed_count, pick),
         tabs,
@@ -509,7 +532,7 @@ export function dungeonScreen(shell: Shell) {
     const leave = h("button", { class: "btn wide", type: "button", onclick: () => run(() => g.eventChoose("leave")) }, "Walk on");
     const opt = (id: string) => v.options.find((o) => o.id === id)!;
     if (v.kind === "merchant") {
-      return h("div", { class: "panel event" }, h("h2", null, "🧙 Wandering Merchant"),
+      return h("div", { class: "panel event" }, h("h2", null, pic("merchant", "🧙"), " Wandering Merchant"),
         h("p", { class: "muted" }, "A merchant has set up a stall in the corridor. Everything is cheaper than in town."),
         v.options.filter((o) => o.id.startsWith("buy:")).map((o) => h("div", { class: "shop-item" },
           h("span", { class: "si-ico" }, itemIcon(ITEMS[o.id.slice(4)])), h("div", { class: "si-text" }, h("b", null, o.name), h("span", { class: "muted" }, tl(`${o.number} coins`))),
@@ -518,7 +541,7 @@ export function dungeonScreen(shell: Shell) {
     }
     if (v.kind === "shrine") {
       const blood = opt("blood"), coins = opt("coins");
-      return h("div", { class: "panel event" }, h("h2", null, "⛩ Old Shrine"), h("p", { class: "muted" }, "A shrine glows softly. It asks for an offering."),
+      return h("div", { class: "panel event" }, h("h2", null, pic("shrine", "⛩"), " Old Shrine"), h("p", { class: "muted" }, "A shrine glows softly. It asks for an offering."),
         h("button", { class: "btn wide", type: "button", disabled: blood.disabled, onclick: () => run(() => g.eventChoose("blood")) }, tl(`Give blood: lose ${blood.number} HP, gain ${blood.gain} XP`)),
         h("button", { class: "btn wide", type: "button", disabled: coins.disabled, onclick: () => run(() => g.eventChoose("coins")) }, tl(`Leave ${coins.number} coins: heal fully`)),
         leave);
@@ -529,11 +552,11 @@ export function dungeonScreen(shell: Shell) {
       const answer = () => run(() => { const r = g.eventAnswer(input.value); return r.lines; });
       input.addEventListener("keydown", (e) => { if (e.key === "Enter") answer(); });
       setTimeout(() => input.focus(), 0);
-      return h("div", { class: "panel event" }, h("h2", null, "🧰 Locked Chest"),
+      return h("div", { class: "panel event" }, h("h2", null, pic("chest", "🧰"), " Locked Chest"),
         h("div", { class: "muted" }, v.question.reverse ? `Type it in ${lang.name}` : `Translate to ${lang.translation}`), h("div", { class: "prompt" }, v.question.prompt),
         input, h("button", { class: "btn primary wide", type: "button", onclick: answer }, "Open"));
     }
-    return h("div", { class: "panel event" }, h("h2", null, "🧰 Locked Chest"),
+    return h("div", { class: "panel event" }, h("h2", null, pic("chest", "🧰"), " Locked Chest"),
       h("p", { class: "muted" }, "A chest with a word lock. Name the word to open it. A wrong answer springs a trap."),
       h("button", { class: "btn primary wide", type: "button", disabled: opt("open").disabled, onclick: () => run(() => g.eventChoose("open")) }, "Try the lock"), leave);
   }
@@ -546,21 +569,30 @@ export function dungeonScreen(shell: Shell) {
     if (hz && hz.have === 0 && (restart || hz.atDoor)) {
       const item = ITEMS[hz.hazard.item];
       let close = () => {};
-      close = shell.sheet(h("div", { class: "stack" },
+      close = shell.sheet(h("div", { class: "sheet-body" },
         h("h2", null, "Enter without protection?"), h("p", null, hz.hazard.intro),
         h("p", { class: "muted" }, tl(`You have no ${item.name}. It costs ${item.price} coins in the shop.`)),
         h("div", { class: "btn-row" },
-          h("button", { class: "btn", type: "button", onclick: () => { close(); go("shop"); } }, "🛒 Open the shop"),
+          h("button", { class: "btn", type: "button", onclick: () => { close(); go("shop"); } }, pic("shop", "🛒"), " Open the shop"),
           h("button", { class: "btn primary", type: "button", onclick: () => { close(); start(key, restart); } }, "Enter anyway")),
         h("button", { class: "btn ghost wide", type: "button", onclick: () => close() }, "Cancel")));
       return;
     }
     start(key, restart);
   }
-  function start(key: string, restart: boolean) {
+  /** The List Boss: continue the fight that was left, or choose the list to fight about. */
+  function beginListBoss() {
+    const g = gm();
+    const resume = g.list_boss_resume;
+    if (resume) { start(LIST_BOSS_KEY, false, resume); return; }
+    pickListSheet(shell, "Fight the List Boss on…", (name) => start(LIST_BOSS_KEY, true, name), LIST_BOSS_MIN);
+  }
+
+  function start(key: string, restart: boolean, list?: string) {
     try {
       const g = gm();
-      g.select_dungeon(key, restart);
+      if (key === LIST_BOSS_KEY) g.select_list_boss(list ?? g.list_boss, restart);
+      else g.select_dungeon(key, restart);
       const out = g.enter_room();
       if (g.hazardNote) shell.toast(g.hazardNote);
       if (out) { message = { outcome: out, defeat: false }; go("message"); return; }
@@ -624,7 +656,7 @@ export function dungeonScreen(shell: Shell) {
       const what = (q.kind === "cloze") ? "Fill in the blank" : q.reverse ? `Type it in ${languageInfo(app.deckId).name}` : `Translate to ${languageInfo(app.deckId).translation}`;
       prompt.append(h("div", { class: "muted" }, what), h("div", { class: "prompt" + ((q.kind === "cloze") ? " cloze" : "") }, q.prompt));
       if ((q.kind === "cloze") && q.gloss) prompt.append(h("div", { class: "muted" }, `Meaning: ${q.gloss}`));
-      if (q.time_limit) prompt.append(h("div", { class: "timer" }, `⏱ ${Math.max(0, fs.remaining || q.time_limit)}s`));
+      if (q.time_limit) prompt.append(timerEl(`${Math.max(0, fs.remaining || q.time_limit)}s`));
       const hint = fs.hint || (q.show_first || q.show_count ? b.hint_text() : "");
       if (hint) prompt.append(h("div", { class: "hinttext" }, hint));
     } else if (fs.end) prompt.append(h("div", { class: "prompt" }, b.state === VICTORY ? `${spec.name} defeated!` : "You have fallen…"));
@@ -644,7 +676,7 @@ export function dungeonScreen(shell: Shell) {
         onclick: () => useItem(it.key) }, h("span", null, itemIcon(it)), h("b", null, `×${n}`))));
 
     const mid = h("div", { class: "scroll-body stack fight-body" },
-      h("div", { class: "fight-head" }, h("div", null, h("b", null, spec.name), spec.boss ? " 👑" : ""), h("button", { class: "btn small ghost", type: "button", onclick: leaveFight }, "Leave")),
+      h("div", { class: "fight-head" }, h("div", null, h("b", null, spec.name), spec.boss ? [" ", pic("map_boss", "👑")] : ""), h("button", { class: "btn small ghost", type: "button", onclick: leaveFight }, "Leave")),
       prompt, arena, abil.length ? h("div", { class: "muted abil" }, abil.join(" · ")) : null,
       fs.fb ? h("div", { class: "feedback " + (fs.fb.ok ? "ok" : "bad"), role: "status" }, fs.fb.text) : null);
 
@@ -660,7 +692,7 @@ export function dungeonScreen(shell: Shell) {
       bottom.append(...(q.reverse ? [accentRow(input, app.deckId)] : []), input,
         h("div", { class: "actions" },
           h("button", { class: "btn", type: "button", onclick: () => apply(() => gm().skip()) }, "Skip"),
-          h("button", { class: "btn primary", type: "button", onclick: submit }, "⚔ Attack")));
+          h("button", { class: "btn primary", type: "button", onclick: submit }, pic("attack", "⚔"), " Attack")));
       setTimeout(() => input.focus(), 0);
     }
     root.append(mid, bottom);
@@ -672,7 +704,7 @@ export function dungeonScreen(shell: Shell) {
   /** After a review fight: every word you failed, with its meaning. */
   function failedBlock(): HTMLElement[] {
     const g = gm();
-    if (g.dungeon?.kind !== "review") return [];
+    if (!g.dungeon || !isRevisionKind(g.dungeon.kind)) return [];
     const failed = g.review_failed_words;
     if (!failed.length) return [h("p", { class: "outcome-line" }, "No words failed. Perfect review!")];
     return [h("div", { class: "panel failed" }, h("h2", null, `Words you failed (${failed.length})`),
@@ -697,11 +729,11 @@ export function dungeonScreen(shell: Shell) {
       const key = o.kind === "treasure" ? "treasure" : o.kind === "rest" ? "rest" : g.battle?.monster.spec.key ?? "slime";
       const place = (o.kind === "treasure" || o.kind === "rest") && sceneKey(o.kind, g.dungeon?.key);   // the room's picture is the backdrop
       body.append(place ? h("span") : o.kind === "treasure" || o.kind === "rest" ? sprite(spritePixels(key), "big") : monsterSprite(key, "big dead"),
-        h("h2", null, o.dungeon_completed ? "Dungeon complete!" : o.kind === "treasure" ? "Treasure!" : o.kind === "rest" ? "A moment of rest" : "Victory!"),
+        h("h2", null, o.kind === "treasure" || o.kind === "rest" ? null : picIf("victory", "victory-img"), o.dungeon_completed ? "Dungeon complete!" : o.kind === "treasure" ? "Treasure!" : o.kind === "rest" ? "A moment of rest" : "Victory!"),
         h("p", { class: "muted" }, o.title),
         ...outcomeMessages(o).map((t) => h("p", { class: "outcome-line" }, t)));
       body.append(...failedBlock());
-      if (o.dungeon_completed) body.append(h("p", { class: "muted" }, `This run: ${o.run.monsters ?? 0} monsters · ${o.run.correct ?? 0} right, ${o.run.wrong ?? 0} wrong${g.dungeon?.kind === "review" ? "" : ` · ${o.run.xp ?? 0} XP · ${o.run.coins ?? 0} coins`}`));
+      if (o.dungeon_completed) body.append(h("p", { class: "muted" }, `This run: ${o.run.monsters ?? 0} monsters · ${o.run.correct ?? 0} right, ${o.run.wrong ?? 0} wrong${g.dungeon && isRevisionKind(g.dungeon.kind) ? "" : ` · ${o.run.xp ?? 0} XP · ${o.run.coins ?? 0} coins`}`));
       const next = g.dungeon && !o.dungeon_completed ? (dungeonEndless(g.dungeon) ? "Next floor" : "Next room") : null;
       if (next) btns.append(h("button", { class: "btn primary wide", type: "button", onclick: () => begin(g.dungeon!.key) }, next));
       btns.append(h("button", { class: "btn wide" + (next ? "" : " primary"), type: "button", onclick: () => { g.leave(); go("map"); } }, "Back to the map"),
@@ -716,7 +748,7 @@ export function dungeonScreen(shell: Shell) {
     const old = root.querySelector(".scroll-body")?.scrollTop ?? 0;
     clear(root);
     const body = h("div", { class: "scroll-body stack" },
-      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => go("map") }, "‹ Map"), h("h1", null, "Shop"), h("span", { class: "coins" }, `🪙 ${g.player.coins}`)),
+      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => go("map") }, "‹ Map"), h("h1", null, "Shop"), h("span", { class: "coins" }, pic("coins", "🪙"), ` ${g.player.coins}`)),
       seg<"buy" | "sell">([["buy", "Buy"], ["sell", "Sell"]], shopMode, (v) => { shopMode = v; renderShop(); }));
     const card = (it: Item, extra: string, action: HTMLElement) =>
       h("div", { class: "shop-item" }, h("span", { class: "si-ico" }, itemIcon(it)),
@@ -740,7 +772,11 @@ export function dungeonScreen(shell: Shell) {
           } else {
             short = !!e.problem && (e.problem.startsWith("Not enough coins") || e.problem.startsWith("Requires level"));   // these two keep the price on the button, the reason goes under the name
             action = h("button", { class: "btn small primary", type: "button", disabled: !!e.problem, title: e.problem ?? "",
-              onclick: () => { try { shell.toast(g.buy(it.key)); } catch (err) { fail(err); } renderShop(); } }, !e.problem || short ? `🪙 ${e.price}` : e.problem);
+              onclick: () => {
+                const buy = () => { try { shell.toast(g.buy(it.key)); } catch (err) { fail(err); } renderShop(); };
+                if (it.slot === COMPANION && !entries.some((x) => x.item.slot === COMPANION && x.owned)) firstCompanionSheet(it.price, buy);   // the first one comes with a short explanation
+                else buy();
+              } }, !e.problem || short ? [pic("coins", "🪙"), ` ${e.price}`] : e.problem);
           }
           body.append(card(it, [!isEquipment(it) && e.count ? `You carry ${e.count}` : "", it.level > 1 ? `Level ${it.level}` : "", short ? e.problem! : ""].filter(Boolean).join(" · "), action));
         }
@@ -755,7 +791,7 @@ export function dungeonScreen(shell: Shell) {
             if ((s.equipped || s.value >= 1000) && !(await shell.confirm(`Sell ${s.item.name}?`, `You get ${s.value} coins.${s.equipped ? " It is equipped right now." : ""}`, "Sell", true))) return;
             try { shell.toast(g.sell(s.item.key)); } catch (err) { fail(err); }
             renderShop();
-          } }, `Sell 🪙 ${s.value}`)));
+          } }, "Sell", " ", pic("coins", "🪙"), ` ${s.value}`)));
       }
     }
     root.append(body);
@@ -804,7 +840,7 @@ export function dungeonScreen(shell: Shell) {
       staged = {}; go("map");
     };
     const body = h("div", { class: "scroll-body stack" },
-      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: leave }, "‹ Map"), h("h1", null, "Stats"), h("span", { class: "coins" }, `🪙 ${p.coins}`)),
+      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: leave }, "‹ Map"), h("h1", null, "Stats"), h("span", { class: "coins" }, pic("coins", "🪙"), ` ${p.coins}`)),
       h("div", { class: "panel" }, h("div", { class: "name-line" }, h("b", null, `${p.name} · Level ${p.level}`), titleButton("inline")),
         h("p", { class: left ? "points-hint" : "muted" }, left ? `✨ Points to spend: ${left}` : p.stat_points ? "All points placed. Tap Close & confirm to apply them." : "No points to spend. You get 2 per level."),
         note ? h("p", { class: "warn" }, note) : null),
@@ -836,19 +872,21 @@ export function dungeonScreen(shell: Shell) {
     const bag = g.carried_items();
     const stash = [...inv.owned].map((k) => ITEMS[k]).filter((it) => !inv.is_equipped(it.key));
     root.append(h("div", { class: "scroll-body stack" },
-      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => go("map") }, "‹ Map"), h("h1", null, "Gear"), h("span", { class: "coins" }, `🪙 ${p.coins}`)),
+      h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => go("map") }, "‹ Map"), h("h1", null, "Gear"), h("span", { class: "coins" }, pic("coins", "🪙"), ` ${p.coins}`)),
       h("div", { class: "doll" + (hasArt("ui", "panel") ? " framed" : "") }, slot("weapon"), h("div", { class: "doll-mid" }, slot("companion"), slot("armor")), slot("charm"),
         h("div", { class: "doll-hero" }, heroImg("hero-big"),
           inv.equipped.companion ? h("span", { class: "doll-pet" }, itemIcon(ITEMS[inv.equipped.companion])) : null)),
       h("div", { class: "panel" }, h("div", { class: "name-line" }, h("b", null, `${p.name} · Level ${p.level}`), titleButton("inline")),
         h("p", { class: "muted" }, `HP ${p.max_hp} · Attack ${p.attack_power}`), h("p", { class: "muted" }, bonus.length ? bonus.join(" · ") : "No equipment bonuses yet.")),
-      g.petKey ? h("button", { class: "btn wide", type: "button", onclick: () => go("pet") }, "🐾 Pet care") : null,
-      g.centerList().length ? h("button", { class: "btn wide", type: "button", onclick: () => go("center") }, "🏡 Care center") : null,
+      g.petKey ? h("button", { class: "btn wide", type: "button", onclick: () => go("pet") }, pic("pet", "🐾"), " Pet care") : null,
+      g.centerList().length ? h("button", { class: "btn wide", type: "button", onclick: () => go("center") }, pic("care_center", "🏡"), " Care center") : null,
       h("h2", null, "Belt"), bag.length ? h("div", { class: "belt" }, bag.map(([it, n]) =>
         h("div", { class: "belt-cell", title: it.description }, h("span", null, itemIcon(it)), h("b", null, `×${n}`), h("small", null, it.name)))) : h("p", { class: "muted" }, "Empty. Potions and scrolls are in the shop."),
       h("h2", null, "Stash"), stash.length ? h("div", { class: "stack" }, stash.map((it) =>
         h("div", { class: "shop-item" }, h("span", { class: "si-ico" }, itemIcon(it)), h("div", { class: "si-text" }, h("b", null, it.name), h("span", { class: "muted" }, it.description)),
-          h("button", { class: "btn small", type: "button", onclick: () => { g.equip(it.key); renderGear(); } }, "Equip")))) : h("p", { class: "muted" }, "Nothing in the stash.")));
+          !it.shop && it.level > g.player.level
+            ? h("button", { class: "btn small", type: "button", disabled: true }, say("Level {}", String(it.level)))
+            : h("button", { class: "btn small", type: "button", onclick: () => { try { g.equip(it.key); } catch (x) { shell.toast(String((x as Error).message)); } renderGear(); } }, "Equip")))) : h("p", { class: "muted" }, "Nothing in the stash.")));
   }
 
   Object.assign(root, { show, pause });

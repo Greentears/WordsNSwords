@@ -25,6 +25,7 @@ export function reviewScreen(shell: Shell): HTMLElement {
   sentences.hidden = true;
   grammar.hidden = true;
   const root = h("div", { style: { height: "100%" } }, quiz, sentences, grammar);
+  (root as any).testList = (name: string) => { host.setMode("typed"); (quiz as any).testList(name); };
   (root as any).reset = () => (mode === "sentences" ? (sentences as any).reset() : mode === "grammar" ? (grammar as any).reset() : (quiz as any).reset());
   return root;
 }

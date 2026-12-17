@@ -1,0 +1,114 @@
+[
+ {
+  "card": "duidelijk",
+  "adjectives": [
+   {
+    "lemma": "duidelijk",
+    "forms": {
+     "base": "duidelijk",
+     "inflected": "duidelijke",
+     "comparative": "duidelijker",
+     "superlative": "duidelijkst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "gevaarlijk",
+  "adjectives": [
+   {
+    "lemma": "gevaarlijk",
+    "forms": {
+     "base": "gevaarlijk",
+     "inflected": "gevaarlijke",
+     "comparative": "gevaarlijker",
+     "superlative": "gevaarlijkst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "nodig",
+  "adjectives": [
+   {
+    "lemma": "nodig",
+    "forms": {
+     "base": "nodig",
+     "inflected": "nodige",
+     "comparative": "nodiger",
+     "superlative": "nodigst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "bekend",
+  "adjectives": [
+   {
+    "lemma": "bekend",
+    "forms": {
+     "base": "bekend",
+     "inflected": "bekende",
+     "comparative": "bekender",
+     "superlative": "bekendst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "vreemd",
+  "adjectives": [
+   {
+    "lemma": "vreemd",
+    "forms": {
+     "base": "vreemd",
+     "inflected": "vreemde",
+     "comparative": "vreemder",
+     "superlative": "vreemdst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "gewoon",
+  "adjectives": [
+   {
+    "lemma": "gewoon",
+    "forms": {
+     "base": "gewoon",
+     "inflected": "gewone",
+     "comparative": "gewoner",
+     "superlative": "gewoonst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "zeker",
+  "adjectives": [
+   {
+    "lemma": "zeker",
+    "forms": {
+     "base": "zeker",
+     "inflected": "zekere",
+     "comparative": "zekerder",
+     "superlative": "zekerst"
+    }
+   }
+  ]
+ },
+ {
+  "card": "eerlijk",
+  "adjectives": [
+   {
+    "lemma": "eerlijk",
+    "forms": {
+     "base": "eerlijk",
+     "inflected": "eerlijke",
+     "comparative": "eerlijker",
+     "superlative": "eerlijkst"
+    }
+   }
+  ]
+ }
+]

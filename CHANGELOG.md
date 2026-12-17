@@ -9,6 +9,62 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.76.0
+
+Balance pass (PC data and phone, same numbers).
+
+- **Tower trophies need a level to wear**: Sword of the Tower and Warden's Mail 14, Scholar's Crown 16, Stormcaller 22,
+  Titan Plate 24, Chrono Amulet 26. Before that they wait in the Stash ("Level N" on the button); they could be worn at any
+  level, which made every story dungeon trivial for a level 6 player.
+- **Harder late dungeons**: Ember Forge, Crystal Caverns and Void Observatory monsters have 10% more HP and hit 15% harder.
+- **Softer first boss**: Dust Moth 150 -> 130 HP, damage 7 -> 6.
+- **Tower pays better with depth**: XP per floor grows 5% (was 2%), coins 6% (was 5%).
+- **New coin sinks**: Dragon Fang 2100, Dragon Scale Mail 2000, Stone Turtle 3600, Baby Dragon 5900 (about 30% more).
+- **Phoenix Feather** costs 600 (was 1000): a defeat costs nothing, so it saves a retry, no more.
+- **Treats**: half of the rare treats a companion finds are its own favourite.
+
+## 1.75.0
+
+- **New icons** (phone): the menu bar, the card menu, Study and Sentences buttons, the dungeon (map, rooms, events,
+  shop, gear, stats, achievements, pet care, care center, coins, timers, victory), the tips and the first-launch
+  guide, friends and the quiz result now use the new pictures instead of emoji. A picture that is missing falls back
+  to its emoji.
+- New pictures for the companion food, the hazard remedies, the Streak Freeze and the Name Tag, and faded pictures in
+  the empty equipment slots.
+- **Dark themes get a thin light outline** on every picture (Dark, Dungeon, Forest, Neon, Castle, the system dark mode,
+  and always inside the dungeon), so dark icons stay readable. Light themes have none.
+
+## 1.74.0
+
+- **Dutch for French speakers: B1 and B2 starter lists** (42 cards each, with verb, noun and adjective tables, examples
+  and sentences). Choosing B1 gives the B1 list, B2 and above give the B2 list; a deck without the level uses the nearest
+  list below it.
+- **Companions** (phone): a companion only gets hungrier when you fight (a fight costs it 40% of its old hourly appetite),
+  never with time. The care center costs 10 coins a started day instead of 30.
+- Buying your **first companion** opens a short explanation (Pet care page, hunger, moods, tastes, care center) and
+  asks you to confirm before the coins are spent.
+- Fix: three dungeon sheets (honour titles, name your companion, the new explanation) had no side margin.
+
+## 1.73.1
+
+- The menu icons have a thin light outline, so the dark pictures stay readable on the dark theme.
+
+## 1.73.0
+
+- **Word lists** (phone): group words to revise, for example for a test. Make a list by pasting the words, from a card's
+  menu, from Search (Select mode) or while adding words. Open **More → Word lists** to study a list, take a test on it
+  (the last score is kept), add or remove cards, rename or delete it. Study has a "My lists" chip, and Quiz and Sentences
+  can draw only from a list. A card can be in several lists; deleting a list never deletes cards. Lists sync with the
+  progress.
+- **The List Boss** (Dungeon → Challenges): a boss that holds every word of a list you choose (3 to 60 words per fight).
+  It pays no coins, XP or loot, it is only for revision, and the words you missed are listed at the end.
+- Fix: the Study chips are redrawn when you come back to the tab, so a new list shows at once.
+- The list sheet has a Close button.
+
+## 1.72.2
+- **New backgrounds** for the Ember Forge, the Crystal Caverns and the Void Observatory: every dungeon now has its own picture (the import tool maps the file name `crystal_cavern` to `crystal_caverns`).
+- The Study icon in the main menu is bigger (50 px, it overlaps its box a little so the bar keeps its height).
+
 ## 1.72.1
 - The main menu icons are bigger (38 px instead of 30, the bar is 8 px taller), and each picture is cropped to its drawing and centred before it is shrunk, so the Study book, which was drawn small on its canvas, now fills its space like the others.
 

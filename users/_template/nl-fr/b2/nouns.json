@@ -1,0 +1,134 @@
+[
+ {
+  "card": "de overheid",
+  "nouns": [
+   {
+    "lemma": "overheid",
+    "gender": "de",
+    "singular": "de overheid",
+    "plural": null
+   }
+  ]
+ },
+ {
+  "card": "de verantwoordelijkheid",
+  "nouns": [
+   {
+    "lemma": "verantwoordelijkheid",
+    "gender": "de",
+    "singular": "de verantwoordelijkheid",
+    "plural": "de verantwoordelijkheden"
+   }
+  ]
+ },
+ {
+  "card": "het vooroordeel",
+  "nouns": [
+   {
+    "lemma": "vooroordeel",
+    "gender": "het",
+    "singular": "het vooroordeel",
+    "plural": "de vooroordelen"
+   }
+  ]
+ },
+ {
+  "card": "de bevolking",
+  "nouns": [
+   {
+    "lemma": "bevolking",
+    "gender": "de",
+    "singular": "de bevolking",
+    "plural": null
+   }
+  ]
+ },
+ {
+  "card": "de omgeving",
+  "nouns": [
+   {
+    "lemma": "omgeving",
+    "gender": "de",
+    "singular": "de omgeving",
+    "plural": "de omgevingen"
+   }
+  ]
+ },
+ {
+  "card": "het belang",
+  "nouns": [
+   {
+    "lemma": "belang",
+    "gender": "het",
+    "singular": "het belang",
+    "plural": "de belangen"
+   }
+  ]
+ },
+ {
+  "card": "de samenleving",
+  "nouns": [
+   {
+    "lemma": "samenleving",
+    "gender": "de",
+    "singular": "de samenleving",
+    "plural": "de samenlevingen"
+   }
+  ]
+ },
+ {
+  "card": "de uitdaging",
+  "nouns": [
+   {
+    "lemma": "uitdaging",
+    "gender": "de",
+    "singular": "de uitdaging",
+    "plural": "de uitdagingen"
+   }
+  ]
+ },
+ {
+  "card": "het onderzoek",
+  "nouns": [
+   {
+    "lemma": "onderzoek",
+    "gender": "het",
+    "singular": "het onderzoek",
+    "plural": "de onderzoeken"
+   }
+  ]
+ },
+ {
+  "card": "de eigenschap",
+  "nouns": [
+   {
+    "lemma": "eigenschap",
+    "gender": "de",
+    "singular": "de eigenschap",
+    "plural": "de eigenschappen"
+   }
+  ]
+ },
+ {
+  "card": "het gebrek",
+  "nouns": [
+   {
+    "lemma": "gebrek",
+    "gender": "het",
+    "singular": "het gebrek",
+    "plural": "de gebreken"
+   }
+  ]
+ },
+ {
+  "card": "de gewoonte",
+  "nouns": [
+   {
+    "lemma": "gewoonte",
+    "gender": "de",
+    "singular": "de gewoonte",
+    "plural": "de gewoontes"
+   }
+  ]
+ }
+]

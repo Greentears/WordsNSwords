@@ -7,6 +7,7 @@ import { dropWords, fileNote, type Json, type ReviewWord } from "../core/newword
 import { CEFR, THEME_MAX_WORDS, knownSample, themeRequest, withKnownWords, withLevel } from "../core/prompt";
 import { deckLabel, languageInfo } from "../core/languages";
 import { COMMON_MAX, commonAnswer, commonLeft, pickCommon, type CommonWord } from "../core/common";
+import { LIST_NAME_MAX, addToList, allLists, canonicalName, cleanListName } from "../core/wordlists";
 import { deletedWords } from "../core/ops";
 
 /** Word list lines as the prompt wants them: "- word". Accepts "- x", "* x", "1. x" or plain lines. */
@@ -29,10 +30,11 @@ export async function copyText(text: string, fallbackEl?: HTMLTextAreaElement): 
 
 const USEFUL_THEME = "the most useful and most frequently used everyday words (not tied to one topic: common verbs, nouns, adjectives, small words)";
 
-export function addWordsSheet(shell: Shell): void {
+export function addWordsSheet(shell: Shell, opts: { prefill?: string; list?: string } = {}): void {
   const { app } = shell;
   type Mode = "mine" | "theme" | "common";
   let mode: Mode = "mine";
+  let fixedList = opts.list ? cleanListName(opts.list) : "";   // words added from "paste the words of a test" join that list
   const list = h("textarea", { class: "field", rows: 5, placeholder: "One word per line, e.g.\nbać się\nbiletomat\nkwaśny / kwaśno", spellcheck: false });
   const theme = h("input", { class: "text-in", type: "text", placeholder: "Theme: at the doctor, cooking…", "aria-label": "Theme" }) as HTMLInputElement;
   const count = h("input", { class: "text-in", type: "number", min: "1", max: String(THEME_MAX_WORDS), value: "10", inputmode: "numeric", "aria-label": "How many words" }) as HTMLInputElement;
@@ -40,7 +42,9 @@ export function addWordsSheet(shell: Shell): void {
   const answer = h("textarea", { class: "field", rows: 6, placeholder: "Paste the AI's answer here", spellcheck: false });
   const result = h("div", { class: "aw-result" });
   const checkBtn = h("button", { class: "btn primary", type: "button" }, "Check and add");
-  const mineBox = h("div", { class: "stack" }, h("p", { class: "muted" }, "Type the words you want to add (any form: the AI turns them into dictionary forms)."), list);
+  if (opts.prefill) list.value = opts.prefill;
+  const mineBox = h("div", { class: "stack" }, h("p", { class: "muted" }, "Type the words you want to add (any form: the AI turns them into dictionary forms)."),
+    fixedList ? h("p", { class: "aw-ok" }, t(`The new words also go in the list “${fixedList}”.`)) : null, list);
   const themeBox = h("div", { class: "stack" }, h("p", { class: "muted" }, "The AI chooses the words for you."), theme,
     h("label", { class: "count-row" }, h("span", { style: { flex: "1" } }, "How many words?"), count), levelNote,
     h("button", { class: "btn small", type: "button", onclick: () => levelSheet(shell, showLevel) }, "Change level"));
@@ -128,12 +132,19 @@ export function addWordsSheet(shell: Shell): void {
   }
 
   /** Add an answer (or what is left of it after the review) and say what was added. */
-  async function add(text: string, button?: HTMLButtonElement) {
+  async function add(text: string, button?: HTMLButtonElement, toList = fixedList) {
     if (button) button.disabled = true;
+    const before = new Set(app.deck.words.map((w) => w.word));
     const r = await app.addWords(text);
     if (button) button.disabled = false;
     clear(result);
     if (!("counts" in r)) { showErrors(r.errors); return; }
+    // the new cards join the list that was asked for (the cards that were already there are left as they are)
+    let listed = 0;
+    if (toList) {
+      const fresh = app.deck.words.map((w, i) => (before.has(w.word) ? -1 : i)).filter((i) => i >= 0);
+      if (fresh.length && addToList(app.deck.words, fresh, toList) === "ok") { app.saveWords(); listed = fresh.length; }
+    }
     const c = r.counts;
     const bits = [
       c.words && t(`New words: ${c.words}`), c.skipped && t(`Already there: ${c.skipped}`),
@@ -142,6 +153,7 @@ export function addWordsSheet(shell: Shell): void {
       c.examples && t(`Examples: ${c.examples}`), c.sentences && t(`Sentences: ${c.sentences}`),
     ].filter(Boolean);
     result.append(h("p", { class: "aw-ok" }, `${t("Added")}: ${bits.join(", ") || t("nothing new")}.`));
+    if (listed) result.append(h("p", { class: "aw-ok" }, t(`Put ${listed} cards in “${canonicalName(app.deck.words, toList)}”.`)));
     answer.value = ""; list.value = ""; theme.value = "";
     shell.refreshBadges();
     void showCommonNote();
@@ -157,8 +169,17 @@ export function addWordsSheet(shell: Shell): void {
     reviewList(r.data, r.fresh, r.skipped, add);
   }
 
-  function reviewList(data: Json, fresh: ReviewWord[], skipped: number, done: (text: string, button?: HTMLButtonElement) => void) {
+  function reviewList(data: Json, fresh: ReviewWord[], skipped: number, done: (text: string, button?: HTMLButtonElement, toList?: string) => void) {
     const removed = new Set<string>();
+    // "Also put them in a list": ticked when the sheet was opened for a list; the name can be a new one
+    const known = allLists(app.deck.words);
+    const listOn = h("input", { type: "checkbox", id: "aw-list-on", checked: fixedList ? "checked" : undefined }) as HTMLInputElement;
+    const listName = h("input", { class: "text-in", type: "text", maxlength: String(LIST_NAME_MAX), list: "aw-lists", placeholder: "Name of the list", "aria-label": "Name of the list", value: fixedList }) as HTMLInputElement;
+    const listBox = h("div", { class: "stack aw-listbox" },
+      h("label", { class: "count-row", for: "aw-list-on" }, listOn, h("span", { style: { flex: "1" } }, "Also put them in a list")), listName,
+      h("datalist", { id: "aw-lists" }, known.map((l) => h("option", { value: l.name }))));
+    const toggleName = () => { listName.hidden = !listOn.checked; };
+    listOn.addEventListener("change", toggleName); toggleName();
     const rows = h("ul", { class: "aw-review" });
     const addBtn = h("button", { class: "btn primary", type: "button" }) as HTMLButtonElement;
     const refresh = () => {
@@ -180,12 +201,17 @@ export function addWordsSheet(shell: Shell): void {
       li.append(h("span", { class: "aw-review-text" }, h("strong", null, f.word), " — ", f.translation), toggle);
       rows.append(li);
     }
-    addBtn.addEventListener("click", () => done(JSON.stringify(dropWords(data, removed)), addBtn));
+    addBtn.addEventListener("click", () => {
+      const n = listOn.checked ? cleanListName(listName.value) : "";
+      if (listOn.checked && !n) { shell.toast("Give the list a name first."); return; }
+      done(JSON.stringify(dropWords(data, removed)), addBtn, n);
+    });
     refresh();
     result.append(
       h("p", { class: "aw-ok" }, t(`Check the new words (${fresh.length}) and take out the ones you don't want:`)),
       ...(skipped ? [h("p", { class: "muted" }, t(`Already in your deck: ${skipped}`))] : []),
       rows,
+      listBox,
       h("div", { class: "btn-row" }, h("button", { class: "btn", type: "button", onclick: () => clear(result) }, "Cancel"), addBtn));
   }
 

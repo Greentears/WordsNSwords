@@ -1,6 +1,7 @@
 import { t } from "../i18n";
 // Deck logic: port of flashcards.FlashcardDeck (levels, filters, search, quick set, smart mix).
 import { fold, sample, shuffle, type Rng } from "./text";
+import { inList } from "./wordlists";
 
 export const MIX_WEIGHTS: [number, number][] = [[2, 45], [1, 35], [0, 20]];
 
@@ -50,7 +51,7 @@ export function orderedCategories(chosen: readonly string[] = []): Category[] {
 /** Only these lists keep a shuffled order (the others are made by a rule: failed = worst first, quick, search). */
 const keepsOrder = (m: string) => m === "all" || m === "new" || m.startsWith("level");
 
-export type Mode = "all" | "new" | "level0" | "level1" | "level2" | "level3" | "level4" | "failed" | "quick" | "search";
+export type Mode = "all" | "new" | "level0" | "level1" | "level2" | "level3" | "level4" | "failed" | "quick" | "search" | "list";
 
 const isInt = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v);
 
@@ -110,6 +111,8 @@ export class FlashcardDeck {
   results = new Map<number, number>();
   private quickIds: number[] = [];
   private searchIds: number[] = [];
+  /** The word list shown when `mode` is "list". */
+  listName = "";
   order: number[];
   /** The shuffled order of each list, as card names: it stays shuffled when you come back later. */
   savedOrders: Record<string, string[]> = {};
@@ -137,6 +140,7 @@ export class FlashcardDeck {
     const ids = this.words.map((_, i) => i);
     if (this.mode === "quick") return [...this.quickIds];
     if (this.mode === "search") return [...this.searchIds];
+    if (this.mode === "list") return ids.filter((i) => inList(this.words[i], this.listName) && this.words[i].level !== ARCHIVED);
     if (this.mode === "new") return ids.filter((i) => this.words[i].level === null);
     if (this.mode === "failed") {
       return ids.filter((i) => this.words[i].fails > 0 && this.words[i].level !== ARCHIVED)
@@ -147,6 +151,13 @@ export class FlashcardDeck {
       return ids.filter((i) => this.words[i].level === target);
     }
     return ids.filter((i) => this.words[i].level !== ARCHIVED);
+  }
+
+  /** Show only the cards of a word list (archived cards left out). */
+  setList(name: string): number {
+    this.listName = name;
+    this.setMode("list");
+    return this.order.length;
   }
 
   setMode(mode: Mode): void {

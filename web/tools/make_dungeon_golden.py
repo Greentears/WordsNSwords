@@ -337,7 +337,7 @@ def scenarios():
     out.append(r.finish())
 
     # S6: Endless Tower with full tower gear: bosses, loot, enrage, cloze floors
-    st = player_state(25, 50, inventory={"items": {"small_potion": 20, "big_potion": 10, "passage_scroll": 9},
+    st = player_state(26, 50, inventory={"items": {"small_potion": 20, "big_potion": 10, "passage_scroll": 9},
                                          "owned": ["tower_blade", "tower_mail", "tower_crown", "stormcaller", "titan_plate", "chrono_amulet", "baby_dragon", "phoenix_feather"],
                                          "equipped": {"weapon": "stormcaller", "armor": "titan_plate", "charm": "chrono_amulet", "companion": "baby_dragon"}})
     r = Runner("tower_climb", st, 66, level_scheme=5)

@@ -33,20 +33,26 @@ test("a pet nobody looked after keeps its old bonus; without a companion there i
   assert.equal(m.pets["shadow_cat"], undefined);
 });
 
-test("hunger grows with time, the words change, a long break is capped", () => {
+test("hunger does not grow with time, only in fights, and the words change", () => {
   const { m, clock } = game("owl");
   assert.equal(m.petView()!.hunger, "Well fed");
-  clock.now += 5 * H;                       // owl: 6 per hour, 70 -> 40
-  assert.equal(m.petView()!.hunger, "Peckish");
   clock.now += 500 * H;
+  assert.equal(m.petView()!.hunger, "Well fed", "time alone never makes it hungry");
+  assert.equal(pets.fightHunger(pets.PETS.owl), 2.4, "a fight costs 0.4 x its appetite");
+  const rec = m.pets["owl"];
+  rec.satiety = 70;
+  for (let i = 0; i < 7; i++) pets.fightEnded(rec, pets.PETS.owl, i % 2 === 0, clock.now);   // won or lost, it gets hungrier
+  assert.ok(Math.abs(rec.satiety - 53.2) < 1e-9);
+  assert.equal(m.petView()!.hunger, "Peckish");
+  for (let i = 0; i < 40; i++) pets.fightEnded(rec, pets.PETS.owl, true, clock.now);
+  assert.equal(rec.satiety, 0, "never below zero");
   assert.equal(m.petView()!.hunger, "Starving");
-  assert.ok(m.petView()!.tier === "sulking" || m.petView()!.tier === "grumpy");
 });
 
 test("feeding: a liked food pleases, a disliked one does not, an eaten-up pet can be overfed", () => {
   const { m, clock } = game("shadow_cat", { pet_fish: 5, pet_greens: 5 });
   m.petView();
-  clock.now += 6 * H;                       // 70 - 42 = 28: hungry
+  m.pets["shadow_cat"].satiety = 28;        // hunger only comes from fights: set it by hand
   assert.equal(m.petView()!.hunger, "Hungry");
   const liked = m.feedPet("pet_fish");
   assert.equal(liked.kind, "love");
@@ -206,10 +212,13 @@ test("treat drops: only for a pet that is looked after, on their own dice", () =
   none.m.treatRng = () => 0.5;
   assert.equal(drop(none, false), null, "the normal chance is small");
   assert.ok(drop(none, true) === null, "0.5 misses the boss chance too");
-  let n = 0; none.m.treatRng = () => (n++ % 2 === 0 ? 0.01 : 0.6);
+  const seq = (...v: number[]) => { let i = 0; none.m.treatRng = () => v[i++ % v.length]; };
+  seq(0.01, 0.1);                                                // a find, and the favourite wins the coin flip
+  assert.equal(drop(none, false), "Rare treat found: Sunleaf!");
+  assert.equal(none.m.inventory.count("pet_sunleaf"), 1);
+  seq(0.01, 0.9, 0.5);                                           // a find, no favourite, the dice pick the third kind
   assert.equal(drop(none, false), "Rare treat found: Dragon Jerky!");
-  assert.equal(none.m.inventory.count("pet_jerky"), 1);
-  none.m.inventory.counts.pet_jerky = 5; n = 0;
+  none.m.inventory.counts.pet_jerky = 5; seq(0.01, 0.9, 0.5);
   assert.equal(drop(none, false), null, "a full stack takes no more");
 });
 
@@ -229,11 +238,11 @@ test("care center: the pet is taken off, its needs stand still, and collecting c
   assert.throws(() => m.equip("owl"), GameError);
   assert.throws(() => m.sell("owl"), GameError);
   clock.now += 30 * H;                                           // a day and a bit: two started days
-  assert.deepEqual([m.centerList()[0].days, m.centerList()[0].fee], [2, 60]);
+  assert.deepEqual([m.centerList()[0].days, m.centerList()[0].fee], [2, 20]);
   clock.now += 40 * 24 * H;                                      // a long holiday: the fee stops growing
-  assert.equal(m.centerList()[0].fee, 210);
-  assert.equal(m.collectFromCenter("owl"), 210);
-  assert.equal(m.player.coins, 790);
+  assert.equal(m.centerList()[0].fee, 70);
+  assert.equal(m.collectFromCenter("owl"), 70);
+  assert.equal(m.player.coins, 930);
   assert.equal(m.centerList()[0].where, "stash");
   m.equip("owl");
   const v = m.petView()!;
@@ -317,7 +326,8 @@ test("gifts: a pet in good shape leaves one every 12 hours (8 when thriving), ne
   m.petView();
   assert.equal(m.petView()!.gift, false, "not on the first visit");
   clock.now += 11 * H;
-  m.feedPet("pet_seeds");                                       // owl: 70 - 66 = 4 starving; a meal helps
+  m.pets["owl"].satiety = 4; m.pets["owl"].mood = -40;         // starving and unhappy (hunger only comes from fights)
+  m.feedPet("pet_seeds");                                       // a meal helps
   clock.now += 1 * H;                                           // 12 hours, but still only peckish and unhappy
   assert.equal(m.petView()!.gift, false);
   m.pets["owl"].satiety = 70; m.pets["owl"].mood = 10;

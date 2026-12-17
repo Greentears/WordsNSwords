@@ -1,0 +1,134 @@
+[
+ {
+  "card": "de mening",
+  "nouns": [
+   {
+    "lemma": "mening",
+    "gender": "de",
+    "singular": "de mening",
+    "plural": "de meningen"
+   }
+  ]
+ },
+ {
+  "card": "de ervaring",
+  "nouns": [
+   {
+    "lemma": "ervaring",
+    "gender": "de",
+    "singular": "de ervaring",
+    "plural": "de ervaringen"
+   }
+  ]
+ },
+ {
+  "card": "het gevolg",
+  "nouns": [
+   {
+    "lemma": "gevolg",
+    "gender": "het",
+    "singular": "het gevolg",
+    "plural": "de gevolgen"
+   }
+  ]
+ },
+ {
+  "card": "de oplossing",
+  "nouns": [
+   {
+    "lemma": "oplossing",
+    "gender": "de",
+    "singular": "de oplossing",
+    "plural": "de oplossingen"
+   }
+  ]
+ },
+ {
+  "card": "de ontwikkeling",
+  "nouns": [
+   {
+    "lemma": "ontwikkeling",
+    "gender": "de",
+    "singular": "de ontwikkeling",
+    "plural": "de ontwikkelingen"
+   }
+  ]
+ },
+ {
+  "card": "de gelegenheid",
+  "nouns": [
+   {
+    "lemma": "gelegenheid",
+    "gender": "de",
+    "singular": "de gelegenheid",
+    "plural": "de gelegenheden"
+   }
+  ]
+ },
+ {
+  "card": "het onderwerp",
+  "nouns": [
+   {
+    "lemma": "onderwerp",
+    "gender": "het",
+    "singular": "het onderwerp",
+    "plural": "de onderwerpen"
+   }
+  ]
+ },
+ {
+  "card": "de keuze",
+  "nouns": [
+   {
+    "lemma": "keuze",
+    "gender": "de",
+    "singular": "de keuze",
+    "plural": "de keuzes"
+   }
+  ]
+ },
+ {
+  "card": "het resultaat",
+  "nouns": [
+   {
+    "lemma": "resultaat",
+    "gender": "het",
+    "singular": "het resultaat",
+    "plural": "de resultaten"
+   }
+  ]
+ },
+ {
+  "card": "de regering",
+  "nouns": [
+   {
+    "lemma": "regering",
+    "gender": "de",
+    "singular": "de regering",
+    "plural": "de regeringen"
+   }
+  ]
+ },
+ {
+  "card": "de voorwaarde",
+  "nouns": [
+   {
+    "lemma": "voorwaarde",
+    "gender": "de",
+    "singular": "de voorwaarde",
+    "plural": "de voorwaarden"
+   }
+  ]
+ },
+ {
+  "card": "de mogelijkheid",
+  "nouns": [
+   {
+    "lemma": "mogelijkheid",
+    "gender": "de",
+    "singular": "de mogelijkheid",
+    "plural": "de mogelijkheden"
+   }
+  ]
+ }
+]

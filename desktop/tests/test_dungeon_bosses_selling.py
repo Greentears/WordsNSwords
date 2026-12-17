@@ -137,7 +137,7 @@ class BossAndGearTests(unittest.TestCase):
 
     def test_bosses_have_more_hp(self):
         from dungeon import config
-        self.assertGreaterEqual(config.MONSTERS["dust_moth"].max_hp, 150)
+        self.assertGreaterEqual(config.MONSTERS["dust_moth"].max_hp, 130)
 
     def test_no_permanent_item_reveals_letters(self):
         for item in ITEMS.values():

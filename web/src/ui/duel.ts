@@ -1,5 +1,6 @@
 // Tower duels: invite a friend, answer an invitation, and the duel screen (both players climb the Endless Tower at once; the higher floor wins).
 // The rules and the hero live in src/dungeon/duel.ts, the online part in src/core/duelnet.ts. A duel gives and takes nothing.
+import { pic, setTimer, timerEl } from "./icons";
 import { h, clear } from "./h";
 import { t } from "../i18n";
 import type { Shell } from "./shell";
@@ -183,7 +184,7 @@ export function openDuel(shell: Shell, node: DuelNode, role: "host" | "guest"): 
     if (phase === "count") { count--; if (count <= 0) { phase = "play"; startedAt = Date.now(); void reportFloor(cloud, id, me.uid, 0, false); lastWrite = Date.now(); ask(); if (phase === "play") renderPlay(); } else renderCount(); return; }
     if (phase === "play") {
       if (Date.now() - startedAt >= DUEL_MS) { endRun("time"); return; }
-      if (q?.time_limit) { remaining -= 1; const el = root.querySelector(".timer"); if (el) { el.textContent = `⏱ ${Math.max(0, remaining)}s`; el.classList.toggle("low", remaining <= 3); } if (remaining <= 0) { answer(() => run.g.timeout()); return; } }
+      if (q?.time_limit) { remaining -= 1; const el = root.querySelector(".timer"); if (el) { setTimer(el, `${Math.max(0, remaining)}s`); el.classList.toggle("low", remaining <= 3); } if (remaining <= 0) { answer(() => run.g.timeout()); return; } }
       if (ticks % 20 === 0 && !pumping) { lastWrite = Date.now(); void reportFloor(cloud, id, me.uid, reported, false); }
     }
     updateHud(); maybeResult();
@@ -198,14 +199,14 @@ export function openDuel(shell: Shell, node: DuelNode, role: "host" | "guest"): 
 
   // --- screens
   function updateHud() {
-    if (clockEl) clockEl.textContent = phase === "play" ? `⏱ ${clock(DUEL_MS - (Date.now() - startedAt))}` : "";
+    if (clockEl) { clockEl.hidden = phase !== "play"; if (phase === "play") setTimer(clockEl, clock(DUEL_MS - (Date.now() - startedAt))); }
     if (scoreEl) {
       const s = oppState();
       scoreEl.textContent = `${t("You")} ${run.floors} · ${oppName} ${oppFloor()?.floor ?? 0}` + (s === "done" ? " ✔" : s === "left" ? ` (${t("left")})` : "");
     }
   }
   function hud(): HTMLElement {
-    clockEl = h("span", { class: "duel-clock" }); scoreEl = h("b", { class: "duel-score" });
+    clockEl = timerEl("", "duel-clock", "span"); scoreEl = h("b", { class: "duel-score" });
     const el = h("div", { class: "duel-hud" }, clockEl, scoreEl,
       h("button", { class: "btn small ghost", type: "button", onclick: () => void (async () => { if (await shell.confirm("Give up the duel?", "The floors you cleared count as your result.", "Give up", true)) endRun("dead"); })() }, "Give up"));
     updateHud();
@@ -223,7 +224,7 @@ export function openDuel(shell: Shell, node: DuelNode, role: "host" | "guest"): 
     const what = q.kind === "cloze" ? "Fill in the blank" : q.reverse ? `Type it in ${info.name}` : `Translate to ${info.translation}`;
     const prompt = h("div", { class: "panel prompt-card" }, h("div", { class: "muted" }, what), h("div", { class: "prompt" + (q.kind === "cloze" ? " cloze" : "") }, q.prompt));
     if (q.kind === "cloze" && q.gloss) prompt.append(h("div", { class: "muted" }, `Meaning: ${q.gloss}`));
-    if (q.time_limit) prompt.append(h("div", { class: "timer" }, `⏱ ${Math.max(0, remaining)}s`));
+    if (q.time_limit) prompt.append(timerEl(`${Math.max(0, remaining)}s`));
     const hint = q.show_first || q.show_count ? b.hint_text() : "";
     if (hint) prompt.append(h("div", { class: "hinttext" }, hint));
     const arena = h("div", { class: "arena" },
@@ -267,7 +268,7 @@ export function openDuel(shell: Shell, node: DuelNode, role: "host" | "guest"): 
     const mine = mineFloor(), theirs = oppFloor()?.floor ?? 0, v = verdict(mine, theirs);
     clear(root);
     root.append(h("div", { class: "duel-center" },
-      h("h2", null, v === "win" ? "You win! 🏆" : v === "lose" ? `${oppName} wins` : "A draw"),
+      h("h2", null, v === "win" ? ["You win!", " ", pic("victory", "🏆")] : v === "lose" ? `${oppName} wins` : "A draw"),
       h("p", null, `You: floor ${mine} · ${oppName}: floor ${theirs}`),
       oppState() === "left" ? h("p", { class: "muted" }, `${oppName} left the duel.`) : null,
       h("p", { class: "muted" }, "A duel gives no rewards. Thanks for playing!"),

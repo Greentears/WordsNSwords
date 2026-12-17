@@ -1,0 +1,410 @@
+[
+ {
+  "card": "beweren",
+  "verbs": [
+   {
+    "infinitive": "beweren",
+    "tenses": {
+     "present": [
+      "ik beweer",
+      "jij beweert",
+      "hij/zij/het beweert",
+      "wij beweren",
+      "jullie beweren",
+      "zij beweren"
+     ],
+     "past": [
+      "ik beweerde",
+      "jij beweerde",
+      "hij/zij/het beweerde",
+      "wij beweerden",
+      "jullie beweerden",
+      "zij beweerden"
+     ],
+     "perfect": [
+      "ik heb beweerd",
+      "jij hebt beweerd",
+      "hij/zij/het heeft beweerd",
+      "wij hebben beweerd",
+      "jullie hebben beweerd",
+      "zij hebben beweerd"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "betwijfelen",
+  "verbs": [
+   {
+    "infinitive": "betwijfelen",
+    "tenses": {
+     "present": [
+      "ik betwijfel",
+      "jij betwijfelt",
+      "hij/zij/het betwijfelt",
+      "wij betwijfelen",
+      "jullie betwijfelen",
+      "zij betwijfelen"
+     ],
+     "past": [
+      "ik betwijfelde",
+      "jij betwijfelde",
+      "hij/zij/het betwijfelde",
+      "wij betwijfelden",
+      "jullie betwijfelden",
+      "zij betwijfelden"
+     ],
+     "perfect": [
+      "ik heb betwijfeld",
+      "jij hebt betwijfeld",
+      "hij/zij/het heeft betwijfeld",
+      "wij hebben betwijfeld",
+      "jullie hebben betwijfeld",
+      "zij hebben betwijfeld"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "bereiken",
+  "verbs": [
+   {
+    "infinitive": "bereiken",
+    "tenses": {
+     "present": [
+      "ik bereik",
+      "jij bereikt",
+      "hij/zij/het bereikt",
+      "wij bereiken",
+      "jullie bereiken",
+      "zij bereiken"
+     ],
+     "past": [
+      "ik bereikte",
+      "jij bereikte",
+      "hij/zij/het bereikte",
+      "wij bereikten",
+      "jullie bereikten",
+      "zij bereikten"
+     ],
+     "perfect": [
+      "ik heb bereikt",
+      "jij hebt bereikt",
+      "hij/zij/het heeft bereikt",
+      "wij hebben bereikt",
+      "jullie hebben bereikt",
+      "zij hebben bereikt"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "beschrijven",
+  "verbs": [
+   {
+    "infinitive": "beschrijven",
+    "tenses": {
+     "present": [
+      "ik beschrijf",
+      "jij beschrijft",
+      "hij/zij/het beschrijft",
+      "wij beschrijven",
+      "jullie beschrijven",
+      "zij beschrijven"
+     ],
+     "past": [
+      "ik beschreef",
+      "jij beschreef",
+      "hij/zij/het beschreef",
+      "wij beschreven",
+      "jullie beschreven",
+      "zij beschreven"
+     ],
+     "perfect": [
+      "ik heb beschreven",
+      "jij hebt beschreven",
+      "hij/zij/het heeft beschreven",
+      "wij hebben beschreven",
+      "jullie hebben beschreven",
+      "zij hebben beschreven"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "beïnvloeden",
+  "verbs": [
+   {
+    "infinitive": "beïnvloeden",
+    "tenses": {
+     "present": [
+      "ik beïnvloed",
+      "jij beïnvloedt",
+      "hij/zij/het beïnvloedt",
+      "wij beïnvloeden",
+      "jullie beïnvloeden",
+      "zij beïnvloeden"
+     ],
+     "past": [
+      "ik beïnvloedde",
+      "jij beïnvloedde",
+      "hij/zij/het beïnvloedde",
+      "wij beïnvloedden",
+      "jullie beïnvloedden",
+      "zij beïnvloedden"
+     ],
+     "perfect": [
+      "ik heb beïnvloed",
+      "jij hebt beïnvloed",
+      "hij/zij/het heeft beïnvloed",
+      "wij hebben beïnvloed",
+      "jullie hebben beïnvloed",
+      "zij hebben beïnvloed"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "veroorzaken",
+  "verbs": [
+   {
+    "infinitive": "veroorzaken",
+    "tenses": {
+     "present": [
+      "ik veroorzaak",
+      "jij veroorzaakt",
+      "hij/zij/het veroorzaakt",
+      "wij veroorzaken",
+      "jullie veroorzaken",
+      "zij veroorzaken"
+     ],
+     "past": [
+      "ik veroorzaakte",
+      "jij veroorzaakte",
+      "hij/zij/het veroorzaakte",
+      "wij veroorzaakten",
+      "jullie veroorzaakten",
+      "zij veroorzaakten"
+     ],
+     "perfect": [
+      "ik heb veroorzaakt",
+      "jij hebt veroorzaakt",
+      "hij/zij/het heeft veroorzaakt",
+      "wij hebben veroorzaakt",
+      "jullie hebben veroorzaakt",
+      "zij hebben veroorzaakt"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "vermijden",
+  "verbs": [
+   {
+    "infinitive": "vermijden",
+    "tenses": {
+     "present": [
+      "ik vermijd",
+      "jij vermijdt",
+      "hij/zij/het vermijdt",
+      "wij vermijden",
+      "jullie vermijden",
+      "zij vermijden"
+     ],
+     "past": [
+      "ik vermeed",
+      "jij vermeed",
+      "hij/zij/het vermeed",
+      "wij vermeden",
+      "jullie vermeden",
+      "zij vermeden"
+     ],
+     "perfect": [
+      "ik heb vermeden",
+      "jij hebt vermeden",
+      "hij/zij/het heeft vermeden",
+      "wij hebben vermeden",
+      "jullie hebben vermeden",
+      "zij hebben vermeden"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "weigeren",
+  "verbs": [
+   {
+    "infinitive": "weigeren",
+    "tenses": {
+     "present": [
+      "ik weiger",
+      "jij weigert",
+      "hij/zij/het weigert",
+      "wij weigeren",
+      "jullie weigeren",
+      "zij weigeren"
+     ],
+     "past": [
+      "ik weigerde",
+      "jij weigerde",
+      "hij/zij/het weigerde",
+      "wij weigerden",
+      "jullie weigerden",
+      "zij weigerden"
+     ],
+     "perfect": [
+      "ik heb geweigerd",
+      "jij hebt geweigerd",
+      "hij/zij/het heeft geweigerd",
+      "wij hebben geweigerd",
+      "jullie hebben geweigerd",
+      "zij hebben geweigerd"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "beperken",
+  "verbs": [
+   {
+    "infinitive": "beperken",
+    "tenses": {
+     "present": [
+      "ik beperk",
+      "jij beperkt",
+      "hij/zij/het beperkt",
+      "wij beperken",
+      "jullie beperken",
+      "zij beperken"
+     ],
+     "past": [
+      "ik beperkte",
+      "jij beperkte",
+      "hij/zij/het beperkte",
+      "wij beperkten",
+      "jullie beperkten",
+      "zij beperkten"
+     ],
+     "perfect": [
+      "ik heb beperkt",
+      "jij hebt beperkt",
+      "hij/zij/het heeft beperkt",
+      "wij hebben beperkt",
+      "jullie hebben beperkt",
+      "zij hebben beperkt"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "benadrukken",
+  "verbs": [
+   {
+    "infinitive": "benadrukken",
+    "tenses": {
+     "present": [
+      "ik benadruk",
+      "jij benadrukt",
+      "hij/zij/het benadrukt",
+      "wij benadrukken",
+      "jullie benadrukken",
+      "zij benadrukken"
+     ],
+     "past": [
+      "ik benadrukte",
+      "jij benadrukte",
+      "hij/zij/het benadrukte",
+      "wij benadrukten",
+      "jullie benadrukten",
+      "zij benadrukten"
+     ],
+     "perfect": [
+      "ik heb benadrukt",
+      "jij hebt benadrukt",
+      "hij/zij/het heeft benadrukt",
+      "wij hebben benadrukt",
+      "jullie hebben benadrukt",
+      "zij hebben benadrukt"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "erkennen",
+  "verbs": [
+   {
+    "infinitive": "erkennen",
+    "tenses": {
+     "present": [
+      "ik erken",
+      "jij erkent",
+      "hij/zij/het erkent",
+      "wij erkennen",
+      "jullie erkennen",
+      "zij erkennen"
+     ],
+     "past": [
+      "ik erkende",
+      "jij erkende",
+      "hij/zij/het erkende",
+      "wij erkenden",
+      "jullie erkenden",
+      "zij erkenden"
+     ],
+     "perfect": [
+      "ik heb erkend",
+      "jij hebt erkend",
+      "hij/zij/het heeft erkend",
+      "wij hebben erkend",
+      "jullie hebben erkend",
+      "zij hebben erkend"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "overwegen",
+  "verbs": [
+   {
+    "infinitive": "overwegen",
+    "tenses": {
+     "present": [
+      "ik overweeg",
+      "jij overweegt",
+      "hij/zij/het overweegt",
+      "wij overwegen",
+      "jullie overwegen",
+      "zij overwegen"
+     ],
+     "past": [
+      "ik overwoog",
+      "jij overwoog",
+      "hij/zij/het overwoog",
+      "wij overwogen",
+      "jullie overwogen",
+      "zij overwogen"
+     ],
+     "perfect": [
+      "ik heb overwogen",
+      "jij hebt overwogen",
+      "hij/zij/het heeft overwogen",
+      "wij hebben overwogen",
+      "jullie hebben overwogen",
+      "zij hebben overwogen"
+     ]
+    }
+   }
+  ]
+ }
+]

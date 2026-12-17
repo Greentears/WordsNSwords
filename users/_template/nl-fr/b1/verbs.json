@@ -1,0 +1,410 @@
+[
+ {
+  "card": "bedoelen",
+  "verbs": [
+   {
+    "infinitive": "bedoelen",
+    "tenses": {
+     "present": [
+      "ik bedoel",
+      "jij bedoelt",
+      "hij/zij/het bedoelt",
+      "wij bedoelen",
+      "jullie bedoelen",
+      "zij bedoelen"
+     ],
+     "past": [
+      "ik bedoelde",
+      "jij bedoelde",
+      "hij/zij/het bedoelde",
+      "wij bedoelden",
+      "jullie bedoelden",
+      "zij bedoelden"
+     ],
+     "perfect": [
+      "ik heb bedoeld",
+      "jij hebt bedoeld",
+      "hij/zij/het heeft bedoeld",
+      "wij hebben bedoeld",
+      "jullie hebben bedoeld",
+      "zij hebben bedoeld"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "besluiten",
+  "verbs": [
+   {
+    "infinitive": "besluiten",
+    "tenses": {
+     "present": [
+      "ik besluit",
+      "jij besluit",
+      "hij/zij/het besluit",
+      "wij besluiten",
+      "jullie besluiten",
+      "zij besluiten"
+     ],
+     "past": [
+      "ik besloot",
+      "jij besloot",
+      "hij/zij/het besloot",
+      "wij besloten",
+      "jullie besloten",
+      "zij besloten"
+     ],
+     "perfect": [
+      "ik heb besloten",
+      "jij hebt besloten",
+      "hij/zij/het heeft besloten",
+      "wij hebben besloten",
+      "jullie hebben besloten",
+      "zij hebben besloten"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "gebruiken",
+  "verbs": [
+   {
+    "infinitive": "gebruiken",
+    "tenses": {
+     "present": [
+      "ik gebruik",
+      "jij gebruikt",
+      "hij/zij/het gebruikt",
+      "wij gebruiken",
+      "jullie gebruiken",
+      "zij gebruiken"
+     ],
+     "past": [
+      "ik gebruikte",
+      "jij gebruikte",
+      "hij/zij/het gebruikte",
+      "wij gebruikten",
+      "jullie gebruikten",
+      "zij gebruikten"
+     ],
+     "perfect": [
+      "ik heb gebruikt",
+      "jij hebt gebruikt",
+      "hij/zij/het heeft gebruikt",
+      "wij hebben gebruikt",
+      "jullie hebben gebruikt",
+      "zij hebben gebruikt"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "gebeuren",
+  "verbs": [
+   {
+    "infinitive": "gebeuren",
+    "tenses": {
+     "present": [
+      "ik gebeur",
+      "jij gebeurt",
+      "hij/zij/het gebeurt",
+      "wij gebeuren",
+      "jullie gebeuren",
+      "zij gebeuren"
+     ],
+     "past": [
+      "ik gebeurde",
+      "jij gebeurde",
+      "hij/zij/het gebeurde",
+      "wij gebeurden",
+      "jullie gebeurden",
+      "zij gebeurden"
+     ],
+     "perfect": [
+      "ik ben gebeurd",
+      "jij bent gebeurd",
+      "hij/zij/het is gebeurd",
+      "wij zijn gebeurd",
+      "jullie zijn gebeurd",
+      "zij zijn gebeurd"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "ontvangen",
+  "verbs": [
+   {
+    "infinitive": "ontvangen",
+    "tenses": {
+     "present": [
+      "ik ontvang",
+      "jij ontvangt",
+      "hij/zij/het ontvangt",
+      "wij ontvangen",
+      "jullie ontvangen",
+      "zij ontvangen"
+     ],
+     "past": [
+      "ik ontving",
+      "jij ontving",
+      "hij/zij/het ontving",
+      "wij ontvingen",
+      "jullie ontvingen",
+      "zij ontvingen"
+     ],
+     "perfect": [
+      "ik heb ontvangen",
+      "jij hebt ontvangen",
+      "hij/zij/het heeft ontvangen",
+      "wij hebben ontvangen",
+      "jullie hebben ontvangen",
+      "zij hebben ontvangen"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "vergelijken",
+  "verbs": [
+   {
+    "infinitive": "vergelijken",
+    "tenses": {
+     "present": [
+      "ik vergelijk",
+      "jij vergelijkt",
+      "hij/zij/het vergelijkt",
+      "wij vergelijken",
+      "jullie vergelijken",
+      "zij vergelijken"
+     ],
+     "past": [
+      "ik vergeleek",
+      "jij vergeleek",
+      "hij/zij/het vergeleek",
+      "wij vergeleken",
+      "jullie vergeleken",
+      "zij vergeleken"
+     ],
+     "perfect": [
+      "ik heb vergeleken",
+      "jij hebt vergeleken",
+      "hij/zij/het heeft vergeleken",
+      "wij hebben vergeleken",
+      "jullie hebben vergeleken",
+      "zij hebben vergeleken"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "verwachten",
+  "verbs": [
+   {
+    "infinitive": "verwachten",
+    "tenses": {
+     "present": [
+      "ik verwacht",
+      "jij verwacht",
+      "hij/zij/het verwacht",
+      "wij verwachten",
+      "jullie verwachten",
+      "zij verwachten"
+     ],
+     "past": [
+      "ik verwachtte",
+      "jij verwachtte",
+      "hij/zij/het verwachtte",
+      "wij verwachtten",
+      "jullie verwachtten",
+      "zij verwachtten"
+     ],
+     "perfect": [
+      "ik heb verwacht",
+      "jij hebt verwacht",
+      "hij/zij/het heeft verwacht",
+      "wij hebben verwacht",
+      "jullie hebben verwacht",
+      "zij hebben verwacht"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "vertellen",
+  "verbs": [
+   {
+    "infinitive": "vertellen",
+    "tenses": {
+     "present": [
+      "ik vertel",
+      "jij vertelt",
+      "hij/zij/het vertelt",
+      "wij vertellen",
+      "jullie vertellen",
+      "zij vertellen"
+     ],
+     "past": [
+      "ik vertelde",
+      "jij vertelde",
+      "hij/zij/het vertelde",
+      "wij vertelden",
+      "jullie vertelden",
+      "zij vertelden"
+     ],
+     "perfect": [
+      "ik heb verteld",
+      "jij hebt verteld",
+      "hij/zij/het heeft verteld",
+      "wij hebben verteld",
+      "jullie hebben verteld",
+      "zij hebben verteld"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "veranderen",
+  "verbs": [
+   {
+    "infinitive": "veranderen",
+    "tenses": {
+     "present": [
+      "ik verander",
+      "jij verandert",
+      "hij/zij/het verandert",
+      "wij veranderen",
+      "jullie veranderen",
+      "zij veranderen"
+     ],
+     "past": [
+      "ik veranderde",
+      "jij veranderde",
+      "hij/zij/het veranderde",
+      "wij veranderden",
+      "jullie veranderden",
+      "zij veranderden"
+     ],
+     "perfect": [
+      "ik heb veranderd",
+      "jij hebt veranderd",
+      "hij/zij/het heeft veranderd",
+      "wij hebben veranderd",
+      "jullie hebben veranderd",
+      "zij hebben veranderd"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "bewijzen",
+  "verbs": [
+   {
+    "infinitive": "bewijzen",
+    "tenses": {
+     "present": [
+      "ik bewijs",
+      "jij bewijst",
+      "hij/zij/het bewijst",
+      "wij bewijzen",
+      "jullie bewijzen",
+      "zij bewijzen"
+     ],
+     "past": [
+      "ik bewees",
+      "jij bewees",
+      "hij/zij/het bewees",
+      "wij bewezen",
+      "jullie bewezen",
+      "zij bewezen"
+     ],
+     "perfect": [
+      "ik heb bewezen",
+      "jij hebt bewezen",
+      "hij/zij/het heeft bewezen",
+      "wij hebben bewezen",
+      "jullie hebben bewezen",
+      "zij hebben bewezen"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "overtuigen",
+  "verbs": [
+   {
+    "infinitive": "overtuigen",
+    "tenses": {
+     "present": [
+      "ik overtuig",
+      "jij overtuigt",
+      "hij/zij/het overtuigt",
+      "wij overtuigen",
+      "jullie overtuigen",
+      "zij overtuigen"
+     ],
+     "past": [
+      "ik overtuigde",
+      "jij overtuigde",
+      "hij/zij/het overtuigde",
+      "wij overtuigden",
+      "jullie overtuigden",
+      "zij overtuigden"
+     ],
+     "perfect": [
+      "ik heb overtuigd",
+      "jij hebt overtuigd",
+      "hij/zij/het heeft overtuigd",
+      "wij hebben overtuigd",
+      "jullie hebben overtuigd",
+      "zij hebben overtuigd"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "card": "ontdekken",
+  "verbs": [
+   {
+    "infinitive": "ontdekken",
+    "tenses": {
+     "present": [
+      "ik ontdek",
+      "jij ontdekt",
+      "hij/zij/het ontdekt",
+      "wij ontdekken",
+      "jullie ontdekken",
+      "zij ontdekken"
+     ],
+     "past": [
+      "ik ontdekte",
+      "jij ontdekte",
+      "hij/zij/het ontdekte",
+      "wij ontdekten",
+      "jullie ontdekten",
+      "zij ontdekten"
+     ],
+     "perfect": [
+      "ik heb ontdekt",
+      "jij hebt ontdekt",
+      "hij/zij/het heeft ontdekt",
+      "wij hebben ontdekt",
+      "jullie hebben ontdekt",
+      "zij hebben ontdekt"
+     ]
+    }
+   }
+  ]
+ }
+]

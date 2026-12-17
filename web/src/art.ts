@@ -2,7 +2,7 @@
 // Every picture is optional: without one the game draws its pixel sprite or an emoji.
 import index from "./art.json";
 
-export type ArtKind = "monsters" | "companions" | "items" | "heroes" | "backgrounds" | "ui" | "map" | "tabs";
+export type ArtKind = "monsters" | "companions" | "items" | "heroes" | "backgrounds" | "ui" | "map" | "tabs" | "icons";
 const have = index as Record<ArtKind, string[]>;
 
 export const hasArt = (kind: ArtKind, key: string): boolean => (have[kind] ?? []).includes(key);

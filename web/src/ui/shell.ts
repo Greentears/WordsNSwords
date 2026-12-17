@@ -18,6 +18,8 @@ export interface Shell {
   fullscreen(on: boolean): void;
   /** Show the Study tab on a list prepared by the caller (search, failed words, archived ...). */
   studyView(prepare: () => void, label?: string): void;
+  /** Open the Review tab with a typed test of the cards of a word list. */
+  testList(name: string): void;
   refreshBadges(): void;
 }
 

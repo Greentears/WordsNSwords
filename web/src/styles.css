@@ -126,9 +126,18 @@ h1, h2, h3, p { margin: 0; }
 .tabbar[hidden] { display: none; }
 .tab { flex: 1; min-height: 64px; border: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); font-size: 12px; position: relative; }
 .tab .ico { font-size: 22px; line-height: 1; }
-.tab .ico-img { width: 38px; height: 38px; object-fit: contain; opacity: .62; filter: saturate(.7); transition: opacity .15s, transform .15s, filter .15s; }
-.tab.on .ico-img { opacity: 1; filter: none; transform: scale(1.08); }
+/* a thin light outline on every picture, in dark themes only (and always inside the dungeon, which is dark), so dark pictures stay readable */
+:root { --ico-filter: saturate(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="parchment"]):not([data-theme="comic"]):not([data-theme="candy"]) { --ico-filter: var(--ico-rim-filter); }
+}
+:root[data-theme="dark"], :root[data-theme="dungeon"], :root[data-theme="forest"], :root[data-theme="neon"], :root[data-theme="castle"], .dg { --ico-filter: var(--ico-rim-filter); }
+:root { --ico-rim-filter: drop-shadow(0 0 .6px rgba(255, 255, 255, .95)) drop-shadow(0 0 .6px rgba(255, 255, 255, .95)) drop-shadow(0 0 2.5px rgba(255, 255, 255, .4)); }
+.icon-img, .ico-img, .item-img { filter: var(--ico-filter); }
+.tab .ico-img { width: 38px; height: 38px; object-fit: contain; opacity: .7; filter: saturate(.8) var(--ico-filter); transition: opacity .15s, transform .15s, filter .15s; }
+.tab.on .ico-img { opacity: 1; filter: var(--ico-filter); transform: scale(1.08); }
 .tab .ico-more { width: 30px; height: 30px; }
+.tab .ico-study { width: 50px; height: 50px; margin: -6px -3px -5px; }
 .tab.on { color: var(--accent); font-weight: 600; }
 .tab .dot { position: absolute; top: 8px; left: calc(50% + 8px); width: 9px; height: 9px; border-radius: 50%; background: var(--lv-1); }
 
@@ -665,3 +674,41 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .duel-center { margin: auto; text-align: center; padding: 24px; display: flex; flex-direction: column; gap: 10px; align-items: center; max-width: 420px; }
 .duel-count { font-size: 96px; font-weight: 800; color: var(--accent); line-height: 1; }
 .kb .dg .duel-hud { padding: 4px 10px; }
+
+/* word lists */
+.sel-box { font-size: 20px; line-height: 1; flex: none; }
+.hit[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft, var(--surface)); }
+.sel-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+.wl-row .btn.small { margin-left: auto; flex: none; }
+.aw-listbox { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.aw-listbox .count-row { display: flex; align-items: center; gap: 10px; }
+.aw-listbox input[type="checkbox"] { width: 22px; height: 22px; }
+
+/* small pictures instead of emoji */
+.icon-img { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28em; pointer-events: none; }
+.icon-img.icon-big { width: 96px; height: 96px; display: block; margin: 0 auto; vertical-align: baseline; }
+.icon-img.result-img { width: 120px; height: 120px; display: block; margin: 4px auto; vertical-align: baseline; }
+.icon-img.victory-img { width: 1.5em; height: 1.5em; margin-right: .3em; }
+.guide-ico .icon-img { width: 32px; height: 32px; }
+.award-ico .icon-img { width: 26px; height: 26px; }
+.room-ico .icon-img, .todo-ico .icon-img { width: 22px; height: 22px; }
+.ch-title .icon-img { width: 30px; height: 30px; }
+.jn-dot .icon-img, .wm-dot .icon-img { width: 62%; height: 62%; }
+.fr-look.empty .icon-img { width: 44px; height: 44px; }
+.fr-pet.emoji .icon-img { width: 28px; height: 28px; }
+.audio-btn .icon-img { width: 58px; height: 58px; vertical-align: middle; }
+.speak .icon-img { width: 24px; height: 24px; vertical-align: middle; }
+.spark .icon-img { width: 28px; height: 28px; vertical-align: baseline; }
+.pet-pic.up .spark .icon-img { width: 36px; height: 36px; }
+.timer .icon-img, .duel-clock .icon-img { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+.btn.small .icon-img, .chip .icon-img, .tool .icon-img { width: 1.2em; height: 1.2em; }
+.list-btn .icon-img { width: 22px; height: 22px; vertical-align: middle; }
+.tool.narrow .icon-img { width: 1.3em; height: 1.3em; }
+.coins .icon-img { width: 1.25em; height: 1.25em; }
+/* empty equipment slots show a faded picture of what goes there */
+.doll.framed .slot:not(.filled) { background-image: none !important; position: relative; }
+.doll.framed .slot:not(.filled)::before { content: ""; position: absolute; inset: 8%; background: center / contain no-repeat; opacity: .38; filter: grayscale(.4); pointer-events: none; }
+.doll.framed .slot.s-weapon:not(.filled)::before { background-image: url(art/icons/gear_weapon.webp); }
+.doll.framed .slot.s-armor:not(.filled)::before { background-image: url(art/icons/gear_armour.webp); }
+.doll.framed .slot.s-charm:not(.filled)::before { background-image: url(art/icons/gear_charm.webp); }
+.doll.framed .slot.s-companion:not(.filled)::before { background-image: url(art/ui/empty_companion.webp); }

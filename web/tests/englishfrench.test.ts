@@ -57,7 +57,8 @@ test("the starter list follows the level: A1 or none = the deck's own, A2 = a2, 
   assert.deepEqual(starterFolders(""), []);
   assert.deepEqual(starterFolders("A1"), []);
   assert.deepEqual(starterFolders("A2"), ["a2"]);
-  for (const l of ["B1", "B2", "C1", "C2"]) assert.deepEqual(starterFolders(l), ["b1", "a2"]);
+  assert.deepEqual(starterFolders("B1"), ["b1", "a2"]);
+  for (const l of ["B2", "C1", "C2"]) assert.deepEqual(starterFolders(l), ["b2", "b1", "a2"]);
 });
 
 for (const dir of ["a2/", "b1/"]) {

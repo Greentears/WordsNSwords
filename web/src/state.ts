@@ -1,6 +1,7 @@
 // App state: the open name and deck, settings, stats, hero and dungeon save. Everything is saved through store.ts.
 // Pieces: core/derive.ts (tables for the screens), core/ops.ts (deleted / edited cards), core/progress.ts (progress
 // that follows the name), sync.ts + core/cloud.ts (online copy), repo.ts (what the site delivers).
+import { fold } from "./core/text";
 import { ARCHIVED, FlashcardDeck, orderedCategories, parseWords, wordToJson } from "./core/deck";
 import { updateSession, type Stats } from "./core/stats";
 import { isLevel } from "./core/prompt";
@@ -30,7 +31,8 @@ import { lookupWord, type DictCache, type DictEntry, type Lookup } from "./core/
 
 export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean; friendsHidden: boolean }
 export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false, friendsHidden: false };
-export interface Meta { lastBackup: number | null; changes: number }
+/** listScores: per word list (its folded name) the last test: [right, asked, time]. */
+export interface Meta { lastBackup: number | null; changes: number; listScores?: Record<string, [number, number, number]> }
 
 
 /** The dungeon asks questions about the player's words: with fewer cards than this it stays closed. */
@@ -524,6 +526,13 @@ export class App {
   }
 
   saveSettings(): void { const s = { ...this.settings }; this.chain(() => kvSet("settings", s)); this.applyTheme(); this.emit(); }
+  /** Remember the result of the last "Test me" of a word list. */
+  recordListScore(name: string, score: number, total: number): void {
+    this.meta.listScores = { ...(this.meta.listScores ?? {}), [fold(name)]: [score, total, Date.now()] };
+    this.saveMeta();
+  }
+  listScore(name: string): [number, number, number] | null { return this.meta.listScores?.[fold(name)] ?? null; }
+
   saveMeta(): void { const m = { ...this.meta }; this.chain(() => kvSet(this.ns("meta"), m)); this.emit(); }
 
   recordSession(total: number, known: number, unknown: number): void {

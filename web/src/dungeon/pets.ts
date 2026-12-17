@@ -8,7 +8,7 @@ export type When = "any" | "night" | "morning" | "day";
 export interface PetSpec {
   key: string;
   blurb: string;                    // a hint of its behaviour, never its needs spelled out
-  decay: number;                    // satiety lost per hour
+  decay: number;                    // how hungry it gets: a fight costs 0.4 x this much satiety (time costs nothing)
   tolerance: number;                // above this satiety it is stuffed (some pets take a big meal well)
   likes: string[]; dislikes: string[];   // food keys
   min: number; max: number;         // taps it enjoys within TAP_WINDOW (more than max annoys it)
@@ -21,7 +21,7 @@ export const TREATS = ["pet_honeycomb", "pet_moonfish", "pet_jerky", "pet_sunlea
 export const LEVEL_AT = [0, 25, 70, 140, 250];                  // bond needed for level 1..5
 export const LEVEL_MULT = [1, 1.15, 1.3, 1.45, 1.6];           // the companion's bonus grows with its level
 export const BOND_WORDS = ["Wary", "Familiar", "Friendly", "Devoted", "Inseparable"];
-export const CENTER_FEE = 30, CENTER_MAX_DAYS = 7;              // coins per started day, charged for 7 days at most
+export const CENTER_FEE = 10, CENTER_MAX_DAYS = 7;              // coins per started day, charged for 7 days at most
 export const NAME_MAX = 14;
 export const GIFT_HOURS = 12, GIFT_HOURS_THRIVING = 8;          // a pet in good shape leaves a gift this often
 export const validName = (n: string): boolean => n.length >= 1 && n.length <= NAME_MAX && /^[\p{L}\p{N}][\p{L}\p{N} '\-]*$/u.test(n);
@@ -58,6 +58,9 @@ export interface PetRecord {
 export const newRecord = (now: number): PetRecord => ({ satiety: START_SATIETY, mood: 10, updated: now, taps: [], notes: [], on: true, bond: 0, bondDay: "", bondToday: 0, name: "", center: 0, giftAt: now + GIFT_HOURS * 3_600_000, gifts: 0 });
 
 // ---------------------------------------------------------------- words for the screen
+/** The satiety a fight costs a companion that is with the player. */
+export const fightHunger = (spec: PetSpec): number => Math.round(spec.decay * 4) / 10;
+
 export const hungerWord = (satiety: number, tolerance: number): string =>
   satiety < 10 ? "Starving" : satiety < 30 ? "Hungry" : satiety < 55 ? "Peckish" : satiety < 85 ? "Well fed" : satiety <= tolerance ? "Full" : "Stuffed";
 export const moodWord = (mood: number): string =>
@@ -76,12 +79,11 @@ export function period(now: number): Exclude<When, "any"> {
 const baseline = (satiety: number, spec: PetSpec, bond: number): number =>
   satiety < 10 ? -60 : satiety < 30 ? -30 : satiety < 55 ? 0 : satiety <= spec.tolerance ? 25 + 4 * (petLevel(bond) - 1) : -40;
 
-/** Bring a record up to `now`: it gets hungrier and its mood drifts towards its belly. */
+/** Bring a record up to `now`: its mood drifts towards its belly. Hunger does not change with time, only in fights. */
 export function advance(rec: PetRecord, spec: PetSpec, now: number): void {
   const hours = Math.min(MAX_HOURS, Math.max(0, (now - rec.updated) / 3_600_000));
   rec.updated = now;
   if (hours <= 0) return;
-  rec.satiety = Math.max(0, rec.satiety - spec.decay * hours);
   const target = baseline(rec.satiety, spec, rec.bond);
   const step = 10 * hours;
   rec.mood = rec.mood < target ? Math.min(target, rec.mood + step) : Math.max(target, rec.mood - step);
@@ -149,6 +151,7 @@ export function treat(rec: PetRecord, spec: PetSpec, food: string, now: number):
 /** A fight is over: winning cheers a pet that is in a good state, losing upsets it. Returns the bond earned. */
 export function fightEnded(rec: PetRecord, spec: PetSpec, won: boolean, now: number): number {
   advance(rec, spec, now);
+  rec.satiety = Math.max(0, rec.satiety - fightHunger(spec));
   if (!won) { rec.mood = Math.max(-100, rec.mood - 6); return 0; }
   const good = rec.mood >= 0;
   rec.mood = Math.min(100, rec.mood + 3);

@@ -69,10 +69,16 @@ function snapMini(m: GameManager) {
   };
 }
 // the web app saves a little more than the desktop game (titles, weekly limits): the comparison with the desktop leaves that out
-function webOnlyRemoved(state: unknown): unknown { if (!state) return state; const { titles: _t, limits: _l, pets: _p, event: _e, bestiary: _b, hazard: _h, ...rest } = state as Record<string, unknown>; return rest; }
+const withoutListBoss = (progress: Record<string, unknown>) => Object.fromEntries(Object.entries(progress).filter(([k]) => k !== "list_boss"));
+function webOnlyRemoved(state: unknown): unknown {
+  if (!state) return state;
+  const { titles: _t, limits: _l, pets: _p, event: _e, bestiary: _b, hazard: _h, listboss: _lb, ...rest } = state as Record<string, unknown>;
+  if (rest.dungeons && typeof rest.dungeons === "object") rest.dungeons = withoutListBoss(rest.dungeons as Record<string, unknown>);
+  return rest;
+}
 function snapFull(m: GameManager, repo: MemoryRepository) {
   return {
-    stats: m.stats, run: m.run, missed: m.missed.to_dict(), progress: m.progress, inventory: plain(m.inventory.to_dict()),
+    stats: m.stats, run: m.run, missed: m.missed.to_dict(), progress: withoutListBoss(m.progress), inventory: plain(m.inventory.to_dict()),
     saved_fight: plain(m.saved_fight), outcome: plain(m.outcome), recent: [...m.selector.recent], only_missed: m.selector.only_missed,
     state: webOnlyRemoved(plain(repo.data)), missed_count: m.missed_count, has_words: m.has_words,
   };

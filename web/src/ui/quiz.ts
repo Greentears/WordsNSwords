@@ -1,13 +1,17 @@
+import { picIf } from "./icons";
 import { t } from "../i18n";
 // Typed quiz and fill-in-the-blank quiz (port of quiz.py), laid out for a phone.
 import { h, clear } from "./h";
 import { LEVELS, levelIcon } from "../core/deck";
+import { shuffle } from "../core/text";
 import { QuizSession, clozeAllowed, quizCardIds, type Feedback } from "../core/quiz";
 import { BLANK } from "../core/cloze";
 import { MIX_WEIGHTS } from "../core/deck";
 import type { Shell } from "./shell";
 import { languageInfo } from "../core/languages";
 import { REVIEW_TABS, seg, toggleRow, type ReviewHost, type ReviewMode } from "./shell";
+import { listPickerRow } from "./lists";
+import { allLists, askableOfList } from "../core/wordlists";
 
 
 /** Row of the language's special letters above the keyboard; keeps the keyboard open and inserts at the caret. */
@@ -42,15 +46,22 @@ export function quizScreen(shell: Shell, host: ReviewHost): HTMLElement {
   const { app } = shell;
   const deck = app.deck;
   const root = h("section", { class: "screen" });
-  const opts = { kind: "typed" as Kind, mix: false, levels: new Set<number | null>([0, 1, 2]), count: 10, all: false, english: true, accents: true };
+  const opts = { kind: "typed" as Kind, mix: false, levels: new Set<number | null>([0, 1, 2]), count: 10, all: false, english: true, accents: true, list: "" };
 
   const examples = () => (app.settings.showExamples ? app.examples : {});
-  const allowedSet = () => (opts.kind === "cloze" ? clozeAllowed(deck, app.forms, examples()) : null);
+  /** The cards that may be asked: for the fill-in quiz those with a usable sentence; with a list chosen, only its cards. */
+  const allowedSet = (): Set<number> | null => {
+    const base = opts.kind === "cloze" ? clozeAllowed(deck, app.forms, examples()) : null;
+    if (!opts.list) return base;
+    const inList = new Set(askableOfList(deck.words, opts.list));
+    return base ? new Set([...base].filter((i) => inList.has(i))) : inList;
+  };
 
   // ---------------------------------------------------------------- setup
   function setup() {
     shell.fullscreen(false);
     clear(root);
+    if (opts.list && !allLists(deck.words).some((l) => l.name === opts.list)) opts.list = "";   // the list was deleted or renamed
     const allowed = allowedSet();
     const body = h("div", { class: "scroll-body stack" });
     const avail = h("p", { class: "muted" });
@@ -75,6 +86,13 @@ export function quizScreen(shell: Shell, host: ReviewHost): HTMLElement {
       opts.mix = v; levelsBox.style.opacity = v ? ".45" : "1"; levelsBox.querySelectorAll("input").forEach((i) => ((i as HTMLInputElement).disabled = v));
       allBox.disabled = v; refresh();
     });
+    const fromList = listPickerRow(shell, opts.list, (n) => {
+      opts.list = n;
+      // a list is for revising everything in it, whatever its level: all levels, all of its cards
+      if (n) { opts.mix = false; opts.levels = new Set<number | null>([null, 0, 1, 2, 3]); opts.all = true; }
+      setup();
+    });
+    if (fromList) body.append(fromList);
     body.append(h("div", { class: "group" }, mixRow));
 
     const levelRows: [number | null, string][] = [...LEVELS.map((l): [number | null, string] => [l.level, `${l.icon}  ${l.name}`]), [null, "●  New"]];
@@ -112,8 +130,14 @@ export function quizScreen(shell: Shell, host: ReviewHost): HTMLElement {
     run(new QuizSession(deck, ids, cloze ? true : opts.english, opts.accents, cloze));
   }
 
+  /** "Test me" on a word list: every card of the list, typed (the meaning is shown, you type the word). */
+  function testList(name: string, ids = askableOfList(deck.words, name)) {
+    if (!ids.length) { shell.toast("No cards match this selection."); return; }
+    run(new QuizSession(deck, shuffle(ids.slice()), true, opts.accents), name);
+  }
+
   // ---------------------------------------------------------------- running
-  function run(session: QuizSession) {
+  function run(session: QuizSession, test?: string) {
     shell.fullscreen(true);
     clear(root);
     const cloze = !!session.cloze;
@@ -186,19 +210,24 @@ export function quizScreen(shell: Shell, host: ReviewHost): HTMLElement {
     function finish() {
       shell.fullscreen(false);
       const failed = session.failedWords;
+      if (test) app.recordListScore(test, session.score, session.results.length);
+      const missedIds = session.results.filter(([, ok]) => !ok).map(([i]) => i);
       clear(root);
       root.append(h("div", { class: "scroll-body stack" },
         h("header", { class: "top" }, h("h1", null, "Quiz finished")),
+        picIf("result", "result-img"),
         h("p", { class: "big-note" }, `Score: ${session.score} / ${session.results.length}`),
         failed.length ? h("div", null, h("p", { class: "section-title" }, "To practise more"),
           h("div", { class: "results-list" }, failed.map((w) => h("div", { class: "result-item" }, h("span", null, h("b", null, w.word), h("small", null, w.translation)), h("span", { class: "muted" }, `${w.fails}×`))))) : h("p", { class: "muted", style: { textAlign: "center" } }, "No mistakes. 🎉"),
-        h("div", { class: "btn-row" }, h("button", { class: "btn", onclick: start }, "Again"), h("button", { class: "btn primary", onclick: setup }, "Done"))));
+        h("div", { class: "btn-row" }, test && missedIds.length ? h("button", { class: "btn", onclick: () => testList(test, missedIds) }, "Practise the missed words") : null,
+          h("button", { class: "btn", onclick: () => (test ? testList(test) : start()) }, "Again"), h("button", { class: "btn primary", onclick: setup }, "Done"))));
     }
 
     showCard();
   }
 
   setup();
+  (root as any).testList = (name: string) => testList(name);
   (root as any).reset = setup;
   (root as any).setKind = (k: Kind) => { opts.kind = k; setup(); };
   return root;

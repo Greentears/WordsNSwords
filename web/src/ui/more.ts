@@ -16,6 +16,8 @@ declare const __APP_VERSION__: string;
 export const APP_VERSION = typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : "dev";
 import { addWordsSheet, levelSheet } from "./addwords";
 import { wordListSheet } from "./wordlist";
+import { listsSheet } from "./lists";
+import { allLists } from "../core/wordlists";
 import { deleteAccountFlow, signInSheet } from "./account";
 
 const fmtDate = (t: number | null) => (t ? new Date(t).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "never");
@@ -137,6 +139,7 @@ export function moreScreen(shell: Shell): HTMLElement {
       h("div", { class: "group" },
         h("div", { class: "row" }, h("button", { class: "btn", style: { flex: "1" }, onclick: () => addWordsSheet(shell) }, "Add words")),
         row("All words", "A small list; filter it and tap a word to open its card", String(d.words.length), () => wordListSheet(shell)),
+        row("Word lists", "Groups of words to revise, for example for a test", String(allLists(d.words).length), () => listsSheet(shell)),
         row("Archived", "Known cards you put away", String(d.levelCount(ARCHIVED)), () => shell.studyView(() => d.setMode("level4"))),
         row("Failed words", "Missed in a quiz, worst first", String(failed), () => shell.studyView(() => d.setMode("failed"))),
         failed > 0 && row("Clear all failed marks", "Every card goes back to 0 failures. You can undo it right away.", String(failed), async () => {

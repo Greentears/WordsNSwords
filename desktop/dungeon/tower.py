@@ -16,7 +16,7 @@ MONSTER_ORDER = ("book_mimic", "ink_raven", "bat", "quill_stalker", "wolf", "for
                  "golem", "wraith", "warlord")
 BOSS_ORDER = ("dust_moth", "guardian", "dragon")
 HP_GROWTH, DAMAGE_GROWTH = 0.07, 0.045
-XP_GROWTH, COIN_GROWTH = 0.02, 0.05      # rewards grow slower than monsters, or levels would run away
+XP_GROWTH, COIN_GROWTH = 0.05, 0.06      # rewards grow slower than monsters, or levels would run away
 ABILITY_FROM_FLOOR = 15    # special abilities (see `special_abilities`) start here
 SECOND_ABILITY_FROM_FLOOR = 45
 ABILITY_ROTATION = ("unavoidable", "pierce", "percent_damage", "poison", "curse", "silence", "streak", "thief")

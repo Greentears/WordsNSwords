@@ -12,10 +12,11 @@ export interface GameState {
   bestiary: unknown;       // { monster key: kills }   (the web app only)
   limits: unknown;         // { item key: Monday of the week it was last bought }   (the web app only)
   hazard: unknown;         // { dungeon, exposed }: the hazard decision of the run in progress   (the web app only)
+  listboss: unknown;       // the word list the List Boss fights about   (the web app only)
 }
 
 export function defaultState(): GameState {
-  return { version: SCHEMA_VERSION, player: {}, dungeons: {}, run: {}, stats: {}, missed: {}, inventory: {}, fight: null, titles: {}, limits: {}, pets: {}, event: null, bestiary: {}, hazard: null };
+  return { version: SCHEMA_VERSION, player: {}, dungeons: {}, run: {}, stats: {}, missed: {}, inventory: {}, fight: null, titles: {}, limits: {}, pets: {}, event: null, bestiary: {}, hazard: null, listboss: "" };
 }
 
 /** Saved data merged over the defaults; a fresh state when nothing usable exists. */

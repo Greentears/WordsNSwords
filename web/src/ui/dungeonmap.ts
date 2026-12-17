@@ -6,9 +6,8 @@ import { t } from "../i18n";
 import { artUrl, hasArt, mapArt } from "../art";
 import { journey, route, todo, towerRoute, type JourneyNode, type TodoItem } from "../core/dungeonmap";
 import type { DungeonStatus } from "../dungeon/manager";
+import { pic } from "./icons";
 import type { Dungeon } from "../dungeon/models";
-
-const ROOM_ICON: Record<string, string> = { boss: "👑", treasure: "💰", rest: "🔥", monster: "⚔" };
 
 /** "Continue {}: room {} of {}": the template translated, then the names (translated too) and numbers put in. */
 export function fill(tpl: string, args: string[], translateArgs = true): string {
@@ -20,9 +19,9 @@ export function fill(tpl: string, args: string[], translateArgs = true): string 
 function nodeFace(n: JourneyNode): Node {
   const own = mapArt(n.key);
   const src = own ?? (hasArt("backgrounds", n.key) ? artUrl("backgrounds", n.key) : null);
-  if (n.state === "locked") return document.createTextNode("🔒");
+  if (n.state === "locked") return pic("map_locked", "🔒");
   if (src) return h("img", { class: "jn-img", src, alt: "", draggable: false });
-  return document.createTextNode(n.state === "done" ? "✔" : String(n.index + 1));
+  return n.state === "done" ? pic("map_done", "✔") : document.createTextNode(String(n.index + 1));
 }
 
 export interface MapHooks { select: (key: string) => void; heroSrc: () => string }
@@ -52,7 +51,7 @@ export function todoStrip(list: DungeonStatus[], missed: number, select: (key: s
   // only the next goal is shown: the "continue" and "missed words" reminders were taken out on request
   const items: TodoItem[] = todo(list, missed).filter((it) => it.kind === "goal");
   if (!items.length) return null;
-  const icon: Record<TodoItem["kind"], string> = { continue: "▶", review: "📖", goal: "🎯" };
+  const icon: Record<TodoItem["kind"], Node> = { continue: pic("todo_play", "▶"), review: pic("todo_book", "📖"), goal: pic("levels", "🎯") };
   return h("div", { class: "todo", role: "list", "aria-label": t("To do") },
     items.map((it) => h("button", { class: "todo-item", type: "button", role: "listitem", onclick: () => select(it.key) },
       h("span", { class: "todo-ico", "aria-hidden": "true" }, icon[it.kind]), h("span", null, fill(it.tpl, it.args)))));
@@ -122,7 +121,7 @@ export function worldScreen(list: DungeonStatus[], initial: string, hooks: World
         "aria-label": `${t(d.name)}${d.locked ? `. ${t(d.unavailable ?? "")}` : ""}`,
         onclick: (e: Event) => { e.stopPropagation(); if (cal) return; hooks.select(key); selected = key; draw(layout); infoSlot.replaceChildren(info(key)); } },
         key === j.frontier ? h("img", { class: "jn-hero", src: mapArt("hero") ?? hooks.heroSrc(), alt: t("You are here"), draggable: false }) : null,
-        h("span", { class: "wm-dot" }, state === "locked" ? "🔒" : state === "done" ? "✔" : n ? String(n.index + 1) : "🗼")));
+        h("span", { class: "wm-dot" }, state === "locked" ? pic("map_locked", "🔒") : state === "done" ? pic("map_done", "✔") : n ? String(n.index + 1) : pic("map_tower", "🗼"))));
     };
     for (const [key, pos] of Object.entries(layout.nodes)) place(key, pos);
     if (cal) {

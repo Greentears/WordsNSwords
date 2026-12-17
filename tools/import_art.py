@@ -75,11 +75,37 @@ NAMES: dict[str, tuple[str, str]] = {
     "dragon_scale_mail": ("items", "dragon_scale"), "wooden_sword": ("items", "wooden_sword"),
     "iron_sword": ("items", "iron_sword"), "steel_blade": ("items", "steel_blade"),
     "runed_blade": ("items", "runed_blade"), "dragon_fang": ("items", "dragon_fang"),
+    # companion food, the remedies of the dungeons that have a hazard, and the other shop things
+    "bird_seed": ("items", "pet_seeds"), "dried_fish": ("items", "pet_fish"), "smoked_meat": ("items", "pet_meat"),
+    "crunchy_greens": ("items", "pet_greens"), "sweet_nectar": ("items", "pet_nectar"),
+    "honeycomb": ("items", "pet_honeycomb"), "moon_fish": ("items", "pet_moonfish"),
+    "dragon_jerky": ("items", "pet_jerky"), "sunleaf": ("items", "pet_sunleaf"),
+    "warming_draught": ("items", "warming_draught"), "breathing_potion": ("items", "breathing_potion"),
+    "fire_salve": ("items", "fire_salve"), "streak_freeze": ("items", "streak_freeze"), "name_tag": ("items", "name_tag"),
 }
-ALIASES = {"crystal_quueen": "crystal_queen"}
+ALIASES = {"crystal_quueen": "crystal_queen", "crystal_cavern": "crystal_caverns"}
 # the icons of the main menu (the tab bar): cleaned like monsters, small, phone only
 TABS = {"study_icon": "study", "review_icon": "review", "dungeon_icon": "dungeon", "search_icon": "search",
         "more_icon": "more"}
+# the small pictures that replace emoji in the buttons and lists (file name -> key): phone only, cropped to the picture
+ICONS = {
+    "attack_button_crossed_sword": "attack", "card_list_list": "list", "card_list_sort": "sort",
+    "card_menu_delete": "delete", "card_menu_edit": "edit", "card_menu_flag": "flag", "card_menu_reset": "reset",
+    "care_center_button": "care_center", "coins_button": "coins",
+    "dungeon_map_boss": "map_boss", "dungeon_map_done": "map_done", "dungeon_map_fight": "map_fight",
+    "dungeon_map_locked": "map_locked", "dungeon_map_rest": "map_rest", "dungeon_map_tower": "map_tower",
+    "dungeon_map_treasure": "map_treasure",
+    "event_hazard": "hazard", "event_locked_chest": "chest", "event_old_shrine": "shrine", "event_wandering_merchant": "merchant",
+    "friend_page_companion": "friend_pet", "friend_page_friend": "friend", "gear_button": "gear",
+    "gear_placeholder_armour": "gear_armour", "gear_placeholder_jewellery": "gear_charm", "gear_placeholder_sword": "gear_weapon",
+    "pet_button": "pet", "pet_screen_collect_gift": "gift", "pet_screen_pet_icon": "pat", "petting_sparks": "sparks",
+    "review_level_pills": "levels", "review_quiz_result": "result", "shop_button": "shop", "stats_button": "stats",
+    "study_listen": "listen", "study_pause": "pause", "study_slow": "slow", "timer_button": "timer",
+    "tips_add": "tip_add", "tips_ai": "tip_ai", "tips_calendar": "tip_calendar", "tips_comment": "tip_comment",
+    "tips_growth": "tip_growth", "tips_idea": "tip_idea", "tips_library": "tip_library", "tips_repeat": "tip_repeat",
+    "tips_shuffle": "tip_shuffle", "title_button": "title", "to_do_line_book": "todo_book", "to_do_line_play": "todo_play",
+    "trophies_button": "trophies", "victory_screen_trophy": "victory", "world_map_button": "world_map",
+}
 # the hero, by file name: (gender, look). Files are not resized individually: all looks of one
 # hero share one canvas, so he doesn't jump when he puts on a sword.
 HEROES: dict[str, tuple[str, str]] = {
@@ -102,9 +128,9 @@ UI = {"slot_square": "slot_square", "slot_rectangle": "slot_armor", "slot_weapon
       "empty_weapon_slot": "empty_weapon", "empty_armour_slot": "empty_armor",
       "empty_charm_slot": "empty_charm", "empty_companion_slot": "empty_companion"}
 MAX_SIDE = {"monsters": 512, "heroes": 640, "companions": 256, "items": 192,
-            "backgrounds": 1280, "ui": 1024, "tabs": 256}   # pixels, PC
+            "backgrounds": 1280, "ui": 1024, "tabs": 256, "icons": 256}   # pixels, PC
 WEB_SIDE = {"monsters": 384, "heroes": 512, "companions": 192, "items": 128,
-            "backgrounds": 960, "ui": 768, "tabs": 128}     # pixels, phone
+            "backgrounds": 960, "ui": 768, "tabs": 128, "icons": 128}     # pixels, phone
 
 
 def stem_key(path: Path) -> str:
@@ -157,7 +183,7 @@ def clear_haze(im: Image.Image) -> Image.Image:
 
 def save(im: Image.Image, kind: str, key: str) -> None:
     (WEB_OUT / kind).mkdir(parents=True, exist_ok=True)
-    if kind == "tabs":                 # the menu icons are for the phone only: cropped to the picture, then centred in a square
+    if kind in ("tabs", "icons"):      # the menu icons are for the phone only: cropped to the picture, then centred in a square
         box = im.getchannel("A").getbbox()
         if box:
             im = im.crop(box)
@@ -183,7 +209,7 @@ def main(folders: list[str]) -> int:
         print("No PNG files found.")
         return 1
     index: dict[str, list[str]] = {"monsters": [], "companions": [], "items": [], "heroes": [],
-                                   "backgrounds": [], "ui": [], "tabs": []}
+                                   "backgrounds": [], "ui": [], "tabs": [], "icons": []}
     if INDEX.exists():                  # adding a few pictures keeps the ones imported earlier
         for kind, keys in json.loads(INDEX.read_text(encoding="utf-8")).items():
             index.setdefault(kind, []).extend(keys)
@@ -191,6 +217,8 @@ def main(folders: list[str]) -> int:
     hero_names: dict[str, str] = {}
     for path in files:
         name = stem_key(path)
+        if path.stem.lower() == "study_icon_00002":     # a second try of the Study icon: the first one is used
+            continue
         if name in HEROES:
             gender, look = HEROES[name]
             hero_names[f"{gender}_{look}" if look != "base" else gender] = str(path)
@@ -214,6 +242,11 @@ def main(folders: list[str]) -> int:
             save(clean(Image.open(path)), "tabs", TABS[name])
             if TABS[name] not in index["tabs"]:
                 index["tabs"].append(TABS[name])
+            continue
+        if name in ICONS:
+            save(clean(Image.open(path)), "icons", ICONS[name])
+            if ICONS[name] not in index["icons"]:
+                index["icons"].append(ICONS[name])
             continue
         if name not in NAMES:
             unknown.append(path.name)

@@ -79,10 +79,10 @@ ok((await page.textContent(`${scr} .shop-item`)).includes("With you"), "care cen
 await page.tap(`${scr} .shop-item:has-text('Mochi') .btn:has-text('Leave here')`);
 await page.waitForSelector(`${scr} .shop-item:has-text('At the care center')`);
 ok((await ev(() => window.__app.game.petKey)) === null, "left at the center: no longer the companion");
-ok((await page.textContent(`${scr} .shop-item`)).includes("Stay: 1 day · 30 coins"), "one started day costs 30 coins");
+ok((await page.textContent(`${scr} .shop-item`)).includes("Stay: 1 day · 10 coins"), "one started day costs 10 coins");
 await page.tap(`${scr} .shop-item .btn:has-text('Collect')`);
 await page.waitForSelector(`${scr} .shop-item:has-text('In your stash')`);
-ok((await ev(() => window.__app.game.player.coins)) === 470, "collecting paid the fee");
+ok((await ev(() => window.__app.game.player.coins)) === 490, "collecting paid the fee");
 await ev(() => { const g = window.__app.game; g.inventory.owned.add("owl"); g.equip("shadow_cat"); g.save(); });
 await page.tap(`${scr} .btn:has-text('Map')`); await page.waitForSelector(`${scr} .hero-panel`);
 await page.tap(`${scr} .btn[aria-label='Pet care']`); await page.waitForSelector(`${scr} .pet-panel`);

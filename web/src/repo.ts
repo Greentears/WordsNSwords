@@ -34,10 +34,11 @@ export async function loadRepoTables(base: string, deckId: string): Promise<Deck
 }
 
 /** The starter-list folders to try for a level, best first: A1 (and no level) uses the deck's own list, A2 the "a2" one,
- *  B1 and above the "b1" one, else the "a2" one. */
+ *  B1 the "b1" one, B2 and above the "b2" one; each falls back to the nearest list below it that the deck has. */
 export function starterFolders(level: string): string[] {
   if (level === "A2") return ["a2"];
-  if (["B1", "B2", "C1", "C2"].includes(level)) return ["b1", "a2"];
+  if (level === "B1") return ["b1", "a2"];
+  if (["B2", "C1", "C2"].includes(level)) return ["b2", "b1", "a2"];
   return [];
 }
 

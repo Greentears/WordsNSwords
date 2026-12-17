@@ -1,0 +1,422 @@
+{
+ "beweren": [
+  {
+   "nl": "Zij beweerde dat het niet haar fout was.",
+   "fr": "Elle a affirmé que ce n'était pas sa faute."
+  },
+  {
+   "nl": "Dat kun je moeilijk beweren.",
+   "fr": "On peut difficilement l'affirmer."
+  }
+ ],
+ "betwijfelen": [
+  {
+   "nl": "Niemand betwijfelt zijn eerlijkheid.",
+   "fr": "Personne ne doute de son honnêteté."
+  },
+  {
+   "nl": "Ze betwijfelde of het plan zou werken.",
+   "fr": "Elle doutait que le plan fonctionne."
+  }
+ ],
+ "bereiken": [
+  {
+   "nl": "Ze hebben de top van de berg bereikt.",
+   "fr": "Ils ont atteint le sommet de la montagne."
+  },
+  {
+   "nl": "Zo bereik je niets.",
+   "fr": "Ainsi, tu n'arrives à rien."
+  }
+ ],
+ "beschrijven": [
+  {
+   "nl": "Zij beschreef de reis in haar blog.",
+   "fr": "Elle a décrit le voyage dans son blog."
+  },
+  {
+   "nl": "Dat is moeilijk te beschrijven.",
+   "fr": "C'est difficile à décrire."
+  }
+ ],
+ "beïnvloeden": [
+  {
+   "nl": "Het weer beïnvloedt mijn humeur.",
+   "fr": "Le temps influence mon humeur."
+  },
+  {
+   "nl": "Laat je niet door anderen beïnvloeden.",
+   "fr": "Ne te laisse pas influencer par les autres."
+  }
+ ],
+ "veroorzaken": [
+  {
+   "nl": "Wat heeft deze storing veroorzaakt?",
+   "fr": "Qu'est-ce qui a causé cette panne ?"
+  },
+  {
+   "nl": "Roken veroorzaakt veel ziektes.",
+   "fr": "Le tabac cause beaucoup de maladies."
+  }
+ ],
+ "vermijden": [
+  {
+   "nl": "Hij vermeed mijn blik.",
+   "fr": "Il a évité mon regard."
+  },
+  {
+   "nl": "Dat risico is niet te vermijden.",
+   "fr": "Ce risque est inévitable."
+  }
+ ],
+ "weigeren": [
+  {
+   "nl": "Ze weigerde om mee te werken.",
+   "fr": "Elle a refusé de coopérer."
+  },
+  {
+   "nl": "Ik heb zijn aanbod geweigerd.",
+   "fr": "J'ai refusé son offre."
+  }
+ ],
+ "beperken": [
+  {
+   "nl": "De regering beperkte het aantal bezoekers.",
+   "fr": "Le gouvernement a limité le nombre de visiteurs."
+  },
+  {
+   "nl": "Beperk je tot de belangrijkste punten.",
+   "fr": "Limite-toi aux points les plus importants."
+  }
+ ],
+ "benadrukken": [
+  {
+   "nl": "Ze benadrukte dat het niet makkelijk zou worden.",
+   "fr": "Elle a souligné que ce ne serait pas facile."
+  },
+  {
+   "nl": "Ik wil dit graag nog even benadrukken.",
+   "fr": "Je voudrais encore insister là-dessus."
+  }
+ ],
+ "erkennen": [
+  {
+   "nl": "Het bedrijf erkende zijn verantwoordelijkheid.",
+   "fr": "L'entreprise a reconnu sa responsabilité."
+  },
+  {
+   "nl": "Ik moet erkennen dat ze gelijk heeft.",
+   "fr": "Je dois admettre qu'elle a raison."
+  }
+ ],
+ "overwegen": [
+  {
+   "nl": "Heb je dat aanbod overwogen?",
+   "fr": "As-tu envisagé cette offre ?"
+  },
+  {
+   "nl": "Ze overwoog lang voordat ze antwoordde.",
+   "fr": "Elle a longuement réfléchi avant de répondre."
+  }
+ ],
+ "de overheid": [
+  {
+   "nl": "Dat is de taak van de overheid.",
+   "fr": "C'est la tâche de l'État."
+  },
+  {
+   "nl": "Veel bedrijven werken samen met de overheid.",
+   "fr": "Beaucoup d'entreprises collaborent avec les pouvoirs publics."
+  }
+ ],
+ "de verantwoordelijkheid": [
+  {
+   "nl": "Dat is niet mijn verantwoordelijkheid.",
+   "fr": "Ce n'est pas ma responsabilité."
+  },
+  {
+   "nl": "Ze heeft veel verantwoordelijkheden op haar werk.",
+   "fr": "Elle a beaucoup de responsabilités au travail."
+  }
+ ],
+ "het vooroordeel": [
+  {
+   "nl": "Ik heb geen vooroordeel tegen hem.",
+   "fr": "Je n'ai aucun préjugé contre lui."
+  },
+  {
+   "nl": "Dat is een hardnekkig vooroordeel.",
+   "fr": "C'est un préjugé tenace."
+  }
+ ],
+ "de bevolking": [
+  {
+   "nl": "Een groot deel van de bevolking werkt in de zorg.",
+   "fr": "Une grande partie de la population travaille dans la santé."
+  },
+  {
+   "nl": "De bevolking is ontevreden.",
+   "fr": "La population est mécontente."
+  }
+ ],
+ "de omgeving": [
+  {
+   "nl": "Ik hou van een rustige omgeving.",
+   "fr": "J'aime un environnement calme."
+  },
+  {
+   "nl": "Kinderen leren veel van hun omgeving.",
+   "fr": "Les enfants apprennent beaucoup de leur entourage."
+  }
+ ],
+ "het belang": [
+  {
+   "nl": "Hij handelt in het belang van de klant.",
+   "fr": "Il agit dans l'intérêt du client."
+  },
+  {
+   "nl": "Dit is van groot belang voor ons.",
+   "fr": "C'est d'une grande importance pour nous."
+  }
+ ],
+ "de samenleving": [
+  {
+   "nl": "Iedereen moet een plek in de samenleving hebben.",
+   "fr": "Chacun doit avoir une place dans la société."
+  },
+  {
+   "nl": "Dat is schadelijk voor de samenleving.",
+   "fr": "C'est nuisible pour la société."
+  }
+ ],
+ "de uitdaging": [
+  {
+   "nl": "Ze zoekt een nieuwe uitdaging.",
+   "fr": "Elle cherche un nouveau défi."
+  },
+  {
+   "nl": "We staan voor grote uitdagingen.",
+   "fr": "Nous sommes face à de grands défis."
+  }
+ ],
+ "het onderzoek": [
+  {
+   "nl": "De politie doet onderzoek naar de zaak.",
+   "fr": "La police enquête sur l'affaire."
+  },
+  {
+   "nl": "Uit onderzoek blijkt dat slaap belangrijk is.",
+   "fr": "Il ressort des études que le sommeil est important."
+  }
+ ],
+ "de eigenschap": [
+  {
+   "nl": "Welke eigenschappen heeft dit materiaal?",
+   "fr": "Quelles propriétés a ce matériau ?"
+  },
+  {
+   "nl": "Eerlijkheid is zijn beste eigenschap.",
+   "fr": "L'honnêteté est sa meilleure qualité."
+  }
+ ],
+ "het gebrek": [
+  {
+   "nl": "Door gebrek aan geld bleef hij thuis.",
+   "fr": "Faute d'argent, il est resté chez lui."
+  },
+  {
+   "nl": "Elk huis heeft zijn gebreken.",
+   "fr": "Chaque maison a ses défauts."
+  }
+ ],
+ "de gewoonte": [
+  {
+   "nl": "Ik heb de gewoonte om vroeg op te staan.",
+   "fr": "J'ai l'habitude de me lever tôt."
+  },
+  {
+   "nl": "In elk land zijn er andere gewoontes.",
+   "fr": "Dans chaque pays, il y a d'autres coutumes."
+  }
+ ],
+ "duurzaam": [
+  {
+   "nl": "Dit materiaal is zeer duurzaam.",
+   "fr": "Ce matériau est très durable."
+  },
+  {
+   "nl": "Ze leeft duurzamer dan vroeger.",
+   "fr": "Elle vit de façon plus durable qu'avant."
+  }
+ ],
+ "betrouwbaar": [
+  {
+   "nl": "Is deze bron wel betrouwbaar?",
+   "fr": "Cette source est-elle bien fiable ?"
+  },
+  {
+   "nl": "We zoeken een betrouwbaarder systeem.",
+   "fr": "Nous cherchons un système plus fiable."
+  }
+ ],
+ "nauwkeurig": [
+  {
+   "nl": "Lees de tekst nauwkeurig.",
+   "fr": "Lis le texte attentivement."
+  },
+  {
+   "nl": "We hebben een nauwkeurige meting nodig.",
+   "fr": "Nous avons besoin d'une mesure précise."
+  }
+ ],
+ "aanzienlijk": [
+  {
+   "nl": "Dat scheelt een aanzienlijk bedrag.",
+   "fr": "Cela fait une somme considérable de différence."
+  },
+  {
+   "nl": "Er is een aanzienlijke vertraging.",
+   "fr": "Il y a un retard considérable."
+  }
+ ],
+ "afhankelijk": [
+  {
+   "nl": "Dat is afhankelijk van het weer.",
+   "fr": "Cela dépend du temps."
+  },
+  {
+   "nl": "Hij wil niet afhankelijk zijn van zijn ouders.",
+   "fr": "Il ne veut pas dépendre de ses parents."
+  }
+ ],
+ "tijdelijk": [
+  {
+   "nl": "Ze heeft een tijdelijk contract.",
+   "fr": "Elle a un contrat temporaire."
+  },
+  {
+   "nl": "De brug is tijdelijk gesloten.",
+   "fr": "Le pont est temporairement fermé."
+  }
+ ],
+ "opvallend": [
+  {
+   "nl": "Ze droeg een opvallende jas.",
+   "fr": "Elle portait un manteau voyant."
+  },
+  {
+   "nl": "Er is een opvallend verschil.",
+   "fr": "Il y a une différence frappante."
+  }
+ ],
+ "ruim": [
+  {
+   "nl": "Er was ruim voldoende eten.",
+   "fr": "Il y avait largement assez à manger."
+  },
+  {
+   "nl": "Ik wil een ruimere kamer.",
+   "fr": "Je veux une chambre plus spacieuse."
+  }
+ ],
+ "desondanks": [
+  {
+   "nl": "Hij is moe maar werkt desondanks door.",
+   "fr": "Il est fatigué mais continue pourtant à travailler."
+  },
+  {
+   "nl": "Desondanks blijft hij optimistisch.",
+   "fr": "Malgré cela, il reste optimiste."
+  }
+ ],
+ "kortom": [
+  {
+   "nl": "Het was koud, nat en donker; kortom, een slechte dag.",
+   "fr": "Il faisait froid, humide et sombre ; bref, une mauvaise journée."
+  },
+  {
+   "nl": "Kortom, we moeten opnieuw beginnen.",
+   "fr": "Bref, nous devons recommencer."
+  }
+ ],
+ "bijvoorbeeld": [
+  {
+   "nl": "Veel landen, bijvoorbeeld Spanje, zijn warm.",
+   "fr": "Beaucoup de pays, comme l'Espagne par exemple, sont chauds."
+  },
+  {
+   "nl": "Wat kunnen we bijvoorbeeld doen?",
+   "fr": "Que pouvons-nous faire, par exemple ?"
+  }
+ ],
+ "althans": [
+  {
+   "nl": "Ik ben klaar, althans bijna.",
+   "fr": "J'ai fini, du moins presque."
+  },
+  {
+   "nl": "Dat is althans mijn mening.",
+   "fr": "C'est du moins mon avis."
+  }
+ ],
+ "voortaan": [
+  {
+   "nl": "Bel voortaan eerst even.",
+   "fr": "Appelle d'abord à l'avenir."
+  },
+  {
+   "nl": "Voortaan gelden nieuwe regels.",
+   "fr": "Désormais, de nouvelles règles s'appliquent."
+  }
+ ],
+ "nauwelijks": [
+  {
+   "nl": "Hij kon nauwelijks lopen.",
+   "fr": "Il pouvait à peine marcher."
+  },
+  {
+   "nl": "Er is nauwelijks verschil.",
+   "fr": "Il n'y a presque aucune différence."
+  }
+ ],
+ "uiteindelijk": [
+  {
+   "nl": "Wat wil je uiteindelijk bereiken?",
+   "fr": "Que veux-tu atteindre au bout du compte ?"
+  },
+  {
+   "nl": "Uiteindelijk komt alles goed.",
+   "fr": "Au final, tout ira bien."
+  }
+ ],
+ "aangezien": [
+  {
+   "nl": "Aangezien jij ziek bent, doe ik het.",
+   "fr": "Étant donné que tu es malade, je le fais."
+  },
+  {
+   "nl": "Aangezien het laat is, ga ik slapen.",
+   "fr": "Comme il est tard, je vais dormir."
+  }
+ ],
+ "hoewel": [
+  {
+   "nl": "Hoewel het koud is, gaan we fietsen.",
+   "fr": "Bien qu'il fasse froid, nous allons faire du vélo."
+  },
+  {
+   "nl": "Ze lacht, hoewel ze verdrietig is.",
+   "fr": "Elle rit, bien qu'elle soit triste."
+  }
+ ],
+ "tenzij": [
+  {
+   "nl": "Tenzij je anders wilt, begin ik.",
+   "fr": "À moins que tu ne veuilles autrement, je commence."
+  },
+  {
+   "nl": "We gaan wandelen, tenzij het sneeuwt.",
+   "fr": "Nous allons nous promener, à moins qu'il ne neige."
+  }
+ ]
+}

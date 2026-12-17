@@ -62,6 +62,7 @@ async function boot() {
       current = tab;
       if (previous === "dungeon" && tab !== "dungeon") (screens.dungeon as any).pause();
       for (const t of TABS) { screens[t[0]].hidden = t[0] !== tab; tabButtons[t[0]].classList.toggle("on", t[0] === tab); tabButtons[t[0]].setAttribute("aria-current", t[0] === tab ? "page" : "false"); }
+      if (tab === "study" && previous !== "study") (screens.study as any).render(); // lists or counters may have changed elsewhere
       if (tab === "more") (screens.more as any).render();
       if (tab === "search") (screens.search as any).render();
       if (tab === "dungeon") (screens.dungeon as any).show();
@@ -86,6 +87,10 @@ async function boot() {
       });
     },
     fullscreen(on) { tabbar.hidden = on; },
+    testList(name) {
+      shell.go("review");
+      (screens.review as any).testList(name);
+    },
     studyView(prepare, label = "") {
       prepare();
       shell.go("study");
