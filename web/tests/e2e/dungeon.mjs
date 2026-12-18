@@ -46,7 +46,10 @@ await page.waitForTimeout(150);   // let the redraw after the last tap settle
 await page.evaluate((sel) => { document.querySelector(sel).scrollLeft = 400; }, `${scr} .chips`);
 await page.waitForTimeout(100);
 const chipBefore = await page.evaluate((sel) => document.querySelector(sel).scrollLeft, `${scr} .chips`);
-const visibleChip = await page.evaluate((sel) => { const c = document.querySelector(sel).getBoundingClientRect(); return [...document.querySelectorAll(sel + " .chip")].findIndex((e) => { const r = e.getBoundingClientRect(); return r.left > c.left + 5 && r.right < c.right - 5; }); }, `${scr} .chips`);
+const findVisible = () => page.evaluate((sel) => { const c = document.querySelector(sel).getBoundingClientRect(); return [...document.querySelectorAll(sel + " .chip")].findIndex((e) => { const r = e.getBoundingClientRect(); return r.left > c.left + 5 && r.right < c.right - 5; }); }, `${scr} .chips`);
+let visibleChip = await findVisible();
+for (let tries = 0; visibleChip < 0 && tries < 10; tries++) { await page.waitForTimeout(100); visibleChip = await findVisible(); }   // the row may still be settling on a slow machine
+ok(visibleChip >= 0, "a chip is fully in view before the tap");
 await page.tap(`${scr} .chips .chip >> nth=${visibleChip}`);
 await page.waitForTimeout(150);
 const chipAfter = await page.evaluate((sel) => document.querySelector(sel).scrollLeft, `${scr} .chips`);

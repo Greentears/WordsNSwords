@@ -9,6 +9,10 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.76.1
+
+- Test only: the Dungeon browser test waits until a chip is in view before tapping it (it failed once on the build server).
+
 ## 1.76.0
 
 Balance pass (PC data and phone, same numbers).
