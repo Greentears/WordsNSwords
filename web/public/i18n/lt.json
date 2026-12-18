@@ -1463,5 +1463,12 @@
  "It has moods. A hungry, overfed or ignored companion sulks and its bonus shrinks.": "Jis turi nuotaikų. Alkanas, pertektas ar ignoruojamas palydovas pyksta, o jo premija mažėja.",
  "Each companion has its own tastes. Watch how it reacts to find out what it likes.": "Kiekvienas palydovas turi savo skonį. Stebėk jo reakcijas ir sužinosi, kas jam patinka.",
  "Going away for a while? The care center looks after it for a few coins.": "Išvažiuoji ilgesniam laikui? Priežiūros centras juo pasirūpins už kelias monetas.",
- "Adopt it": "Priimti"
+ "Adopt it": "Priimti",
+ "Another language…": "Kita kalba…",
+ "The AI that writes new decks is not available yet.": "Dirbtinis intelektas, kuriantis naujas kaladės, dar nepasiekiamas.",
+ "Writing your starter words…": "Rašau tavo pradinius žodžius…",
+ "Writing your starter words… ({} of {})": "Rašau tavo pradinius žodžius… ({} iš {})",
+ "Could not write the deck. Try again later.": "Nepavyko sukurti kaladės. Bandyk vėliau.",
+ "Choose a language from the list.": "Pasirink kalbą iš sąrašo.",
+ "Choose two different languages.": "Pasirink dvi skirtingas kalbas."
 }

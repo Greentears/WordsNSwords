@@ -1463,5 +1463,12 @@
  "It has moods. A hungry, overfed or ignored companion sulks and its bonus shrinks.": "Ma nastroje. Głodny, przejedzony lub ignorowany towarzysz się dąsa, a jego premia maleje.",
  "Each companion has its own tastes. Watch how it reacts to find out what it likes.": "Każdy towarzysz ma własne upodobania. Obserwuj jego reakcje, by odkryć, co lubi.",
  "Going away for a while? The care center looks after it for a few coins.": "Wyjeżdżasz na dłużej? Ośrodek opieki zajmie się nim za kilka monet.",
- "Adopt it": "Przygarnij"
+ "Adopt it": "Przygarnij",
+ "Another language…": "Inny język…",
+ "The AI that writes new decks is not available yet.": "Sztuczna inteligencja, która tworzy nowe talie, nie jest jeszcze dostępna.",
+ "Writing your starter words…": "Tworzę Twoje słowa na start…",
+ "Writing your starter words… ({} of {})": "Tworzę Twoje słowa na start… ({} z {})",
+ "Could not write the deck. Try again later.": "Nie udało się utworzyć talii. Spróbuj później.",
+ "Choose a language from the list.": "Wybierz język z listy.",
+ "Choose two different languages.": "Wybierz dwa różne języki."
 }

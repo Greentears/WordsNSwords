@@ -1465,5 +1465,12 @@
  "It has moods. A hungry, overfed or ignored companion sulks and its bonus shrinks.": "Il a des humeurs. Un compagnon affamé, trop nourri ou ignoré boude et son bonus diminue.",
  "Each companion has its own tastes. Watch how it reacts to find out what it likes.": "Chaque compagnon a ses goûts. Observe ses réactions pour découvrir ce qu'il aime.",
  "Going away for a while? The care center looks after it for a few coins.": "Tu t'absentes un moment ? Le centre de soins s'en occupe pour quelques pièces.",
- "Adopt it": "L'adopter"
+ "Adopt it": "L'adopter",
+ "Another language…": "Une autre langue…",
+ "The AI that writes new decks is not available yet.": "L'IA qui écrit de nouveaux paquets n'est pas encore disponible.",
+ "Writing your starter words…": "J'écris tes mots de départ…",
+ "Writing your starter words… ({} of {})": "J'écris tes mots de départ… ({} sur {})",
+ "Could not write the deck. Try again later.": "Impossible d'écrire le paquet. Réessaie plus tard.",
+ "Choose a language from the list.": "Choisis une langue dans la liste.",
+ "Choose two different languages.": "Choisis deux langues différentes."
 }

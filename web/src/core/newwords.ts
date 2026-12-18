@@ -29,7 +29,7 @@ const LV_GROUPS = ["1", "2", "3", "irregular"];
 const LV_GENDERS = ["m", "f", "pron"];
 const LV_ADJ = ["m", "f", "mp", "fp"];
 /** "fr" for French decks, "lv" for Latvian decks, "en" and "nl" (cards only, no tables), "pl" (the original table format) for everything else. */
-export const languageOf = (deck: string): string => { const c = deck.split("-")[0]; return c === "fr" || c === "lv" || c === "en" || c === "nl" ? c : "pl"; };
+export const languageOf = (deck: string): string => { const c = deck.split("-")[0]; return c === "fr" || c === "lv" || c === "en" || c === "nl" ? c : c === "pl" || !/^[a-z]{2,3}$/.test(c) ? "pl" : "en"; };   // any other language (made by the AI): cards only, like English
 
 /** ["lv", "lt"] for "lv-lt": the keys of the sentences in examples.json and sentences.json. */
 export const textKeys = (deck: string): [string, string] => { const p = deck.split("-"); return p.length === 2 && p.every((x) => /^[a-z]{2,3}$/.test(x)) ? [p[0], p[1]] : ["pl", "en"]; };

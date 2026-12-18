@@ -4,6 +4,7 @@ import { h } from "./h";
 import { DUNGEON_MIN_WORDS, type App } from "../state";
 import { languageInfo, userSlug } from "../core/languages";
 import { CEFR } from "../core/prompt";
+import { AI_LANGUAGES, aiDeckId, aiDecksAvailable, aiProvider, makeDeck, pairProblem, phoneLanguage } from "../core/aidecks";
 
 const INTRO = "Type your name. It is also your hero's name, and it picks your words: they are kept online, so any device with this name has them.";
 /** Names of the languages a learner can speak that the menu is not translated into (yet). */
@@ -38,7 +39,7 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
     go.textContent = t("Start"); intro.textContent = t(INTRO);
   };
 
-  async function open(useStarter: boolean, deck?: string, level = "", review = false) {
+  async function open(useStarter: boolean, deck?: string, level = "", review = false, generate = false) {
     const name = input.value.trim();
     if (!userSlug(name)) { message.textContent = t("Please type a name (letters or numbers)."); return; }
     busy(true); showStart(true); actions.replaceChildren(); message.textContent = t("Loading your words…");
@@ -50,9 +51,10 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
       if (claimed === "error") { busy(false); showStart(true); message.textContent = t("Could not reach the online storage. Check the connection and try again."); return; }
     }
     app.settings.user = name;
-    const result = await app.openUser(name, useStarter, deck, level);
+    const result = await app.openUser(name, useStarter, deck, level, generate);
     if (result === "ok") {
       app.applyUiLang(); if (level) app.setLevel(level); app.saveSettings();
+      if (generate && !(await writeDeck(deck!, level))) { app.settings.user = ""; busy(false); showStart(false); return; }
       if (review && app.deck.words.length > 1) { reviewStarter(); return; }   // a brand-new name: look at the starter words first
       await app.pending; done(); return;
     }
@@ -81,6 +83,38 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
     askSpoken(name, decks);
   }
 
+  /** A deck the built-in AI writes for a pair of languages that has no starter deck (switched off until the AI exists: features.ts). */
+  async function writeDeck(deck: string, level: string): Promise<boolean> {
+    const provider = aiProvider(), [learn, spoken] = deck.split("-");
+    if (!provider) { message.textContent = t("The AI that writes new decks is not available yet."); return false; }
+    message.textContent = t("Writing your starter words…");
+    await makeDeck({ learn, spoken, level, provider, have: () => app.deck.words.map((w) => w.word), add: (text) => app.addWords(text),
+      onProgress: (done, total) => { message.textContent = t(`Writing your starter words… (${done} of ${total})`); } });
+    if (app.deck.words.length === 0) { message.textContent = t("Could not write the deck. Try again later."); return false; }
+    return true;
+  }
+
+  /** "Another language…": any language you speak, any language you want to learn. */
+  function askAnyPair(name: string, decks: string[]) {
+    showStart(false);
+    message.textContent = t("I speak:") + "\n" + t("I want to learn:");
+    const pick = (label: string, value: string) => {
+      const sel = h("select", { class: "text-in", "aria-label": label }, AI_LANGUAGES.map((l) => h("option", { value: l.code }, l.native))) as HTMLSelectElement;
+      sel.value = value; return sel;
+    };
+    const phone = phoneLanguage();
+    const speak = pick("I speak:", phone), learn = pick("I want to learn:", phone === "en" ? "fr" : "en");
+    const note = h("p", { class: "muted", role: "status" });
+    const next = h("button", { class: "btn primary wide", type: "button", onclick: () => {
+      const bad = pairProblem(learn.value, speak.value);
+      if (bad) { note.textContent = t(bad); return; }
+      const deck = aiDeckId(learn.value, speak.value);
+      if (decks.includes(deck)) { askLevel(deck); return; }        // it exists already: no AI needed
+      askLevel(deck, true);
+    } }, "Next");
+    actions.replaceChildren(speak, learn, note, next, h("button", { class: "btn wide", type: "button", onclick: () => askSpoken(name, decks) }, "‹ Back"));
+  }
+
   /** Step 1, "I speak": the phone's language first. Choosing one switches the menus to it. */
   function askSpoken(name: string, decks: string[]) {
     showStart(false);
@@ -89,6 +123,7 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
     message.textContent = t(`Welcome, ${name}!`) + "\n" + t("I speak:");
     message.style.whiteSpace = "pre-line";
     actions.replaceChildren(...langs.map((l) => h("button", { class: "btn primary wide", type: "button", onclick: async () => { if (isUiLang(l)) { await ensureDict(l as UiLang); setUiLang(l as UiLang); refreshStatic(); } askLearned(name, decks, l); } }, isUiLang(l) ? UI_LANGUAGES[l] : SPOKEN_NAMES[l] ?? l.toUpperCase())),
+      ...(aiDecksAvailable() ? [h("button", { class: "btn wide", type: "button", onclick: () => askAnyPair(name, decks) }, "Another language…")] : []),
       h("button", { class: "btn wide", type: "button", onclick: () => { actions.replaceChildren(); message.textContent = ""; showStart(true); input.focus(); } }, "Try another name"));
   }
 
@@ -100,14 +135,14 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
   }
 
   /** A new name: what level are you at? (only shapes the prompts for new words; can be skipped and changed in More) */
-  function askLevel(deck: string) {
+  function askLevel(deck: string, generate = false) {
     app.applyUiLang(deck);   // the menus switch to the language this deck is explained in
     showStart(false);
     message.textContent = t(`What is your level in ${languageInfo(deck).name}? It only shapes the words and sentences the AI writes for you. You can skip this and change it later in More.`);
     actions.replaceChildren(
-      ...CEFR.map((l) => h("button", { class: "btn wide", type: "button", onclick: () => open(true, deck, l.id, true) },
+      ...CEFR.map((l) => h("button", { class: "btn wide", type: "button", onclick: () => open(true, deck, l.id, true, generate) },
         h("strong", null, `${l.id} · ${l.name}`), h("span", { class: "muted", style: { display: "block", fontSize: "0.85em" } }, l.text))),
-      h("button", { class: "btn wide", type: "button", onclick: () => open(true, deck, "", true) }, "Skip"));
+      h("button", { class: "btn wide", type: "button", onclick: () => open(true, deck, "", true, generate) }, "Skip"));
   }
 
   /** The starter words of a new name as a list: take out what you don't want, then start. */

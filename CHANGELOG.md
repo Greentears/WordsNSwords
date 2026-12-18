@@ -9,6 +9,21 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.77.1
+
+- Build only: the Dungeon browser test no longer depends on font widths (it scrolls the 4th chip into view itself); on the
+  build server a failing browser test is tried once more and a failure shows its reason in the run's annotations.
+
+## 1.77.0
+
+- **Decks for any language pair, made by the built-in AI (prepared, switched OFF)**: on the start screen of a new name an
+  "Another language…" button opens two pickers (I speak: the phone's language by default; I want to learn: 36 languages),
+  then the level, and the AI writes a starter deck (8 themes of 8 words with sentences and examples, every answer checked
+  like words you paste in, wrong answers sent back twice). A pair that already has a starter deck uses it, no AI needed.
+  Nothing shows until `features.aiDecks` is `true` (`web/src/features.ts`) AND the built-in AI registers itself with
+  `setAiProvider` (`web/src/core/aidecks.ts`); a deck of any other language has cards, examples and sentences, no grammar tables.
+- A deck id of any other language code now counts as "cards only" (like English) for checking new words.
+
 ## 1.76.1
 
 - Test only: the Dungeon browser test waits until a chip is in view before tapping it (it failed once on the build server).

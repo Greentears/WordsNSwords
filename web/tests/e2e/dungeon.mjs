@@ -41,17 +41,14 @@ await page.tap(`${scr} .chip:has-text("Forest")`);
 ok((await bgOf()).includes("backgrounds/forest.webp"), "switching dungeon switches the background");
 await page.tap(`${scr} .chip:has-text("Cellar")`);
 ok((await bgOf()).includes("backgrounds/cellar.webp"), "back to the first one");
-// the chip row keeps its place when you pick a dungeon
+// the chip row keeps its place when you pick a dungeon: scroll so the 4th chip sits fully in view (whatever the fonts make of the widths), then pick it
 await page.waitForTimeout(150);   // let the redraw after the last tap settle
-await page.evaluate((sel) => { document.querySelector(sel).scrollLeft = 400; }, `${scr} .chips`);
-await page.waitForTimeout(100);
-const chipBefore = await page.evaluate((sel) => document.querySelector(sel).scrollLeft, `${scr} .chips`);
-const findVisible = () => page.evaluate((sel) => { const c = document.querySelector(sel).getBoundingClientRect(); return [...document.querySelectorAll(sel + " .chip")].findIndex((e) => { const r = e.getBoundingClientRect(); return r.left > c.left + 5 && r.right < c.right - 5; }); }, `${scr} .chips`);
-let visibleChip = await findVisible();
-for (let tries = 0; visibleChip < 0 && tries < 10; tries++) { await page.waitForTimeout(100); visibleChip = await findVisible(); }   // the row may still be settling on a slow machine
-ok(visibleChip >= 0, "a chip is fully in view before the tap");
-await page.tap(`${scr} .chips .chip >> nth=${visibleChip}`);
+const chipTarget = 3;
+await page.evaluate(([sel, k]) => { const row = document.querySelector(sel); const chip = row.querySelectorAll(".chip")[k]; row.scrollLeft = chip.offsetLeft - row.offsetLeft - 24; }, [`${scr} .chips`, chipTarget]);
 await page.waitForTimeout(150);
+const chipBefore = await page.evaluate((sel) => document.querySelector(sel).scrollLeft, `${scr} .chips`);
+await page.tap(`${scr} .chips .chip >> nth=${chipTarget}`);
+await page.waitForTimeout(200);
 const chipAfter = await page.evaluate((sel) => document.querySelector(sel).scrollLeft, `${scr} .chips`);
 ok(chipBefore > 100 && Math.abs(chipAfter - chipBefore) < 30, `the chip row stays scrolled after picking a dungeon (${chipBefore} -> ${chipAfter})`);
 ok((await page.locator(`${scr} .chip.on`).count()) === 1 && await page.evaluate((sel) => { const c = document.querySelector(sel).getBoundingClientRect(), r = document.querySelector(sel + " .chip.on").getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1; }, `${scr} .chips`), "the picked dungeon is in view");

@@ -435,7 +435,8 @@ export class App {
    * useStarter to begin with the starter deck); "offline": nothing stored yet and the site could not be reached;
    * "choose": the name has several languages and none was picked.
    */
-  async openUser(name: string, useStarter: boolean, deck?: string, startLevel = ""): Promise<"ok" | "missing" | "offline" | "choose"> {
+  /** `empty`: a deck with no cards yet (the AI writes its words, see core/aidecks.ts) instead of a starter deck from the site. */
+  async openUser(name: string, useStarter: boolean, deck?: string, startLevel = "", empty = false): Promise<"ok" | "missing" | "offline" | "choose"> {
     const slug = userSlug(name);
     if (!slug) return "missing";
     this.userSlug = slug;
@@ -454,7 +455,11 @@ export class App {
     this.settings.deck = this.deckId;
     let stored = await kvGet<Record<string, unknown>[]>(this.ns("words"));
     let base = (await kvGet<string>(this.ns("source"))) ?? `users/${slug}/${this.deckId}`;
-    if (!stored) {
+    if (!stored && empty) {
+      stored = [];
+      await kvSet(this.ns("words"), stored);
+      await kvSet(this.ns("source"), base);
+    } else if (!stored) {
       const seed = await seedCards(slug, this.deckId, useStarter, startLevel);
       if (typeof seed === "string") return seed;
       stored = seed.cards; base = seed.base;
@@ -462,7 +467,7 @@ export class App {
       await kvSet(this.ns("source"), base);
     }
     this.source = base;
-    this.deck = new FlashcardDeck(parseWords(stored));
+    this.deck = new FlashcardDeck(stored.length ? parseWords(stored) : []);   // an empty list only while the AI is writing the deck
     this.deck.onSave = (words) => this.saveWords(words);
     this.stats = (await kvGet<Stats>(this.ns("stats"))) ?? {};
     this.meta = { ...this.meta, ...((await kvGet<Meta>(this.ns("meta"))) ?? {}) };
