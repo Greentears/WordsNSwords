@@ -16,7 +16,7 @@ import { applyOps, cleanOps, compactOps, deletedWords, sameOps, unionOps, type E
 import { docId, loadConfig, loadManifest, unionAdditions, type SyncData } from "./core/cloud";
 import { ProgressTracker } from "./core/progress";
 import { deriveTables, withAdditions } from "./core/derive";
-import { DEFAULT_DECK, languageInfo, userSlug, ADMIN_SLUG } from "./core/languages";
+import { DEFAULT_DECK, languageInfo, userSlug, isTestName } from "./core/languages";
 import { checkAndMerge, emptyDeck, reviewAnswer, languageOf, textKeys, type Counts, type DeckData, type Json } from "./core/newwords";
 import { decksOf, loadRepoTables, repoCards, seedCards, templateDecks } from "./repo";
 import { CloudSync, type SyncHost } from "./sync";
@@ -28,14 +28,15 @@ import { claimName, deleteAccountData, getProfile, type ClaimResult, type Profil
 import { setCloudAuth, type CloudConfig } from "./core/cloud";
 import { cloudSharedStore, setSharedStore } from "./core/shared";
 import { cleanPending, flushReports, makeReport, sendReport, PENDING_MAX, type PendingReport, type ReportKind } from "./core/reports";
+import { setRomajiShown } from "./core/romaji";
 import { lookupWord, type DictCache, type DictEntry, type Lookup } from "./core/dictionary";
 
 // menus the built-in AI translated into other languages are kept on the phone (ui/uitranslate.ts)
 setDictCache({ load: async (lang) => { const k = await kvGet<{ dict: Record<string, string>; name: string }>(`ui-dict:${lang}`); return k?.dict ? { dict: k.dict, name: k.name } : undefined; } });
 const RTL = new Set(["ar", "he", "fa"]);
 
-export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean; friendsHidden: boolean }
-export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false, friendsHidden: false };
+export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean; friendsHidden: boolean; showRomaji: boolean }
+export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false, friendsHidden: false, showRomaji: true };
 /** listScores: per word list (its folded name) the last test: [right, asked, time]. */
 export interface Meta { lastBackup: number | null; changes: number; listScores?: Record<string, [number, number, number]> }
 
@@ -142,6 +143,7 @@ export class App {
   static async load(): Promise<App> {
     const app = new App();
     app.settings = { ...DEFAULT_SETTINGS, ...((await kvGet<Partial<Settings>>("settings")) ?? {}) };
+    setRomajiShown(app.settings.showRomaji !== false);
     await app.prepareUiLang(app.settings.deck);
     app.applyUiLang(app.settings.deck);
     app.cloud = await loadConfig();
@@ -459,7 +461,7 @@ export class App {
       else return "choose";
     } else {
       this.deckId = deck || this.settings.deck || DEFAULT_DECK;
-      this.availableDecks = slug === ADMIN_SLUG ? await templateDecks() : [this.deckId];   // the test name can switch between every language
+      this.availableDecks = isTestName(slug) ? await templateDecks() : [this.deckId];   // the test name can switch between every language
     }
     this.inRepo = !!listed && listed.includes(this.deckId);
     this.settings.deck = this.deckId;
@@ -540,7 +542,7 @@ export class App {
     this.emit();
   }
 
-  saveSettings(): void { const s = { ...this.settings }; this.chain(() => kvSet("settings", s)); this.applyTheme(); this.emit(); }
+  saveSettings(): void { setRomajiShown(this.settings.showRomaji !== false); const s = { ...this.settings }; this.chain(() => kvSet("settings", s)); this.applyTheme(); this.emit(); }
   /** Remember the result of the last "Test me" of a word list. */
   recordListScore(name: string, score: number, total: number): void {
     this.meta.listScores = { ...(this.meta.listScores ?? {}), [fold(name)]: [score, total, Date.now()] };

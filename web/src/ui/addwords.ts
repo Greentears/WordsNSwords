@@ -210,12 +210,17 @@ export function addWordsSheet(shell: Shell, opts: { prefill?: string; list?: str
     // "Also put them in a list": ticked when the sheet was opened for a list; the name can be a new one
     const known = allLists(app.deck.words);
     const listOn = h("input", { type: "checkbox", id: "aw-list-on", checked: fixedList ? "checked" : undefined }) as HTMLInputElement;
-    const listName = h("input", { class: "text-in", type: "text", maxlength: String(LIST_NAME_MAX), list: "aw-lists", placeholder: "Name of the list", "aria-label": "Name of the list", value: fixedList }) as HTMLInputElement;
+    const NEW = "\u0000new";
+    const listName = h("input", { class: "text-in", type: "text", maxlength: String(LIST_NAME_MAX), placeholder: "Name of the list", "aria-label": "Name of the list", value: known.some((l) => l.name === fixedList) ? "" : fixedList }) as HTMLInputElement;
+    // an existing list to choose from, or a new one
+    const pick = h("select", { class: "text-in", "aria-label": "My lists" },
+      known.map((l) => h("option", { value: l.name, selected: l.name === fixedList ? "selected" : undefined }, l.name)),
+      h("option", { value: NEW, selected: !known.some((l) => l.name === fixedList) && !!fixedList ? "selected" : undefined }, "New list…")) as HTMLSelectElement;
+    const chosen = (): string => (known.length && pick.value !== NEW ? pick.value : listName.value);
     const listBox = h("div", { class: "stack aw-listbox" },
-      h("label", { class: "count-row", for: "aw-list-on" }, listOn, h("span", { style: { flex: "1" } }, "Also put them in a list")), listName,
-      h("datalist", { id: "aw-lists" }, known.map((l) => h("option", { value: l.name }))));
-    const toggleName = () => { listName.hidden = !listOn.checked; };
-    listOn.addEventListener("change", toggleName); toggleName();
+      h("label", { class: "count-row", for: "aw-list-on" }, listOn, h("span", { style: { flex: "1" } }, "Also put them in a list")), known.length ? pick : null, listName);
+    const toggleName = () => { pick.hidden = !listOn.checked; listName.hidden = !listOn.checked || (known.length > 0 && pick.value !== NEW); };
+    listOn.addEventListener("change", toggleName); pick.addEventListener("change", toggleName); toggleName();
     const rows = h("ul", { class: "aw-review" });
     const addBtn = h("button", { class: "btn primary", type: "button" }) as HTMLButtonElement;
     const refresh = () => {
@@ -238,7 +243,7 @@ export function addWordsSheet(shell: Shell, opts: { prefill?: string; list?: str
       rows.append(li);
     }
     addBtn.addEventListener("click", () => {
-      const n = listOn.checked ? cleanListName(listName.value) : "";
+      const n = listOn.checked ? cleanListName(chosen()) : "";
       if (listOn.checked && !n) { shell.toast("Give the list a name first."); return; }
       done(JSON.stringify(dropWords(data, removed)), addBtn, n);
     });
@@ -254,8 +259,7 @@ export function addWordsSheet(shell: Shell, opts: { prefill?: string; list?: str
   async function check() {
     const text = answer.value.trim();
     if (!text) { shell.toast("Paste the AI's answer first."); return; }
-    if (mode === "mine") { checkBtn.disabled = true; await add(text); checkBtn.disabled = false; return; }
-    review(text);   // theme / common words: look at the list first
+    review(text);   // always look at the new words first: take some out, and put them in a list if you like
   }
 
   // ------------------------------------------------------------ online copy

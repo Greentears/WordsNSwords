@@ -1,3 +1,4 @@
+import { romajiNote } from "./romaji";
 // All your words in a small list: filter by category or by typing, tap a word to open its card.
 import { h, clear } from "./h";
 import { ARCHIVED, LEVELS, levelIcon, levelName, type Mode } from "../core/deck";
@@ -60,7 +61,7 @@ export function wordListSheet(shell: Shell): void {
       const w = deck.words[id];
       list.append(h("button", { class: "wl-row", type: "button", onclick: () => open(id), title: levelName(w.level) },
         h("span", { class: `wl-lv lv-${w.level ?? "n"}`, "aria-hidden": "true" }, levelIcon(w.level)),
-        h("b", null, w.word), h("span", { class: "tr" }, w.translation)));
+        h("span", { class: "wl-word" }, h("b", null, w.word), romajiNote(w.word)), h("span", { class: "tr" }, w.translation)));
     }
   }
   input.addEventListener("input", () => { q = input.value; render(); });

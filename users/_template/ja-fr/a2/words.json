@@ -1,0 +1,320 @@
+[
+  {
+    "word": "しる (知る)",
+    "translation": "savoir / connaître",
+    "sentence": "せんせいの なまえを しっています。",
+    "sentence_translation": "Je connais le nom du professeur."
+  },
+  {
+    "word": "すむ (住む)",
+    "translation": "habiter",
+    "sentence": "ブリュッセルに すんでいます。",
+    "sentence_translation": "J'habite à Bruxelles."
+  },
+  {
+    "word": "もつ (持つ)",
+    "translation": "tenir / porter / avoir sur soi",
+    "sentence": "かばんを もっています。",
+    "sentence_translation": "Je porte un sac."
+  },
+  {
+    "word": "あける (開ける)",
+    "translation": "ouvrir",
+    "sentence": "まどを あけます。",
+    "sentence_translation": "J'ouvre la fenêtre."
+  },
+  {
+    "word": "しめる (閉める)",
+    "translation": "fermer",
+    "sentence": "ドアを しめます。",
+    "sentence_translation": "Je ferme la porte."
+  },
+  {
+    "word": "のる (乗る)",
+    "translation": "monter dans / prendre (un transport)",
+    "sentence": "あさ でんしゃに のります。",
+    "sentence_translation": "Le matin, je prends le train."
+  },
+  {
+    "word": "おりる (降りる)",
+    "translation": "descendre (d'un transport)",
+    "sentence": "つぎの えきで おります。",
+    "sentence_translation": "Je descends à la prochaine gare."
+  },
+  {
+    "word": "あげる",
+    "translation": "donner (à quelqu'un)",
+    "sentence": "ともだちに プレゼントを あげます。",
+    "sentence_translation": "Je donne un cadeau à un ami."
+  },
+  {
+    "word": "もらう",
+    "translation": "recevoir",
+    "sentence": "ともだちに ほんを もらいました。",
+    "sentence_translation": "J'ai reçu un livre d'un ami."
+  },
+  {
+    "word": "かりる (借りる)",
+    "translation": "emprunter",
+    "sentence": "としょかんで ほんを かります。",
+    "sentence_translation": "J'emprunte un livre à la bibliothèque."
+  },
+  {
+    "word": "おくる (送る)",
+    "translation": "envoyer",
+    "sentence": "ともだちに てがみを おくります。",
+    "sentence_translation": "J'envoie une lettre à un ami."
+  },
+  {
+    "word": "わすれる (忘れる)",
+    "translation": "oublier",
+    "sentence": "かぎを わすれました。",
+    "sentence_translation": "J'ai oublié la clé."
+  },
+  {
+    "word": "なる",
+    "translation": "devenir",
+    "sentence": "あしたは はれに なります。",
+    "sentence_translation": "Demain, il fera beau."
+  },
+  {
+    "word": "できる (出来る)",
+    "translation": "pouvoir / savoir faire",
+    "sentence": "にほんごが できます。",
+    "sentence_translation": "Je sais parler japonais."
+  },
+  {
+    "word": "よぶ (呼ぶ)",
+    "translation": "appeler",
+    "sentence": "タクシーを よびます。",
+    "sentence_translation": "J'appelle un taxi."
+  },
+  {
+    "word": "みせる (見せる)",
+    "translation": "montrer",
+    "sentence": "しゃしんを みせます。",
+    "sentence_translation": "Je montre une photo."
+  },
+  {
+    "word": "おもい (重い)",
+    "translation": "lourd",
+    "sentence": "この かばんは おもいです。",
+    "sentence_translation": "Ce sac est lourd."
+  },
+  {
+    "word": "かるい (軽い)",
+    "translation": "léger",
+    "sentence": "この パソコンは かるいです。",
+    "sentence_translation": "Cet ordinateur est léger."
+  },
+  {
+    "word": "あかるい (明るい)",
+    "translation": "clair / lumineux",
+    "sentence": "へやは あかるいです。",
+    "sentence_translation": "La pièce est lumineuse."
+  },
+  {
+    "word": "くらい (暗い)",
+    "translation": "sombre",
+    "sentence": "よるは くらいです。",
+    "sentence_translation": "La nuit, il fait sombre."
+  },
+  {
+    "word": "つめたい (冷たい)",
+    "translation": "froid (au toucher) / frais",
+    "sentence": "つめたい みずを のみます。",
+    "sentence_translation": "Je bois de l'eau froide."
+  },
+  {
+    "word": "ほしい (欲しい)",
+    "translation": "désiré (je veux...)",
+    "sentence": "あたらしい くるまが ほしいです。",
+    "sentence_translation": "Je veux une nouvelle voiture."
+  },
+  {
+    "word": "いたい (痛い)",
+    "translation": "douloureux (avoir mal)",
+    "sentence": "あたまが いたいです。",
+    "sentence_translation": "J'ai mal à la tête."
+  },
+  {
+    "word": "うれしい (嬉しい)",
+    "translation": "content / heureux",
+    "sentence": "プレゼントを もらって うれしいです。",
+    "sentence_translation": "Je suis heureux d'avoir reçu un cadeau."
+  },
+  {
+    "word": "ねむい (眠い)",
+    "translation": "avoir sommeil",
+    "sentence": "きょうは とても ねむいです。",
+    "sentence_translation": "Aujourd'hui, j'ai très sommeil."
+  },
+  {
+    "word": "とおい (遠い)",
+    "translation": "loin",
+    "sentence": "えきから いえまで とおいです。",
+    "sentence_translation": "De la gare à la maison, c'est loin."
+  },
+  {
+    "word": "ちかい (近い)",
+    "translation": "proche",
+    "sentence": "えきは ちかいです。",
+    "sentence_translation": "La gare est proche."
+  },
+  {
+    "word": "おもしろい (面白い)",
+    "translation": "intéressant / drôle",
+    "sentence": "この えいがは おもしろいです。",
+    "sentence_translation": "Ce film est intéressant."
+  },
+  {
+    "word": "たいせつ (大切)",
+    "translation": "important / précieux",
+    "sentence": "かぞくは たいせつです。",
+    "sentence_translation": "La famille est précieuse."
+  },
+  {
+    "word": "しんぱい (心配)",
+    "translation": "inquiet / souci",
+    "sentence": "しけんが しんぱいです。",
+    "sentence_translation": "Je m'inquiète pour l'examen."
+  },
+  {
+    "word": "しゅくだい (宿題)",
+    "translation": "les devoirs",
+    "sentence": "しゅくだいを します。",
+    "sentence_translation": "Je fais mes devoirs."
+  },
+  {
+    "word": "しけん (試験)",
+    "translation": "l'examen",
+    "sentence": "らいしゅう しけんが あります。",
+    "sentence_translation": "La semaine prochaine, il y a un examen."
+  },
+  {
+    "word": "りょこう (旅行)",
+    "translation": "le voyage",
+    "sentence": "なつに にほんへ りょこうします。",
+    "sentence_translation": "L'été, je voyage au Japon."
+  },
+  {
+    "word": "たんじょうび (誕生日)",
+    "translation": "l'anniversaire",
+    "sentence": "きょうは わたしの たんじょうびです。",
+    "sentence_translation": "Aujourd'hui, c'est mon anniversaire."
+  },
+  {
+    "word": "やすみ (休み)",
+    "translation": "le congé / les vacances",
+    "sentence": "あしたは やすみです。",
+    "sentence_translation": "Demain, c'est congé."
+  },
+  {
+    "word": "てんき (天気)",
+    "translation": "le temps (météo)",
+    "sentence": "きょうは いい てんきです。",
+    "sentence_translation": "Aujourd'hui, il fait beau."
+  },
+  {
+    "word": "かお (顔)",
+    "translation": "le visage",
+    "sentence": "かおを あらいます。",
+    "sentence_translation": "Je me lave le visage."
+  },
+  {
+    "word": "からだ (体)",
+    "translation": "le corps",
+    "sentence": "からだに きを つけて ください。",
+    "sentence_translation": "Prenez soin de vous."
+  },
+  {
+    "word": "かぜ (風邪)",
+    "translation": "le rhume",
+    "sentence": "かぜを ひきました。",
+    "sentence_translation": "J'ai attrapé un rhume."
+  },
+  {
+    "word": "ふゆ (冬)",
+    "translation": "l'hiver",
+    "sentence": "ふゆは とても さむいです。",
+    "sentence_translation": "L'hiver, il fait très froid."
+  },
+  {
+    "word": "なつ (夏)",
+    "translation": "l'été",
+    "sentence": "なつは あついです。",
+    "sentence_translation": "L'été, il fait chaud."
+  },
+  {
+    "word": "はる (春)",
+    "translation": "le printemps",
+    "sentence": "はるは さくらが きれいです。",
+    "sentence_translation": "Au printemps, les cerisiers sont beaux."
+  },
+  {
+    "word": "あき (秋)",
+    "translation": "l'automne",
+    "sentence": "あきは すずしいです。",
+    "sentence_translation": "L'automne est frais."
+  },
+  {
+    "word": "こんしゅう (今週)",
+    "translation": "cette semaine",
+    "sentence": "こんしゅうは いそがしいです。",
+    "sentence_translation": "Cette semaine, je suis occupé."
+  },
+  {
+    "word": "らいしゅう (来週)",
+    "translation": "la semaine prochaine",
+    "sentence": "らいしゅう にほんへ いきます。",
+    "sentence_translation": "La semaine prochaine, je vais au Japon."
+  },
+  {
+    "word": "いつも",
+    "translation": "toujours",
+    "sentence": "いつも コーヒーを のみます。",
+    "sentence_translation": "Je bois toujours du café."
+  },
+  {
+    "word": "ときどき (時々)",
+    "translation": "parfois",
+    "sentence": "ときどき えいがを みます。",
+    "sentence_translation": "Je regarde parfois un film."
+  },
+  {
+    "word": "すぐ",
+    "translation": "tout de suite",
+    "sentence": "すぐ いきます。",
+    "sentence_translation": "J'arrive tout de suite."
+  },
+  {
+    "word": "もう",
+    "translation": "déjà",
+    "sentence": "もう ごはんを たべました。",
+    "sentence_translation": "J'ai déjà mangé."
+  },
+  {
+    "word": "まだ",
+    "translation": "encore / pas encore",
+    "sentence": "まだ たべていません。",
+    "sentence_translation": "Je n'ai pas encore mangé."
+  },
+  {
+    "word": "たくさん",
+    "translation": "beaucoup",
+    "sentence": "ほんを たくさん よみます。",
+    "sentence_translation": "Je lis beaucoup de livres."
+  },
+  {
+    "word": "すこし (少し)",
+    "translation": "un peu",
+    "sentence": "すこし つかれました。",
+    "sentence_translation": "Je suis un peu fatigué."
+  },
+  {
+    "word": "いっしょに (一緒に)",
+    "translation": "ensemble",
+    "sentence": "いっしょに ごはんを たべませんか。",
+    "sentence_translation": "On mange ensemble ?"
+  }
+]

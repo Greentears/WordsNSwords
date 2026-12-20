@@ -87,4 +87,31 @@ test("kana table: complete and correct", () => {
 test("the test name 'Admin' has a slug of its own", async () => {
   const { ADMIN_SLUG, userSlug } = await import("../src/core/languages");
   assert.equal(userSlug(" Admin "), ADMIN_SLUG);
+  const { isTestName } = await import("../src/core/languages");
+  assert.ok(isTestName("Admin") && isTestName("DevoriahTest") && isTestName("my-test") && !isTestName("Tester2") && !isTestName("Devoriah"));
+});
+
+test("romaji", async () => {
+  const { kanaToRomaji, romajiOf } = await import("../src/core/romaji");
+  const cases: [string, string][] = [["たべる (食べる)", "taberu"], ["がっこう (学校)", "gakkou"], ["しんぶん", "shinbun"], ["きょう (今日)", "kyou"], ["ちょっと", "chotto"], ["こんにちは", "konnichiwa"],
+    ["コーヒー", "koohii"], ["おちゃ (お茶)", "ocha"], ["きって", "kitte"], ["まっちゃ", "matcha"], ["じゃありません", "jaarimasen"], ["ほんや", "hon'ya"], ["ぎゅうにゅう (牛乳)", "gyuunyuu"],
+    ["フランス", "furansu"], ["わたしは がくせいです。", "watashi wa gakuseidesu."], ["おかねを つかいます。", "okane o tsukaimasu."], ["がっこうへ いきます。", "gakkou e ikimasu."], ["せんせい / せんせ", "sensei"], ["n", ""]];
+  for (const [k, r] of cases) assert.equal(romajiOf(k), r, k);
+  assert.equal(kanaToRomaji("ほんあい"), "hon'ai"); assert.equal(romajiOf("le chat"), "");
+});
+
+test("A2, B1 and B2 lists: new cards, tables, sentences, the same checks as an AI answer", () => {
+  const readL = (l: string, n: string) => JSON.parse(readFileSync(new URL(`../../users/_template/ja-fr/${l}/${n}.json`, import.meta.url), "utf8"));
+  const seen = new Set<string>(words.map((w) => w.word));
+  for (const level of ["a2", "b1", "b2"]) {
+    const ws = readL(level, "words") as { word: string; translation: string; sentence?: string }[];
+    assert.ok(ws.length >= 40, level);
+    for (const w of ws) { assert.ok(!seen.has(w.word), `${level}: ${w.word} is in an earlier list`); seen.add(w.word); assert.ok(w.sentence, `${level}: ${w.word} has no sentence`); }
+    const data = { words: ws, verbs: readL(level, "verbs"), nouns: [], adjectives: readL(level, "adjectives"), examples: readL(level, "examples"), sentences: readL(level, "sentences") };
+    const r = checkAndMerge({ words: [], verbs: [], nouns: [], adjectives: [], examples: {}, sentences: [] } as DeckData, JSON.stringify(data), "ja", ["ja", "fr"]);
+    assert.deepEqual(r.errors, [], level);
+    const v = loadFrVerbs(data.verbs, grammarSet("ja"));
+    assert.ok(Object.keys(v).length >= 12, level);
+    for (const e of Object.values(v).flat()) assert.equal(e.tenses.polite[0].endsWith("ます") || e.tenses.polite[0].includes("ます ("), true, String(e.infinitive));
+  }
 });

@@ -1,0 +1,296 @@
+[
+  {
+    "word": "ていあんする (提案する)",
+    "translation": "proposer",
+    "sentence": "あたらしい けいかくを ていあんします。",
+    "sentence_translation": "Je propose un nouveau plan."
+  },
+  {
+    "word": "はんたいする (反対する)",
+    "translation": "s'opposer à",
+    "sentence": "その あんに はんたいします。",
+    "sentence_translation": "Je m'oppose à cette proposition."
+  },
+  {
+    "word": "さんせいする (賛成する)",
+    "translation": "être d'accord avec / approuver",
+    "sentence": "あなたの いけんに さんせいします。",
+    "sentence_translation": "Je suis d'accord avec votre avis."
+  },
+  {
+    "word": "かいけつする (解決する)",
+    "translation": "résoudre",
+    "sentence": "もんだいを かいけつしたいです。",
+    "sentence_translation": "Je veux résoudre le problème."
+  },
+  {
+    "word": "きょうりょくする (協力する)",
+    "translation": "coopérer",
+    "sentence": "みんなで きょうりょくしましょう。",
+    "sentence_translation": "Coopérons tous ensemble."
+  },
+  {
+    "word": "うけいれる (受け入れる)",
+    "translation": "accepter / accueillir",
+    "sentence": "きびしい いけんも うけいれます。",
+    "sentence_translation": "J'accepte aussi les avis sévères."
+  },
+  {
+    "word": "あきらめる (諦める)",
+    "translation": "renoncer / abandonner",
+    "sentence": "ゆめを あきらめたく ありません。",
+    "sentence_translation": "Je ne veux pas renoncer à mon rêve."
+  },
+  {
+    "word": "うたがう (疑う)",
+    "translation": "douter / soupçonner",
+    "sentence": "かれの はなしを うたがいました。",
+    "sentence_translation": "J'ai douté de son histoire."
+  },
+  {
+    "word": "みとめる (認める)",
+    "translation": "reconnaître / admettre",
+    "sentence": "じぶんの まちがいを みとめます。",
+    "sentence_translation": "Je reconnais mon erreur."
+  },
+  {
+    "word": "ふせぐ (防ぐ)",
+    "translation": "prévenir / empêcher",
+    "sentence": "じこを ふせぐ ほうほうを かんがえます。",
+    "sentence_translation": "Je réfléchis à un moyen de prévenir les accidents."
+  },
+  {
+    "word": "ひろがる (広がる)",
+    "translation": "se répandre / s'étendre",
+    "sentence": "うわさが すぐに ひろがりました。",
+    "sentence_translation": "La rumeur s'est vite répandue."
+  },
+  {
+    "word": "かんじる (感じる)",
+    "translation": "sentir / ressentir",
+    "sentence": "きびしい さむさを かんじます。",
+    "sentence_translation": "Je ressens un froid mordant."
+  },
+  {
+    "word": "くらべる (比べる)",
+    "translation": "comparer",
+    "sentence": "ふたつの ねだんを くらべます。",
+    "sentence_translation": "Je compare les deux prix."
+  },
+  {
+    "word": "ことわる (断る)",
+    "translation": "refuser / décliner",
+    "sentence": "さそいを ていねいに ことわりました。",
+    "sentence_translation": "J'ai poliment décliné l'invitation."
+  },
+  {
+    "word": "もとめる (求める)",
+    "translation": "demander / rechercher",
+    "sentence": "せつめいを もとめます。",
+    "sentence_translation": "Je demande des explications."
+  },
+  {
+    "word": "おこなう (行う)",
+    "translation": "effectuer / tenir (un événement)",
+    "sentence": "らいしゅう かいぎを おこないます。",
+    "sentence_translation": "La semaine prochaine, une réunion aura lieu."
+  },
+  {
+    "word": "めずらしい (珍しい)",
+    "translation": "rare / inhabituel",
+    "sentence": "めずらしい はなが さいて います。",
+    "sentence_translation": "Une fleur rare est en train de fleurir."
+  },
+  {
+    "word": "するどい (鋭い)",
+    "translation": "tranchant / perçant",
+    "sentence": "するどい しつもんを されました。",
+    "sentence_translation": "On m'a posé une question perspicace."
+  },
+  {
+    "word": "あやしい (怪しい)",
+    "translation": "suspect / douteux",
+    "sentence": "あやしい ひとを みました。",
+    "sentence_translation": "J'ai vu une personne suspecte."
+  },
+  {
+    "word": "はげしい (激しい)",
+    "translation": "violent / intense",
+    "sentence": "はげしい あめが ふっています。",
+    "sentence_translation": "Il pleut à verse."
+  },
+  {
+    "word": "うつくしい (美しい)",
+    "translation": "beau (soutenu)",
+    "sentence": "うつくしい けしきを みました。",
+    "sentence_translation": "J'ai vu un beau paysage."
+  },
+  {
+    "word": "じゅうよう (重要)",
+    "translation": "important / essentiel",
+    "sentence": "これは とても じゅうような ことです。",
+    "sentence_translation": "C'est une chose très importante."
+  },
+  {
+    "word": "あたりまえ (当たり前)",
+    "translation": "évident / naturel",
+    "sentence": "それは あたりまえの ことです。",
+    "sentence_translation": "C'est tout à fait normal."
+  },
+  {
+    "word": "むだ (無駄)",
+    "translation": "inutile / vain",
+    "sentence": "じかんの むだです。",
+    "sentence_translation": "C'est une perte de temps."
+  },
+  {
+    "word": "かのう (可能)",
+    "translation": "possible",
+    "sentence": "それは かのうですか。",
+    "sentence_translation": "Est-ce possible ?"
+  },
+  {
+    "word": "しんけん (真剣)",
+    "translation": "sérieux / sincère",
+    "sentence": "かれは しんけんに はなしました。",
+    "sentence_translation": "Il a parlé avec sérieux."
+  },
+  {
+    "word": "せいかく (正確)",
+    "translation": "exact / précis",
+    "sentence": "せいかくな じかんを おしえて ください。",
+    "sentence_translation": "Dites-moi l'heure exacte."
+  },
+  {
+    "word": "あいまい (曖昧)",
+    "translation": "vague / ambigu",
+    "sentence": "こたえが あいまいです。",
+    "sentence_translation": "La réponse est vague."
+  },
+  {
+    "word": "きちょう (貴重)",
+    "translation": "précieux / rare",
+    "sentence": "きちょうな けいけんでした。",
+    "sentence_translation": "C'était une expérience précieuse."
+  },
+  {
+    "word": "かんけい (関係)",
+    "translation": "le rapport / la relation",
+    "sentence": "ふたりは どんな かんけいですか。",
+    "sentence_translation": "Quelle relation ont ces deux-là ?"
+  },
+  {
+    "word": "えいきょう (影響)",
+    "translation": "l'influence / l'effet",
+    "sentence": "てんきの えいきょうで おくれました。",
+    "sentence_translation": "Le temps a causé du retard."
+  },
+  {
+    "word": "せきにん (責任)",
+    "translation": "la responsabilité",
+    "sentence": "しごとには せきにんが あります。",
+    "sentence_translation": "Le travail comporte des responsabilités."
+  },
+  {
+    "word": "げんいん (原因)",
+    "translation": "la cause",
+    "sentence": "じこの げんいんを しらべます。",
+    "sentence_translation": "J'enquête sur la cause de l'accident."
+  },
+  {
+    "word": "もくてき (目的)",
+    "translation": "le but / l'objectif",
+    "sentence": "りょこうの もくてきは なんですか。",
+    "sentence_translation": "Quel est le but du voyage ?"
+  },
+  {
+    "word": "きかい (機会)",
+    "translation": "l'occasion",
+    "sentence": "いい きかいですから、やって みます。",
+    "sentence_translation": "C'est une bonne occasion, alors je vais essayer."
+  },
+  {
+    "word": "けいかく (計画)",
+    "translation": "le plan / le projet",
+    "sentence": "けいかくを たてます。",
+    "sentence_translation": "J'établis un plan."
+  },
+  {
+    "word": "どりょく (努力)",
+    "translation": "l'effort",
+    "sentence": "まいにちの どりょくが たいせつです。",
+    "sentence_translation": "L'effort quotidien est important."
+  },
+  {
+    "word": "しんらい (信頼)",
+    "translation": "la confiance",
+    "sentence": "ともだちの しんらいを うしないました。",
+    "sentence_translation": "J'ai perdu la confiance de mon ami."
+  },
+  {
+    "word": "ふあん (不安)",
+    "translation": "l'inquiétude / l'angoisse",
+    "sentence": "しょうらいが ふあんです。",
+    "sentence_translation": "L'avenir m'inquiète."
+  },
+  {
+    "word": "きょうみ (興味)",
+    "translation": "l'intérêt",
+    "sentence": "にほんの れきしに きょうみが あります。",
+    "sentence_translation": "Je m'intéresse à l'histoire du Japon."
+  },
+  {
+    "word": "のうりょく (能力)",
+    "translation": "la capacité / la compétence",
+    "sentence": "かれは すぐれた のうりょくを もって います。",
+    "sentence_translation": "Il possède d'excellentes compétences."
+  },
+  {
+    "word": "ぶんか (文化)",
+    "translation": "la culture",
+    "sentence": "にほんの ぶんかを べんきょうします。",
+    "sentence_translation": "J'étudie la culture japonaise."
+  },
+  {
+    "word": "りかい (理解)",
+    "translation": "la compréhension",
+    "sentence": "ふかい りかいが ひつようです。",
+    "sentence_translation": "Une compréhension profonde est nécessaire."
+  },
+  {
+    "word": "けっきょく (結局)",
+    "translation": "finalement",
+    "sentence": "けっきょく、いきませんでした。",
+    "sentence_translation": "Finalement, je n'y suis pas allé."
+  },
+  {
+    "word": "むしろ",
+    "translation": "plutôt / au contraire",
+    "sentence": "わるいというより、むしろ いいです。",
+    "sentence_translation": "Ce n'est pas mauvais, c'est plutôt bien."
+  },
+  {
+    "word": "かならず (必ず)",
+    "translation": "sans faute / forcément",
+    "sentence": "かならず れんらくします。",
+    "sentence_translation": "Je vous contacterai sans faute."
+  },
+  {
+    "word": "とくに (特に)",
+    "translation": "surtout / en particulier",
+    "sentence": "とくに これが すきです。",
+    "sentence_translation": "J'aime particulièrement celui-ci."
+  },
+  {
+    "word": "ほとんど",
+    "translation": "presque / la plupart",
+    "sentence": "ほとんど わかりません。",
+    "sentence_translation": "Je ne comprends presque rien."
+  },
+  {
+    "word": "しかし",
+    "translation": "cependant",
+    "sentence": "むずかしいです。しかし、おもしろいです。",
+    "sentence_translation": "C'est difficile. Cependant, c'est intéressant."
+  }
+]

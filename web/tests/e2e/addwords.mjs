@@ -55,7 +55,13 @@ ok(!(await page.evaluate(() => navigator.clipboard.readText()).catch(() => "")).
 
 // the answer arrives as a text file (with a BOM, like some editors save it): loaded and checked at once
 await page.setInputFiles(".sheet.open input[type=file]", { name: "new_words.txt", mimeType: "text/plain", buffer: Buffer.from("\uFEFF" + JSON.stringify(good)) });
+await page.waitForSelector(".aw-review");   // the new words are listed first, with the option to put them in a list
+ok((await page.locator(".aw-review-row").count()) === 2 && (await page.locator("#aw-list-on").count()) === 1, "the new words are listed with the list option");
+await page.tap("#aw-list-on");
+await page.fill(".aw-listbox input.text-in", "Test list");
+await page.tap(".sheet.open .btn.primary:has-text('Add 2 words')");
 await page.waitForSelector(".aw-ok");
+ok((await page.textContent(".aw-result")).includes("Put 2 cards in"), "the new cards went into the list that was typed");
 const added = await page.evaluate(() => ({ n: window.__app.deck.words.length, has: window.__app.deck.words.some((w) => w.word === "kot"), conj: !!window.__app.conj["pić"], decl: !!window.__app.decl["kot"] }));
 ok(added.n === before + 2, "the two new cards are appended");
 ok(added.has && added.conj && added.decl, "cards and tables are available");

@@ -1,3 +1,4 @@
+import { romajiNote } from "./romaji";
 // Sentence practice: tap to reveal the translation and the cards that were used (port of sentences.py).
 import { pic } from "./icons";
 import { languageInfo } from "../core/languages";
@@ -76,9 +77,9 @@ export function sentencesScreen(shell: Shell, host: ReviewHost): HTMLElement {
       const advance = () => { if (!revealed) { reveal(); return; } if (last) { setup(); return; } pos++; revealed = false; render(); };
       const card = h("div", { class: "qcard", style: { alignItems: "stretch", textAlign: "left", cursor: revealed ? "default" : "pointer" } },
         h("span", { class: "pill" }, english ? languageInfo(app.deckId).translation : languageInfo(app.deckId).name),
-        h("p", { class: "sentence-big" }, prompt),
+        h("p", { class: "sentence-big" }, prompt, !english && romajiNote(prompt)),
         revealed ? h("div", { class: "revealed-block", style: { boxShadow: "none", padding: "12px 0 0", borderTop: "1px solid var(--line)", borderRadius: 0 } },
-          h("p", { class: "sentence-big", style: { color: "var(--accent)" } }, answer),
+          h("p", { class: "sentence-big", style: { color: "var(--accent)" } }, answer, english && romajiNote(answer)),
           used.length ? h("div", { class: "muted" }, used.map((c) => h("p", null, h("b", null, c!.word), ` – ${c!.translation} `, h("i", null, `(${levelName(c!.level)})`)))) : null)
           : h("p", { class: "tap-hint", style: { textAlign: "center" } }, "Tap to reveal"));
       if (!revealed) card.addEventListener("click", reveal);
@@ -147,7 +148,7 @@ export function sentencesScreen(shell: Shell, host: ReviewHost): HTMLElement {
         onclick: () => { app.settings.slowSpeech = !app.settings.slowSpeech; app.saveSettings(); render(); } }, pic("slow", "🐢"), " Slow");
       const card = h("div", { class: "qcard", style: { alignItems: "stretch", textAlign: "left" } },
         h("div", { class: "audio-top" }, h("span", { class: "pill" }, languageInfo(app.deckId).name), slow),
-        revealed ? h("p", { class: "sentence-big" }, it.pl) : h("div", { class: "audio-center" }, listenBtn,
+        revealed ? h("p", { class: "sentence-big" }, it.pl, romajiNote(it.pl)) : h("div", { class: "audio-center" }, listenBtn,
           h("p", { class: "tap-hint" }, mode === "auto" ? (paused ? "Paused" : "Listening…") : "Listen, then reveal the sentence")),
         revealed ? h("div", { class: "revealed-block", style: { boxShadow: "none", padding: "12px 0 0", borderTop: "1px solid var(--line)", borderRadius: 0 } },
           h("p", { class: "sentence-big", style: { color: "var(--accent)" } }, it.en),

@@ -1,0 +1,296 @@
+{
+  "ていあんする (提案する)": [
+    {
+      "ja": "かいぎで いけんを ていあんしました。",
+      "fr": "J'ai fait une proposition en réunion."
+    }
+  ],
+  "はんたいする (反対する)": [
+    {
+      "ja": "りょうしんは けっこんに はんたいしました。",
+      "fr": "Mes parents se sont opposés au mariage."
+    }
+  ],
+  "さんせいする (賛成する)": [
+    {
+      "ja": "みんなが さんせいしました。",
+      "fr": "Tout le monde a approuvé."
+    }
+  ],
+  "かいけつする (解決する)": [
+    {
+      "ja": "やっと もんだいが かいけつしました。",
+      "fr": "Le problème est enfin résolu."
+    }
+  ],
+  "きょうりょくする (協力する)": [
+    {
+      "ja": "かいしゃと きょうりょくして います。",
+      "fr": "Nous coopérons avec l'entreprise."
+    }
+  ],
+  "うけいれる (受け入れる)": [
+    {
+      "ja": "がいこくじんを うけいれる まちです。",
+      "fr": "C'est une ville qui accueille les étrangers."
+    }
+  ],
+  "あきらめる (諦める)": [
+    {
+      "ja": "さいごまで あきらめないで ください。",
+      "fr": "N'abandonnez pas jusqu'au bout."
+    }
+  ],
+  "うたがう (疑う)": [
+    {
+      "ja": "じぶんを うたがう ことも あります。",
+      "fr": "Il arrive aussi qu'on doute de soi."
+    }
+  ],
+  "みとめる (認める)": [
+    {
+      "ja": "かいしゃは せきにんを みとめました。",
+      "fr": "L'entreprise a reconnu sa responsabilité."
+    }
+  ],
+  "ふせぐ (防ぐ)": [
+    {
+      "ja": "かぜを ふせぐ ために てを あらいます。",
+      "fr": "Je me lave les mains pour éviter le rhume."
+    }
+  ],
+  "ひろがる (広がる)": [
+    {
+      "ja": "ひろがる もんだいを おさえます。",
+      "fr": "On contient un problème qui s'étend."
+    }
+  ],
+  "かんじる (感じる)": [
+    {
+      "ja": "ふあんを かんじて います。",
+      "fr": "Je ressens de l'inquiétude."
+    }
+  ],
+  "くらべる (比べる)": [
+    {
+      "ja": "きょねんと くらべて ずいぶん かわりました。",
+      "fr": "Comparé à l'an dernier, c'est très différent."
+    }
+  ],
+  "ことわる (断る)": [
+    {
+      "ja": "ことわる ことが できませんでした。",
+      "fr": "Je n'ai pas pu refuser."
+    }
+  ],
+  "もとめる (求める)": [
+    {
+      "ja": "かれは じゆうを もとめて います。",
+      "fr": "Il recherche la liberté."
+    }
+  ],
+  "おこなう (行う)": [
+    {
+      "ja": "しけんは ここで おこなわれます。",
+      "fr": "L'examen se déroule ici."
+    }
+  ],
+  "めずらしい (珍しい)": [
+    {
+      "ja": "ゆきは ここでは めずらしいです。",
+      "fr": "La neige est rare ici."
+    }
+  ],
+  "するどい (鋭い)": [
+    {
+      "ja": "するどい ナイフに ちゅういして ください。",
+      "fr": "Faites attention au couteau tranchant."
+    }
+  ],
+  "あやしい (怪しい)": [
+    {
+      "ja": "この はなしは すこし あやしいです。",
+      "fr": "Cette histoire est un peu douteuse."
+    }
+  ],
+  "はげしい (激しい)": [
+    {
+      "ja": "はげしい うんどうは からだに わるいです。",
+      "fr": "Un exercice intense est mauvais pour le corps."
+    }
+  ],
+  "うつくしい (美しい)": [
+    {
+      "ja": "にほんの ことばは うつくしいです。",
+      "fr": "La langue japonaise est belle."
+    }
+  ],
+  "じゅうよう (重要)": [
+    {
+      "ja": "じゅうような しりょうを おくります。",
+      "fr": "J'envoie un document important."
+    }
+  ],
+  "あたりまえ (当たり前)": [
+    {
+      "ja": "あいさつは あたりまえです。",
+      "fr": "Dire bonjour va de soi."
+    }
+  ],
+  "むだ (無駄)": [
+    {
+      "ja": "むだな おかねは つかいません。",
+      "fr": "Je ne dépense pas d'argent inutilement."
+    }
+  ],
+  "かのう (可能)": [
+    {
+      "ja": "ぜんぶ かのうな はんいで やります。",
+      "fr": "Je ferai tout ce qui est possible."
+    }
+  ],
+  "しんけん (真剣)": [
+    {
+      "ja": "しんけんな かおを して います。",
+      "fr": "Il a un visage sérieux."
+    }
+  ],
+  "せいかく (正確)": [
+    {
+      "ja": "せいかくに かぞえました。",
+      "fr": "J'ai compté avec précision."
+    }
+  ],
+  "あいまい (曖昧)": [
+    {
+      "ja": "あいまいな ひょうげんは つかいません。",
+      "fr": "Je n'utilise pas d'expressions ambiguës."
+    }
+  ],
+  "きちょう (貴重)": [
+    {
+      "ja": "きちょうな じかんを ありがとう。",
+      "fr": "Merci pour votre précieux temps."
+    }
+  ],
+  "かんけい (関係)": [
+    {
+      "ja": "わたしには かんけいが ありません。",
+      "fr": "Cela ne me concerne pas."
+    }
+  ],
+  "えいきょう (影響)": [
+    {
+      "ja": "かれの えいきょうで はじめました。",
+      "fr": "J'ai commencé sous son influence."
+    }
+  ],
+  "せきにん (責任)": [
+    {
+      "ja": "せきにんを もって やります。",
+      "fr": "Je le ferai avec responsabilité."
+    }
+  ],
+  "げんいん (原因)": [
+    {
+      "ja": "げんいんは わかりません。",
+      "fr": "La cause est inconnue."
+    }
+  ],
+  "もくてき (目的)": [
+    {
+      "ja": "もくてきを はっきり させます。",
+      "fr": "Je précise l'objectif."
+    }
+  ],
+  "きかい (機会)": [
+    {
+      "ja": "また あう きかいが あります。",
+      "fr": "Nous aurons l'occasion de nous revoir."
+    }
+  ],
+  "けいかく (計画)": [
+    {
+      "ja": "けいかくどおりに すすみました。",
+      "fr": "Tout s'est déroulé comme prévu."
+    }
+  ],
+  "どりょく (努力)": [
+    {
+      "ja": "どりょくの けっかが でました。",
+      "fr": "Les efforts ont porté leurs fruits."
+    }
+  ],
+  "しんらい (信頼)": [
+    {
+      "ja": "しんらいは じかんが かかります。",
+      "fr": "La confiance prend du temps."
+    }
+  ],
+  "ふあん (不安)": [
+    {
+      "ja": "ふあんな きもちを つたえました。",
+      "fr": "J'ai exprimé mon anxiété."
+    }
+  ],
+  "きょうみ (興味)": [
+    {
+      "ja": "きょうみが なくなりました。",
+      "fr": "J'ai perdu l'intérêt."
+    }
+  ],
+  "のうりょく (能力)": [
+    {
+      "ja": "のうりょくを のばします。",
+      "fr": "Je développe mes capacités."
+    }
+  ],
+  "ぶんか (文化)": [
+    {
+      "ja": "ぶんかの ちがいに おどろきました。",
+      "fr": "J'ai été surpris par les différences culturelles."
+    }
+  ],
+  "りかい (理解)": [
+    {
+      "ja": "りかいできません。",
+      "fr": "Je ne comprends pas."
+    }
+  ],
+  "けっきょく (結局)": [
+    {
+      "ja": "けっきょく、おなじ けっかでした。",
+      "fr": "Au final, le résultat était le même."
+    }
+  ],
+  "むしろ": [
+    {
+      "ja": "むしろ これが すきです。",
+      "fr": "Je préfère plutôt celui-ci."
+    }
+  ],
+  "かならず (必ず)": [
+    {
+      "ja": "かならずしも ただしいとは いえません。",
+      "fr": "Ce n'est pas forcément juste."
+    }
+  ],
+  "とくに (特に)": [
+    {
+      "ja": "とくに もんだいは ありません。",
+      "fr": "Il n'y a pas de problème particulier."
+    }
+  ],
+  "ほとんど": [
+    {
+      "ja": "ほとんどの ひとが さんせいしました。",
+      "fr": "La plupart des gens ont approuvé."
+    }
+  ],
+  "しかし": [
+    {
+      "ja": "やすいです。しかし、よく ありません。",
+      "fr": "C'est bon marché. Cependant, ce n'est pas bien."
+    }
+  ]
+}

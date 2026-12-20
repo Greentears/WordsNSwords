@@ -1,0 +1,84 @@
+[
+  {
+    "ja": "らいしゅう しけんが あるので、しんぱいです。",
+    "fr": "La semaine prochaine, il y a un examen, alors je suis inquiet.",
+    "words": [
+      "らいしゅう (来週)",
+      "しけん (試験)",
+      "しんぱい (心配)"
+    ]
+  },
+  {
+    "ja": "ふゆは さむいので、あたたかい おちゃを のみます。",
+    "fr": "L'hiver, il fait froid, alors je bois du thé chaud.",
+    "words": [
+      "ふゆ (冬)"
+    ]
+  },
+  {
+    "ja": "すこし ねむいですが、しゅくだいを します。",
+    "fr": "J'ai un peu sommeil, mais je fais mes devoirs.",
+    "words": [
+      "すこし (少し)",
+      "ねむい (眠い)",
+      "しゅくだい (宿題)"
+    ]
+  },
+  {
+    "ja": "たんじょうびに ともだちに ほんを もらいました。",
+    "fr": "Pour mon anniversaire, j'ai reçu un livre d'un ami.",
+    "words": [
+      "たんじょうび (誕生日)",
+      "もらう"
+    ]
+  },
+  {
+    "ja": "ともだちに てがみを おくって、いっしょに りょこうします。",
+    "fr": "J'envoie une lettre à un ami et on voyage ensemble.",
+    "words": [
+      "おくる (送る)",
+      "いっしょに (一緒に)",
+      "りょこう (旅行)"
+    ]
+  },
+  {
+    "ja": "えきは ちかいので、いつも あるいて いきます。",
+    "fr": "La gare est proche, alors j'y vais toujours à pied.",
+    "words": [
+      "ちかい (近い)",
+      "いつも"
+    ]
+  },
+  {
+    "ja": "かぜを ひいたので、きょうは やすみです。",
+    "fr": "J'ai attrapé un rhume, alors aujourd'hui je suis en congé.",
+    "words": [
+      "かぜ (風邪)",
+      "やすみ (休み)"
+    ]
+  },
+  {
+    "ja": "もう ドアを しめましたか。",
+    "fr": "Avez-vous déjà fermé la porte ?",
+    "words": [
+      "もう",
+      "しめる (閉める)"
+    ]
+  },
+  {
+    "ja": "この ほんは おもしろいので、たくさん よみました。",
+    "fr": "Ce livre est intéressant, alors j'en ai beaucoup lu.",
+    "words": [
+      "おもしろい (面白い)",
+      "たくさん"
+    ]
+  },
+  {
+    "ja": "あした てんきが いいなら、いっしょに やまへ いきましょう。",
+    "fr": "S'il fait beau demain, allons ensemble à la montagne.",
+    "words": [
+      "てんき (天気)",
+      "いっしょに (一緒に)"
+    ]
+  }
+]

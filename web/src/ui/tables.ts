@@ -1,4 +1,5 @@
 // Grammar tables and extra examples shown under a revealed card (collapsible, scrollable).
+import { romajiNote } from "./romaji";
 import { h } from "./h";
 import type { App } from "../state";
 import { plPastPersons, grammarSet, type GrammarSet, LV_ADJ_KEYS, LV_CASES, LV_GENDERS, LV_GROUPS, LV_IMPERATIVE, LV_PERSONS, LV_TENSES, LV_TENSE_LABELS, type LvAdjective, type LvColumns, type LvNoun, type LvVerb, type Adjective, type FrAdjective, type FrNoun, type FrVerb, type Noun, type Verb } from "../core/tables";
@@ -64,7 +65,7 @@ const frVerbTable = (set: GrammarSet) => (v: FrVerb): HTMLElement => {
   const tenses = set.tenses.filter((t) => Array.isArray(v.tenses[t]) && v.tenses[t].length === set.persons);
   if (set.persons === 1) {   // Japanese: one form per tense, listed down the page
     return h("div", null, h("div", { class: "cap" }, v.infinitive ?? ""),
-      scroll(h("table", { class: "grid" }, tenses.map((t) => h("tr", null, h("th", { scope: "row" }, set.tenseLabels[t]), h("td", null, v.tenses[t][0]))))));
+      scroll(h("table", { class: "grid" }, tenses.map((t) => h("tr", null, h("th", { scope: "row" }, set.tenseLabels[t]), h("td", null, jaText(v.tenses[t][0])))))));
   }
   const head = h("tr", null, tenses.map((t) => h("th", null, set.tenseLabels[t])));
   const rows = [0, 1, 2, 3, 4, 5].map((i) => h("tr", null, tenses.map((t) => h("td", null, v.tenses[t][i]))));
@@ -78,8 +79,14 @@ const frNounTable = (set: GrammarSet) => (n: FrNoun): HTMLElement => {
     scroll(h("table", { class: "grid center" }, h("tr", null, cols.map(([l, v]) => h("td", null, h("span", { class: "lbl" }, l), h("b", null, v)))))));
 };
 
+/** Japanese text with its romaji line under it. */
+const jaText = (text: string): (string | HTMLElement | null)[] => [text, romajiNote(text)];
+
 const frAdjTable = (set: GrammarSet) => (a: FrAdjective): HTMLElement =>
-  h("div", null, h("div", { class: "cap" }, `${a.lemma ?? ""} · adjective`),
+  set.japanese
+    ? h("div", null, h("div", { class: "cap" }, `${a.lemma ?? ""} · adjective`),   // down the page: the forms are long
+        scroll(h("table", { class: "grid" }, set.adj.map(([k, l]) => h("tr", null, h("th", { scope: "row" }, l), h("td", null, jaText(a.forms[k])))))))
+  : h("div", null, h("div", { class: "cap" }, `${a.lemma ?? ""} · adjective`),
     scroll(h("table", { class: "grid center" }, h("tr", null, set.adj.map(([k, l]) => h("td", null, h("span", { class: "lbl" }, l), h("b", null, a.forms[k])))))));
 
 // ---- Latvian
@@ -141,7 +148,7 @@ export function extras(app: App, word: string): HTMLElement | null {
   }
   const ex = s.showExamples ? app.examples[word] : undefined;
   if (ex) {
-    parts.push(details("More examples", `${ex.length}`, h("div", { class: "examples" }, ex.map(([pl, en]) => h("p", null, h("span", { class: "pl" }, pl), h("span", { class: "en" }, en)))), true));
+    parts.push(details("More examples", `${ex.length}`, h("div", { class: "examples" }, ex.map(([pl, en]) => h("p", null, h("span", { class: "pl" }, pl, romajiNote(pl)), h("span", { class: "en" }, en)))), true));
   }
   return parts.length ? h("div", { class: "extras" }, parts) : null;
 }

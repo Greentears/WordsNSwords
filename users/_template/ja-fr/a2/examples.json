@@ -1,0 +1,320 @@
+{
+  "しる (知る)": [
+    {
+      "ja": "その ひとを しりません。",
+      "fr": "Je ne connais pas cette personne."
+    }
+  ],
+  "すむ (住む)": [
+    {
+      "ja": "どこに すんでいますか。",
+      "fr": "Où habitez-vous ?"
+    }
+  ],
+  "もつ (持つ)": [
+    {
+      "ja": "おかねを あまり もっていません。",
+      "fr": "Je n'ai pas beaucoup d'argent sur moi."
+    }
+  ],
+  "あける (開ける)": [
+    {
+      "ja": "ドアを あけて ください。",
+      "fr": "Ouvrez la porte, s'il vous plaît."
+    }
+  ],
+  "しめる (閉める)": [
+    {
+      "ja": "まどを しめても いいですか。",
+      "fr": "Puis-je fermer la fenêtre ?"
+    }
+  ],
+  "のる (乗る)": [
+    {
+      "ja": "バスに のりませんでした。",
+      "fr": "Je n'ai pas pris le bus."
+    }
+  ],
+  "おりる (降りる)": [
+    {
+      "ja": "バスを おりました。",
+      "fr": "Je suis descendu du bus."
+    }
+  ],
+  "あげる": [
+    {
+      "ja": "ははに はなを あげました。",
+      "fr": "J'ai offert des fleurs à ma mère."
+    }
+  ],
+  "もらう": [
+    {
+      "ja": "たんじょうびに なにを もらいましたか。",
+      "fr": "Qu'as-tu reçu pour ton anniversaire ?"
+    }
+  ],
+  "かりる (借りる)": [
+    {
+      "ja": "ペンを かりても いいですか。",
+      "fr": "Puis-je emprunter un stylo ?"
+    }
+  ],
+  "おくる (送る)": [
+    {
+      "ja": "メールを おくりました。",
+      "fr": "J'ai envoyé un e-mail."
+    }
+  ],
+  "わすれる (忘れる)": [
+    {
+      "ja": "やくそくを わすれないで ください。",
+      "fr": "N'oubliez pas le rendez-vous."
+    }
+  ],
+  "なる": [
+    {
+      "ja": "いしゃに なりたいです。",
+      "fr": "Je veux devenir médecin."
+    }
+  ],
+  "できる (出来る)": [
+    {
+      "ja": "ピアノは できません。",
+      "fr": "Je ne sais pas jouer du piano."
+    }
+  ],
+  "よぶ (呼ぶ)": [
+    {
+      "ja": "なまえを よんで ください。",
+      "fr": "Appelez mon nom, s'il vous plaît."
+    }
+  ],
+  "みせる (見せる)": [
+    {
+      "ja": "パスポートを みせて ください。",
+      "fr": "Montrez votre passeport, s'il vous plaît."
+    }
+  ],
+  "おもい (重い)": [
+    {
+      "ja": "おもい にもつを もちます。",
+      "fr": "Je porte un bagage lourd."
+    }
+  ],
+  "かるい (軽い)": [
+    {
+      "ja": "かるい くつが ほしいです。",
+      "fr": "Je voudrais des chaussures légères."
+    }
+  ],
+  "あかるい (明るい)": [
+    {
+      "ja": "あかるい いろが すきです。",
+      "fr": "J'aime les couleurs vives."
+    }
+  ],
+  "くらい (暗い)": [
+    {
+      "ja": "くらい みちは こわいです。",
+      "fr": "Les rues sombres font peur."
+    }
+  ],
+  "つめたい (冷たい)": [
+    {
+      "ja": "ビールは つめたいです。",
+      "fr": "La bière est fraîche."
+    }
+  ],
+  "ほしい (欲しい)": [
+    {
+      "ja": "なにが ほしいですか。",
+      "fr": "Que veux-tu ?"
+    }
+  ],
+  "いたい (痛い)": [
+    {
+      "ja": "はが いたかったです。",
+      "fr": "J'avais mal aux dents."
+    }
+  ],
+  "うれしい (嬉しい)": [
+    {
+      "ja": "あえて うれしいです。",
+      "fr": "Je suis content de te voir."
+    }
+  ],
+  "ねむい (眠い)": [
+    {
+      "ja": "ねむくて べんきょうできません。",
+      "fr": "J'ai sommeil et je ne peux pas étudier."
+    }
+  ],
+  "とおい (遠い)": [
+    {
+      "ja": "がっこうは とおくないです。",
+      "fr": "L'école n'est pas loin."
+    }
+  ],
+  "ちかい (近い)": [
+    {
+      "ja": "みせは いえから ちかいです。",
+      "fr": "Le magasin est près de la maison."
+    }
+  ],
+  "おもしろい (面白い)": [
+    {
+      "ja": "おもしろい ほんを よみました。",
+      "fr": "J'ai lu un livre intéressant."
+    }
+  ],
+  "たいせつ (大切)": [
+    {
+      "ja": "たいせつな ともだちです。",
+      "fr": "C'est un ami cher."
+    }
+  ],
+  "しんぱい (心配)": [
+    {
+      "ja": "しんぱいしないで ください。",
+      "fr": "Ne vous inquiétez pas."
+    }
+  ],
+  "しゅくだい (宿題)": [
+    {
+      "ja": "きょうは しゅくだいが おおいです。",
+      "fr": "Aujourd'hui, il y a beaucoup de devoirs."
+    }
+  ],
+  "しけん (試験)": [
+    {
+      "ja": "しけんは むずかしかったです。",
+      "fr": "L'examen était difficile."
+    }
+  ],
+  "りょこう (旅行)": [
+    {
+      "ja": "りょこうが だいすきです。",
+      "fr": "J'adore voyager."
+    }
+  ],
+  "たんじょうび (誕生日)": [
+    {
+      "ja": "たんじょうびは いつですか。",
+      "fr": "Quand est ton anniversaire ?"
+    }
+  ],
+  "やすみ (休み)": [
+    {
+      "ja": "なつやすみに うみへ いきます。",
+      "fr": "Pendant les vacances d'été, je vais à la mer."
+    }
+  ],
+  "てんき (天気)": [
+    {
+      "ja": "あしたの てんきは どうですか。",
+      "fr": "Quel temps fera-t-il demain ?"
+    }
+  ],
+  "かお (顔)": [
+    {
+      "ja": "かおが あかいです。",
+      "fr": "Il a le visage rouge."
+    }
+  ],
+  "からだ (体)": [
+    {
+      "ja": "からだが つよいです。",
+      "fr": "Je suis robuste."
+    }
+  ],
+  "かぜ (風邪)": [
+    {
+      "ja": "かぜで がっこうを やすみました。",
+      "fr": "Je me suis absenté de l'école à cause d'un rhume."
+    }
+  ],
+  "ふゆ (冬)": [
+    {
+      "ja": "ふゆに ゆきが ふります。",
+      "fr": "En hiver, il neige."
+    }
+  ],
+  "なつ (夏)": [
+    {
+      "ja": "なつに うみで およぎます。",
+      "fr": "L'été, je nage dans la mer."
+    }
+  ],
+  "はる (春)": [
+    {
+      "ja": "はるが いちばん すきです。",
+      "fr": "Le printemps est ma saison préférée."
+    }
+  ],
+  "あき (秋)": [
+    {
+      "ja": "あきに やまへ いきます。",
+      "fr": "En automne, je vais à la montagne."
+    }
+  ],
+  "こんしゅう (今週)": [
+    {
+      "ja": "こんしゅう ともだちに あいます。",
+      "fr": "Cette semaine, je vois un ami."
+    }
+  ],
+  "らいしゅう (来週)": [
+    {
+      "ja": "らいしゅうは ひまです。",
+      "fr": "La semaine prochaine, je suis libre."
+    }
+  ],
+  "いつも": [
+    {
+      "ja": "かれは いつも しずかです。",
+      "fr": "Il est toujours calme."
+    }
+  ],
+  "ときどき (時々)": [
+    {
+      "ja": "ときどき ともだちと あそびます。",
+      "fr": "Je joue parfois avec des amis."
+    }
+  ],
+  "すぐ": [
+    {
+      "ja": "すぐ かえって きます。",
+      "fr": "Je reviens tout de suite."
+    }
+  ],
+  "もう": [
+    {
+      "ja": "もう ねます。",
+      "fr": "Je vais me coucher maintenant."
+    }
+  ],
+  "まだ": [
+    {
+      "ja": "まだ じかんが あります。",
+      "fr": "Il y a encore du temps."
+    }
+  ],
+  "たくさん": [
+    {
+      "ja": "たくさん たべました。",
+      "fr": "J'ai beaucoup mangé."
+    }
+  ],
+  "すこし (少し)": [
+    {
+      "ja": "にほんごを すこし はなします。",
+      "fr": "Je parle un peu japonais."
+    }
+  ],
+  "いっしょに (一緒に)": [
+    {
+      "ja": "ともだちと いっしょに いきます。",
+      "fr": "J'y vais avec un ami."
+    }
+  ]
+}

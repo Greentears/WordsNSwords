@@ -1,0 +1,91 @@
+[
+  {
+    "ja": "まず もんだいを せつめいして、それから こたえを かんがえます。",
+    "fr": "D'abord j'explique le problème, puis je réfléchis à la réponse.",
+    "words": [
+      "まず",
+      "もんだい (問題)",
+      "せつめいする (説明する)",
+      "かんがえる (考える)",
+      "こたえ (答え)"
+    ]
+  },
+  {
+    "ja": "やっと りゆうが わかって、ほっと しました。",
+    "fr": "J'ai enfin compris la raison et j'ai été soulagé.",
+    "words": [
+      "やっと",
+      "りゆう (理由)"
+    ]
+  },
+  {
+    "ja": "たぶん けっかは よいと おもいます。",
+    "fr": "Je pense que le résultat sera probablement bon.",
+    "words": [
+      "たぶん (多分)",
+      "けっか (結果)",
+      "おもう (思う)"
+    ]
+  },
+  {
+    "ja": "あぶない みちを さけて、あんぜんな みちを えらびます。",
+    "fr": "J'évite la route dangereuse et je choisis une route sûre.",
+    "words": [
+      "あぶない (危ない)",
+      "えらぶ (選ぶ)"
+    ]
+  },
+  {
+    "ja": "かのじょは やさしいですが、しごとでは きびしいです。",
+    "fr": "Elle est gentille, mais stricte au travail.",
+    "words": [
+      "やさしい (優しい)",
+      "きびしい (厳しい)"
+    ]
+  },
+  {
+    "ja": "ひとりで さびしかったので、ともだちが あつまりました。",
+    "fr": "Je me sentais seul, alors des amis se sont réunis.",
+    "words": [
+      "さびしい (寂しい)",
+      "あつまる (集まる)"
+    ]
+  },
+  {
+    "ja": "よていを きめて、やくそくを まもります。",
+    "fr": "Je fixe le programme et je tiens ma promesse.",
+    "words": [
+      "よてい (予定)",
+      "きめる (決める)",
+      "やくそく (約束)"
+    ]
+  },
+  {
+    "ja": "もちろん、じょうほうを しらべて から いけんを いいます。",
+    "fr": "Bien sûr, je cherche des informations avant de donner mon avis.",
+    "words": [
+      "もちろん",
+      "じょうほう (情報)",
+      "しらべる (調べる)",
+      "いけん (意見)"
+    ]
+  },
+  {
+    "ja": "ゆめを あきらめないで、けいけんを つづけます。",
+    "fr": "Sans abandonner mon rêve, je continue d'accumuler de l'expérience.",
+    "words": [
+      "ゆめ (夢)",
+      "けいけん (経験)",
+      "つづける (続ける)"
+    ]
+  },
+  {
+    "ja": "せいかつが かわって、じかんが ふえました。",
+    "fr": "Ma vie quotidienne a changé et j'ai plus de temps.",
+    "words": [
+      "せいかつ (生活)",
+      "かわる (変わる)",
+      "ふえる (増える)"
+    ]
+  }
+]

@@ -1,0 +1,284 @@
+[
+  {
+    "word": "かんがえる (考える)",
+    "translation": "penser / réfléchir",
+    "sentence": "もう すこし かんがえます。",
+    "sentence_translation": "Je vais encore y réfléchir un peu."
+  },
+  {
+    "word": "つたえる (伝える)",
+    "translation": "transmettre / communiquer",
+    "sentence": "せんせいに この はなしを つたえます。",
+    "sentence_translation": "Je transmets cette histoire au professeur."
+  },
+  {
+    "word": "つづける (続ける)",
+    "translation": "continuer",
+    "sentence": "まいにち にほんごの べんきょうを つづけます。",
+    "sentence_translation": "Je continue d'étudier le japonais chaque jour."
+  },
+  {
+    "word": "きめる (決める)",
+    "translation": "décider",
+    "sentence": "りょこうの ひを きめました。",
+    "sentence_translation": "J'ai fixé la date du voyage."
+  },
+  {
+    "word": "えらぶ (選ぶ)",
+    "translation": "choisir",
+    "sentence": "すきな いろを えらんで ください。",
+    "sentence_translation": "Choisissez la couleur que vous aimez."
+  },
+  {
+    "word": "さがす (探す)",
+    "translation": "chercher",
+    "sentence": "かぎを さがしています。",
+    "sentence_translation": "Je cherche ma clé."
+  },
+  {
+    "word": "みつける (見つける)",
+    "translation": "trouver",
+    "sentence": "やっと いい いえを みつけました。",
+    "sentence_translation": "J'ai enfin trouvé une bonne maison."
+  },
+  {
+    "word": "おもう (思う)",
+    "translation": "penser / trouver que",
+    "sentence": "この えいがは おもしろいと おもいます。",
+    "sentence_translation": "Je pense que ce film est intéressant."
+  },
+  {
+    "word": "しらべる (調べる)",
+    "translation": "vérifier / chercher (une info)",
+    "sentence": "インターネットで しらべます。",
+    "sentence_translation": "Je cherche sur Internet."
+  },
+  {
+    "word": "はこぶ (運ぶ)",
+    "translation": "transporter / porter",
+    "sentence": "おもい にもつを はこびます。",
+    "sentence_translation": "Je transporte un lourd bagage."
+  },
+  {
+    "word": "あつまる (集まる)",
+    "translation": "se rassembler",
+    "sentence": "みんなが えきに あつまります。",
+    "sentence_translation": "Tout le monde se retrouve à la gare."
+  },
+  {
+    "word": "ふえる (増える)",
+    "translation": "augmenter",
+    "sentence": "さいきん かんこうきゃくが ふえました。",
+    "sentence_translation": "Récemment, les touristes ont augmenté."
+  },
+  {
+    "word": "かわる (変わる)",
+    "translation": "changer (de lui-même)",
+    "sentence": "まちは すこし かわりました。",
+    "sentence_translation": "La ville a un peu changé."
+  },
+  {
+    "word": "うごく (動く)",
+    "translation": "bouger / fonctionner",
+    "sentence": "この でんしゃは うごきません。",
+    "sentence_translation": "Ce train ne roule pas."
+  },
+  {
+    "word": "わらう (笑う)",
+    "translation": "rire / sourire",
+    "sentence": "こどもは よく わらいます。",
+    "sentence_translation": "L'enfant rit souvent."
+  },
+  {
+    "word": "せつめいする (説明する)",
+    "translation": "expliquer",
+    "sentence": "もんだいを せつめいします。",
+    "sentence_translation": "J'explique le problème."
+  },
+  {
+    "word": "ただしい (正しい)",
+    "translation": "correct / juste",
+    "sentence": "この こたえは ただしいです。",
+    "sentence_translation": "Cette réponse est correcte."
+  },
+  {
+    "word": "あぶない (危ない)",
+    "translation": "dangereux",
+    "sentence": "この みちは あぶないです。",
+    "sentence_translation": "Cette route est dangereuse."
+  },
+  {
+    "word": "はずかしい (恥ずかしい)",
+    "translation": "gêné / honteux",
+    "sentence": "まちがえて はずかしかったです。",
+    "sentence_translation": "Je me suis trompé et j'étais gêné."
+  },
+  {
+    "word": "さびしい (寂しい)",
+    "translation": "seul / triste (de solitude)",
+    "sentence": "ひとりで さびしいです。",
+    "sentence_translation": "Je me sens seul."
+  },
+  {
+    "word": "きびしい (厳しい)",
+    "translation": "strict / sévère",
+    "sentence": "せんせいは きびしいです。",
+    "sentence_translation": "Le professeur est strict."
+  },
+  {
+    "word": "やさしい (優しい)",
+    "translation": "gentil / doux",
+    "sentence": "かのじょは とても やさしいです。",
+    "sentence_translation": "Elle est très gentille."
+  },
+  {
+    "word": "すばらしい (素晴らしい)",
+    "translation": "magnifique / formidable",
+    "sentence": "すばらしい けしきですね。",
+    "sentence_translation": "Quel paysage magnifique !"
+  },
+  {
+    "word": "ざんねん (残念)",
+    "translation": "dommage / regrettable",
+    "sentence": "ざんねんですが、いく ことが できません。",
+    "sentence_translation": "C'est dommage, mais je ne peux pas y aller."
+  },
+  {
+    "word": "ていねい (丁寧)",
+    "translation": "poli / soigneux",
+    "sentence": "ていねいに かいて ください。",
+    "sentence_translation": "Écrivez soigneusement, s'il vous plaît."
+  },
+  {
+    "word": "ふくざつ (複雑)",
+    "translation": "compliqué",
+    "sentence": "もんだいは ふくざつです。",
+    "sentence_translation": "Le problème est compliqué."
+  },
+  {
+    "word": "とくべつ (特別)",
+    "translation": "spécial",
+    "sentence": "きょうは とくべつな ひです。",
+    "sentence_translation": "Aujourd'hui est un jour spécial."
+  },
+  {
+    "word": "たいへん (大変)",
+    "translation": "difficile / pénible / grave",
+    "sentence": "しごとが たいへんです。",
+    "sentence_translation": "Le travail est pénible."
+  },
+  {
+    "word": "じゆう (自由)",
+    "translation": "libre / la liberté",
+    "sentence": "じゆうな じかんが ほしいです。",
+    "sentence_translation": "Je veux du temps libre."
+  },
+  {
+    "word": "けいけん (経験)",
+    "translation": "l'expérience",
+    "sentence": "にほんで いい けいけんを しました。",
+    "sentence_translation": "J'ai fait une belle expérience au Japon."
+  },
+  {
+    "word": "もんだい (問題)",
+    "translation": "le problème / la question",
+    "sentence": "もんだいが ふえました。",
+    "sentence_translation": "Les problèmes se sont multipliés."
+  },
+  {
+    "word": "こたえ (答え)",
+    "translation": "la réponse",
+    "sentence": "こたえを おしえて ください。",
+    "sentence_translation": "Donnez-moi la réponse, s'il vous plaît."
+  },
+  {
+    "word": "りゆう (理由)",
+    "translation": "la raison",
+    "sentence": "りゆうを きかせて ください。",
+    "sentence_translation": "Dites-moi la raison."
+  },
+  {
+    "word": "じょうほう (情報)",
+    "translation": "l'information",
+    "sentence": "あたらしい じょうほうを さがします。",
+    "sentence_translation": "Je cherche de nouvelles informations."
+  },
+  {
+    "word": "せいかつ (生活)",
+    "translation": "la vie quotidienne",
+    "sentence": "にほんの せいかつは たのしいです。",
+    "sentence_translation": "La vie au Japon est agréable."
+  },
+  {
+    "word": "けっか (結果)",
+    "translation": "le résultat",
+    "sentence": "しけんの けっかを まっています。",
+    "sentence_translation": "J'attends les résultats de l'examen."
+  },
+  {
+    "word": "やくそく (約束)",
+    "translation": "la promesse / le rendez-vous",
+    "sentence": "ともだちと やくそくが あります。",
+    "sentence_translation": "J'ai rendez-vous avec un ami."
+  },
+  {
+    "word": "よてい (予定)",
+    "translation": "le programme / les projets",
+    "sentence": "あしたの よていは なんですか。",
+    "sentence_translation": "Quel est ton programme demain ?"
+  },
+  {
+    "word": "いけん (意見)",
+    "translation": "l'opinion",
+    "sentence": "あなたの いけんを きかせて ください。",
+    "sentence_translation": "Donnez-moi votre avis."
+  },
+  {
+    "word": "ゆめ (夢)",
+    "translation": "le rêve",
+    "sentence": "ゆめは にほんで はたらく ことです。",
+    "sentence_translation": "Mon rêve est de travailler au Japon."
+  },
+  {
+    "word": "しゅみ (趣味)",
+    "translation": "le passe-temps / loisir",
+    "sentence": "しゅみは りょうりです。",
+    "sentence_translation": "Mon passe-temps, c'est la cuisine."
+  },
+  {
+    "word": "たぶん (多分)",
+    "translation": "probablement",
+    "sentence": "たぶん あした あめです。",
+    "sentence_translation": "Il pleuvra probablement demain."
+  },
+  {
+    "word": "きっと",
+    "translation": "sûrement",
+    "sentence": "きっと うまく いきます。",
+    "sentence_translation": "Ça va sûrement bien se passer."
+  },
+  {
+    "word": "もちろん",
+    "translation": "bien sûr",
+    "sentence": "もちろん、いっしょに いきます。",
+    "sentence_translation": "Bien sûr, j'irai avec vous."
+  },
+  {
+    "word": "やっと",
+    "translation": "enfin / à grand-peine",
+    "sentence": "やっと しごとが おわりました。",
+    "sentence_translation": "Enfin, le travail est terminé."
+  },
+  {
+    "word": "まず",
+    "translation": "d'abord",
+    "sentence": "まず てを あらいます。",
+    "sentence_translation": "D'abord, je me lave les mains."
+  },
+  {
+    "word": "だから",
+    "translation": "c'est pourquoi / donc",
+    "sentence": "あめです。だから いきません。",
+    "sentence_translation": "Il pleut. Donc je n'y vais pas."
+  }
+]

@@ -32,5 +32,7 @@ export const deckLabel = (id: string): string => {
 /** The folder name for a name: lower case, no accents, letters / digits / - only (same rule as the PC app). */
 /** A test name: it opens the starter deck of every language and keeps nothing online. */
 export const ADMIN_SLUG = "admin";
+/** "admin", or any name ending in "test" ("DevoriahTest", "my-test"): it only unlocks the public starter decks. */
+export const isTestName = (name: string): boolean => { const s = userSlug(name); return s === ADMIN_SLUG || /test$/.test(s); };
 export const userSlug = (name: string): string =>
   name.trim().toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9_-]+/g, "-").replace(/^[-_]+|[-_]+$/g, "");

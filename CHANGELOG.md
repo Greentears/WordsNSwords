@@ -9,6 +9,20 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.86.0
+- **Japanese → French now has every level.** What was there before is level A1 (about 125 words). New: **A2** (53 words), **B1** (47) and **B2** (49), each with verb tables (16 verbs: ichidan, godan, する-verbs), adjective tables, two sentences per word and 10 practice sentences. A2 is daily life (transport, giving and receiving, seasons, health, feelings), B1 is opinions and plans (deciding, choosing, problems, reasons, information), B2 is discussion and abstract topics (proposing, opposing, responsibility, influence, culture). Pick your level when you start a Japanese deck. Sentences are written in kana with spaces, with romaji under them.
+
+## 1.85.1
+- **Add words always shows the new words first**, also for "My own words", after pasting the AI's answer or loading its file: you can take words out, and put the new words in a list. The list can be one of your existing lists (a drop-down) or a new one ("New list…").
+
+## 1.85.0
+- **Romaji for Japanese:** a small romaji line under every Japanese card, word list row, verb and adjective form, example and practice sentence (`たべる (食べる)` → `taberu`; particles read as spoken: `watashi wa`). Switch it off in More → Study → Show romaji.
+- **Japanese tool bar:** the hiragana/katakana button (あ ア) is now next to Shuffle, and the list button says "List" (translated).
+- **Japanese adjective forms are listed down the page**, one form per line, instead of a wide row you had to scroll.
+
+## 1.84.2
+- **Test names work with an account too:** a name that is `Admin` or ends in "test" (`DevoriahTest`) opens the starter deck of any language. Create a second account (another e-mail) and give it such a name; your real account is untouched.
+
 ## 1.84.1
 - **Test name "Admin":** type the name `Admin` on the start screen to open the starter deck of any language (More → Profile → Language → Change) without touching your own names. It keeps its progress on that phone only, nothing online.
 

@@ -8,6 +8,7 @@ import { extras } from "./tables";
 import { moreButton, openCardMenu } from "./cardmenu";
 import { wordListSheet } from "./wordlist";
 import { kanaSheet } from "./kana";
+import { romajiNote } from "./romaji";
 import { pickListSheet } from "./lists";
 import { allLists } from "../core/wordlists";
 
@@ -142,7 +143,8 @@ export function studyScreen(shell: Shell): HTMLElement {
     // tools
     root.append(h("div", { class: "tools" },
       h("button", { class: "tool", onclick: () => { deck.shuffle(); finished = false; resetCard(); render(); } }, pic("tip_shuffle", "⤮"), " Shuffle"),
-      h("button", { class: "tool narrow", "aria-label": "All words", title: "All words", onclick: () => wordListSheet(shell) }, pic("list", "☰")),
+      app.deckId.startsWith("ja-") && h("button", { class: "tool", "aria-label": t("Hiragana and katakana"), title: t("Hiragana and katakana"), onclick: () => kanaSheet(shell) }, h("span", { lang: "ja" }, "あ ア")),
+      h("button", { class: "tool", "aria-label": "All words", title: "All words", onclick: () => wordListSheet(shell) }, pic("list", "☰"), " List"),
       h("button", { class: "tool", "aria-pressed": String(eng), onclick: () => { app.settings.englishFirst = !eng; app.saveSettings(); resetCard(); render(); } }, (() => { const l = app.deckId.split("-")[0].toUpperCase(), m = (app.deckId.split("-")[1] ?? "en").toUpperCase(); return eng ? `${m} → ${l}` : `${l} → ${m}`; })())));
 
     // card
@@ -156,16 +158,13 @@ export function studyScreen(shell: Shell): HTMLElement {
       const from = typeof w.extra.from === "string" ? w.extra.from : "";
       const card = h("div", { class: "card" + (revealed ? " revealed" : "") + (from ? " from-friend" : ""), role: "button", tabindex: "0", "aria-label": revealed ? "Card, tap to hide the answer" : "Card, tap to reveal the answer" },
         h("div", { class: "card-meta" }, h("span", { class: `pill lv-${w.level ?? "n"}` }, `${levelIcon(w.level)} ${levelName(w.level)}`), from && h("span", { class: "pill from-pill" }, pic("levels", "🎯"), ` ${t("From")} ${from}`), w.fails > 0 && h("span", { class: "fails" }, `failed ${w.fails}×`),
-          app.deckId.startsWith("ja-") && h("button", { class: "speak kana-btn", type: "button", "aria-label": t("Hiragana and katakana"), title: t("Hiragana and katakana"),
-            onpointerdown: (e: Event) => e.stopPropagation(), onpointerup: (e: Event) => e.stopPropagation(), onkeydown: (e: Event) => e.stopPropagation(),
-            onclick: (e: Event) => { e.stopPropagation(); kanaSheet(shell); } }, "あ"),
           speechSupported() && h("button", { class: "speak", type: "button", "aria-label": `Hear "${w.word}"`,
             onpointerdown: (e: Event) => e.stopPropagation(), onpointerup: (e: Event) => e.stopPropagation(), onkeydown: (e: Event) => e.stopPropagation(),
             onclick: async (e: Event) => { e.stopPropagation(); const problem = await speak(w.word, app.deckId); if (problem) shell.toast(problem); } }, pic("listen", "🔊")),
           moreButton("Card options", () => openCardMenu(shell, deck.currentId, () => { resetCard(); render(); }))),
-        h("div", { class: `front ${fontClass(front)}` }, front),
-        revealed ? h("div", { class: `back ${fontClass(back)}` }, back) : h("div", { class: "tap-hint" }, "Tap to flip"),
-        revealed && w.sentence && h("p", { class: "sentence" }, w.sentence),
+        h("div", { class: `front ${fontClass(front)}` }, front, romajiNote(front)),
+        revealed ? h("div", { class: `back ${fontClass(back)}` }, back, romajiNote(back)) : h("div", { class: "tap-hint" }, "Tap to flip"),
+        revealed && w.sentence && h("p", { class: "sentence" }, w.sentence, romajiNote(w.sentence)),
         revealed && w.sentence_translation && h("p", { class: "sentence-tr" }, w.sentence_translation));
       attachGestures(card);
       area.append(card);

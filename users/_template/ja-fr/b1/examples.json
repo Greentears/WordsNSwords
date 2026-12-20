@@ -1,0 +1,284 @@
+{
+  "かんがえる (考える)": [
+    {
+      "ja": "かんがえて から こたえて ください。",
+      "fr": "Réfléchissez avant de répondre."
+    }
+  ],
+  "つたえる (伝える)": [
+    {
+      "ja": "きもちを ことばで つたえるのは むずかしいです。",
+      "fr": "Exprimer ses sentiments avec des mots est difficile."
+    }
+  ],
+  "つづける (続ける)": [
+    {
+      "ja": "しごとを つづけたいです。",
+      "fr": "Je veux continuer à travailler."
+    }
+  ],
+  "きめる (決める)": [
+    {
+      "ja": "まだ なにも きめていません。",
+      "fr": "Je n'ai encore rien décidé."
+    }
+  ],
+  "えらぶ (選ぶ)": [
+    {
+      "ja": "ふたつの なかから ひとつ えらびます。",
+      "fr": "Je choisis un parmi les deux."
+    }
+  ],
+  "さがす (探す)": [
+    {
+      "ja": "あたらしい しごとを さがしています。",
+      "fr": "Je cherche un nouveau travail."
+    }
+  ],
+  "みつける (見つける)": [
+    {
+      "ja": "さいふを みつけて うれしいです。",
+      "fr": "Je suis content d'avoir retrouvé mon portefeuille."
+    }
+  ],
+  "おもう (思う)": [
+    {
+      "ja": "そう おもいませんか。",
+      "fr": "Vous ne le pensez pas ?"
+    }
+  ],
+  "しらべる (調べる)": [
+    {
+      "ja": "ことばの いみを しらべました。",
+      "fr": "J'ai cherché le sens du mot."
+    }
+  ],
+  "はこぶ (運ぶ)": [
+    {
+      "ja": "テーブルを へやに はこんで ください。",
+      "fr": "Portez la table dans la pièce, s'il vous plaît."
+    }
+  ],
+  "あつまる (集まる)": [
+    {
+      "ja": "ともだちが いえに あつまりました。",
+      "fr": "Des amis se sont réunis chez moi."
+    }
+  ],
+  "ふえる (増える)": [
+    {
+      "ja": "たいじゅうが ふえて しまいました。",
+      "fr": "J'ai pris du poids malgré moi."
+    }
+  ],
+  "かわる (変わる)": [
+    {
+      "ja": "てんきが かわります。",
+      "fr": "Le temps va changer."
+    }
+  ],
+  "うごく (動く)": [
+    {
+      "ja": "うごかないで ください。",
+      "fr": "Ne bougez pas, s'il vous plaît."
+    }
+  ],
+  "わらう (笑う)": [
+    {
+      "ja": "みんなで わらいました。",
+      "fr": "Nous avons tous ri ensemble."
+    }
+  ],
+  "せつめいする (説明する)": [
+    {
+      "ja": "もういちど せつめいして ください。",
+      "fr": "Expliquez encore une fois, s'il vous plaît."
+    }
+  ],
+  "ただしい (正しい)": [
+    {
+      "ja": "ただしい ことを いいました。",
+      "fr": "Il a dit ce qui est juste."
+    }
+  ],
+  "あぶない (危ない)": [
+    {
+      "ja": "あぶない ですから、はしらないで ください。",
+      "fr": "C'est dangereux, alors ne courez pas."
+    }
+  ],
+  "はずかしい (恥ずかしい)": [
+    {
+      "ja": "はずかしがらないで ください。",
+      "fr": "Ne soyez pas timide."
+    }
+  ],
+  "さびしい (寂しい)": [
+    {
+      "ja": "ともだちが いなくて さびしいです。",
+      "fr": "Mes amis me manquent."
+    }
+  ],
+  "きびしい (厳しい)": [
+    {
+      "ja": "しごとは きびしいですが、たのしいです。",
+      "fr": "Le travail est dur, mais agréable."
+    }
+  ],
+  "やさしい (優しい)": [
+    {
+      "ja": "やさしい ひとが すきです。",
+      "fr": "J'aime les gens gentils."
+    }
+  ],
+  "すばらしい (素晴らしい)": [
+    {
+      "ja": "すばらしい ひとに あいました。",
+      "fr": "J'ai rencontré une personne formidable."
+    }
+  ],
+  "ざんねん (残念)": [
+    {
+      "ja": "ざんねんな ニュースです。",
+      "fr": "C'est une triste nouvelle."
+    }
+  ],
+  "ていねい (丁寧)": [
+    {
+      "ja": "かれは ていねいな ひとです。",
+      "fr": "C'est quelqu'un de poli et soigneux."
+    }
+  ],
+  "ふくざつ (複雑)": [
+    {
+      "ja": "ふくざつな きもちです。",
+      "fr": "J'ai des sentiments mitigés."
+    }
+  ],
+  "とくべつ (特別)": [
+    {
+      "ja": "とくべつな ことは ありません。",
+      "fr": "Il n'y a rien de spécial."
+    }
+  ],
+  "たいへん (大変)": [
+    {
+      "ja": "たいへんだ！ かぎが ない！",
+      "fr": "Catastrophe ! Je n'ai plus ma clé !"
+    }
+  ],
+  "じゆう (自由)": [
+    {
+      "ja": "ここでは じゆうに はなせます。",
+      "fr": "Ici, on peut parler librement."
+    }
+  ],
+  "けいけん (経験)": [
+    {
+      "ja": "しごとの けいけんが あります。",
+      "fr": "J'ai de l'expérience professionnelle."
+    }
+  ],
+  "もんだい (問題)": [
+    {
+      "ja": "この もんだいは むずかしいです。",
+      "fr": "Cette question est difficile."
+    }
+  ],
+  "こたえ (答え)": [
+    {
+      "ja": "こたえは まちがっていました。",
+      "fr": "La réponse était fausse."
+    }
+  ],
+  "りゆう (理由)": [
+    {
+      "ja": "りゆうは わかりません。",
+      "fr": "Je ne connais pas la raison."
+    }
+  ],
+  "じょうほう (情報)": [
+    {
+      "ja": "じょうほうが すくないです。",
+      "fr": "Il y a peu d'informations."
+    }
+  ],
+  "せいかつ (生活)": [
+    {
+      "ja": "せいかつが かわりました。",
+      "fr": "Ma vie quotidienne a changé."
+    }
+  ],
+  "けっか (結果)": [
+    {
+      "ja": "けっかは よかったです。",
+      "fr": "Les résultats étaient bons."
+    }
+  ],
+  "やくそく (約束)": [
+    {
+      "ja": "やくそくを まもります。",
+      "fr": "Je tiens ma promesse."
+    }
+  ],
+  "よてい (予定)": [
+    {
+      "ja": "らいしゅうは よていが ありません。",
+      "fr": "La semaine prochaine, je n'ai rien de prévu."
+    }
+  ],
+  "いけん (意見)": [
+    {
+      "ja": "いけんが ちがいます。",
+      "fr": "Nos opinions diffèrent."
+    }
+  ],
+  "ゆめ (夢)": [
+    {
+      "ja": "きのう こわい ゆめを みました。",
+      "fr": "Hier, j'ai fait un mauvais rêve."
+    }
+  ],
+  "しゅみ (趣味)": [
+    {
+      "ja": "しゅみが たくさん あります。",
+      "fr": "J'ai beaucoup de loisirs."
+    }
+  ],
+  "たぶん (多分)": [
+    {
+      "ja": "たぶん だいじょうぶです。",
+      "fr": "Ça ira probablement."
+    }
+  ],
+  "きっと": [
+    {
+      "ja": "かれは きっと くるでしょう。",
+      "fr": "Il viendra sûrement."
+    }
+  ],
+  "もちろん": [
+    {
+      "ja": "もちろん ですよ。",
+      "fr": "Mais bien sûr !"
+    }
+  ],
+  "やっと": [
+    {
+      "ja": "やっと にほんに つきました。",
+      "fr": "Je suis enfin arrivé au Japon."
+    }
+  ],
+  "まず": [
+    {
+      "ja": "まず これを よんで ください。",
+      "fr": "Lisez d'abord ceci, s'il vous plaît."
+    }
+  ],
+  "だから": [
+    {
+      "ja": "つかれました。だから はやく ねます。",
+      "fr": "Je suis fatigué. Alors je me couche tôt."
+    }
+  ]
+}

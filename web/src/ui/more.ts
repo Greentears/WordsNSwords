@@ -178,6 +178,7 @@ export function moreScreen(shell: Shell): HTMLElement {
         toggleRow(`${languageInfo(app.deckId).translation} first`, `Show the ${languageInfo(app.deckId).translation} side first`, app.settings.englishFirst, (v) => { app.settings.englishFirst = v; app.saveSettings(); }),
         toggleRow("Shuffle when opening", "A new random order of the first category each time the app opens", app.settings.shuffleOnOpen, (v) => { app.settings.shuffleOnOpen = v; app.saveSettings(); }),
         toggleRow("Show extra sentences", "Under a revealed card and in the blank quiz", app.settings.showExamples, (v) => { app.settings.showExamples = v; app.saveSettings(); }),
+        app.deckId.startsWith("ja-") && toggleRow("Show romaji", "The Latin letters under Japanese words, forms and sentences", app.settings.showRomaji !== false, (v) => { app.settings.showRomaji = v; app.saveSettings(); }),
         toggleRow("Show grammar tables", "Verbs, nouns, adjectives", app.settings.showGrammar, (v) => { app.settings.showGrammar = v; app.saveSettings(); })),
 
       h("p", { class: "section-title" }, "Appearance"),

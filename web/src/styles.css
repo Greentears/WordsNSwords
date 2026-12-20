@@ -741,3 +741,10 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .kana-cell:active { background: var(--accent-soft); }
 .kana-gap { min-height: 58px; }
 .speak.kana-btn { font-size: 16px; font-weight: 700; }
+
+/* romaji under Japanese text */
+.romaji { display: block; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .02em; margin-top: 2px; }
+.front .romaji, .back .romaji { font-size: 15px; }
+.wl-word { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.wl-word .romaji { font-size: 12px; margin-top: 0; }
+.grid td .romaji, .grid th .romaji { font-size: 11px; }

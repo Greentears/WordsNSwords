@@ -2,7 +2,7 @@ import { UI_LANGUAGES, ensureDict, isShippedLang, isUiLang, langOfBrowser, setUi
 // First start (or "Change name"): ask for a name, then load that name's words from the repository.
 import { h } from "./h";
 import { DUNGEON_MIN_WORDS, type App } from "../state";
-import { languageInfo, userSlug, ADMIN_SLUG } from "../core/languages";
+import { languageInfo, userSlug, isTestName } from "../core/languages";
 import { CEFR } from "../core/prompt";
 import { waitingScreen } from "./waiting";
 import { aiTranslateAvailable } from "../core/aitranslate";
@@ -76,7 +76,7 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
     // a name the repository doesn't know: if its words are online, begin with the starter deck of that language (the
     // online copy fills in the rest); otherwise it is a new name
     message.textContent = t("Looking for your words online…");
-    if (userSlug(name) === ADMIN_SLUG) {   // the test name: every starter deck, the last one used first, nothing from online
+    if (isTestName(name)) {   // the test name: every starter deck, the last one used first, nothing from online
       const all = await app.templateDecks(), last = app.settings.deck;
       if (all.includes(last)) { await open(true, last); return; }
       showStart(false); message.textContent = t(`Which language do you want to learn, ${name}?`);
