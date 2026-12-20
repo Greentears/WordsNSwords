@@ -1,0 +1,224 @@
+{
+  "こんにちは": [
+    {
+      "ja": "せんせい、こんにちは。",
+      "fr": "Bonjour, professeur."
+    }
+  ],
+  "ありがとう": [
+    {
+      "ja": "ありがとうございます。",
+      "fr": "Je vous remercie. (poli)"
+    }
+  ],
+  "すみません": [
+    {
+      "ja": "おそく なって すみません。",
+      "fr": "Désolé d'être en retard."
+    }
+  ],
+  "わたし (私)": [
+    {
+      "ja": "これは わたしの かばんです。",
+      "fr": "C'est mon sac."
+    }
+  ],
+  "ともだち (友達)": [
+    {
+      "ja": "かのじょは わたしの ともだちです。",
+      "fr": "Elle est mon amie."
+    }
+  ],
+  "かぞく (家族)": [
+    {
+      "ja": "かぞくと ごはんを たべます。",
+      "fr": "Je mange avec ma famille."
+    }
+  ],
+  "せんせい (先生)": [
+    {
+      "ja": "せんせいに しつもんします。",
+      "fr": "Je pose une question au professeur."
+    }
+  ],
+  "みず (水)": [
+    {
+      "ja": "みずは つめたいです。",
+      "fr": "L'eau est froide."
+    }
+  ],
+  "おちゃ (お茶)": [
+    {
+      "ja": "あついおちゃが すきです。",
+      "fr": "J'aime le thé chaud."
+    }
+  ],
+  "コーヒー": [
+    {
+      "ja": "コーヒーを ください。",
+      "fr": "Un café, s'il vous plaît."
+    }
+  ],
+  "ほん (本)": [
+    {
+      "ja": "まいにち ほんを よみます。",
+      "fr": "Je lis un livre tous les jours."
+    }
+  ],
+  "がっこう (学校)": [
+    {
+      "ja": "がっこうは えきの ちかくです。",
+      "fr": "L'école est près de la gare."
+    }
+  ],
+  "えき (駅)": [
+    {
+      "ja": "えきで ともだちを まちます。",
+      "fr": "J'attends un ami à la gare."
+    }
+  ],
+  "いえ (家)": [
+    {
+      "ja": "いえで にほんごを べんきょうします。",
+      "fr": "J'étudie le japonais à la maison."
+    }
+  ],
+  "おかね (お金)": [
+    {
+      "ja": "おかねを つかいます。",
+      "fr": "J'utilise de l'argent."
+    }
+  ],
+  "ねこ (猫)": [
+    {
+      "ja": "ねこは いえに います。",
+      "fr": "Le chat est à la maison."
+    }
+  ],
+  "きょう (今日)": [
+    {
+      "ja": "きょうは なにを しますか。",
+      "fr": "Qu'est-ce que tu fais aujourd'hui ?"
+    }
+  ],
+  "あした (明日)": [
+    {
+      "ja": "あしたは にちようびです。",
+      "fr": "Demain, c'est dimanche."
+    }
+  ],
+  "にほんご (日本語)": [
+    {
+      "ja": "にほんごは むずかしいですが、たのしいです。",
+      "fr": "Le japonais est difficile, mais amusant."
+    }
+  ],
+  "これ": [
+    {
+      "ja": "これは いくらですか。",
+      "fr": "C'est combien ?"
+    }
+  ],
+  "どこ": [
+    {
+      "ja": "どこへ いきますか。",
+      "fr": "Où allez-vous ?"
+    }
+  ],
+  "いくら": [
+    {
+      "ja": "あの かばんは いくらですか。",
+      "fr": "Combien coûte ce sac-là ?"
+    }
+  ],
+  "とても": [
+    {
+      "ja": "きょうは とても さむいです。",
+      "fr": "Aujourd'hui, il fait très froid."
+    }
+  ],
+  "です": [
+    {
+      "ja": "これは ペンです。",
+      "fr": "C'est un stylo."
+    }
+  ],
+  "たべる (食べる)": [
+    {
+      "ja": "にくを たべません。",
+      "fr": "Je ne mange pas de viande."
+    }
+  ],
+  "のむ (飲む)": [
+    {
+      "ja": "おちゃを のみませんか。",
+      "fr": "Vous ne voulez pas boire un thé ?"
+    }
+  ],
+  "みる (見る)": [
+    {
+      "ja": "えいがを みに いきます。",
+      "fr": "Je vais voir un film."
+    }
+  ],
+  "いく (行く)": [
+    {
+      "ja": "きのう みせへ いきました。",
+      "fr": "Hier, je suis allé(e) au magasin."
+    }
+  ],
+  "くる (来る)": [
+    {
+      "ja": "あした きません。",
+      "fr": "Je ne viens pas demain."
+    }
+  ],
+  "する": [
+    {
+      "ja": "なにを しますか。",
+      "fr": "Que faites-vous ?"
+    }
+  ],
+  "べんきょうする (勉強する)": [
+    {
+      "ja": "きのう べんきょうしました。",
+      "fr": "Hier, j'ai étudié."
+    }
+  ],
+  "よむ (読む)": [
+    {
+      "ja": "しんぶんを よみます。",
+      "fr": "Je lis le journal."
+    }
+  ],
+  "かう (買う)": [
+    {
+      "ja": "あした くつを かいます。",
+      "fr": "Demain, j'achète des chaussures."
+    }
+  ],
+  "ある": [
+    {
+      "ja": "おかねが ありません。",
+      "fr": "Je n'ai pas d'argent."
+    }
+  ],
+  "おおきい (大きい)": [
+    {
+      "ja": "この かばんは おおきいです。",
+      "fr": "Ce sac est grand."
+    }
+  ],
+  "おいしい (美味しい)": [
+    {
+      "ja": "ケーキは おいしかったです。",
+      "fr": "Le gâteau était délicieux."
+    }
+  ],
+  "しずか (静か)": [
+    {
+      "ja": "しずかな まちが すきです。",
+      "fr": "J'aime les villes calmes."
+    }
+  ]
+}

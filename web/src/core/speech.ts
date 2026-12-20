@@ -1,7 +1,7 @@
 // Reading a word aloud with the device's built-in voice (the browser's speech synthesis).
 // Nothing is downloaded or sent anywhere; which languages work depends on the voices installed on the phone.
 
-const LANGUAGE_TAGS: Record<string, string> = { pl: "pl-PL", fr: "fr-FR", en: "en-GB", de: "de-DE", es: "es-ES", it: "it-IT", nl: "nl-NL", lv: "lv-LV", lt: "lt-LT" };
+const LANGUAGE_TAGS: Record<string, string> = { pl: "pl-PL", fr: "fr-FR", en: "en-GB", de: "de-DE", es: "es-ES", it: "it-IT", nl: "nl-NL", lv: "lv-LV", ja: "ja-JP", lt: "lt-LT" };
 
 /** BCP-47 tag for a deck id like "pl-en": the language being learned (the first part). */
 export const languageTag = (deckId: string): string => LANGUAGE_TAGS[deckId.split("-")[0]] ?? deckId.split("-")[0];
@@ -16,7 +16,7 @@ export function findVoice<V extends { lang: string }>(list: V[], tag: string): V
 }
 
 /** What to say for a card's word: parentheses are dropped ("pochodzić (z)" -> "pochodzić z"). */
-export const spokenText = (word: string): string => word.replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+export const spokenText = (word: string): string => (/[\u3040-\u30ff]/.test(word) ? word.replace(/\s*[(（][^)）]*[)）]/g, "").split(" / ")[0] : word).replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
 
 export const speechSupported = (): boolean => typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 

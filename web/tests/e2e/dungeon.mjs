@@ -26,7 +26,7 @@ ok((await page.$$(`${scr} .hero-pick`)).length === 2, "two heroes to choose from
 await page.tap(`${scr} .hero-pick >> nth=0`);
 await page.waitForSelector(`${scr} .hero-panel`);
 ok((await ev(() => window.__app.hero)) === "f", "the heroine is chosen");
-ok((await page.getAttribute(`${scr} .hero-panel .hero-img`, "src")).includes("art/heroes/f"), "her picture is shown");
+ok(((await page.getAttribute(`${scr} .hero-panel .hero-img`, "src")) ?? (await page.getAttribute(`${scr} .hero-panel .hero-img`, "data-src"))).match(/art\/heroes\/(layers\/)?f[_.]/) !== null, "her picture is shown (whole picture or her layers)");
 await page.waitForTimeout(150);
 await page.reload();
 await page.waitForSelector(".card");

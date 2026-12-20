@@ -23,18 +23,21 @@ const FR_ADJ_FORMS = ["ms", "fs", "mp", "fp"];
 const NL_TENSES = ["present", "past", "perfect"];
 const NL_GENDERS = ["de", "het"];
 const NL_ADJ_FORMS = ["base", "inflected", "comparative", "superlative"];
+// Japanese (language "ja"): one form per tense (no persons), written "かな (漢字)"; adjectives have six forms.
+const JA_TENSES = ["polite", "negative", "polite_negative", "past", "polite_past", "te"];
+const JA_ADJ_FORMS = ["present", "negative", "past", "past_negative", "te", "adverb"];
 // Latvian (language "lv"): tenses of 5 persons, nouns with 7 cases (+ declension number), adjectives with a definite set.
 const LV_TENSES = ["present", "past", "future"];
 const LV_GROUPS = ["1", "2", "3", "irregular"];
 const LV_GENDERS = ["m", "f", "pron"];
 const LV_ADJ = ["m", "f", "mp", "fp"];
 /** "fr" for French decks, "lv" for Latvian decks, "en" and "nl" (cards only, no tables), "pl" (the original table format) for everything else. */
-export const languageOf = (deck: string): string => { const c = deck.split("-")[0]; return c === "fr" || c === "lv" || c === "en" || c === "nl" ? c : c === "pl" || !/^[a-z]{2,3}$/.test(c) ? "pl" : "en"; };   // any other language (made by the AI): cards only, like English
+export const languageOf = (deck: string): string => { const c = deck.split("-")[0]; return c === "fr" || c === "lv" || c === "en" || c === "nl" || c === "ja" ? c : c === "pl" || !/^[a-z]{2,3}$/.test(c) ? "pl" : "en"; };   // any other language (made by the AI): cards only, like English
 
 /** ["lv", "lt"] for "lv-lt": the keys of the sentences in examples.json and sentences.json. */
 export const textKeys = (deck: string): [string, string] => { const p = deck.split("-"); return p.length === 2 && p.every((x) => /^[a-z]{2,3}$/.test(x)) ? [p[0], p[1]] : ["pl", "en"]; };
 /** The keys when only the language code is known (every deck so far: Latvian is explained in Lithuanian, the rest in English). */
-const keysOfLanguage = (language: string): [string, string] => [language, language === "lv" ? "lt" : language === "en" ? "pl" : language === "nl" ? "fr" : "en"];
+const keysOfLanguage = (language: string): [string, string] => [language, language === "lv" ? "lt" : language === "en" ? "pl" : language === "nl" || language === "ja" ? "fr" : "en"];
 
 /** Rename the old sentence keys "pl" / "en" to the deck's own (an answer made with an older prompt). */
 export function normaliseKeys(data: Json, keys: [string, string]): Json {
@@ -82,10 +85,12 @@ function dictionaryFormProblems(words: unknown[], verbs: unknown, existing: Set<
 
 export function validate(data: unknown, existingCards: Iterable<string> = [], language = "pl", keys: [string, string] = keysOfLanguage(language)): string[] {
   const [ka, kb] = keys;
-  const french = language === "fr" || language === "nl";
+  const japanese = language === "ja";
+  const french = language === "fr" || language === "nl" || japanese;
   const dutch = language === "nl";
-  const tenseKeys = dutch ? NL_TENSES : FR_TENSES, genderKeys = dutch ? NL_GENDERS : FR_GENDERS, adjKeys = dutch ? NL_ADJ_FORMS : FR_ADJ_FORMS;
-  const personsText = dutch ? "ik, jij, hij/zij/het, wij, jullie, zij" : "je, tu, il/elle, nous, vous, ils/elles";
+  const tenseKeys = japanese ? JA_TENSES : dutch ? NL_TENSES : FR_TENSES, genderKeys = dutch ? NL_GENDERS : FR_GENDERS, adjKeys = japanese ? JA_ADJ_FORMS : dutch ? NL_ADJ_FORMS : FR_ADJ_FORMS;
+  const personsText = japanese ? "one form: the verb does not change with the person" : dutch ? "ik, jij, hij/zij/het, wij, jullie, zij" : "je, tu, il/elle, nous, vous, ils/elles";
+  const perTense = japanese ? 1 : 6;
   const latvian = language === "lv";
   if (!isObj(data)) return ["The answer must be one JSON object with the keys words, verbs, nouns, adjectives, examples, sentences."];
   const errors: string[] = [];
@@ -134,8 +139,8 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
         } else if (part === "verbs" && french) {
           if (!isText(item.infinitive)) errors.push(`${where}: needs an "infinitive".`);
           const tenses = item.tenses;
-          if (!isObj(tenses)) errors.push(`${where}: needs "tenses" with ${tenseKeys.join(", ")} (6 forms each: ${personsText}).`);
-          else for (const t of tenseKeys) if (!forms(tenses[t], 6)) errors.push(`${where}: "tenses.${t}" must be 6 forms (${personsText}).`);
+          if (!isObj(tenses)) errors.push(`${where}: needs "tenses" with ${tenseKeys.join(", ")} (${perTense} form${perTense > 1 ? "s" : ""} each: ${personsText}).`);
+          else for (const t of tenseKeys) if (!forms(tenses[t], perTense)) errors.push(`${where}: "tenses.${t}" must be ${perTense} form${perTense > 1 ? "s" : ""} (${personsText}).`);
         } else if (part === "nouns" && french) {
           if (!isText(item.lemma) || !genderKeys.includes(item.gender as string) || !isText(item.singular) || !(item.plural === null || isText(item.plural))) {
             errors.push(dutch ? `${where}: needs "lemma", "gender" (de or het), "singular" (with its article, e.g. "het huis") and "plural" (or null).`

@@ -6,6 +6,8 @@
  * merge as words a person pastes in (`App.addWords`), so a bad answer is rejected, never half-added.
  */
 import { features } from "../features";
+import { sharedStore } from "./shared";
+import type { Json } from "./newwords";
 import { isLevel, levelText, themeRequest, withLevel } from "./prompt";
 
 export interface AiLanguage { code: string; name: string; native: string; letters?: string[] }
@@ -83,8 +85,10 @@ let provider: AiProvider | null = null;
 /** The built-in AI calls this when it is there. */
 export function setAiProvider(p: AiProvider | null): void { provider = p; }
 export const aiProvider = (): AiProvider | null => (provider && provider.ready() ? provider : null);
-/** True when the deck maker may show: the switch is on and an AI is there. */
-export const aiDecksAvailable = (): boolean => features.aiDecks && aiProvider() !== null;
+/** True when the deck maker may show: the switch is on and an AI or the shared database is there (a pack somebody made before costs no AI). */
+export const aiDecksAvailable = (): boolean => features.aiDecks && (aiProvider() !== null || sharedStore() !== null);
+/** True when "Write them with the AI" may show in Add words. */
+export const aiWordsAvailable = (): boolean => features.aiWords && aiProvider() !== null;
 
 // ------------------------------------------------------------------ the prompt
 
@@ -158,6 +162,8 @@ export interface MakeDeckOptions {
   perTheme?: number;
   retries?: number;
   onProgress?: (done: number, total: number) => void;
+  /** A batch was wrong and is being asked again (`attempt` 1 = the first retry). */
+  onRetry?: (theme: string, attempt: number) => void;
   signal?: AbortSignal;
 }
 export interface MakeDeckResult { added: number; failedThemes: string[]; stopped: "done" | "cancelled" | "unavailable" }
@@ -178,7 +184,7 @@ export async function makeDeck(o: MakeDeckOptions): Promise<MakeDeckResult> {
       let text: string;
       try { text = await o.provider.complete(prompt, o.signal); } catch { return { added, failedThemes, stopped: o.signal?.aborted ? "cancelled" : "unavailable" }; }
       const r = await o.add(text);
-      if (r.errors.length === 0) { ok = true; added += r.counts?.words ?? 0; } else prompt = retryPrompt(base, r.errors);
+      if (r.errors.length === 0) { ok = true; added += r.counts?.words ?? 0; } else if (attempt < retries) { prompt = retryPrompt(base, r.errors); o.onRetry?.(themes[i], attempt + 1); }
     }
     if (!ok) failedThemes.push(themes[i]);
     o.onProgress?.(i + 1, themes.length);
@@ -187,3 +193,62 @@ export async function makeDeck(o: MakeDeckOptions): Promise<MakeDeckResult> {
 }
 
 export { levelText };
+
+
+// ------------------------------------------------------------------ words added later (Add words)
+
+/** Join the checked answers of several batches into one answer: words, tables and sentences in a row, examples together. */
+export function mergeAnswers(parts: Json[]): Json {
+  const out: Json = { words: [], verbs: [], nouns: [], adjectives: [], examples: {}, sentences: [] };
+  for (const p of parts) {
+    for (const k of ["words", "verbs", "nouns", "adjectives", "sentences"]) if (Array.isArray(p[k])) (out[k] as unknown[]).push(...(p[k] as unknown[]));
+    if (p.examples && typeof p.examples === "object") Object.assign(out.examples as object, p.examples);
+  }
+  return out;
+}
+
+/** How many words one request to the AI asks for (long answers go wrong more often). */
+export const WORDS_PER_REQUEST = 10;
+
+/** Split a count into requests of at most WORDS_PER_REQUEST: 25 -> [10, 10, 5]. */
+export function splitCount(n: number): number[] {
+  const out: number[] = [];
+  for (let left = Math.max(0, Math.floor(n)); left > 0; left -= WORDS_PER_REQUEST) out.push(Math.min(WORDS_PER_REQUEST, left));
+  return out;
+}
+
+export interface WriteWordsOptions {
+  provider: AiProvider;
+  /** One prompt per request; it is given the words the earlier requests wrote, so none repeats. */
+  prompts: ((written: string[]) => string)[];
+  /** Check one answer (`App.reviewWords`): the problems, or the data. */
+  check: (text: string) => { errors: string[]; data?: Json };
+  retries?: number;
+  onProgress?: (done: number, total: number) => void;
+  onRetry?: (attempt: number) => void;
+  signal?: AbortSignal;
+}
+export interface WriteWordsResult { data: Json | null; failed: number; stopped: "done" | "cancelled" | "unavailable" }
+
+/** Ask for the words request by request; the checked answers come back as one (null when nothing was written). */
+export async function writeWords(o: WriteWordsOptions): Promise<WriteWordsResult> {
+  const parts: Json[] = [], written: string[] = [];
+  let failed = 0;
+  const retries = o.retries ?? 2;
+  o.onProgress?.(0, o.prompts.length);
+  for (let i = 0; i < o.prompts.length; i++) {
+    if (o.signal?.aborted) return { data: parts.length ? mergeAnswers(parts) : null, failed, stopped: "cancelled" };
+    const base = o.prompts[i](written);
+    let prompt = base, ok = false;
+    for (let attempt = 0; attempt <= retries && !ok; attempt++) {
+      let text: string;
+      try { text = await o.provider.complete(prompt, o.signal); } catch { return { data: parts.length ? mergeAnswers(parts) : null, failed, stopped: o.signal?.aborted ? "cancelled" : "unavailable" }; }
+      const r = o.check(text);
+      if (!r.errors.length && r.data) { ok = true; parts.push(r.data); for (const w of (r.data.words as { word?: unknown }[] | undefined) ?? []) written.push(String(w.word)); }
+      else if (attempt < retries) { prompt = retryPrompt(base, r.errors); o.onRetry?.(attempt + 1); }
+    }
+    if (!ok) failed++;
+    o.onProgress?.(i + 1, o.prompts.length);
+  }
+  return { data: parts.length ? mergeAnswers(parts) : null, failed, stopped: "done" };
+}

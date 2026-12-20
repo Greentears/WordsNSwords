@@ -5,7 +5,7 @@ import { fold } from "./core/text";
 import { ARCHIVED, FlashcardDeck, orderedCategories, parseWords, wordToJson } from "./core/deck";
 import { updateSession, type Stats } from "./core/stats";
 import { isLevel } from "./core/prompt";
-import { ensureDict, isUiLang, langOfBrowser, langOfDeck, setUiLang, uiLang, type UiLang } from "./i18n";
+import { ensureDict, isShippedLang, isUiLang, langOfBrowser, langOfDeck, setDictCache, setUiLang, uiLang, type UiLang } from "./i18n";
 import { counters, newerDungeon, sameDungeon, subCounters, sumOthers, type Counters } from "./core/extras";
 import type { LvAdjective, LvNoun, LvVerb, FrAdjective, FrNoun, FrVerb, Adjective, Example, Noun, SentenceItem, Verb } from "./core/tables";
 import { GameManager, type Repository } from "./dungeon";
@@ -16,7 +16,7 @@ import { applyOps, cleanOps, compactOps, deletedWords, sameOps, unionOps, type E
 import { docId, loadConfig, loadManifest, unionAdditions, type SyncData } from "./core/cloud";
 import { ProgressTracker } from "./core/progress";
 import { deriveTables, withAdditions } from "./core/derive";
-import { DEFAULT_DECK, languageInfo, userSlug } from "./core/languages";
+import { DEFAULT_DECK, languageInfo, userSlug, ADMIN_SLUG } from "./core/languages";
 import { checkAndMerge, emptyDeck, reviewAnswer, languageOf, textKeys, type Counts, type DeckData, type Json } from "./core/newwords";
 import { decksOf, loadRepoTables, repoCards, seedCards, templateDecks } from "./repo";
 import { CloudSync, type SyncHost } from "./sync";
@@ -26,8 +26,13 @@ import { publishCard, type Card, type Me } from "./core/friends";
 import { isRudeName } from "./core/namefilter";
 import { claimName, deleteAccountData, getProfile, type ClaimResult, type Profile } from "./core/account";
 import { setCloudAuth, type CloudConfig } from "./core/cloud";
+import { cloudSharedStore, setSharedStore } from "./core/shared";
 import { cleanPending, flushReports, makeReport, sendReport, PENDING_MAX, type PendingReport, type ReportKind } from "./core/reports";
 import { lookupWord, type DictCache, type DictEntry, type Lookup } from "./core/dictionary";
+
+// menus the built-in AI translated into other languages are kept on the phone (ui/uitranslate.ts)
+setDictCache({ load: async (lang) => { const k = await kvGet<{ dict: Record<string, string>; name: string }>(`ui-dict:${lang}`); return k?.dict ? { dict: k.dict, name: k.name } : undefined; } });
+const RTL = new Set(["ar", "he", "fa"]);
 
 export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean; friendsHidden: boolean }
 export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false, friendsHidden: false };
@@ -140,6 +145,7 @@ export class App {
     await app.prepareUiLang(app.settings.deck);
     app.applyUiLang(app.settings.deck);
     app.cloud = await loadConfig();
+    setSharedStore(app.cloud ? cloudSharedStore(app.cloud) : null);
     if (app.cloud) await app.resumeSession();
     if (app.settings.user.trim()) await app.openUser(app.settings.user, false);
     await app.prepareUiLang();
@@ -261,10 +267,14 @@ export class App {
     return isUiLang(chosen) ? chosen : deck ? langOfDeck(deck) : langOfBrowser();
   }
   /** Load the translations of the menu language (a download the first time, then the copy kept on the phone). */
-  async prepareUiLang(deck: string = this.deckId): Promise<void> { await ensureDict(this.uiLangFor(deck)); }
+  async prepareUiLang(deck: string = this.deckId): Promise<void> {
+    // a language the menus were translated into by the AI earlier is kept on the phone: look for it before choosing
+    for (const code of [this.settings.uiLang, deck.split("-")[1], navigator.language.slice(0, 2).toLowerCase()]) if (code && !isShippedLang(code)) await ensureDict(code);
+    await ensureDict(this.uiLangFor(deck));
+  }
   applyUiLang(deck: string = this.deckId): void {
     setUiLang(this.uiLangFor(deck));
-    if (typeof document !== "undefined") document.documentElement.lang = uiLang();
+    if (typeof document !== "undefined") { document.documentElement.lang = uiLang(); document.documentElement.dir = RTL.has(uiLang()) ? "rtl" : "ltr"; }
   }
 
   /** Change the menu language ("" = automatic); the app restarts to show it. */
@@ -449,7 +459,7 @@ export class App {
       else return "choose";
     } else {
       this.deckId = deck || this.settings.deck || DEFAULT_DECK;
-      this.availableDecks = [this.deckId];
+      this.availableDecks = slug === ADMIN_SLUG ? await templateDecks() : [this.deckId];   // the test name can switch between every language
     }
     this.inRepo = !!listed && listed.includes(this.deckId);
     this.settings.deck = this.deckId;

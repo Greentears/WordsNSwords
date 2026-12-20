@@ -1,0 +1,576 @@
+[
+  {
+    "word": "こんにちは",
+    "translation": "bonjour (en journée)",
+    "sentence": "こんにちは、おげんきですか。",
+    "sentence_translation": "Bonjour, comment allez-vous ?"
+  },
+  {
+    "word": "おはよう",
+    "translation": "bonjour (le matin) / salut (matin)"
+  },
+  {
+    "word": "こんばんは",
+    "translation": "bonsoir"
+  },
+  {
+    "word": "さようなら",
+    "translation": "au revoir"
+  },
+  {
+    "word": "ありがとう",
+    "translation": "merci",
+    "sentence": "ほんとうに ありがとう。",
+    "sentence_translation": "Merci beaucoup."
+  },
+  {
+    "word": "すみません",
+    "translation": "excusez-moi / pardon / merci",
+    "sentence": "すみません、えきは どこですか。",
+    "sentence_translation": "Excusez-moi, où est la gare ?"
+  },
+  {
+    "word": "ごめんなさい",
+    "translation": "désolé(e)"
+  },
+  {
+    "word": "はい",
+    "translation": "oui"
+  },
+  {
+    "word": "いいえ",
+    "translation": "non"
+  },
+  {
+    "word": "おねがいします (お願いします)",
+    "translation": "s'il vous plaît / je vous prie"
+  },
+  {
+    "word": "いただきます",
+    "translation": "bon appétit (avant de manger)"
+  },
+  {
+    "word": "おやすみなさい",
+    "translation": "bonne nuit"
+  },
+  {
+    "word": "です",
+    "translation": "être (poli) / c'est",
+    "sentence": "わたしは がくせいです。",
+    "sentence_translation": "Je suis étudiant(e)."
+  },
+  {
+    "word": "わたし (私)",
+    "translation": "je / moi",
+    "sentence": "わたしは フランスじんです。",
+    "sentence_translation": "Je suis français(e)."
+  },
+  {
+    "word": "あなた",
+    "translation": "tu / vous"
+  },
+  {
+    "word": "かれ (彼)",
+    "translation": "il / petit ami"
+  },
+  {
+    "word": "かのじょ (彼女)",
+    "translation": "elle / petite amie"
+  },
+  {
+    "word": "ともだち (友達)",
+    "translation": "l'ami(e)",
+    "sentence": "ともだちと えいがを みます。",
+    "sentence_translation": "Je regarde un film avec un ami."
+  },
+  {
+    "word": "かぞく (家族)",
+    "translation": "la famille",
+    "sentence": "わたしの かぞくは よにんです。",
+    "sentence_translation": "Ma famille compte quatre personnes."
+  },
+  {
+    "word": "おかあさん (お母さん)",
+    "translation": "la mère"
+  },
+  {
+    "word": "おとうさん (お父さん)",
+    "translation": "le père"
+  },
+  {
+    "word": "せんせい (先生)",
+    "translation": "le professeur",
+    "sentence": "せんせいは にほんじんです。",
+    "sentence_translation": "Le professeur est japonais."
+  },
+  {
+    "word": "がくせい (学生)",
+    "translation": "l'étudiant(e)"
+  },
+  {
+    "word": "ひと (人)",
+    "translation": "la personne"
+  },
+  {
+    "word": "こども (子供)",
+    "translation": "l'enfant"
+  },
+  {
+    "word": "みず (水)",
+    "translation": "l'eau",
+    "sentence": "みずを ください。",
+    "sentence_translation": "De l'eau, s'il vous plaît."
+  },
+  {
+    "word": "おちゃ (お茶)",
+    "translation": "le thé",
+    "sentence": "おちゃを のみます。",
+    "sentence_translation": "Je bois du thé."
+  },
+  {
+    "word": "コーヒー",
+    "translation": "le café",
+    "sentence": "あさ コーヒーを のみます。",
+    "sentence_translation": "Le matin, je bois du café."
+  },
+  {
+    "word": "ごはん (ご飯)",
+    "translation": "le riz / le repas"
+  },
+  {
+    "word": "パン",
+    "translation": "le pain"
+  },
+  {
+    "word": "さかな (魚)",
+    "translation": "le poisson"
+  },
+  {
+    "word": "にく (肉)",
+    "translation": "la viande"
+  },
+  {
+    "word": "やさい (野菜)",
+    "translation": "les légumes"
+  },
+  {
+    "word": "たまご (卵)",
+    "translation": "l'œuf"
+  },
+  {
+    "word": "くだもの (果物)",
+    "translation": "le fruit"
+  },
+  {
+    "word": "りんご",
+    "translation": "la pomme"
+  },
+  {
+    "word": "ほん (本)",
+    "translation": "le livre",
+    "sentence": "これは にほんごの ほんです。",
+    "sentence_translation": "C'est un livre de japonais."
+  },
+  {
+    "word": "ペン",
+    "translation": "le stylo"
+  },
+  {
+    "word": "かばん",
+    "translation": "le sac"
+  },
+  {
+    "word": "くるま (車)",
+    "translation": "la voiture"
+  },
+  {
+    "word": "でんしゃ (電車)",
+    "translation": "le train"
+  },
+  {
+    "word": "えき (駅)",
+    "translation": "la gare",
+    "sentence": "えきは どこですか。",
+    "sentence_translation": "Où est la gare ?"
+  },
+  {
+    "word": "いえ (家)",
+    "translation": "la maison",
+    "sentence": "わたしの いえは ちいさいです。",
+    "sentence_translation": "Ma maison est petite."
+  },
+  {
+    "word": "がっこう (学校)",
+    "translation": "l'école",
+    "sentence": "まいにち がっこうへ いきます。",
+    "sentence_translation": "Je vais à l'école tous les jours."
+  },
+  {
+    "word": "びょういん (病院)",
+    "translation": "l'hôpital"
+  },
+  {
+    "word": "みせ (店)",
+    "translation": "le magasin"
+  },
+  {
+    "word": "しごと (仕事)",
+    "translation": "le travail"
+  },
+  {
+    "word": "おかね (お金)",
+    "translation": "l'argent",
+    "sentence": "おかねが ありません。",
+    "sentence_translation": "Je n'ai pas d'argent."
+  },
+  {
+    "word": "でんわ (電話)",
+    "translation": "le téléphone"
+  },
+  {
+    "word": "ねこ (猫)",
+    "translation": "le chat",
+    "sentence": "ねこが すきです。",
+    "sentence_translation": "J'aime les chats."
+  },
+  {
+    "word": "いぬ (犬)",
+    "translation": "le chien"
+  },
+  {
+    "word": "きょう (今日)",
+    "translation": "aujourd'hui",
+    "sentence": "きょうは あついです。",
+    "sentence_translation": "Aujourd'hui, il fait chaud."
+  },
+  {
+    "word": "あした (明日)",
+    "translation": "demain",
+    "sentence": "あした ともだちに あいます。",
+    "sentence_translation": "Demain, je rencontre un ami."
+  },
+  {
+    "word": "きのう (昨日)",
+    "translation": "hier"
+  },
+  {
+    "word": "いま (今)",
+    "translation": "maintenant"
+  },
+  {
+    "word": "あさ (朝)",
+    "translation": "le matin"
+  },
+  {
+    "word": "ひる (昼)",
+    "translation": "midi / la journée"
+  },
+  {
+    "word": "よる (夜)",
+    "translation": "le soir / la nuit"
+  },
+  {
+    "word": "まいにち (毎日)",
+    "translation": "tous les jours"
+  },
+  {
+    "word": "にほん (日本)",
+    "translation": "le Japon"
+  },
+  {
+    "word": "フランス",
+    "translation": "la France"
+  },
+  {
+    "word": "にほんご (日本語)",
+    "translation": "le japonais",
+    "sentence": "にほんごを べんきょうします。",
+    "sentence_translation": "J'étudie le japonais."
+  },
+  {
+    "word": "いち (一)",
+    "translation": "un (1)"
+  },
+  {
+    "word": "に (二)",
+    "translation": "deux (2)"
+  },
+  {
+    "word": "さん (三)",
+    "translation": "trois (3)"
+  },
+  {
+    "word": "よん (四)",
+    "translation": "quatre (4)"
+  },
+  {
+    "word": "ご (五)",
+    "translation": "cinq (5)"
+  },
+  {
+    "word": "ろく (六)",
+    "translation": "six (6)"
+  },
+  {
+    "word": "なな (七)",
+    "translation": "sept (7)"
+  },
+  {
+    "word": "はち (八)",
+    "translation": "huit (8)"
+  },
+  {
+    "word": "きゅう (九)",
+    "translation": "neuf (9)"
+  },
+  {
+    "word": "じゅう (十)",
+    "translation": "dix (10)"
+  },
+  {
+    "word": "ひゃく (百)",
+    "translation": "cent (100)"
+  },
+  {
+    "word": "なに (何)",
+    "translation": "quoi / que"
+  },
+  {
+    "word": "だれ (誰)",
+    "translation": "qui"
+  },
+  {
+    "word": "どこ",
+    "translation": "où",
+    "sentence": "トイレは どこですか。",
+    "sentence_translation": "Où sont les toilettes ?"
+  },
+  {
+    "word": "いつ",
+    "translation": "quand"
+  },
+  {
+    "word": "いくら",
+    "translation": "combien (prix)",
+    "sentence": "これは いくらですか。",
+    "sentence_translation": "C'est combien ?"
+  },
+  {
+    "word": "これ",
+    "translation": "ceci / ça (près de moi)",
+    "sentence": "これは なんですか。",
+    "sentence_translation": "Qu'est-ce que c'est ?"
+  },
+  {
+    "word": "それ",
+    "translation": "cela (près de toi)"
+  },
+  {
+    "word": "あれ",
+    "translation": "cela (là-bas)"
+  },
+  {
+    "word": "ここ",
+    "translation": "ici"
+  },
+  {
+    "word": "とても",
+    "translation": "très",
+    "sentence": "とても おいしいです。",
+    "sentence_translation": "C'est très bon."
+  },
+  {
+    "word": "ちょっと",
+    "translation": "un peu"
+  },
+  {
+    "word": "でも",
+    "translation": "mais"
+  },
+  {
+    "word": "そして",
+    "translation": "et puis / et"
+  },
+  {
+    "word": "たべる (食べる)",
+    "translation": "manger",
+    "sentence": "まいにち やさいを たべます。",
+    "sentence_translation": "Je mange des légumes tous les jours."
+  },
+  {
+    "word": "のむ (飲む)",
+    "translation": "boire",
+    "sentence": "みずを のみます。",
+    "sentence_translation": "Je bois de l'eau."
+  },
+  {
+    "word": "みる (見る)",
+    "translation": "voir / regarder",
+    "sentence": "テレビを みます。",
+    "sentence_translation": "Je regarde la télévision."
+  },
+  {
+    "word": "いく (行く)",
+    "translation": "aller",
+    "sentence": "あした がっこうへ いきます。",
+    "sentence_translation": "Demain, je vais à l'école."
+  },
+  {
+    "word": "くる (来る)",
+    "translation": "venir",
+    "sentence": "ともだちが うちに きます。",
+    "sentence_translation": "Un ami vient chez moi."
+  },
+  {
+    "word": "する",
+    "translation": "faire",
+    "sentence": "しごとを します。",
+    "sentence_translation": "Je travaille. (je fais mon travail)"
+  },
+  {
+    "word": "べんきょうする (勉強する)",
+    "translation": "étudier",
+    "sentence": "まいにち にほんごを べんきょうします。",
+    "sentence_translation": "J'étudie le japonais tous les jours."
+  },
+  {
+    "word": "かく (書く)",
+    "translation": "écrire"
+  },
+  {
+    "word": "よむ (読む)",
+    "translation": "lire",
+    "sentence": "きのう ほんを よみました。",
+    "sentence_translation": "Hier, j'ai lu un livre."
+  },
+  {
+    "word": "はなす (話す)",
+    "translation": "parler"
+  },
+  {
+    "word": "あう (会う)",
+    "translation": "rencontrer"
+  },
+  {
+    "word": "かう (買う)",
+    "translation": "acheter",
+    "sentence": "パンを かいます。",
+    "sentence_translation": "J'achète du pain."
+  },
+  {
+    "word": "きく (聞く)",
+    "translation": "écouter / entendre"
+  },
+  {
+    "word": "ねる (寝る)",
+    "translation": "dormir / se coucher"
+  },
+  {
+    "word": "おきる (起きる)",
+    "translation": "se lever"
+  },
+  {
+    "word": "はたらく (働く)",
+    "translation": "travailler"
+  },
+  {
+    "word": "かえる (帰る)",
+    "translation": "rentrer (chez soi)"
+  },
+  {
+    "word": "ある",
+    "translation": "il y a / exister (choses)",
+    "sentence": "つくえの うえに ほんが あります。",
+    "sentence_translation": "Il y a un livre sur le bureau."
+  },
+  {
+    "word": "まつ (待つ)",
+    "translation": "attendre"
+  },
+  {
+    "word": "あそぶ (遊ぶ)",
+    "translation": "jouer / s'amuser"
+  },
+  {
+    "word": "おおきい (大きい)",
+    "translation": "grand",
+    "sentence": "おおきい いえですね。",
+    "sentence_translation": "C'est une grande maison, n'est-ce pas ?"
+  },
+  {
+    "word": "ちいさい (小さい)",
+    "translation": "petit"
+  },
+  {
+    "word": "あたらしい (新しい)",
+    "translation": "nouveau / neuf"
+  },
+  {
+    "word": "ふるい (古い)",
+    "translation": "vieux (chose)"
+  },
+  {
+    "word": "たかい (高い)",
+    "translation": "cher / haut"
+  },
+  {
+    "word": "やすい (安い)",
+    "translation": "bon marché"
+  },
+  {
+    "word": "おいしい (美味しい)",
+    "translation": "délicieux",
+    "sentence": "この りんごは おいしいです。",
+    "sentence_translation": "Cette pomme est délicieuse."
+  },
+  {
+    "word": "あつい (暑い)",
+    "translation": "chaud (temps)"
+  },
+  {
+    "word": "さむい (寒い)",
+    "translation": "froid (temps)"
+  },
+  {
+    "word": "たのしい (楽しい)",
+    "translation": "amusant / agréable"
+  },
+  {
+    "word": "むずかしい (難しい)",
+    "translation": "difficile"
+  },
+  {
+    "word": "いい (良い)",
+    "translation": "bon / bien"
+  },
+  {
+    "word": "きれい (綺麗)",
+    "translation": "joli / propre"
+  },
+  {
+    "word": "しずか (静か)",
+    "translation": "calme",
+    "sentence": "ここは しずかです。",
+    "sentence_translation": "C'est calme ici."
+  },
+  {
+    "word": "げんき (元気)",
+    "translation": "en forme"
+  },
+  {
+    "word": "ゆうめい (有名)",
+    "translation": "célèbre"
+  },
+  {
+    "word": "すき (好き)",
+    "translation": "aimé (j'aime)"
+  },
+  {
+    "word": "かんたん (簡単)",
+    "translation": "facile / simple"
+  },
+  {
+    "word": "べんり (便利)",
+    "translation": "pratique"
+  }
+]

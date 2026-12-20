@@ -9,6 +9,57 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.84.1
+- **Test name "Admin":** type the name `Admin` on the start screen to open the starter deck of any language (More → Profile → Language → Change) without touching your own names. It keeps its progress on that phone only, nothing online.
+
+## 1.84.0
+- **New starter deck: Japanese → French (`ja-fr`).** About 125 beginner words (greetings, family, food, places, time, numbers, question words), 21 verbs, 19 adjectives, examples and 16 practice sentences. Words are written in kana with the kanji in brackets, like `たべる (食べる)`.
+- **Japanese grammar and tenses.** Verb tables show one form per tense (no persons): polite -masu, plain negative -nai, polite negative -masen, plain past -ta, polite past -mashita and te-form, for ichidan, godan and irregular verbs. です has its own table. i-adjectives and na-adjectives show present, negative, past, past negative, te-form and adverb. The grammar quiz asks these forms.
+- **Typed answers accept kana, kanji, katakana or romaji** (`taberu`, `たべる`, `食べる`, `タベル`), in cards, quizzes, the dungeon and the grammar quiz.
+- **Hiragana and katakana table:** the あ button on every card of a Japanese deck, and a row in More. Basic, voiced and combined sounds, a Hiragana / Katakana switch, romaji on or off, tap a letter to hear it, and short notes on long vowels, small っ, katakana and particles.
+- Also: speech uses a Japanese voice and reads only the kana of a card; the "Add words" prompt and 71 extra words (with verb and adjective tables) for Japanese. Menu texts are translated into Polish, Lithuanian and French (my own translations, not checked by native speakers).
+
+## 1.83.1
+
+- **The layered hero is switched off again** (the thumb looked as if it was in front of the sword). The hero uses his whole pictures as before; the layer code stays, and `src/herolayers.json` is empty. A new version will be shown before it comes back.
+
+## 1.83.0
+
+- **The hero holds his weapon (layers on).** For the girl and the boy, with or without armour, the hero is now drawn as layers: the body, the weapon's own icon with its handle on the hand, and the hand drawn again over the handle, so the sword is really held. It was made from the current pictures (the hanging hand is the fist), so every sword and every armour combines without a picture of its own. It is used for the Wooden Sword, Iron Sword, Steel Blade, Runed Blade and Dragon Fang; every other weapon keeps the old pictures until its handle point is added to `src/herolayers.json`. New layer pictures go in `public/art/heroes/layers/`.
+- Gear screen and Buy/Sell fixes of 1.82.0 are unchanged.
+
+## 1.82.0
+
+- **New Gear screen.** The sword and the armour are big square boxes on the left (half and half), the charm and the companion small boxes under them, and the whole hero stands on the right with the companion at his feet.
+- **Buy / Sell was unreadable on light themes** (Candy and the other light ones): the dungeon is dark, but the switch kept a pale background, so the label you had not chosen was pale on pale. The dungeon now sets its own surface colours.
+- **Iron Sword** stands upright on the same 64 x 128 canvas as the other blades (it was the only one drawn diagonally on a square), so it is the same size everywhere.
+- **Layered hero (off until layers exist).** `src/herolayers.json` describes, per gender, a body picture per armour (`bare` and the armour's key), the fist polygon and the grip point. The weapon's icon is placed with its handle on the grip point and the fist (a copy of the body clipped to the polygon) is drawn over it, so the hero holds the weapon. Without an entry the old whole pictures are used. Tests: `tests/herolayers.test.ts`.
+
+## 1.81.0
+
+- **What the AI writes once is kept for everybody (switched off for now).** New shared store (`core/shared.ts`): menu translations, language packs and pair corrections are looked up in the database before any AI is asked, and offered to it afterwards. A phone can only read `shared/<id>`; it writes to `shared_pending` (create-only), and you copy a good document into `shared` in the Firebase console. A "Report a bad translation" button (Menu language) writes to `shared_reports`. **New Firestore rules: publish `firestore.rules` (or the strict file) again.**
+- **Starter decks from language packs (`core/packs.ts`, `core/concepts.ts`).** One list of numbered concepts per level (93 for A1, the first list) and one pack per language: the word and example sentence of each concept. A deck for any pair is the two packs joined, so 36 languages need 36 packs, not 1,260 decks. Both directions share the packs; a pair correction wins over the packs; a word repeated in a language is skipped. Levels without concepts still use the old way (the AI writes the deck).
+- Checked in a browser with a fake AI and a fake database: the first user spent 48 AI requests (menus and both packs); a second user got the same menus and deck with 0.
+- Tests: `tests/packs.test.ts`.
+
+## 1.80.0
+
+- **Menus in any language (switched off for now).** When the built-in AI exists, choosing a menu language the app has no translation for (Profile → Menu language → "Other language…", or the language you speak when starting a new deck) makes the AI translate all menus and texts. It asks 40 texts at a time with the waiting screen, checks every answer (the `{}` places must be kept, otherwise it asks again), and saves after each request, so a stopped try continues where it left off. The translation is kept on the phone, so the AI is only needed once per language. Arabic, Hebrew and Persian switch the page to right-to-left. Polish, Lithuanian and French stay shipped files.
+- The menu translations are not in the database: they are `web/public/i18n/{pl,lt,fr}.json`.
+
+## 1.79.0
+
+- **"Write them with the AI" in Add words** (prepared, switched OFF: `features.aiWords` in `web/src/features.ts`, and nothing
+  shows until the built-in AI registers itself): for "My new words" and "Words by theme" (and "Common words" once the built-in
+  list is used up) the AI is asked in requests of 10 words, with the waiting screen, a retry when an answer is wrong, and
+  Cancel (what is written so far is kept). Theme and common words still go through the review list before they are added.
+
+## 1.78.0
+
+- **Waiting screen while the AI writes a deck** (still switched off with the deck maker): a progress bar, the words as
+  they arrive, a line "Trying again…" when a batch is asked again, the app's learning tips changing every 7 seconds, and
+  Cancel (the words already written are kept).
+
 ## 1.77.1
 
 - Build only: the Dungeon browser test no longer depends on font widths (it scrolls the 4th chip into view itself); on the

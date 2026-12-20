@@ -13,6 +13,8 @@ import { STAT_KEYS, STAT_NAMES, DESCRIPTIONS as STAT_DESCRIPTIONS, effectText } 
 import { traits } from "../dungeon/bestiary";
 import { todoStrip, worldScreen } from "./dungeonmap";
 import { dailyPending } from "../core/dungeonmap";
+import HERO_LAYERS from "../herolayers.json";
+import { planHero, type HeroLayers } from "../core/herolayers";
 import { artUrl, hasArt, heroArt, heroChoiceAvailable, sceneKey } from "../art";
 import { accentRow, answerInput } from "./quiz";
 import { languageInfo } from "../core/languages";
@@ -71,6 +73,14 @@ export function dungeonScreen(shell: Shell) {
   /** The hero picture for his gender and the weapon and armor he wears (hero.png before there was art). */
   const heroImg = (cls = "") => {
     const worn = gm().inventory.equipped;
+    const plan = planHero(HERO_LAYERS as unknown as HeroLayers, app.hero, worn[ARMOR] ?? null, worn[WEAPON] ?? null);
+    if (plan) {   // layers: body, the weapon, and the fist over it (see core/herolayers.ts)
+      const url = (f: string) => `${artUrl("heroes", "layers/" + f.replace(/\.webp$/, ""))}`;
+      return h("div", { class: "hero-img hero-stack " + cls, role: "img", "aria-label": "Your hero", "data-src": url(plan.body) },
+        h("img", { src: url(plan.body), alt: "", draggable: false }),
+        plan.weapon ? h("img", { class: "hero-weapon", src: artUrl("items", plan.weapon.key), alt: "", draggable: false, style: plan.weapon.style }) : null,
+        plan.fist ? h("img", { class: "hero-fist", src: url(plan.body), alt: "", draggable: false, style: { "clip-path": plan.fist } }) : null);
+    }
     const src = heroArt(app.hero, !!worn[WEAPON], !!worn[ARMOR]) ?? "hero.png";
     return h("img", { class: "hero-img " + cls, src, alt: "Your hero", draggable: false });
   };
@@ -186,7 +196,7 @@ export function dungeonScreen(shell: Shell) {
     root.append(worldScreen(list, selected, {
       back: () => go("map"), select: (k) => { selected = k; },
       open: (k) => { selected = k; go("map"); },
-      heroSrc: () => heroImg().getAttribute("src") ?? "hero.png",
+      heroSrc: () => { const e = heroImg(); return e.getAttribute("src") ?? e.getAttribute("data-src") ?? "hero.png"; },
     }));
   }
 
@@ -873,7 +883,7 @@ export function dungeonScreen(shell: Shell) {
     const stash = [...inv.owned].map((k) => ITEMS[k]).filter((it) => !inv.is_equipped(it.key));
     root.append(h("div", { class: "scroll-body stack" },
       h("header", { class: "top row-top" }, h("button", { class: "btn small", type: "button", onclick: () => go("map") }, "‹ Map"), h("h1", null, "Gear"), h("span", { class: "coins" }, pic("coins", "🪙"), ` ${p.coins}`)),
-      h("div", { class: "doll" + (hasArt("ui", "panel") ? " framed" : "") }, slot("weapon"), h("div", { class: "doll-mid" }, slot("companion"), slot("armor")), slot("charm"),
+      h("div", { class: "doll" + (hasArt("ui", "panel") ? " framed" : "") }, h("div", { class: "doll-left" }, slot("weapon"), slot("armor"), slot("charm"), slot("companion")),
         h("div", { class: "doll-hero" }, heroImg("hero-big"),
           inv.equipped.companion ? h("span", { class: "doll-pet" }, itemIcon(ITEMS[inv.equipped.companion])) : null)),
       h("div", { class: "panel" }, h("div", { class: "name-line" }, h("b", null, `${p.name} · Level ${p.level}`), titleButton("inline")),

@@ -54,6 +54,34 @@ service cloud.firestore {
                     && request.resource.data.created is string && request.resource.data.created.size() < 40;
     }
 
+    // What the built-in AI wrote once, kept for everybody (see web/src/core/shared.ts). `shared/<kind>__<key>` can be READ by any signed-in
+    // account and is never written from an app: the owner copies a good document from `shared_pending` into it in the Firebase console.
+    // `shared_pending/<uid>__<id>` and `shared_reports/<uid>__<id>` are create-only (one per account and thing), nobody reads them from an app.
+    match /shared/{id} {
+      allow get: if request.auth != null;
+      allow list, create, update, delete: if false;
+    }
+    match /shared_pending/{id} {
+      allow get, list, update, delete: if false;
+      allow create: if request.auth != null
+                    && id.matches(request.auth.uid + '__.*')
+                    && request.resource.data.keys().hasOnly(['uid', 'kind', 'data', 'created'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.kind in ['menu', 'pack', 'pair']
+                    && request.resource.data.data is string && request.resource.data.data.size() < 600000
+                    && request.resource.data.created is string && request.resource.data.created.size() < 40;
+    }
+    match /shared_reports/{id} {
+      allow get, list, update, delete: if false;
+      allow create: if request.auth != null
+                    && id.matches(request.auth.uid + '__.*')
+                    && request.resource.data.keys().hasOnly(['uid', 'target', 'note', 'created'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.target is string && request.resource.data.target.size() < 80
+                    && request.resource.data.note is string && request.resource.data.note.size() <= 300
+                    && request.resource.data.created is string && request.resource.data.created.size() < 40;
+    }
+
     // Friends (see web/src/core/friends.ts). `friends/<ownerUid>__<otherUid>` is one person's half of a friendship: when both halves exist
     // the two are friends. Either of the two can delete both halves (say no, cancel, remove). Nobody can list people: only your own halves
     // and the halves that point at you.

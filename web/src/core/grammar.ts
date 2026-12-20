@@ -1,5 +1,6 @@
 // Grammar quiz: fill in the blank with the right ending, case or tense (Polish and French). Port of desktop/grammar.py.
-import { plPastPersons, FR_SET, grammarSet, LV_ADJ_KEYS, LV_CASES, LV_CASE_NAMES, LV_IMPERATIVE, LV_PERSONS, LV_TENSES, LV_TENSE_LABELS, expandOptional } from "./tables";
+import { japaneseMatches } from "./japanese";
+import { plPastPersons, FR_SET, grammarSet, hasStringTables, LV_ADJ_KEYS, LV_CASES, LV_CASE_NAMES, LV_IMPERATIVE, LV_PERSONS, LV_TENSES, LV_TENSE_LABELS, expandOptional } from "./tables";
 import type { GrammarSet, Adjective, FrAdjective, FrNoun, FrVerb, LvAdjective, LvNoun, LvVerb, Noun, Verb } from "./tables";
 
 export const CATEGORIES = ["verbs", "nouns", "adjectives"] as const;
@@ -94,11 +95,11 @@ function frVerbs(verbs: Record<string, FrVerb[]>, set: GrammarSet = FR_SET): Que
     const inf = v.infinitive ?? card;
     for (const tense of set.tenses) {
       const forms = v.tenses[tense];
-      if (!(Array.isArray(forms) && forms.length === 6)) continue;
+      if (!(Array.isArray(forms) && forms.length === set.persons)) continue;
       for (const form of forms) {
         const m = set.subject.exec(form);
         const subject = m ? m[0] : "";
-        const answers = expandOptional(form.slice(subject.length)).filter(Boolean);
+        const answers = set.japanese ? [form] : expandOptional(form.slice(subject.length)).filter(Boolean);   // Japanese: "たべます (食べます)" is one answer with two spellings
         if (answers.length) out.push(q("verbs", card, `${subject}___`, `${inf} · ${set.tenseLabels[tense]}`, "", answers));
       }
     }
@@ -189,7 +190,7 @@ export interface Tables {
 export function buildPool(language: string, t: Tables): Pool {
   if (language === "lv") return { verbs: lvVerbs(t.lvConj), nouns: lvNouns(t.lvDecl), adjectives: lvAdjectives(t.lvAdj) };
   const set = grammarSet(language);
-  return language === "fr" || language === "nl"
+  return hasStringTables(language)
     ? { verbs: frVerbs(t.frConj, set), nouns: frNouns(t.frDecl, set), adjectives: frAdjectives(t.frAdj, set) }
     : { verbs: plVerbs(t.conj), nouns: plNouns(t.decl), adjectives: plAdjectives(t.adj) };
 }
@@ -211,6 +212,7 @@ export function pick(pool: Pool, categories: readonly Category[], count: number,
 
 export type Verdict = "correct" | "accents" | "wrong";
 export function check(question: Question, text: string, language = "pl"): Verdict {
+  if (language === "ja") return question.answers.some((a) => japaneseMatches(text, a)) ? "correct" : "wrong";   // kana, kanji, katakana or romaji
   const given = [norm(text)];
   if (language === "fr" || language === "nl") given.push(norm(given[0].replace(grammarSet(language).subject, "")));
   const g = given.filter(Boolean);

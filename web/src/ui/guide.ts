@@ -23,7 +23,7 @@ const TIP_ART: Record<string, [string, ArtKind]> = {
   "📅": ["tip_calendar", "icons"], "🌱": ["tip_growth", "icons"], "➕": ["tip_add", "icons"], "🔀": ["tip_shuffle", "icons"],
   "💬": ["tip_comment", "icons"], "🔁": ["tip_repeat", "icons"], "⚔️": ["dungeon", "tabs"], "🤖": ["tip_ai", "icons"],
 };
-const tipPic = (emoji: string): Node => { const a = TIP_ART[emoji]; return a ? pic(a[0], emoji, a[1]) : document.createTextNode(emoji); };
+export const tipPic = (emoji: string): Node => { const a = TIP_ART[emoji]; return a ? pic(a[0], emoji, a[1]) : document.createTextNode(emoji); };
 
 export function tipsSheet(shell: Shell): void {
   shell.sheet(h("div", { class: "sheet-body" },

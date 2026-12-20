@@ -7,6 +7,7 @@ import type { Shell } from "./shell";
 import { extras } from "./tables";
 import { moreButton, openCardMenu } from "./cardmenu";
 import { wordListSheet } from "./wordlist";
+import { kanaSheet } from "./kana";
 import { pickListSheet } from "./lists";
 import { allLists } from "../core/wordlists";
 
@@ -155,6 +156,9 @@ export function studyScreen(shell: Shell): HTMLElement {
       const from = typeof w.extra.from === "string" ? w.extra.from : "";
       const card = h("div", { class: "card" + (revealed ? " revealed" : "") + (from ? " from-friend" : ""), role: "button", tabindex: "0", "aria-label": revealed ? "Card, tap to hide the answer" : "Card, tap to reveal the answer" },
         h("div", { class: "card-meta" }, h("span", { class: `pill lv-${w.level ?? "n"}` }, `${levelIcon(w.level)} ${levelName(w.level)}`), from && h("span", { class: "pill from-pill" }, pic("levels", "🎯"), ` ${t("From")} ${from}`), w.fails > 0 && h("span", { class: "fails" }, `failed ${w.fails}×`),
+          app.deckId.startsWith("ja-") && h("button", { class: "speak kana-btn", type: "button", "aria-label": t("Hiragana and katakana"), title: t("Hiragana and katakana"),
+            onpointerdown: (e: Event) => e.stopPropagation(), onpointerup: (e: Event) => e.stopPropagation(), onkeydown: (e: Event) => e.stopPropagation(),
+            onclick: (e: Event) => { e.stopPropagation(); kanaSheet(shell); } }, "あ"),
           speechSupported() && h("button", { class: "speak", type: "button", "aria-label": `Hear "${w.word}"`,
             onpointerdown: (e: Event) => e.stopPropagation(), onpointerup: (e: Event) => e.stopPropagation(), onkeydown: (e: Event) => e.stopPropagation(),
             onclick: async (e: Event) => { e.stopPropagation(); const problem = await speak(w.word, app.deckId); if (problem) shell.toast(problem); } }, pic("listen", "🔊")),

@@ -4,14 +4,32 @@
 //    {1}, {2} … (or {} in order), and a part that is itself a known text ("Polish", "To verify") is translated too.
 //  * Leading symbols (🔴, ✎, ●) stay as they are.
 
-export type UiLang = "en" | "pl" | "lt" | "fr";
-export const UI_LANGUAGES: Record<UiLang, string> = { en: "English", pl: "Polski", lt: "Lietuvių", fr: "Français" };
-const DICTS: Partial<Record<UiLang, Record<string, string>>> = {};
+/** A language code: the four the app ships ("en", "pl", "lt", "fr") or one the built-in AI translated the menus into. */
+export type UiLang = string;
+export const UI_LANGUAGES: Record<string, string> = { en: "English", pl: "Polski", lt: "Lietuvių", fr: "Français" };
+const DICTS: Record<string, Record<string, string>> = {};
+/** Languages the AI translated the menus into (kept on the phone): name for the pickers. */
+const generated = new Map<string, string>();
+export const uiLangName = (code: string): string => UI_LANGUAGES[code] ?? generated.get(code) ?? code;
+export const isShippedLang = (code: string): boolean => code in UI_LANGUAGES;
+/** Where AI translations are kept (the phone's storage; set by the app). */
+export interface DictCache { load(lang: string): Promise<{ dict: Record<string, string>; name: string } | undefined>; }
+let cache: DictCache | null = null;
+export function setDictCache(c: DictCache | null): void { cache = c; }
+/** Use a translation made by the AI (and keep it known as a menu language). */
+export function registerGenerated(lang: string, name: string, dict: Record<string, string>): void { generated.set(lang, name); registerDict(lang, dict); }
 /** Use these translations for `lang` (what `ensureDict` does with a downloaded file; the tests use it directly). */
 export function registerDict(lang: UiLang, dict: Record<string, string>): void { DICTS[lang] = dict; if (lang === current) patterns = null; }
+export const hasDict = (lang: string): boolean => lang === "en" || lang in DICTS;
 /** Make sure the translations of `lang` are loaded: false when they could not be (the menus then stay in English). */
 export async function ensureDict(lang: UiLang, fetchFn: typeof fetch = (...a) => fetch(...a)): Promise<boolean> {
   if (lang === "en" || DICTS[lang]) return true;
+  if (!isShippedLang(lang)) {                       // a language the AI translated the menus into earlier
+    const kept = await cache?.load(lang).catch(() => undefined);
+    if (!kept) return false;
+    registerGenerated(lang, kept.name, kept.dict);
+    return true;
+  }
   try {
     const res = await fetchFn(`i18n/${lang}.json`);
     if (!res.ok) return false;
@@ -24,7 +42,7 @@ export async function ensureDict(lang: UiLang, fetchFn: typeof fetch = (...a) =>
 
 let current: UiLang = "en";
 export const uiLang = (): UiLang => current;
-export const isUiLang = (v: unknown): v is UiLang => typeof v === "string" && v in UI_LANGUAGES;
+export const isUiLang = (v: unknown): boolean => typeof v === "string" && (v in UI_LANGUAGES || generated.has(v));
 export function setUiLang(lang: UiLang): void { current = lang; patterns = null; misses.clear(); }
 
 /** The menu language a deck suggests: the language its meanings are written in ("pl-en" -> English, "en-pl" -> Polish). */

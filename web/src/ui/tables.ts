@@ -61,7 +61,11 @@ function adjTable(a: Adjective): HTMLElement {
 
 // ---- French and Dutch (a string per person)
 const frVerbTable = (set: GrammarSet) => (v: FrVerb): HTMLElement => {
-  const tenses = set.tenses.filter((t) => Array.isArray(v.tenses[t]) && v.tenses[t].length === 6);
+  const tenses = set.tenses.filter((t) => Array.isArray(v.tenses[t]) && v.tenses[t].length === set.persons);
+  if (set.persons === 1) {   // Japanese: one form per tense, listed down the page
+    return h("div", null, h("div", { class: "cap" }, v.infinitive ?? ""),
+      scroll(h("table", { class: "grid" }, tenses.map((t) => h("tr", null, h("th", { scope: "row" }, set.tenseLabels[t]), h("td", null, v.tenses[t][0]))))));
+  }
   const head = h("tr", null, tenses.map((t) => h("th", null, set.tenseLabels[t])));
   const rows = [0, 1, 2, 3, 4, 5].map((i) => h("tr", null, tenses.map((t) => h("td", null, v.tenses[t][i]))));
   return h("div", null, h("div", { class: "cap" }, v.infinitive ?? ""), scroll(h("table", { class: "grid" }, head, rows)));
@@ -123,7 +127,7 @@ export function extras(app: App, word: string): HTMLElement | null {
     if (v) parts.push(details("Verb forms", v.map((x) => x.infinitive).filter(Boolean).join(", "), h("div", null, v.map(lvVerbTable))));
     if (n) parts.push(details(n.every((x) => x.gender === "pron") ? "Pronoun cases" : "Noun cases", n.map((x) => x.lemma).filter(Boolean).join(", "), h("div", null, n.map(lvNounTable))));
     if (a) parts.push(details("Adjective forms", a.map((x) => x.lemma).filter(Boolean).join(", "), h("div", null, a.map(lvAdjTable))));
-  } else if (s.showGrammar && ["fr", "nl"].includes(languageOf(app.deckId))) {
+  } else if (s.showGrammar && ["fr", "nl", "ja"].includes(languageOf(app.deckId))) {
     const set = grammarSet(languageOf(app.deckId));
     const v = app.frConj[word], n = app.frDecl[word], a = app.frAdj[word];
     if (v) parts.push(details("Verb forms", v.map((x) => x.infinitive).filter(Boolean).join(", "), h("div", null, v.map(frVerbTable(set)))));

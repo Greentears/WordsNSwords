@@ -327,7 +327,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
 .nav .archive { flex: none; min-height: 44px; padding: 0 14px; align-self: center; }
 
 /* ---------- Vocabulary Dungeon: dark, torch-lit theme scoped to the dungeon tab ---------- */
-.dg { --bg: #14121f; --surface: #221d33; --line: #3a3157; --text: #e8e3ff; --muted: #a9a0cf; --accent: #f2c14e; --accent-ink: #1b1400; --ok: #5ed38a; --bad: #ee5f5f;
+.dg { --bg: #14121f; --surface: #221d33; --surface-2: #2b2442; --accent-soft: #3a3157; --line: #3a3157; --text: #e8e3ff; --muted: #a9a0cf; --accent: #f2c14e; --accent-ink: #1b1400; --ok: #5ed38a; --bad: #ee5f5f;
   background: var(--bg); color: var(--text); }
 .dg h1, .dg h2, .dg .hero-name { font-family: Georgia, "Times New Roman", serif; letter-spacing: .02em; }
 .dg h1 { font-size: 24px; color: var(--accent); } .dg h2 { font-size: 18px; margin: 6px 0 0; }
@@ -389,9 +389,16 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
 .si-ico { font-size: 26px; width: 36px; text-align: center; } .si-text { flex: 1; display: flex; flex-direction: column; min-width: 0; font-size: 14px; }
 .si-text b { font-size: 16px; } .tag { color: var(--ok); font-weight: 700; font-size: 13px; }
 
-.doll { display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-rows: auto auto; gap: 8px; align-items: stretch; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 40%, #2d2447, #14121f 75%); }
-.doll .s-weapon { grid-column: 1; grid-row: 1 / span 2; } .doll .doll-mid { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 8px; }
-.doll .s-charm { grid-column: 3; grid-row: 1 / span 2; } .doll .doll-hero { grid-column: 2; grid-row: 2; display: flex; justify-content: center; align-items: center; }
+.doll { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; align-items: stretch; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 40%, #2d2447, #14121f 75%); }
+/* left: sword and armour in big square boxes (half and half), charm and companion in small ones under them; right: the whole hero */
+.doll .doll-left { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; min-width: 0; }
+.doll .s-weapon, .doll .s-armor { grid-column: 1 / -1; aspect-ratio: 1 / 1; min-height: 0; }
+.doll .s-charm, .doll .s-companion { min-height: 60px; }
+.doll .s-weapon .slot-ico, .doll .s-armor .slot-ico { width: 66%; height: 62%; font-size: 56px; display: flex; align-items: center; justify-content: center; }
+.doll .s-weapon .slot-ico .item-img, .doll .s-armor .slot-ico .item-img { width: 100%; height: 100%; }
+.doll .doll-hero { position: relative; min-width: 0; container-type: size; }
+.doll .doll-hero > .hero-img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.doll .doll-hero > .hero-stack { height: min(100cqh, calc(100cqw * 2.626)); width: auto; }
 .slot { min-height: 84px; border-radius: 10px; border: 2px dashed var(--line); background: #0b0914aa; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; font-size: 12px; text-align: center; }
 .slot.filled { border-style: solid; border-color: var(--accent); color: var(--text); } .slot-ico { font-size: 30px; }
 .belt { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
@@ -455,13 +462,13 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .doll.framed .slot.s-armor:not(.filled), .doll.framed .slot.s-companion:not(.filled) { background-size: auto 58%; background-position: center 30%; }
 .streak { color: #f4c95d; font-weight: 600; margin: 4px 0; }
 .dg .answerbar.over { background: transparent; border-top: 0; }
-.doll .doll-hero { position: relative; gap: 4px; align-items: flex-end; }   /* the hero stays in the middle; the companion stands beside it */
 .doll-pet { position: absolute; right: 0; bottom: 0; display: inline-flex; align-items: flex-end; } .doll-pet .item-img { width: 52px; height: 52px; } .doll-pet { font-size: 34px; }
 .companion .item-img { width: 56px; height: 56px; }
 /* the hero is a stack of same-sized pictures (T-shirt hero, armour, head, weapon) */
 .hero-stack { position: relative; display: inline-block; flex: none; }
 .hero-stack img { height: 100%; width: auto; display: block; pointer-events: none; user-select: none; }
 .hero-stack img.layer { position: absolute; left: 0; top: 0; }
+.hero-stack { aspect-ratio: 195 / 512; } .hero-stack img { width: 100%; } .hero-stack img.hero-weapon { height: auto; } .hero-stack img.hero-fist { position: absolute; left: 0; top: 0; }
 
 /* edit / delete card */
 .card-meta { gap: 8px; }
@@ -712,3 +719,25 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .doll.framed .slot.s-armor:not(.filled)::before { background-image: url(art/icons/gear_armour.webp); }
 .doll.framed .slot.s-charm:not(.filled)::before { background-image: url(art/icons/gear_charm.webp); }
 .doll.framed .slot.s-companion:not(.filled)::before { background-image: url(art/ui/empty_companion.webp); }
+
+/* the waiting screen while the AI writes a deck */
+.wait { display: grid; gap: 12px; width: 100%; }
+.wait-bar { height: 10px; border-radius: 6px; background: var(--accent-soft); overflow: hidden; }
+.wait-bar-fill { height: 100%; width: 0; border-radius: 6px; background: var(--accent); transition: width .4s ease; }
+.wait-note { min-height: 1.2em; margin: 0; text-align: center; }
+.wait-words { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-height: 7em; }
+.wait-words li { animation: wait-in .35s ease; }
+.wait-tip { align-items: center; }
+@keyframes wait-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wait-words li { animation: none; } .wait-bar-fill { transition: none; } }
+
+/* hiragana / katakana table */
+.kana-sheet { max-height: 85vh; overflow-y: auto; }
+.kana-sec h3 { margin: 14px 0 2px; font-size: 15px; }
+.kana-grid { display: grid; gap: 6px; margin: 8px 0; }
+.kana-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 58px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 4px 0; }
+.kana-cell b { font-size: 26px; font-weight: 600; line-height: 1.1; }
+.kana-cell small { font-size: 12px; color: var(--muted); }
+.kana-cell:active { background: var(--accent-soft); }
+.kana-gap { min-height: 58px; }
+.speak.kana-btn { font-size: 16px; font-weight: 700; }

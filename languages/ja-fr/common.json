@@ -1,0 +1,1023 @@
+[
+  {
+    "word": "テレビ",
+    "translation": "la télévision",
+    "sentence": "テレビを みます。",
+    "sentence_translation": "Je regarde la télévision."
+  },
+  {
+    "word": "まち (町)",
+    "translation": "la ville",
+    "sentence": "しずかな まちです。",
+    "sentence_translation": "C'est une ville calme."
+  },
+  {
+    "word": "くに (国)",
+    "translation": "le pays",
+    "sentence": "どこの くにから きましたか。",
+    "sentence_translation": "De quel pays venez-vous ?"
+  },
+  {
+    "word": "うみ (海)",
+    "translation": "la mer",
+    "sentence": "なつは うみへ いきます。",
+    "sentence_translation": "L'été, je vais à la mer."
+  },
+  {
+    "word": "やま (山)",
+    "translation": "la montagne",
+    "sentence": "あの やまは たかいです。",
+    "sentence_translation": "Cette montagne est haute."
+  },
+  {
+    "word": "かわ (川)",
+    "translation": "la rivière",
+    "sentence": "かわで およぎます。",
+    "sentence_translation": "Je nage dans la rivière."
+  },
+  {
+    "word": "そら (空)",
+    "translation": "le ciel",
+    "sentence": "そらが あおいです。",
+    "sentence_translation": "Le ciel est bleu."
+  },
+  {
+    "word": "あめ (雨)",
+    "translation": "la pluie",
+    "sentence": "きょうは あめです。",
+    "sentence_translation": "Aujourd'hui, il pleut."
+  },
+  {
+    "word": "ゆき (雪)",
+    "translation": "la neige",
+    "sentence": "ふゆは ゆきが ふります。",
+    "sentence_translation": "L'hiver, il neige."
+  },
+  {
+    "word": "はな (花)",
+    "translation": "la fleur",
+    "sentence": "はなが きれいです。",
+    "sentence_translation": "Les fleurs sont jolies."
+  },
+  {
+    "word": "き (木)",
+    "translation": "l'arbre",
+    "sentence": "おおきい きが あります。",
+    "sentence_translation": "Il y a un grand arbre."
+  },
+  {
+    "word": "とり (鳥)",
+    "translation": "l'oiseau",
+    "sentence": "とりが うたいます。",
+    "sentence_translation": "L'oiseau chante."
+  },
+  {
+    "word": "ぎゅうにゅう (牛乳)",
+    "translation": "le lait",
+    "sentence": "まいあさ ぎゅうにゅうを のみます。",
+    "sentence_translation": "Je bois du lait chaque matin."
+  },
+  {
+    "word": "ビール",
+    "translation": "la bière",
+    "sentence": "ビールを ください。",
+    "sentence_translation": "Une bière, s'il vous plaît."
+  },
+  {
+    "word": "くすり (薬)",
+    "translation": "le médicament",
+    "sentence": "くすりを のみます。",
+    "sentence_translation": "Je prends un médicament."
+  },
+  {
+    "word": "とけい (時計)",
+    "translation": "la montre / l'horloge",
+    "sentence": "あたらしい とけいを かいました。",
+    "sentence_translation": "J'ai acheté une nouvelle montre."
+  },
+  {
+    "word": "じてんしゃ (自転車)",
+    "translation": "le vélo",
+    "sentence": "じてんしゃで がっこうへ いきます。",
+    "sentence_translation": "Je vais à l'école à vélo."
+  },
+  {
+    "word": "ひこうき (飛行機)",
+    "translation": "l'avion",
+    "sentence": "ひこうきは はやいです。",
+    "sentence_translation": "L'avion est rapide."
+  },
+  {
+    "word": "ちず (地図)",
+    "translation": "la carte (plan)",
+    "sentence": "ちずを みます。",
+    "sentence_translation": "Je regarde la carte."
+  },
+  {
+    "word": "しんぶん (新聞)",
+    "translation": "le journal",
+    "sentence": "まいあさ しんぶんを よみます。",
+    "sentence_translation": "Je lis le journal chaque matin."
+  },
+  {
+    "word": "しゃしん (写真)",
+    "translation": "la photo",
+    "sentence": "しゃしんを とります。",
+    "sentence_translation": "Je prends une photo."
+  },
+  {
+    "word": "えいが (映画)",
+    "translation": "le film",
+    "sentence": "えいがを みに いきます。",
+    "sentence_translation": "Je vais voir un film."
+  },
+  {
+    "word": "おんがく (音楽)",
+    "translation": "la musique",
+    "sentence": "おんがくが すきです。",
+    "sentence_translation": "J'aime la musique."
+  },
+  {
+    "word": "てがみ (手紙)",
+    "translation": "la lettre",
+    "sentence": "ともだちに てがみを かきます。",
+    "sentence_translation": "J'écris une lettre à un ami."
+  },
+  {
+    "word": "へや (部屋)",
+    "translation": "la chambre / la pièce",
+    "sentence": "わたしの へやは ちいさいです。",
+    "sentence_translation": "Ma chambre est petite."
+  },
+  {
+    "word": "まど (窓)",
+    "translation": "la fenêtre",
+    "sentence": "まどを あけます。",
+    "sentence_translation": "J'ouvre la fenêtre."
+  },
+  {
+    "word": "つくえ (机)",
+    "translation": "le bureau (meuble)",
+    "sentence": "つくえの うえに ほんが あります。",
+    "sentence_translation": "Il y a un livre sur le bureau."
+  },
+  {
+    "word": "いす (椅子)",
+    "translation": "la chaise",
+    "sentence": "いすに すわります。",
+    "sentence_translation": "Je m'assois sur la chaise."
+  },
+  {
+    "word": "トイレ",
+    "translation": "les toilettes",
+    "sentence": "トイレは どこですか。",
+    "sentence_translation": "Où sont les toilettes ?"
+  },
+  {
+    "word": "ホテル",
+    "translation": "l'hôtel",
+    "sentence": "ホテルは えきの ちかくです。",
+    "sentence_translation": "L'hôtel est près de la gare."
+  },
+  {
+    "word": "ぎんこう (銀行)",
+    "translation": "la banque",
+    "sentence": "ぎんこうで おかねを おろします。",
+    "sentence_translation": "Je retire de l'argent à la banque."
+  },
+  {
+    "word": "くうこう (空港)",
+    "translation": "l'aéroport",
+    "sentence": "くうこうへ いきます。",
+    "sentence_translation": "Je vais à l'aéroport."
+  },
+  {
+    "word": "て (手)",
+    "translation": "la main",
+    "sentence": "てを あらいます。",
+    "sentence_translation": "Je me lave les mains."
+  },
+  {
+    "word": "め (目)",
+    "translation": "l'œil / les yeux",
+    "sentence": "めが いたいです。",
+    "sentence_translation": "J'ai mal aux yeux."
+  },
+  {
+    "word": "あたま (頭)",
+    "translation": "la tête",
+    "sentence": "あたまが いたいです。",
+    "sentence_translation": "J'ai mal à la tête."
+  },
+  {
+    "word": "くち (口)",
+    "translation": "la bouche",
+    "sentence": "くちを あけて ください。",
+    "sentence_translation": "Ouvrez la bouche, s'il vous plaît."
+  },
+  {
+    "word": "みみ (耳)",
+    "translation": "l'oreille",
+    "sentence": "みみが いたいです。",
+    "sentence_translation": "J'ai mal à l'oreille."
+  },
+  {
+    "word": "つかう (使う)",
+    "translation": "utiliser",
+    "sentence": "ペンを つかいます。",
+    "sentence_translation": "J'utilise un stylo.",
+    "verb": {
+      "infinitive": "つかう (使う)",
+      "tenses": {
+        "polite": [
+          "つかいます (使います)"
+        ],
+        "negative": [
+          "つかわない (使わない)"
+        ],
+        "polite_negative": [
+          "つかいません (使いません)"
+        ],
+        "past": [
+          "つかった (使った)"
+        ],
+        "polite_past": [
+          "つかいました (使いました)"
+        ],
+        "te": [
+          "つかって (使って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "つくる (作る)",
+    "translation": "faire / fabriquer / cuisiner",
+    "sentence": "ごはんを つくります。",
+    "sentence_translation": "Je prépare le repas.",
+    "verb": {
+      "infinitive": "つくる (作る)",
+      "tenses": {
+        "polite": [
+          "つくります (作ります)"
+        ],
+        "negative": [
+          "つくらない (作らない)"
+        ],
+        "polite_negative": [
+          "つくりません (作りません)"
+        ],
+        "past": [
+          "つくった (作った)"
+        ],
+        "polite_past": [
+          "つくりました (作りました)"
+        ],
+        "te": [
+          "つくって (作って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "うたう (歌う)",
+    "translation": "chanter",
+    "sentence": "うたを うたいます。",
+    "sentence_translation": "Je chante une chanson.",
+    "verb": {
+      "infinitive": "うたう (歌う)",
+      "tenses": {
+        "polite": [
+          "うたいます (歌います)"
+        ],
+        "negative": [
+          "うたわない (歌わない)"
+        ],
+        "polite_negative": [
+          "うたいません (歌いません)"
+        ],
+        "past": [
+          "うたった (歌った)"
+        ],
+        "polite_past": [
+          "うたいました (歌いました)"
+        ],
+        "te": [
+          "うたって (歌って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "あるく (歩く)",
+    "translation": "marcher",
+    "sentence": "えきまで あるきます。",
+    "sentence_translation": "Je marche jusqu'à la gare.",
+    "verb": {
+      "infinitive": "あるく (歩く)",
+      "tenses": {
+        "polite": [
+          "あるきます (歩きます)"
+        ],
+        "negative": [
+          "あるかない (歩かない)"
+        ],
+        "polite_negative": [
+          "あるきません (歩きません)"
+        ],
+        "past": [
+          "あるいた (歩いた)"
+        ],
+        "polite_past": [
+          "あるきました (歩きました)"
+        ],
+        "te": [
+          "あるいて (歩いて)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "はしる (走る)",
+    "translation": "courir",
+    "sentence": "まいあさ はしります。",
+    "sentence_translation": "Je cours chaque matin.",
+    "verb": {
+      "infinitive": "はしる (走る)",
+      "tenses": {
+        "polite": [
+          "はしります (走ります)"
+        ],
+        "negative": [
+          "はしらない (走らない)"
+        ],
+        "polite_negative": [
+          "はしりません (走りません)"
+        ],
+        "past": [
+          "はしった (走った)"
+        ],
+        "polite_past": [
+          "はしりました (走りました)"
+        ],
+        "te": [
+          "はしって (走って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "およぐ (泳ぐ)",
+    "translation": "nager",
+    "sentence": "うみで およぎます。",
+    "sentence_translation": "Je nage dans la mer.",
+    "verb": {
+      "infinitive": "およぐ (泳ぐ)",
+      "tenses": {
+        "polite": [
+          "およぎます (泳ぎます)"
+        ],
+        "negative": [
+          "およがない (泳がない)"
+        ],
+        "polite_negative": [
+          "およぎません (泳ぎません)"
+        ],
+        "past": [
+          "およいだ (泳いだ)"
+        ],
+        "polite_past": [
+          "およぎました (泳ぎました)"
+        ],
+        "te": [
+          "およいで (泳いで)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "わかる (分かる)",
+    "translation": "comprendre",
+    "sentence": "にほんごが わかります。",
+    "sentence_translation": "Je comprends le japonais.",
+    "verb": {
+      "infinitive": "わかる (分かる)",
+      "tenses": {
+        "polite": [
+          "わかります (分かります)"
+        ],
+        "negative": [
+          "わからない (分からない)"
+        ],
+        "polite_negative": [
+          "わかりません (分かりません)"
+        ],
+        "past": [
+          "わかった (分かった)"
+        ],
+        "polite_past": [
+          "わかりました (分かりました)"
+        ],
+        "te": [
+          "わかって (分かって)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "おぼえる (覚える)",
+    "translation": "retenir / mémoriser",
+    "sentence": "たんごを おぼえます。",
+    "sentence_translation": "Je retiens du vocabulaire.",
+    "verb": {
+      "infinitive": "おぼえる (覚える)",
+      "tenses": {
+        "polite": [
+          "おぼえます (覚えます)"
+        ],
+        "negative": [
+          "おぼえない (覚えない)"
+        ],
+        "polite_negative": [
+          "おぼえません (覚えません)"
+        ],
+        "past": [
+          "おぼえた (覚えた)"
+        ],
+        "polite_past": [
+          "おぼえました (覚えました)"
+        ],
+        "te": [
+          "おぼえて (覚えて)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "あらう (洗う)",
+    "translation": "laver",
+    "sentence": "てを あらいます。",
+    "sentence_translation": "Je me lave les mains.",
+    "verb": {
+      "infinitive": "あらう (洗う)",
+      "tenses": {
+        "polite": [
+          "あらいます (洗います)"
+        ],
+        "negative": [
+          "あらわない (洗わない)"
+        ],
+        "polite_negative": [
+          "あらいません (洗いません)"
+        ],
+        "past": [
+          "あらった (洗った)"
+        ],
+        "polite_past": [
+          "あらいました (洗いました)"
+        ],
+        "te": [
+          "あらって (洗って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "すわる (座る)",
+    "translation": "s'asseoir",
+    "sentence": "ここに すわります。",
+    "sentence_translation": "Je m'assois ici.",
+    "verb": {
+      "infinitive": "すわる (座る)",
+      "tenses": {
+        "polite": [
+          "すわります (座ります)"
+        ],
+        "negative": [
+          "すわらない (座らない)"
+        ],
+        "polite_negative": [
+          "すわりません (座りません)"
+        ],
+        "past": [
+          "すわった (座った)"
+        ],
+        "polite_past": [
+          "すわりました (座りました)"
+        ],
+        "te": [
+          "すわって (座って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "とる (取る)",
+    "translation": "prendre",
+    "sentence": "しゃしんを とります。",
+    "sentence_translation": "Je prends une photo.",
+    "verb": {
+      "infinitive": "とる (取る)",
+      "tenses": {
+        "polite": [
+          "とります (取ります)"
+        ],
+        "negative": [
+          "とらない (取らない)"
+        ],
+        "polite_negative": [
+          "とりません (取りません)"
+        ],
+        "past": [
+          "とった (取った)"
+        ],
+        "polite_past": [
+          "とりました (取りました)"
+        ],
+        "te": [
+          "とって (取って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "ならう (習う)",
+    "translation": "apprendre (cours)",
+    "sentence": "にほんごを ならいます。",
+    "sentence_translation": "J'apprends le japonais.",
+    "verb": {
+      "infinitive": "ならう (習う)",
+      "tenses": {
+        "polite": [
+          "ならいます (習います)"
+        ],
+        "negative": [
+          "ならわない (習わない)"
+        ],
+        "polite_negative": [
+          "ならいません (習いません)"
+        ],
+        "past": [
+          "ならった (習った)"
+        ],
+        "polite_past": [
+          "ならいました (習いました)"
+        ],
+        "te": [
+          "ならって (習って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "おわる (終わる)",
+    "translation": "finir",
+    "sentence": "しごとが おわります。",
+    "sentence_translation": "Le travail se termine.",
+    "verb": {
+      "infinitive": "おわる (終わる)",
+      "tenses": {
+        "polite": [
+          "おわります (終わります)"
+        ],
+        "negative": [
+          "おわらない (終わらない)"
+        ],
+        "polite_negative": [
+          "おわりません (終わりません)"
+        ],
+        "past": [
+          "おわった (終わった)"
+        ],
+        "polite_past": [
+          "おわりました (終わりました)"
+        ],
+        "te": [
+          "おわって (終わって)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "はじまる (始まる)",
+    "translation": "commencer",
+    "sentence": "じゅぎょうが はじまります。",
+    "sentence_translation": "Le cours commence.",
+    "verb": {
+      "infinitive": "はじまる (始まる)",
+      "tenses": {
+        "polite": [
+          "はじまります (始まります)"
+        ],
+        "negative": [
+          "はじまらない (始まらない)"
+        ],
+        "polite_negative": [
+          "はじまりません (始まりません)"
+        ],
+        "past": [
+          "はじまった (始まった)"
+        ],
+        "polite_past": [
+          "はじまりました (始まりました)"
+        ],
+        "te": [
+          "はじまって (始まって)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "でる (出る)",
+    "translation": "sortir / partir",
+    "sentence": "いえを でます。",
+    "sentence_translation": "Je sors de la maison.",
+    "verb": {
+      "infinitive": "でる (出る)",
+      "tenses": {
+        "polite": [
+          "でます (出ます)"
+        ],
+        "negative": [
+          "でない (出ない)"
+        ],
+        "polite_negative": [
+          "でません (出ません)"
+        ],
+        "past": [
+          "でた (出た)"
+        ],
+        "polite_past": [
+          "でました (出ました)"
+        ],
+        "te": [
+          "でて (出て)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "はいる (入る)",
+    "translation": "entrer",
+    "sentence": "へやに はいります。",
+    "sentence_translation": "J'entre dans la pièce.",
+    "verb": {
+      "infinitive": "はいる (入る)",
+      "tenses": {
+        "polite": [
+          "はいります (入ります)"
+        ],
+        "negative": [
+          "はいらない (入らない)"
+        ],
+        "polite_negative": [
+          "はいりません (入りません)"
+        ],
+        "past": [
+          "はいった (入った)"
+        ],
+        "polite_past": [
+          "はいりました (入りました)"
+        ],
+        "te": [
+          "はいって (入って)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "おしえる (教える)",
+    "translation": "enseigner / indiquer",
+    "sentence": "にほんごを おしえます。",
+    "sentence_translation": "J'enseigne le japonais.",
+    "verb": {
+      "infinitive": "おしえる (教える)",
+      "tenses": {
+        "polite": [
+          "おしえます (教えます)"
+        ],
+        "negative": [
+          "おしえない (教えない)"
+        ],
+        "polite_negative": [
+          "おしえません (教えません)"
+        ],
+        "past": [
+          "おしえた (教えた)"
+        ],
+        "polite_past": [
+          "おしえました (教えました)"
+        ],
+        "te": [
+          "おしえて (教えて)"
+        ]
+      }
+    }
+  },
+  {
+    "word": "あかい (赤い)",
+    "translation": "rouge",
+    "sentence": "あかい くるまです。",
+    "sentence_translation": "C'est une voiture rouge.",
+    "adjective": {
+      "lemma": "あかい (赤い)",
+      "type": "i",
+      "forms": {
+        "present": "あかい (赤い)",
+        "negative": "あかくない (赤くない)",
+        "past": "あかかった (赤かった)",
+        "past_negative": "あかくなかった (赤くなかった)",
+        "te": "あかくて (赤くて)",
+        "adverb": "あかく (赤く)"
+      }
+    }
+  },
+  {
+    "word": "あおい (青い)",
+    "translation": "bleu",
+    "sentence": "あおい そらです。",
+    "sentence_translation": "C'est un ciel bleu.",
+    "adjective": {
+      "lemma": "あおい (青い)",
+      "type": "i",
+      "forms": {
+        "present": "あおい (青い)",
+        "negative": "あおくない (青くない)",
+        "past": "あおかった (青かった)",
+        "past_negative": "あおくなかった (青くなかった)",
+        "te": "あおくて (青くて)",
+        "adverb": "あおく (青く)"
+      }
+    }
+  },
+  {
+    "word": "しろい (白い)",
+    "translation": "blanc",
+    "sentence": "しろい シャツです。",
+    "sentence_translation": "C'est une chemise blanche.",
+    "adjective": {
+      "lemma": "しろい (白い)",
+      "type": "i",
+      "forms": {
+        "present": "しろい (白い)",
+        "negative": "しろくない (白くない)",
+        "past": "しろかった (白かった)",
+        "past_negative": "しろくなかった (白くなかった)",
+        "te": "しろくて (白くて)",
+        "adverb": "しろく (白く)"
+      }
+    }
+  },
+  {
+    "word": "くろい (黒い)",
+    "translation": "noir",
+    "sentence": "くろい ねこが います。",
+    "sentence_translation": "Il y a un chat noir.",
+    "adjective": {
+      "lemma": "くろい (黒い)",
+      "type": "i",
+      "forms": {
+        "present": "くろい (黒い)",
+        "negative": "くろくない (黒くない)",
+        "past": "くろかった (黒かった)",
+        "past_negative": "くろくなかった (黒くなかった)",
+        "te": "くろくて (黒くて)",
+        "adverb": "くろく (黒く)"
+      }
+    }
+  },
+  {
+    "word": "ながい (長い)",
+    "translation": "long",
+    "sentence": "ながい かわです。",
+    "sentence_translation": "C'est une longue rivière.",
+    "adjective": {
+      "lemma": "ながい (長い)",
+      "type": "i",
+      "forms": {
+        "present": "ながい (長い)",
+        "negative": "ながくない (長くない)",
+        "past": "ながかった (長かった)",
+        "past_negative": "ながくなかった (長くなかった)",
+        "te": "ながくて (長くて)",
+        "adverb": "ながく (長く)"
+      }
+    }
+  },
+  {
+    "word": "みじかい (短い)",
+    "translation": "court",
+    "sentence": "みじかい てがみを かきました。",
+    "sentence_translation": "J'ai écrit une courte lettre.",
+    "adjective": {
+      "lemma": "みじかい (短い)",
+      "type": "i",
+      "forms": {
+        "present": "みじかい (短い)",
+        "negative": "みじかくない (短くない)",
+        "past": "みじかかった (短かった)",
+        "past_negative": "みじかくなかった (短くなかった)",
+        "te": "みじかくて (短くて)",
+        "adverb": "みじかく (短く)"
+      }
+    }
+  },
+  {
+    "word": "おそい (遅い)",
+    "translation": "lent / tard",
+    "sentence": "でんしゃが おそいです。",
+    "sentence_translation": "Le train est lent.",
+    "adjective": {
+      "lemma": "おそい (遅い)",
+      "type": "i",
+      "forms": {
+        "present": "おそい (遅い)",
+        "negative": "おそくない (遅くない)",
+        "past": "おそかった (遅かった)",
+        "past_negative": "おそくなかった (遅くなかった)",
+        "te": "おそくて (遅くて)",
+        "adverb": "おそく (遅く)"
+      }
+    }
+  },
+  {
+    "word": "ひろい (広い)",
+    "translation": "spacieux",
+    "sentence": "ひろい へやです。",
+    "sentence_translation": "C'est une grande pièce.",
+    "adjective": {
+      "lemma": "ひろい (広い)",
+      "type": "i",
+      "forms": {
+        "present": "ひろい (広い)",
+        "negative": "ひろくない (広くない)",
+        "past": "ひろかった (広かった)",
+        "past_negative": "ひろくなかった (広くなかった)",
+        "te": "ひろくて (広くて)",
+        "adverb": "ひろく (広く)"
+      }
+    }
+  },
+  {
+    "word": "せまい (狭い)",
+    "translation": "étroit / exigu",
+    "sentence": "せまい みちです。",
+    "sentence_translation": "C'est une rue étroite.",
+    "adjective": {
+      "lemma": "せまい (狭い)",
+      "type": "i",
+      "forms": {
+        "present": "せまい (狭い)",
+        "negative": "せまくない (狭くない)",
+        "past": "せまかった (狭かった)",
+        "past_negative": "せまくなかった (狭くなかった)",
+        "te": "せまくて (狭くて)",
+        "adverb": "せまく (狭く)"
+      }
+    }
+  },
+  {
+    "word": "つよい (強い)",
+    "translation": "fort",
+    "sentence": "かれは つよいです。",
+    "sentence_translation": "Il est fort.",
+    "adjective": {
+      "lemma": "つよい (強い)",
+      "type": "i",
+      "forms": {
+        "present": "つよい (強い)",
+        "negative": "つよくない (強くない)",
+        "past": "つよかった (強かった)",
+        "past_negative": "つよくなかった (強くなかった)",
+        "te": "つよくて (強くて)",
+        "adverb": "つよく (強く)"
+      }
+    }
+  },
+  {
+    "word": "いそがしい (忙しい)",
+    "translation": "occupé",
+    "sentence": "きょうは いそがしいです。",
+    "sentence_translation": "Aujourd'hui, je suis occupé(e).",
+    "adjective": {
+      "lemma": "いそがしい (忙しい)",
+      "type": "i",
+      "forms": {
+        "present": "いそがしい (忙しい)",
+        "negative": "いそがしくない (忙しくない)",
+        "past": "いそがしかった (忙しかった)",
+        "past_negative": "いそがしくなかった (忙しくなかった)",
+        "te": "いそがしくて (忙しくて)",
+        "adverb": "いそがしく (忙しく)"
+      }
+    }
+  },
+  {
+    "word": "うるさい",
+    "translation": "bruyant",
+    "sentence": "ここは うるさいです。",
+    "sentence_translation": "C'est bruyant ici.",
+    "adjective": {
+      "lemma": "うるさい",
+      "type": "i",
+      "forms": {
+        "present": "うるさい",
+        "negative": "うるさくない",
+        "past": "うるさかった",
+        "past_negative": "うるさくなかった",
+        "te": "うるさくて",
+        "adverb": "うるさく"
+      }
+    }
+  },
+  {
+    "word": "ひま (暇)",
+    "translation": "libre (sans occupation)",
+    "sentence": "あしたは ひまです。",
+    "sentence_translation": "Demain, je suis libre.",
+    "adjective": {
+      "lemma": "ひま (暇)",
+      "type": "na",
+      "forms": {
+        "present": "ひまだ (暇だ)",
+        "negative": "ひまじゃない (暇じゃない)",
+        "past": "ひまだった (暇だった)",
+        "past_negative": "ひまじゃなかった (暇じゃなかった)",
+        "te": "ひまで (暇で)",
+        "adverb": "ひまに (暇に)"
+      }
+    }
+  },
+  {
+    "word": "しんせつ (親切)",
+    "translation": "gentil / serviable",
+    "sentence": "かれは しんせつです。",
+    "sentence_translation": "Il est gentil.",
+    "adjective": {
+      "lemma": "しんせつ (親切)",
+      "type": "na",
+      "forms": {
+        "present": "しんせつだ (親切だ)",
+        "negative": "しんせつじゃない (親切じゃない)",
+        "past": "しんせつだった (親切だった)",
+        "past_negative": "しんせつじゃなかった (親切じゃなかった)",
+        "te": "しんせつで (親切で)",
+        "adverb": "しんせつに (親切に)"
+      }
+    }
+  },
+  {
+    "word": "だいじょうぶ (大丈夫)",
+    "translation": "ça va / pas de problème",
+    "sentence": "だいじょうぶです。",
+    "sentence_translation": "Ça va. / Pas de problème.",
+    "adjective": {
+      "lemma": "だいじょうぶ (大丈夫)",
+      "type": "na",
+      "forms": {
+        "present": "だいじょうぶだ (大丈夫だ)",
+        "negative": "だいじょうぶじゃない (大丈夫じゃない)",
+        "past": "だいじょうぶだった (大丈夫だった)",
+        "past_negative": "だいじょうぶじゃなかった (大丈夫じゃなかった)",
+        "te": "だいじょうぶで (大丈夫で)",
+        "adverb": "だいじょうぶに (大丈夫に)"
+      }
+    }
+  },
+  {
+    "word": "にぎやか (賑やか)",
+    "translation": "animé",
+    "sentence": "にぎやかな まちです。",
+    "sentence_translation": "C'est une ville animée.",
+    "adjective": {
+      "lemma": "にぎやか (賑やか)",
+      "type": "na",
+      "forms": {
+        "present": "にぎやかだ (賑やかだ)",
+        "negative": "にぎやかじゃない (賑やかじゃない)",
+        "past": "にぎやかだった (賑やかだった)",
+        "past_negative": "にぎやかじゃなかった (賑やかじゃなかった)",
+        "te": "にぎやかで (賑やかで)",
+        "adverb": "にぎやかに (賑やかに)"
+      }
+    }
+  },
+  {
+    "word": "じょうず (上手)",
+    "translation": "doué / habile",
+    "sentence": "にほんごが じょうずです。",
+    "sentence_translation": "Il/elle parle bien japonais.",
+    "adjective": {
+      "lemma": "じょうず (上手)",
+      "type": "na",
+      "forms": {
+        "present": "じょうずだ (上手だ)",
+        "negative": "じょうずじゃない (上手じゃない)",
+        "past": "じょうずだった (上手だった)",
+        "past_negative": "じょうずじゃなかった (上手じゃなかった)",
+        "te": "じょうずで (上手で)",
+        "adverb": "じょうずに (上手に)"
+      }
+    }
+  }
+]

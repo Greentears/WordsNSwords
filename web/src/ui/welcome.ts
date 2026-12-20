@@ -1,10 +1,16 @@
-import { UI_LANGUAGES, ensureDict, isUiLang, langOfBrowser, setUiLang, t, type UiLang } from "../i18n";
+import { UI_LANGUAGES, ensureDict, isShippedLang, isUiLang, langOfBrowser, setUiLang, t, type UiLang } from "../i18n";
 // First start (or "Change name"): ask for a name, then load that name's words from the repository.
 import { h } from "./h";
 import { DUNGEON_MIN_WORDS, type App } from "../state";
-import { languageInfo, userSlug } from "../core/languages";
+import { languageInfo, userSlug, ADMIN_SLUG } from "../core/languages";
 import { CEFR } from "../core/prompt";
+import { waitingScreen } from "./waiting";
+import { aiTranslateAvailable } from "../core/aitranslate";
+import { menusNeedTranslation, translateMenusWithScreen } from "./uitranslate";
 import { AI_LANGUAGES, aiDeckId, aiDecksAvailable, aiProvider, makeDeck, pairProblem, phoneLanguage } from "../core/aidecks";
+import { deckAnswer } from "../core/packs";
+import { sharedStore } from "../core/shared";
+import { packDeck, packLevel } from "./packdeck";
 
 const INTRO = "Type your name. It is also your hero's name, and it picks your words: they are kept online, so any device with this name has them.";
 /** Names of the languages a learner can speak that the menu is not translated into (yet). */
@@ -70,6 +76,12 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
     // a name the repository doesn't know: if its words are online, begin with the starter deck of that language (the
     // online copy fills in the rest); otherwise it is a new name
     message.textContent = t("Looking for your words online…");
+    if (userSlug(name) === ADMIN_SLUG) {   // the test name: every starter deck, the last one used first, nothing from online
+      const all = await app.templateDecks(), last = app.settings.deck;
+      if (all.includes(last)) { await open(true, last); return; }
+      showStart(false); message.textContent = t(`Which language do you want to learn, ${name}?`);
+      actions.replaceChildren(...all.map((d) => deckButton(d, () => open(true, d)))); return;
+    }
     const online = await app.onlineDecks(name);
     if (online.length === 1) { await open(true, online[0]); return; }
     if (online.length > 1) {
@@ -86,12 +98,46 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
   /** A deck the built-in AI writes for a pair of languages that has no starter deck (switched off until the AI exists: features.ts). */
   async function writeDeck(deck: string, level: string): Promise<boolean> {
     const provider = aiProvider(), [learn, spoken] = deck.split("-");
-    if (!provider) { message.textContent = t("The AI that writes new decks is not available yet."); return false; }
+    const level0 = packLevel(level);
+    if (!provider && !(level0 && sharedStore())) { message.textContent = t("The AI that writes new decks is not available yet."); return false; }
+    showStart(false); input.hidden = true;   // only the waiting screen
     message.textContent = t("Writing your starter words…");
-    await makeDeck({ learn, spoken, level, provider, have: () => app.deck.words.map((w) => w.word), add: (text) => app.addWords(text),
-      onProgress: (done, total) => { message.textContent = t(`Writing your starter words… (${done} of ${total})`); } });
-    if (app.deck.words.length === 0) { message.textContent = t("Could not write the deck. Try again later."); return false; }
-    return true;
+    let cancelled = false;
+    const wait = waitingScreen(actions, () => { cancelled = true; });
+    let shown = 0;
+    if (level0) {   // the two language packs joined: nothing to write for a pair whose packs exist
+      const r = await packDeck({ learn, spoken, level: level0, signal: wait.signal,
+        onProgress: (done, total) => { wait.note(""); wait.progress(done, total); message.textContent = t(`Writing your starter words… (${done} of ${total})`); },
+        onRetry: () => wait.note("Trying again…") });
+      wait.close(); input.hidden = false;
+      if (r.cards.length) { const added = await app.addWords(deckAnswer(r.cards)); if (added.errors.length) { message.textContent = t("Could not write the deck. Try again later."); return false; } }
+      if (app.deck.words.length === 0) { message.textContent = t(cancelled ? "Cancelled." : "Could not write the deck. Try again later."); return false; }
+      return true;
+    }
+    if (!provider) { wait.close(); input.hidden = false; message.textContent = t("The AI that writes new decks is not available yet."); return false; }
+    const result = await makeDeck({ learn, spoken, level, provider, signal: wait.signal, have: () => app.deck.words.map((w) => w.word), add: (text) => app.addWords(text),
+      onProgress: (done, total) => {
+        const fresh = app.deck.words.slice(shown).map((w) => ({ word: String(w.word), translation: String(w.translation) })); shown = app.deck.words.length;
+        wait.note(""); wait.progress(done, total, fresh);
+        message.textContent = t(`Writing your starter words… (${done} of ${total})`);
+      },
+      onRetry: () => wait.note("Trying again…") });
+    wait.close(); input.hidden = false;
+    if (app.deck.words.length === 0) { message.textContent = t(cancelled ? "Cancelled." : "Could not write the deck. Try again later."); return false; }
+    return true;   // a cancel after the first words keeps what is there
+  }
+
+  /** The menus in `lang`: a shipped or kept translation is just loaded; otherwise the AI writes it (switched off until it exists). */
+  async function menusIn(lang: string) {
+    if (isShippedLang(lang)) { await ensureDict(lang); setUiLang(lang); refreshStatic(); return; }
+    if (await ensureDict(lang) && !(await menusNeedTranslation(lang))) { setUiLang(lang); refreshStatic(); return; }
+    if (aiTranslateAvailable()) {
+      showStart(false); input.hidden = true;
+      message.textContent = t("Translating the menus…");
+      await translateMenusWithScreen(lang, actions);
+      input.hidden = false;
+    }
+    if (await ensureDict(lang)) { setUiLang(lang); refreshStatic(); }   // whatever was translated (a text without a translation stays English)
   }
 
   /** "Another language…": any language you speak, any language you want to learn. */
@@ -109,8 +155,10 @@ export function welcome(root: HTMLElement, app: App, done: () => void): void {
       const bad = pairProblem(learn.value, speak.value);
       if (bad) { note.textContent = t(bad); return; }
       const deck = aiDeckId(learn.value, speak.value);
-      if (decks.includes(deck)) { askLevel(deck); return; }        // it exists already: no AI needed
-      askLevel(deck, true);
+      void (async () => {
+        await menusIn(speak.value);                                 // the menus in the language you speak, when the AI can write them
+        if (decks.includes(deck)) askLevel(deck); else askLevel(deck, true);   // a deck that exists already needs no AI
+      })();
     } }, "Next");
     actions.replaceChildren(speak, learn, note, next, h("button", { class: "btn wide", type: "button", onclick: () => askSpoken(name, decks) }, "‹ Back"));
   }

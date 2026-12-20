@@ -31,7 +31,7 @@ test("language pairs: a deck id, no same language twice, names and letters for a
 });
 
 test("a deck of another language is checked as cards only; the five old languages keep their rules", () => {
-  assert.equal(languageOf("es-fr"), "en"); assert.equal(languageOf("ja-en"), "en");
+  assert.equal(languageOf("es-fr"), "en"); assert.equal(languageOf("de-en"), "en"); assert.equal(languageOf("ja-fr"), "ja");
   assert.equal(languageOf("pl-en"), "pl"); assert.equal(languageOf("fr-en"), "fr"); assert.equal(languageOf("lv-lt"), "lv"); assert.equal(languageOf("nl-fr"), "nl"); assert.equal(languageOf("en-fr"), "en");
   assert.deepEqual(textKeys("es-fr"), ["es", "fr"]);
 });
@@ -88,6 +88,12 @@ test("a wrong answer is sent back with the problems and a later try is accepted;
   assert.equal(hopeless.calls.filter((c) => c.includes(`"${STARTER_THEMES[2]}"`)).length, 3, "the first try and two retries");
 });
 
+test("a retry is announced", async () => {
+  const retries: string[] = [];
+  await maker(fakeAi({ bad: [STARTER_THEMES[0]], badTimes: 2 }).provider, { onRetry: (t: string, n: number) => retries.push(`${n}`) }).run();
+  assert.deepEqual(retries, ["1", "2"]);
+});
+
 test("an AI that fails or a cancel stops the deck", async () => {
   const down = maker(fakeAi({ fail: true }).provider); const r = await down.run();
   assert.equal(r.stopped, "unavailable"); assert.equal(down.words(), 0);
@@ -99,4 +105,34 @@ test("later batches are told which words the deck has", async () => {
   const ai = fakeAi(); await maker(ai.provider).run();
   assert.match(ai.calls[1], /palabra01, palabra02/);
   setAiProvider(null);
+});
+
+import { WORDS_PER_REQUEST, mergeAnswers, splitCount, writeWords } from "../src/core/aidecks";
+
+test("words added later: requests of 10, answers joined", () => {
+  assert.deepEqual(splitCount(25), [10, 10, 5]); assert.deepEqual(splitCount(7), [7]); assert.deepEqual(splitCount(0), []); assert.equal(WORDS_PER_REQUEST, 10);
+  const m = mergeAnswers([{ words: [{ word: "a" }], examples: { a: [1] }, sentences: [{ s: 1 }] }, { words: [{ word: "b" }], verbs: [{ v: 1 }], examples: { b: [2] } }]);
+  assert.deepEqual((m.words as { word: string }[]).map((w) => w.word), ["a", "b"]);
+  assert.deepEqual(Object.keys(m.examples as object), ["a", "b"]); assert.equal((m.verbs as unknown[]).length, 1); assert.equal((m.sentences as unknown[]).length, 1);
+});
+
+test("writeWords: later requests know the earlier words, a wrong answer is asked again, a failed request is counted", async () => {
+  const seen: string[] = []; let calls = 0;
+  const provider: AiProvider = { name: "f", ready: () => true, async complete(prompt) { seen.push(prompt); calls++; return prompt.includes("rejected") ? "good2" : calls === 2 ? "bad" : `good${calls}`; } };
+  const check = (text: string) => text.startsWith("good") ? { errors: [], data: { words: [{ word: text }] } } : { errors: ["no"] };
+  const retries: number[] = [];
+  const r = await writeWords({ provider, check, onRetry: (n) => retries.push(n), prompts: [() => "p1", (w) => `p2 have ${w.join(",")}`, (w) => `p3 have ${w.join(",")}`] });
+  assert.equal(r.failed, 0); assert.deepEqual(retries, [1]);
+  assert.deepEqual((r.data!.words as { word: string }[]).map((w) => w.word), ["good1", "good2", "good4"]);
+  assert.match(seen[1], /p2 have good1/); assert.match(seen[3], /p3 have good1,good2/);
+  const down = await writeWords({ provider: { name: "d", ready: () => true, async complete() { throw new Error("x"); } }, check, prompts: [() => "p"] });
+  assert.equal(down.data, null); assert.equal(down.stopped, "unavailable");
+  const none = await writeWords({ provider: { name: "n", ready: () => true, async complete() { return "bad"; } }, check, prompts: [() => "p"], retries: 1 });
+  assert.equal(none.failed, 1); assert.equal(none.data, null);
+});
+
+test("the Add words switch is off too", async () => {
+  const { features: f } = await import("../src/features");
+  const { aiWordsAvailable } = await import("../src/core/aidecks");
+  assert.equal(f.aiWords, false); assert.equal(aiWordsAvailable(), false);
 });

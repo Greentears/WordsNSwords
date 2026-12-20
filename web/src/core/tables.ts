@@ -134,7 +134,6 @@ export interface FrVerb { infinitive?: string; tenses: Record<string, string[]> 
 export interface FrNoun { lemma?: string; gender?: string; singular: string; plural?: string | null; diminutive?: string | null }
 export interface FrAdjective { lemma?: string; forms: Record<FrAdjKey, string> }
 
-const six = (v: unknown): v is string[] => Array.isArray(v) && v.length === 6;
 
 /**
  * What differs between the languages whose tables are written as plain strings (French, Dutch): the tenses and their names,
@@ -143,11 +142,13 @@ const six = (v: unknown): v is string[] => Array.isArray(v) && v.length === 6;
 export interface GrammarSet {
   tenses: readonly string[]; tenseLabels: Record<string, string>; adj: [string, string][]; genders: Record<string, string>;
   subject: RegExp; reflexive: RegExp; article: RegExp;
+  /** Forms per tense: six persons (je, tu, il...) in French and Dutch, one in Japanese (no persons). */
+  persons: number; japanese?: boolean;
 }
 const SUBJECT = /^(?:j'|je |tu |il\/elle |ils\/elles |nous |vous )/i;
 const REFLEXIVE = /^(?:me |m'|te |t'|se |s'|nous |vous )/i;
 const ARTICLE = /^(?:l'|la |le |les |un |une |des )/i;
-export const FR_SET: GrammarSet = { tenses: FR_TENSES, tenseLabels: FR_TENSE_LABELS, adj: FR_ADJ_LABELS, genders: { m: "masculine", f: "feminine" }, subject: SUBJECT, reflexive: REFLEXIVE, article: ARTICLE };
+export const FR_SET: GrammarSet = { tenses: FR_TENSES, tenseLabels: FR_TENSE_LABELS, adj: FR_ADJ_LABELS, genders: { m: "masculine", f: "feminine" }, subject: SUBJECT, reflexive: REFLEXIVE, article: ARTICLE, persons: 6 };
 
 // ------------------------------------------------------------------ Dutch (same layout as French: a string per person)
 export const NL_TENSES = ["present", "past", "perfect"] as const;
@@ -156,12 +157,24 @@ export const NL_ADJ_LABELS: [string, string][] = [["base", "basic form"], ["infl
 const NL_SUBJECT = /^(?:ik |jij |je |hij\/zij\/het |hij |zij |ze |het |wij |we |jullie |u )/i;
 const NL_REFLEXIVE = /^(?:me |je |zich |ons )/i;
 const NL_ARTICLE = /^(?:de |het |een )/i;
-export const NL_SET: GrammarSet = { tenses: NL_TENSES, tenseLabels: NL_TENSE_LABELS, adj: NL_ADJ_LABELS, genders: { de: "de-word", het: "het-word" }, subject: NL_SUBJECT, reflexive: NL_REFLEXIVE, article: NL_ARTICLE };
-/** The set of a language with string tables ("nl"), French for everything else. */
-export const grammarSet = (language: string): GrammarSet => (language === "nl" ? NL_SET : FR_SET);
+export const NL_SET: GrammarSet = { tenses: NL_TENSES, tenseLabels: NL_TENSE_LABELS, adj: NL_ADJ_LABELS, genders: { de: "de-word", het: "het-word" }, subject: NL_SUBJECT, reflexive: NL_REFLEXIVE, article: NL_ARTICLE, persons: 6 };
+
+// ------------------------------------------------------------------ Japanese (one form per tense: the verb does not change with the person)
+export const JA_TENSES = ["polite", "negative", "polite_negative", "past", "polite_past", "te"] as const;
+export const JA_TENSE_LABELS: Record<string, string> = {
+  polite: "Polite present (-masu)", negative: "Plain negative (-nai)", polite_negative: "Polite negative (-masen)",
+  past: "Plain past (-ta)", polite_past: "Polite past (-mashita)", te: "Te-form (-te)",
+};
+export const JA_ADJ_LABELS: [string, string][] = [["present", "present"], ["negative", "negative"], ["past", "past"], ["past_negative", "past negative"], ["te", "te-form"], ["adverb", "as an adverb"]];
+const NEVER = /^(?!)/;
+export const JA_SET: GrammarSet = { tenses: JA_TENSES, tenseLabels: JA_TENSE_LABELS, adj: JA_ADJ_LABELS, genders: {}, subject: NEVER, reflexive: NEVER, article: NEVER, persons: 1, japanese: true };
+/** Languages whose tables are written as plain strings (French, Dutch, Japanese). */
+export const hasStringTables = (language: string): boolean => language === "fr" || language === "nl" || language === "ja";
+/** The set of a language with string tables ("nl", "ja"), French for everything else. */
+export const grammarSet = (language: string): GrammarSet => (language === "nl" ? NL_SET : language === "ja" ? JA_SET : FR_SET);
 
 export const loadFrVerbs = (data: unknown, set: GrammarSet = FR_SET) =>
-  byCard<FrVerb>(data, "verbs", (v) => isObj(v) && isObj(v.tenses) && set.tenses.some((t) => six(v.tenses[t])));
+  byCard<FrVerb>(data, "verbs", (v) => isObj(v) && isObj(v.tenses) && set.tenses.some((t) => Array.isArray(v.tenses[t]) && v.tenses[t].length === set.persons));
 export const loadFrNouns = (data: unknown) => byCard<FrNoun>(data, "nouns", (n) => isObj(n) && isStr(n.singular));
 export const loadFrAdjectives = (data: unknown, set: GrammarSet = FR_SET) =>
   byCard<FrAdjective>(data, "adjectives", (a) => isObj(a) && isObj(a.forms) && set.adj.every(([k]) => isStr(a.forms[k])));
@@ -192,6 +205,12 @@ export function clozeForms(forms: (string | null | undefined)[], set: GrammarSet
 export function frKnownForms(conj: Record<string, FrVerb[]>, decl: Record<string, FrNoun[]>, adj: Record<string, FrAdjective[]>, set: GrammarSet = FR_SET): Record<string, string[]> {
   const forms: Record<string, string[]> = {};
   const add = (w: string, fs: string[]) => { (forms[w] ??= []).push(...fs); };
+  if (set.japanese) {   // "たべます (食べます)": the kana and the kanji are both ways to write it
+    const pieces = (f: string | null | undefined): string[] => (f ? [f.replace(/\s*[(（][^)）]*[)）]/g, ""), ...[...f.matchAll(/[(（]([^)）]*)[)）]/g)].map((m) => m[1])].map((x) => x.trim()).filter(Boolean) : []);
+    for (const [w, verbs] of Object.entries(conj)) add(w, [...new Set(verbs.flatMap((v) => set.tenses.flatMap((t) => v.tenses[t] ?? [])).flatMap(pieces))]);
+    for (const [w, adjs] of Object.entries(adj)) add(w, [...new Set(adjs.flatMap((a) => set.adj.map(([k]) => a.forms[k])).flatMap(pieces))]);
+    return forms;
+  }
   for (const [w, verbs] of Object.entries(conj)) add(w, clozeForms(verbs.flatMap((v) => set.tenses.flatMap((t) => v.tenses[t] ?? [])), set));
   for (const [w, nouns] of Object.entries(decl)) add(w, clozeForms(nouns.flatMap((n) => [n.singular, n.plural, n.diminutive]).filter(Boolean).map((f) => (f as string).replace(set.article, "")), set));
   for (const [w, adjs] of Object.entries(adj)) add(w, clozeForms(adjs.flatMap((a) => set.adj.map(([k]) => a.forms[k])), set));

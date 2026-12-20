@@ -9,6 +9,8 @@ import { deckLabel, languageInfo } from "../core/languages";
 import { COMMON_MAX, commonAnswer, commonLeft, pickCommon, type CommonWord } from "../core/common";
 import { LIST_NAME_MAX, addToList, allLists, canonicalName, cleanListName } from "../core/wordlists";
 import { deletedWords } from "../core/ops";
+import { WORDS_PER_REQUEST, aiProvider, aiWordsAvailable, splitCount, writeWords } from "../core/aidecks";
+import { waitingScreen } from "./waiting";
 
 /** Word list lines as the prompt wants them: "- word". Accepts "- x", "* x", "1. x" or plain lines. */
 export function wordLines(text: string): string {
@@ -96,20 +98,54 @@ export function addWordsSheet(shell: Shell, opts: { prefill?: string; list?: str
   void loadPrompt();
   const manual = h("div", { class: "field manual", hidden: true });
 
-  async function copyPrompt() {
+  /** What the person asked for, or null (with a toast) when it is not filled in. */
+  function request(): { words: string; total: number } | null {
     let words: string;
     if (mode === "mine") {
       words = wordLines(list.value);
-      if (!words) { shell.toast("Type the words you want to add first."); return; }
+      if (!words) { shell.toast("Type the words you want to add first."); return null; }
     } else {
       const common = mode === "common";
-      if (!common && !theme.value.trim()) { shell.toast("Write a theme first."); return; }
+      if (!common && !theme.value.trim()) { shell.toast("Write a theme first."); return null; }
       const n = Math.max(1, Math.min(THEME_MAX_WORDS, Math.floor(Number(common ? commonCount.value : count.value)) || 0));
-      if (!n) { shell.toast("Say how many words you want."); return; }
+      if (!n) { shell.toast("Say how many words you want."); return null; }
       (common ? commonCount : count).value = String(n);
       words = themeRequest({ language: languageInfo(app.deckId).name, theme: common ? USEFUL_THEME : theme.value, count: n, level: app.level, have: app.deck.words.map((w) => w.word) });
     }
-    const total = mode === "mine" ? words.split("\n").length : Number(mode === "common" ? commonCount.value : count.value);
+    return { words, total: mode === "mine" ? words.split("\n").length : Number(mode === "common" ? commonCount.value : count.value) };
+  }
+
+  /** The built-in AI (switched off until it exists: features.ts): ask in requests of 10 words, with the waiting screen. */
+  async function writeWithAi() {
+    const provider = aiProvider(); const req = request();
+    if (!provider || !req) return;
+    if (!promptText) await loadPrompt();
+    if (!promptText) { shell.toast("The prompt could not be loaded (no connection and not cached yet)."); return; }
+    const kind = mode, common = kind === "common";   // what was asked for, even if the tab is changed while waiting
+    const lines = req.words.split("\n");
+    const theWords = kind === "mine" ? lines : [];
+    const known = knownSample(app.deck.words.map((w) => w.word), theWords.map((l) => l.replace(/^\s*(?:[-*]|\d+[.)])\s*/, "")));
+    const fill = (words: string) => withKnownWords(withLevel(promptText, app.level), known).replace("{WORDS}", () => words);
+    const prompts = kind === "mine"
+      ? Array.from({ length: Math.ceil(lines.length / WORDS_PER_REQUEST) }, (_, i) => () => fill(lines.slice(i * WORDS_PER_REQUEST, (i + 1) * WORDS_PER_REQUEST).join("\n")))
+      : splitCount(req.total).map((n) => (written: string[]) => fill(themeRequest({ language: languageInfo(app.deckId).name, theme: common ? USEFUL_THEME : theme.value, count: n, level: app.level, have: [...have(), ...written] })));
+    aiPart.hidden = true; tabs.hidden = true; mineBox.hidden = themeBox.hidden = commonBox.hidden = true; clear(result);   // only the waiting screen
+    const wait = waitingScreen(result, () => { /* the loop sees the signal */ });
+    const out = await writeWords({ provider, prompts, signal: wait.signal,
+      check: (text) => { const r = app.reviewWords(text); return "data" in r ? { errors: [], data: r.data } : { errors: r.errors }; },
+      onProgress: (done, total) => { wait.note(""); wait.progress(done, total); },
+      onRetry: () => wait.note("Trying again…") });
+    wait.close(); clear(result); tabs.hidden = false; showMode();
+    if (!out.data) { shell.toast(out.stopped === "cancelled" ? "Cancelled." : "Could not write the words. Try again later."); return; }
+    if (out.failed) result.append(h("p", { class: "muted" }, t(`Some words could not be written (requests that failed: ${out.failed}).`)));
+    const text = JSON.stringify(out.data);
+    if (kind === "mine") await add(text); else review(text);
+  }
+
+  async function copyPrompt() {
+    const req = request();
+    if (!req) return;
+    const { words, total } = req;
     if (!promptText) await loadPrompt();
     const prompt = promptText;
     if (!prompt) { shell.toast("The prompt could not be loaded (no connection and not cached yet)."); return; }
@@ -250,8 +286,10 @@ export function addWordsSheet(shell: Shell, opts: { prefill?: string; list?: str
     tabs, mineBox, themeBox, commonBox,
     aiPart,
     result, send));
+  const aiBtn = h("button", { class: "btn primary wide", type: "button", onclick: () => void writeWithAi() }, "Write them with the AI");
   aiPart.append(
-    h("p", { class: "muted" }, "Then copy the prompt into an AI chat and paste its answer below, or load it from a file (over 8 words the AI makes a file)."),
+    ...(aiWordsAvailable() ? [aiBtn, h("p", { class: "muted" }, "Or use another AI yourself: copy the prompt into an AI chat and paste its answer below, or load it from a file (over 8 words the AI makes a file).")]
+      : [h("p", { class: "muted" }, "Then copy the prompt into an AI chat and paste its answer below, or load it from a file (over 8 words the AI makes a file).")]),
     h("button", { class: "btn", type: "button", onclick: copyPrompt }, "Copy the prompt"),
     manual,
     answer, loadBtn, fileIn, checkBtn);

@@ -22,7 +22,7 @@ export async function templateDecks(): Promise<string[]> {
 /** The reference tables (verbs, nouns, adjectives, examples, sentences) in a folder of the site. */
 export async function loadRepoTables(base: string, deckId: string): Promise<DeckData> {
   // Grammar tables exist for Polish, French, Latvian and Dutch; other languages show cards, examples and sentences only.
-  const grammar = deckId === DEFAULT_DECK || ["fr", "lv", "nl"].includes(languageOf(deckId));
+  const grammar = deckId === DEFAULT_DECK || ["fr", "lv", "nl", "ja"].includes(languageOf(deckId));
   const get = (name: string) => (!grammar && ["verbs", "nouns", "adjectives"].includes(name) ? null : fetchJson(`${base}/${name}.json`));
   const [verbs, nouns, adjs, ex, sents] = await Promise.all(["verbs", "nouns", "adjectives", "examples", "sentences"].map(get));
   const list = (v: unknown) => (Array.isArray(v) ? (v as Json[]) : []);

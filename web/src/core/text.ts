@@ -2,7 +2,7 @@
 
 export function stripAccents(text: string): string {
   text = text.replace(/ł/g, "l").replace(/Ł/g, "L");
-  return text.normalize("NFD").replace(/\p{Mn}/gu, "");
+  return text.normalize("NFD").replace(/(?![\u3099\u309a])\p{Mn}/gu, "");   // the dakuten of kana is a letter, not an accent
 }
 
 const splitWs = (s: string): string[] => s.split(/\s+/).filter(Boolean);

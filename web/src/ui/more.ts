@@ -9,7 +9,12 @@ import type { Shell } from "./shell";
 import { seg, toggleRow } from "./shell";
 import { introSheet, tipsSheet } from "./guide";
 import { friendsSheet } from "./friends";
-import { UI_LANGUAGES, isUiLang, t, uiLang, type UiLang } from "../i18n";
+import { kanaSheet } from "./kana";
+import { UI_LANGUAGES, isShippedLang, isUiLang, t, uiLang, uiLangName, type UiLang } from "../i18n";
+import { AI_LANGUAGES } from "../core/aidecks";
+import { aiTranslateAvailable } from "../core/aitranslate";
+import { sharedId, sharedStore } from "../core/shared";
+import { menusNeedTranslation, translateMenusWithScreen } from "./uitranslate";
 
 declare const __APP_VERSION__: string;
 /** The release number from the VERSION file (x.y.z), put in by the build; "dev" when run from source. */
@@ -114,7 +119,26 @@ export function moreScreen(shell: Shell): HTMLElement {
       h("p", { class: "muted" }, "Which language the menus and buttons use. The app restarts to apply it."),
       h("div", { class: "list" },
         h("button", { class: "list-btn", onclick: () => choose("") }, t("Automatic: the language of the deck's meanings") + mark("")),
-        (Object.keys(UI_LANGUAGES) as UiLang[]).map((l) => h("button", { class: "list-btn", onclick: () => choose(l) }, UI_LANGUAGES[l] + mark(l))))));
+        (Object.keys(UI_LANGUAGES) as UiLang[]).map((l) => h("button", { class: "list-btn", onclick: () => choose(l) }, UI_LANGUAGES[l] + mark(l))),
+        isUiLang(app.settings.uiLang) && !isShippedLang(app.settings.uiLang) ? h("button", { class: "list-btn", onclick: () => choose(app.settings.uiLang) }, uiLangName(app.settings.uiLang) + mark(app.settings.uiLang)) : null,
+        aiTranslateAvailable() ? h("button", { class: "list-btn", onclick: () => { close(); otherLanguageSheet(); } }, "Other language…") : null,
+        isUiLang(app.settings.uiLang) && !isShippedLang(app.settings.uiLang) && sharedStore()
+          ? h("button", { class: "list-btn", onclick: async () => { close(); shell.toast(await sharedStore()!.report(sharedId("menu", app.settings.uiLang), "") ? "Thank you, we will look at it." : "Could not send the report."); } }, "Report a bad translation") : null)));
+  }
+
+  /** Any other language: the built-in AI translates the menus (switched off until it exists: features.ts). */
+  function otherLanguageSheet() {
+    const close = shell.sheet(h("div", { class: "sheet-body" }, h("h2", null, "Other language"),
+      h("p", { class: "muted" }, "The menus are translated by the AI. It can contain mistakes, and it takes a few minutes the first time."),
+      h("div", { class: "list" }, AI_LANGUAGES.filter((l) => !isShippedLang(l.code)).map((l) => h("button", { class: "list-btn", onclick: async () => {
+        close();
+        const box = h("div", { class: "sheet-body" }, h("h2", null, `${l.native}…`));
+        const area = h("div"); box.append(area);
+        const stop = shell.sheet(box);
+        if (await menusNeedTranslation(l.code)) { const full = await translateMenusWithScreen(l.code, area); if (!full) shell.toast("Some texts could not be translated and stay in English."); }
+        stop();
+        void app.setUiLanguage(l.code);
+      } }, l.native)))));
   }
 
   function row(title: string, hint: string | null, value: string, onclick: () => void) {
@@ -168,6 +192,7 @@ export function moreScreen(shell: Shell): HTMLElement {
 
       h("p", { class: "section-title" }, "Help"),
       h("div", { class: "group" },
+        ...(app.deckId.startsWith("ja-") ? [row("Hiragana and katakana", "Tables of all the letters, with sound", "", () => kanaSheet(shell))] : []),
         row("How to learn with this app", "Short advice for getting results", "", () => tipsSheet(shell)),
         row("Introduction", "What the app does, in a minute", "", () => introSheet(shell))),
 
@@ -198,7 +223,7 @@ export function moreScreen(shell: Shell): HTMLElement {
           } }, "Change")),
         h("div", { class: "row" }, h("span", { style: { flex: "1" } }, `Level: ${app.level || "not set"}`),
           h("button", { class: "btn small", type: "button", onclick: () => levelSheet(shell, () => render()) }, app.level ? "Change" : "Set")),
-        h("div", { class: "row" }, h("span", { style: { flex: "1" } }, `${t("Menu language")}: ${isUiLang(app.settings.uiLang) ? UI_LANGUAGES[app.settings.uiLang] : `${t("Automatic")} (${UI_LANGUAGES[uiLang()]})`}`),
+        h("div", { class: "row" }, h("span", { style: { flex: "1" } }, `${t("Menu language")}: ${isUiLang(app.settings.uiLang) ? uiLangName(app.settings.uiLang) : `${t("Automatic")} (${uiLangName(uiLang())})`}`),
           h("button", { class: "btn small", type: "button", onclick: menuLanguageSheet }, "Change"))),
 
       h("p", { class: "section-title" }, "Progress"),

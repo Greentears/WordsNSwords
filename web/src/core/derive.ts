@@ -1,7 +1,7 @@
 // From the tables of the site, the words added on this phone and the deleted cards to what the screens use.
 import {
   knownForms, loadAdjectives, loadConjugations, loadDeclensions, loadExamples, loadSentences,
-  grammarSet, loadFrAdjectives, loadFrNouns, loadFrVerbs, frKnownForms, loadLvAdjectives, loadLvNouns, loadLvVerbs, lvKnownForms,
+  grammarSet, hasStringTables, loadFrAdjectives, loadFrNouns, loadFrVerbs, frKnownForms, loadLvAdjectives, loadLvNouns, loadLvVerbs, lvKnownForms,
   type LvAdjective, type LvNoun, type LvVerb, type FrAdjective, type FrNoun, type FrVerb, type Adjective, type Example, type Noun, type SentenceItem, type Verb,
 } from "./tables";
 import { languageOf, textKeys, merge as mergeNewWords, type DeckData, type Json } from "./newwords";
@@ -24,7 +24,7 @@ export function withAdditions(repo: DeckData, words: Json[], additions: Json[], 
 
 export function deriveTables(repo: DeckData, additions: Json[], ops: Op[], deckId: string): Tables {
   const t = stripDeleted(withAdditions(repo, [], additions, deckId), deletedWords(ops));
-  const language = languageOf(deckId), french = language === "fr" || language === "nl", set = grammarSet(language), lv = language === "lv", keys = textKeys(deckId);
+  const language = languageOf(deckId), french = hasStringTables(language), set = grammarSet(language), lv = language === "lv", keys = textKeys(deckId);
   const lvConj = lv ? loadLvVerbs(t.verbs) : {}, lvDecl = lv ? loadLvNouns(t.nouns) : {}, lvAdj = lv ? loadLvAdjectives(t.adjectives) : {};
   const conj = french || lv ? {} : loadConjugations(t.verbs.length ? t.verbs : null);
   const decl = french || lv ? {} : loadDeclensions(t.nouns.length ? t.nouns : null);
