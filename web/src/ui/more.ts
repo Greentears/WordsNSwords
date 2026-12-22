@@ -10,12 +10,14 @@ import { seg, toggleRow } from "./shell";
 import { introSheet, tipsSheet } from "./guide";
 import { friendsSheet } from "./friends";
 import { kanaSheet } from "./kana";
+import { hangulSheet } from "./hangul";
 import { UI_LANGUAGES, isShippedLang, isUiLang, t, uiLang, uiLangName, type UiLang } from "../i18n";
 import { AI_LANGUAGES } from "../core/aidecks";
 import { aiTranslateAvailable } from "../core/aitranslate";
 import { sharedId, sharedStore } from "../core/shared";
 import { menusNeedTranslation, translateMenusWithScreen } from "./uitranslate";
 
+import { updateReady, applyUpdate, checkForUpdate } from "../pwa/update";
 declare const __APP_VERSION__: string;
 /** The release number from the VERSION file (x.y.z), put in by the build; "dev" when run from source. */
 export const APP_VERSION = typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : "dev";
@@ -178,6 +180,7 @@ export function moreScreen(shell: Shell): HTMLElement {
         toggleRow(`${languageInfo(app.deckId).translation} first`, `Show the ${languageInfo(app.deckId).translation} side first`, app.settings.englishFirst, (v) => { app.settings.englishFirst = v; app.saveSettings(); }),
         toggleRow("Shuffle when opening", "A new random order of the first category each time the app opens", app.settings.shuffleOnOpen, (v) => { app.settings.shuffleOnOpen = v; app.saveSettings(); }),
         toggleRow("Show extra sentences", "Under a revealed card and in the blank quiz", app.settings.showExamples, (v) => { app.settings.showExamples = v; app.saveSettings(); }),
+        app.deckId.startsWith("ko-") && toggleRow("Show romanization", "The Latin letters under Korean words, forms and sentences", app.settings.showRomaji !== false, (v) => { app.settings.showRomaji = v; app.saveSettings(); }),
         app.deckId.startsWith("ja-") && toggleRow("Show romaji", "The Latin letters under Japanese words, forms and sentences", app.settings.showRomaji !== false, (v) => { app.settings.showRomaji = v; app.saveSettings(); }),
         toggleRow("Show grammar tables", "Verbs, nouns, adjectives", app.settings.showGrammar, (v) => { app.settings.showGrammar = v; app.saveSettings(); })),
 
@@ -193,11 +196,26 @@ export function moreScreen(shell: Shell): HTMLElement {
 
       h("p", { class: "section-title" }, "Help"),
       h("div", { class: "group" },
+        ...(app.deckId.startsWith("ko-") ? [row("Hangul, the Korean alphabet", "Tables of all the letters, with sound", "", () => hangulSheet(shell))] : []),
         ...(app.deckId.startsWith("ja-") ? [row("Hiragana and katakana", "Tables of all the letters, with sound", "", () => kanaSheet(shell))] : []),
         row("How to learn with this app", "Short advice for getting results", "", () => tipsSheet(shell)),
         row("Introduction", "What the app does, in a minute", "", () => introSheet(shell))),
 
       h("p", { class: "section-title" }, "About"),
+      h("div", { class: "group" }, (() => {
+        const hint = h("span", { class: "row-hint" }, `v${APP_VERSION}`);
+        const btn = h("button", { class: "btn small", type: "button" }, updateReady() ? "Update now" : "Check") as HTMLButtonElement;
+        if (updateReady()) hint.textContent = t("A new version is ready");
+        btn.onclick = async () => {
+          if (updateReady()) { applyUpdate(); return; }
+          btn.disabled = true; hint.textContent = t("Checking…");
+          const r = await checkForUpdate();
+          btn.disabled = false;
+          if (r === "ready") { hint.textContent = t("A new version is ready"); btn.textContent = t("Update now"); }
+          else hint.textContent = r === "current" ? `${t("You have the latest version")} (v${APP_VERSION})` : r === "offline" ? t("Could not check: no connection") : t("Updates are not available here");
+        };
+        return h("div", { class: "row" }, h("span", { class: "row-text" }, h("span", { class: "row-title" }, "Check for updates"), hint), btn);
+      })()),
       h("p", { class: "muted", style: { fontSize: "13px", padding: "0 4px 8px" } }, "Translations, example sentences and grammar notes are made with AI and can contain mistakes: if something looks wrong, trust a dictionary or a native speaker. The artwork is AI-generated too."),
       h("p", { class: "muted", style: { fontSize: "13px", padding: "0 4px 8px" } }, h("a", { href: "privacy.html", target: "_blank", rel: "noopener" }, "Privacy policy"), " · ", h("a", { href: "terms.html", target: "_blank", rel: "noopener" }, "Terms")),
       h("p", { class: "muted", style: { fontSize: "13px", padding: "0 4px 24px" } }, `WordsNSwords v${APP_VERSION} · ${d.overallTotal} cards · works offline. Add it to your home screen: Android Chrome → menu → Install app; iPhone Safari → Share → Add to Home Screen.`));

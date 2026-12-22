@@ -16,6 +16,7 @@ await page.fill(".welcome input", "Devoriah"); await page.tap(".welcome .btn.pri
 await page.waitForSelector(".card");
 const order = () => page.evaluate(() => window.__app.deck.order.map((i) => window.__app.deck.words[i].word));
 const chips = () => page.$$eval(".chips .chip", (els) => els.map((e) => e.firstChild.textContent));
+const chipsFull = () => page.$$eval(".chips .chip", (els) => els.map((e) => e.textContent));
 const mode = () => page.evaluate(() => window.__app.deck.mode);
 
 // make a few cards "Learning" so that category has cards
@@ -27,6 +28,26 @@ await page.tap(".sheet.open .btn:has-text('Done')");
 ok((await chips())[0] === "Learning", "Learning moved to the front");
 await page.reload(); await page.waitForSelector(".card");
 ok((await chips())[0] === "Learning" && (await mode()) === "level1", "after a reload Learning is first and is what opens");
+
+// "My lists" is a category like the others: it can be moved and it opens nothing by itself
+await page.evaluate(() => { const d = window.__app.deck; d.words[0].extra = { ...(d.words[0].extra ?? {}), lists: ["Trip"] }; window.__app.saveWords(); });
+await page.waitForTimeout(600);
+await page.reload(); await page.waitForSelector(".card");
+ok((await chipsFull()).some((c) => c.includes("My lists")), "My lists shows up");
+const posBefore = (await chipsFull()).findIndex((c) => c.includes("My lists"));
+await page.tap(".chip[aria-label='Change the order of the categories']");
+for (let i = 0; i < 3; i++) await page.tap(".sheet.open [aria-label='Move My lists up']");
+await page.tap(".sheet.open .btn:has-text('Done')");
+const posAfter = (await chipsFull()).findIndex((c) => c.includes("My lists"));
+ok(posAfter === posBefore - 2, `My lists moved up (past the hidden Failed chip, ${posBefore} -> ${posAfter})`);
+await page.tap(".chip[aria-label='Change the order of the categories']");
+await page.waitForSelector(".sheet.open [aria-label='Move My lists up']");
+for (let i = 0; i < 14; i++) { const b = page.locator(".sheet.open [aria-label='Move My lists up']:not([disabled])"); if (!(await b.count())) break; await b.first().tap(); await page.waitForTimeout(150); }
+await page.tap(".sheet.open .btn:has-text('Done')");
+ok((await chipsFull())[0].includes("My lists"), "My lists can be first");
+await page.reload(); await page.waitForSelector(".card");
+ok((await chipsFull())[0].includes("My lists") && (await mode()) !== "list", "after a reload it is still first and the app opens on a real category");
+
 
 // shuffle on opening: the opening order differs between several openings (6 cards: 1/720 chance of equal ones by luck)
 const seen = new Set();

@@ -1,0 +1,450 @@
+[
+  {
+    "card": "준비하다",
+    "verbs": [
+      {
+        "infinitive": "준비하다",
+        "tenses": {
+          "present": [
+            "준비해요"
+          ],
+          "formal": [
+            "준비합니다"
+          ],
+          "past": [
+            "준비했어요"
+          ],
+          "future": [
+            "준비할 거예요"
+          ],
+          "negative": [
+            "준비 안 해요"
+          ],
+          "request": [
+            "준비하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "연락하다",
+    "verbs": [
+      {
+        "infinitive": "연락하다",
+        "tenses": {
+          "present": [
+            "연락해요"
+          ],
+          "formal": [
+            "연락합니다"
+          ],
+          "past": [
+            "연락했어요"
+          ],
+          "future": [
+            "연락할 거예요"
+          ],
+          "negative": [
+            "연락 안 해요"
+          ],
+          "request": [
+            "연락하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "이해하다",
+    "verbs": [
+      {
+        "infinitive": "이해하다",
+        "tenses": {
+          "present": [
+            "이해해요"
+          ],
+          "formal": [
+            "이해합니다"
+          ],
+          "past": [
+            "이해했어요"
+          ],
+          "future": [
+            "이해할 거예요"
+          ],
+          "negative": [
+            "이해 안 해요"
+          ],
+          "request": [
+            "이해하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "설명하다",
+    "verbs": [
+      {
+        "infinitive": "설명하다",
+        "tenses": {
+          "present": [
+            "설명해요"
+          ],
+          "formal": [
+            "설명합니다"
+          ],
+          "past": [
+            "설명했어요"
+          ],
+          "future": [
+            "설명할 거예요"
+          ],
+          "negative": [
+            "설명 안 해요"
+          ],
+          "request": [
+            "설명하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "도착하다",
+    "verbs": [
+      {
+        "infinitive": "도착하다",
+        "tenses": {
+          "present": [
+            "도착해요"
+          ],
+          "formal": [
+            "도착합니다"
+          ],
+          "past": [
+            "도착했어요"
+          ],
+          "future": [
+            "도착할 거예요"
+          ],
+          "negative": [
+            "도착 안 해요"
+          ],
+          "request": [
+            "도착하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "출발하다",
+    "verbs": [
+      {
+        "infinitive": "출발하다",
+        "tenses": {
+          "present": [
+            "출발해요"
+          ],
+          "formal": [
+            "출발합니다"
+          ],
+          "past": [
+            "출발했어요"
+          ],
+          "future": [
+            "출발할 거예요"
+          ],
+          "negative": [
+            "출발 안 해요"
+          ],
+          "request": [
+            "출발하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "예약하다",
+    "verbs": [
+      {
+        "infinitive": "예약하다",
+        "tenses": {
+          "present": [
+            "예약해요"
+          ],
+          "formal": [
+            "예약합니다"
+          ],
+          "past": [
+            "예약했어요"
+          ],
+          "future": [
+            "예약할 거예요"
+          ],
+          "negative": [
+            "예약 안 해요"
+          ],
+          "request": [
+            "예약하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "연습하다",
+    "verbs": [
+      {
+        "infinitive": "연습하다",
+        "tenses": {
+          "present": [
+            "연습해요"
+          ],
+          "formal": [
+            "연습합니다"
+          ],
+          "past": [
+            "연습했어요"
+          ],
+          "future": [
+            "연습할 거예요"
+          ],
+          "negative": [
+            "연습 안 해요"
+          ],
+          "request": [
+            "연습하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "바꾸다",
+    "verbs": [
+      {
+        "infinitive": "바꾸다",
+        "tenses": {
+          "present": [
+            "바꿔요"
+          ],
+          "formal": [
+            "바꿉니다"
+          ],
+          "past": [
+            "바꿨어요"
+          ],
+          "future": [
+            "바꿀 거예요"
+          ],
+          "negative": [
+            "안 바꿔요"
+          ],
+          "request": [
+            "바꾸세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "빌리다",
+    "verbs": [
+      {
+        "infinitive": "빌리다",
+        "tenses": {
+          "present": [
+            "빌려요"
+          ],
+          "formal": [
+            "빌립니다"
+          ],
+          "past": [
+            "빌렸어요"
+          ],
+          "future": [
+            "빌릴 거예요"
+          ],
+          "negative": [
+            "안 빌려요"
+          ],
+          "request": [
+            "빌리세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "보내다",
+    "verbs": [
+      {
+        "infinitive": "보내다",
+        "tenses": {
+          "present": [
+            "보내요"
+          ],
+          "formal": [
+            "보냅니다"
+          ],
+          "past": [
+            "보냈어요"
+          ],
+          "future": [
+            "보낼 거예요"
+          ],
+          "negative": [
+            "안 보내요"
+          ],
+          "request": [
+            "보내세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "받다",
+    "verbs": [
+      {
+        "infinitive": "받다",
+        "tenses": {
+          "present": [
+            "받아요"
+          ],
+          "formal": [
+            "받습니다"
+          ],
+          "past": [
+            "받았어요"
+          ],
+          "future": [
+            "받을 거예요"
+          ],
+          "negative": [
+            "안 받아요"
+          ],
+          "request": [
+            "받으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "고르다",
+    "verbs": [
+      {
+        "infinitive": "고르다",
+        "tenses": {
+          "present": [
+            "골라요"
+          ],
+          "formal": [
+            "고릅니다"
+          ],
+          "past": [
+            "골랐어요"
+          ],
+          "future": [
+            "고를 거예요"
+          ],
+          "negative": [
+            "안 골라요"
+          ],
+          "request": [
+            "고르세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "모으다",
+    "verbs": [
+      {
+        "infinitive": "모으다",
+        "tenses": {
+          "present": [
+            "모아요"
+          ],
+          "formal": [
+            "모읍니다"
+          ],
+          "past": [
+            "모았어요"
+          ],
+          "future": [
+            "모을 거예요"
+          ],
+          "negative": [
+            "안 모아요"
+          ],
+          "request": [
+            "모으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "켜다",
+    "verbs": [
+      {
+        "infinitive": "켜다",
+        "tenses": {
+          "present": [
+            "켜요"
+          ],
+          "formal": [
+            "켭니다"
+          ],
+          "past": [
+            "켰어요"
+          ],
+          "future": [
+            "켤 거예요"
+          ],
+          "negative": [
+            "안 켜요"
+          ],
+          "request": [
+            "켜세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "끄다",
+    "verbs": [
+      {
+        "infinitive": "끄다",
+        "tenses": {
+          "present": [
+            "꺼요"
+          ],
+          "formal": [
+            "끕니다"
+          ],
+          "past": [
+            "껐어요"
+          ],
+          "future": [
+            "끌 거예요"
+          ],
+          "negative": [
+            "안 꺼요"
+          ],
+          "request": [
+            "끄세요"
+          ]
+        }
+      }
+    ]
+  }
+]

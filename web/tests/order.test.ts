@@ -35,5 +35,8 @@ test("cards added later come after the shuffled ones; deleted ones vanish", () =
 test("categories: saved order first, missing ones after in the usual order, junk ignored", () => {
   assert.deepEqual(orderedCategories([]).slice(0, 3), ["all", "level0", "level1"]);
   assert.deepEqual(orderedCategories(["level1", "bogus", "level1", "new"]).slice(0, 4), ["level1", "new", "all", "level0"]);
-  assert.equal(orderedCategories(["level1"]).length, 8);
+  assert.equal(orderedCategories(["level1"]).length, 9);
+  assert.equal(orderedCategories([]).at(-1), "lists");                       // My lists sits last until it is moved
+  assert.equal(orderedCategories(["lists", "new"])[0], "lists");              // ... and can be moved to the front
+  assert.deepEqual(orderedCategories(["lists"]).slice(0, 3), ["lists", "all", "level0"]);
 });

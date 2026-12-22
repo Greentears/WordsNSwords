@@ -1,0 +1,189 @@
+[
+  {
+    "card": "가능하다",
+    "adjectives": [
+      {
+        "lemma": "가능하다",
+        "type": "adjective",
+        "forms": {
+          "present": "가능해요",
+          "formal": "가능합니다",
+          "past": "가능했어요",
+          "negative": "안 가능해요",
+          "modifier": "가능한",
+          "adverb": "가능하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "확실하다",
+    "adjectives": [
+      {
+        "lemma": "확실하다",
+        "type": "adjective",
+        "forms": {
+          "present": "확실해요",
+          "formal": "확실합니다",
+          "past": "확실했어요",
+          "negative": "확실하지 않아요",
+          "modifier": "확실한",
+          "adverb": "확실하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "이상하다",
+    "adjectives": [
+      {
+        "lemma": "이상하다",
+        "type": "adjective",
+        "forms": {
+          "present": "이상해요",
+          "formal": "이상합니다",
+          "past": "이상했어요",
+          "negative": "안 이상해요",
+          "modifier": "이상한",
+          "adverb": "이상하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "다양하다",
+    "adjectives": [
+      {
+        "lemma": "다양하다",
+        "type": "adjective",
+        "forms": {
+          "present": "다양해요",
+          "formal": "다양합니다",
+          "past": "다양했어요",
+          "negative": "안 다양해요",
+          "modifier": "다양한",
+          "adverb": "다양하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "충분하다",
+    "adjectives": [
+      {
+        "lemma": "충분하다",
+        "type": "adjective",
+        "forms": {
+          "present": "충분해요",
+          "formal": "충분합니다",
+          "past": "충분했어요",
+          "negative": "안 충분해요",
+          "modifier": "충분한",
+          "adverb": "충분하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "부족하다",
+    "adjectives": [
+      {
+        "lemma": "부족하다",
+        "type": "adjective",
+        "forms": {
+          "present": "부족해요",
+          "formal": "부족합니다",
+          "past": "부족했어요",
+          "negative": "안 부족해요",
+          "modifier": "부족한",
+          "adverb": "부족하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "젊다",
+    "adjectives": [
+      {
+        "lemma": "젊다",
+        "type": "adjective",
+        "forms": {
+          "present": "젊어요",
+          "formal": "젊습니다",
+          "past": "젊었어요",
+          "negative": "안 젊어요",
+          "modifier": "젊은",
+          "adverb": "젊게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "외롭다",
+    "adjectives": [
+      {
+        "lemma": "외롭다",
+        "type": "adjective",
+        "forms": {
+          "present": "외로워요",
+          "formal": "외롭습니다",
+          "past": "외로웠어요",
+          "negative": "안 외로워요",
+          "modifier": "외로운",
+          "adverb": "외롭게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "새롭다",
+    "adjectives": [
+      {
+        "lemma": "새롭다",
+        "type": "adjective",
+        "forms": {
+          "present": "새로워요",
+          "formal": "새롭습니다",
+          "past": "새로웠어요",
+          "negative": "안 새로워요",
+          "modifier": "새로운",
+          "adverb": "새롭게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "아름답다",
+    "adjectives": [
+      {
+        "lemma": "아름답다",
+        "type": "adjective",
+        "forms": {
+          "present": "아름다워요",
+          "formal": "아름답습니다",
+          "past": "아름다웠어요",
+          "negative": "안 아름다워요",
+          "modifier": "아름다운",
+          "adverb": "아름답게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "부드럽다",
+    "adjectives": [
+      {
+        "lemma": "부드럽다",
+        "type": "adjective",
+        "forms": {
+          "present": "부드러워요",
+          "formal": "부드럽습니다",
+          "past": "부드러웠어요",
+          "negative": "안 부드러워요",
+          "modifier": "부드러운",
+          "adverb": "부드럽게"
+        }
+      }
+    ]
+  }
+]

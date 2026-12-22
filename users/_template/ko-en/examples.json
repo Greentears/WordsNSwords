@@ -1,0 +1,266 @@
+{
+  "안녕하세요": [
+    {
+      "ko": "안녕하세요, 선생님!",
+      "en": "Hello, teacher!"
+    }
+  ],
+  "감사합니다": [
+    {
+      "ko": "정말 감사합니다.",
+      "en": "Thank you very much."
+    }
+  ],
+  "네": [
+    {
+      "ko": "네, 맞아요.",
+      "en": "Yes, that's right."
+    }
+  ],
+  "주세요": [
+    {
+      "ko": "커피 주세요.",
+      "en": "A coffee, please."
+    }
+  ],
+  "저": [
+    {
+      "ko": "저는 서울에 살아요.",
+      "en": "I live in Seoul."
+    }
+  ],
+  "친구": [
+    {
+      "ko": "친구와 같이 영화를 봐요.",
+      "en": "I watch a movie with a friend."
+    }
+  ],
+  "물": [
+    {
+      "ko": "물 주세요.",
+      "en": "Water, please."
+    }
+  ],
+  "밥": [
+    {
+      "ko": "밥을 먹어요?",
+      "en": "Are you eating?"
+    }
+  ],
+  "김치": [
+    {
+      "ko": "김치를 좋아해요.",
+      "en": "I like kimchi."
+    }
+  ],
+  "책": [
+    {
+      "ko": "책을 읽어요.",
+      "en": "I read a book."
+    }
+  ],
+  "학교": [
+    {
+      "ko": "학교에 가요.",
+      "en": "I go to school."
+    }
+  ],
+  "집": [
+    {
+      "ko": "집에 있어요.",
+      "en": "I'm at home."
+    }
+  ],
+  "돈": [
+    {
+      "ko": "돈이 많아요.",
+      "en": "I have a lot of money."
+    }
+  ],
+  "한국어": [
+    {
+      "ko": "한국어는 어려워요.",
+      "en": "Korean is difficult."
+    }
+  ],
+  "오늘": [
+    {
+      "ko": "오늘 뭐 해요?",
+      "en": "What are you doing today?"
+    }
+  ],
+  "내일": [
+    {
+      "ko": "내일 학교에 가요.",
+      "en": "I'm going to school tomorrow."
+    }
+  ],
+  "뭐": [
+    {
+      "ko": "이것은 뭐예요?",
+      "en": "What is this?"
+    }
+  ],
+  "어디": [
+    {
+      "ko": "화장실이 어디예요?",
+      "en": "Where is the restroom?"
+    }
+  ],
+  "이것": [
+    {
+      "ko": "이것은 얼마예요?",
+      "en": "How much is this?"
+    }
+  ],
+  "여기": [
+    {
+      "ko": "여기에 앉아요.",
+      "en": "I sit here."
+    }
+  ],
+  "은/는": [
+    {
+      "ko": "오늘은 바빠요.",
+      "en": "Today I'm busy."
+    }
+  ],
+  "이/가": [
+    {
+      "ko": "날씨가 좋아요.",
+      "en": "The weather is nice."
+    }
+  ],
+  "을/를": [
+    {
+      "ko": "영화를 봐요.",
+      "en": "I watch a movie."
+    }
+  ],
+  "에": [
+    {
+      "ko": "일곱 시에 일어나요.",
+      "en": "I get up at seven o'clock."
+    }
+  ],
+  "에서": [
+    {
+      "ko": "식당에서 밥을 먹어요.",
+      "en": "I eat at a restaurant."
+    }
+  ],
+  "도": [
+    {
+      "ko": "친구도 학생이에요.",
+      "en": "My friend is a student too."
+    }
+  ],
+  "와/과": [
+    {
+      "ko": "빵과 우유를 사요.",
+      "en": "I buy bread and milk."
+    }
+  ],
+  "아주": [
+    {
+      "ko": "아주 커요.",
+      "en": "It's very big."
+    }
+  ],
+  "정말": [
+    {
+      "ko": "정말 맛있어요.",
+      "en": "It's really tasty."
+    }
+  ],
+  "같이": [
+    {
+      "ko": "친구와 같이 가요.",
+      "en": "I go together with a friend."
+    }
+  ],
+  "먹다": [
+    {
+      "ko": "뭐 먹어요?",
+      "en": "What are you eating?"
+    }
+  ],
+  "마시다": [
+    {
+      "ko": "물을 마셔요.",
+      "en": "I drink water."
+    }
+  ],
+  "가다": [
+    {
+      "ko": "어디에 가요?",
+      "en": "Where are you going?"
+    }
+  ],
+  "보다": [
+    {
+      "ko": "친구를 봐요.",
+      "en": "I see my friend."
+    }
+  ],
+  "공부하다": [
+    {
+      "ko": "한국어를 공부해요.",
+      "en": "I study Korean."
+    }
+  ],
+  "만나다": [
+    {
+      "ko": "내일 친구를 만나요.",
+      "en": "I'm meeting a friend tomorrow."
+    }
+  ],
+  "사다": [
+    {
+      "ko": "빵을 사요.",
+      "en": "I buy bread."
+    }
+  ],
+  "크다": [
+    {
+      "ko": "집이 커요.",
+      "en": "The house is big."
+    }
+  ],
+  "좋다": [
+    {
+      "ko": "김치가 좋아요.",
+      "en": "I like kimchi."
+    }
+  ],
+  "맛있다": [
+    {
+      "ko": "밥이 맛있어요.",
+      "en": "The meal is tasty."
+    }
+  ],
+  "비싸다": [
+    {
+      "ko": "자동차가 비싸요.",
+      "en": "The car is expensive."
+    }
+  ],
+  "이다": [
+    {
+      "ko": "이것은 책이에요.",
+      "en": "This is a book."
+    }
+  ],
+  "있다": [
+    {
+      "ko": "집에 고양이가 있어요.",
+      "en": "There is a cat at home."
+    }
+  ],
+  "없다": [
+    {
+      "ko": "펜이 없어요.",
+      "en": "I don't have a pen."
+    }
+  ]
+}

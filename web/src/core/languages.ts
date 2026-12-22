@@ -3,7 +3,7 @@
 import { aiLanguage } from "./aidecks";
 
 export const DEFAULT_DECK = "pl-en";
-const DECK_NAMES: Record<string, string> = { "pl-en": "Polish → English", "fr-en": "French → English", "lv-lt": "Latvian → Lithuanian", "en-pl": "English → Polish", "nl-fr": "Dutch → French", "en-fr": "English → French", "ja-fr": "Japanese → French" };
+const DECK_NAMES: Record<string, string> = { "pl-en": "Polish → English", "fr-en": "French → English", "lv-lt": "Latvian → Lithuanian", "en-pl": "English → Polish", "nl-fr": "Dutch → French", "en-fr": "English → French", "ja-fr": "Japanese → French", "ko-en": "Korean → English" };
 const TRANSLATION_NAMES: Record<string, string> = { en: "English", fr: "French", lt: "Lithuanian", pl: "Polish" };
 const translationName = (code: string): string => TRANSLATION_NAMES[code] ?? aiLanguage(code)?.name ?? code.toUpperCase();
 
@@ -15,6 +15,7 @@ export function languageInfo(deckId: string): { name: string; code: string; lett
   if (code === "fr") return { name: "French", code: "fr", letters: ["é", "è", "ê", "à", "â", "ç", "î", "ï", "ô", "ù", "û", "ë", "œ"], translation, translationCode: meant };
   if (code === "en") return { name: "English", code: "en", letters: [], translation, translationCode: meant };
   if (code === "nl") return { name: "Dutch", code: "nl", letters: ["ë", "ï", "é", "è", "ê", "ö", "ü"], translation, translationCode: meant };
+  if (code === "ko") return { name: "Korean", code: "ko", letters: [], translation, translationCode: meant };
   if (code === "ja") return { name: "Japanese", code: "ja", letters: [], translation, translationCode: meant };
   if (code === "lv") return { name: "Latvian", code: "lv", letters: ["ā", "č", "ē", "ģ", "ī", "ķ", "ļ", "ņ", "š", "ū", "ž"], translation, translationCode: meant };
   const other = aiLanguage(code);   // any other language: a deck written by the AI (core/aidecks.ts)

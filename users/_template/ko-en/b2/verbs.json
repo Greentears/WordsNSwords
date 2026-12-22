@@ -1,0 +1,450 @@
+[
+  {
+    "card": "발표하다",
+    "verbs": [
+      {
+        "infinitive": "발표하다",
+        "tenses": {
+          "present": [
+            "발표해요"
+          ],
+          "formal": [
+            "발표합니다"
+          ],
+          "past": [
+            "발표했어요"
+          ],
+          "future": [
+            "발표할 거예요"
+          ],
+          "negative": [
+            "발표 안 해요"
+          ],
+          "request": [
+            "발표하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "결정하다",
+    "verbs": [
+      {
+        "infinitive": "결정하다",
+        "tenses": {
+          "present": [
+            "결정해요"
+          ],
+          "formal": [
+            "결정합니다"
+          ],
+          "past": [
+            "결정했어요"
+          ],
+          "future": [
+            "결정할 거예요"
+          ],
+          "negative": [
+            "결정 안 해요"
+          ],
+          "request": [
+            "결정하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "비교하다",
+    "verbs": [
+      {
+        "infinitive": "비교하다",
+        "tenses": {
+          "present": [
+            "비교해요"
+          ],
+          "formal": [
+            "비교합니다"
+          ],
+          "past": [
+            "비교했어요"
+          ],
+          "future": [
+            "비교할 거예요"
+          ],
+          "negative": [
+            "비교 안 해요"
+          ],
+          "request": [
+            "비교하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "참가하다",
+    "verbs": [
+      {
+        "infinitive": "참가하다",
+        "tenses": {
+          "present": [
+            "참가해요"
+          ],
+          "formal": [
+            "참가합니다"
+          ],
+          "past": [
+            "참가했어요"
+          ],
+          "future": [
+            "참가할 거예요"
+          ],
+          "negative": [
+            "참가 안 해요"
+          ],
+          "request": [
+            "참가하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "포기하다",
+    "verbs": [
+      {
+        "infinitive": "포기하다",
+        "tenses": {
+          "present": [
+            "포기해요"
+          ],
+          "formal": [
+            "포기합니다"
+          ],
+          "past": [
+            "포기했어요"
+          ],
+          "future": [
+            "포기할 거예요"
+          ],
+          "negative": [
+            "포기 안 해요"
+          ],
+          "request": [
+            "포기하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "성공하다",
+    "verbs": [
+      {
+        "infinitive": "성공하다",
+        "tenses": {
+          "present": [
+            "성공해요"
+          ],
+          "formal": [
+            "성공합니다"
+          ],
+          "past": [
+            "성공했어요"
+          ],
+          "future": [
+            "성공할 거예요"
+          ],
+          "negative": [
+            "성공 안 해요"
+          ],
+          "request": [
+            "성공하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "노력하다",
+    "verbs": [
+      {
+        "infinitive": "노력하다",
+        "tenses": {
+          "present": [
+            "노력해요"
+          ],
+          "formal": [
+            "노력합니다"
+          ],
+          "past": [
+            "노력했어요"
+          ],
+          "future": [
+            "노력할 거예요"
+          ],
+          "negative": [
+            "노력 안 해요"
+          ],
+          "request": [
+            "노력하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "믿다",
+    "verbs": [
+      {
+        "infinitive": "믿다",
+        "tenses": {
+          "present": [
+            "믿어요"
+          ],
+          "formal": [
+            "믿습니다"
+          ],
+          "past": [
+            "믿었어요"
+          ],
+          "future": [
+            "믿을 거예요"
+          ],
+          "negative": [
+            "안 믿어요"
+          ],
+          "request": [
+            "믿으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "늘다",
+    "verbs": [
+      {
+        "infinitive": "늘다",
+        "tenses": {
+          "present": [
+            "늘어요"
+          ],
+          "formal": [
+            "늡니다"
+          ],
+          "past": [
+            "늘었어요"
+          ],
+          "future": [
+            "늘 거예요"
+          ],
+          "negative": [
+            "안 늘어요"
+          ],
+          "request": [
+            "느세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "줄다",
+    "verbs": [
+      {
+        "infinitive": "줄다",
+        "tenses": {
+          "present": [
+            "줄어요"
+          ],
+          "formal": [
+            "줍니다"
+          ],
+          "past": [
+            "줄었어요"
+          ],
+          "future": [
+            "줄 거예요"
+          ],
+          "negative": [
+            "안 줄어요"
+          ],
+          "request": [
+            "주세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "달리다",
+    "verbs": [
+      {
+        "infinitive": "달리다",
+        "tenses": {
+          "present": [
+            "달려요"
+          ],
+          "formal": [
+            "달립니다"
+          ],
+          "past": [
+            "달렸어요"
+          ],
+          "future": [
+            "달릴 거예요"
+          ],
+          "negative": [
+            "안 달려요"
+          ],
+          "request": [
+            "달리세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "이기다",
+    "verbs": [
+      {
+        "infinitive": "이기다",
+        "tenses": {
+          "present": [
+            "이겨요"
+          ],
+          "formal": [
+            "이깁니다"
+          ],
+          "past": [
+            "이겼어요"
+          ],
+          "future": [
+            "이길 거예요"
+          ],
+          "negative": [
+            "안 이겨요"
+          ],
+          "request": [
+            "이기세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "지다",
+    "verbs": [
+      {
+        "infinitive": "지다",
+        "tenses": {
+          "present": [
+            "져요"
+          ],
+          "formal": [
+            "집니다"
+          ],
+          "past": [
+            "졌어요"
+          ],
+          "future": [
+            "질 거예요"
+          ],
+          "negative": [
+            "안 져요"
+          ],
+          "request": [
+            "지세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "짓다",
+    "verbs": [
+      {
+        "infinitive": "짓다",
+        "tenses": {
+          "present": [
+            "지어요"
+          ],
+          "formal": [
+            "짓습니다"
+          ],
+          "past": [
+            "지었어요"
+          ],
+          "future": [
+            "지을 거예요"
+          ],
+          "negative": [
+            "안 지어요"
+          ],
+          "request": [
+            "지으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "잡다",
+    "verbs": [
+      {
+        "infinitive": "잡다",
+        "tenses": {
+          "present": [
+            "잡아요"
+          ],
+          "formal": [
+            "잡습니다"
+          ],
+          "past": [
+            "잡았어요"
+          ],
+          "future": [
+            "잡을 거예요"
+          ],
+          "negative": [
+            "안 잡아요"
+          ],
+          "request": [
+            "잡으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "가져오다",
+    "verbs": [
+      {
+        "infinitive": "가져오다",
+        "tenses": {
+          "present": [
+            "가져와요"
+          ],
+          "formal": [
+            "가져옵니다"
+          ],
+          "past": [
+            "가져왔어요"
+          ],
+          "future": [
+            "가져올 거예요"
+          ],
+          "negative": [
+            "안 가져와요"
+          ],
+          "request": [
+            "가져오세요"
+          ]
+        }
+      }
+    ]
+  }
+]

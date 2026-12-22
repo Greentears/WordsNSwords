@@ -1,0 +1,410 @@
+[
+  {
+    "word": "시장",
+    "translation": "market",
+    "sentence": "시장에서 과일을 사요.",
+    "sentence_translation": "I buy fruit at the market."
+  },
+  {
+    "word": "은행",
+    "translation": "bank",
+    "sentence": "은행은 역 앞에 있어요.",
+    "sentence_translation": "The bank is in front of the station."
+  },
+  {
+    "word": "우체국",
+    "translation": "post office",
+    "sentence": "우체국에 가요.",
+    "sentence_translation": "I go to the post office."
+  },
+  {
+    "word": "호텔",
+    "translation": "hotel",
+    "sentence": "호텔이 깨끗해요.",
+    "sentence_translation": "The hotel is clean."
+  },
+  {
+    "word": "공항",
+    "translation": "airport",
+    "sentence": "공항에서 친구를 기다려요.",
+    "sentence_translation": "I wait for a friend at the airport."
+  },
+  {
+    "word": "버스",
+    "translation": "bus",
+    "sentence": "버스를 기다려요.",
+    "sentence_translation": "I wait for the bus."
+  },
+  {
+    "word": "지하철",
+    "translation": "subway",
+    "sentence": "지하철로 학교에 가요.",
+    "sentence_translation": "I go to school by subway."
+  },
+  {
+    "word": "택시",
+    "translation": "taxi",
+    "sentence": "택시가 비싸요.",
+    "sentence_translation": "Taxis are expensive."
+  },
+  {
+    "word": "비행기",
+    "translation": "airplane",
+    "sentence": "비행기가 빨라요.",
+    "sentence_translation": "The airplane is fast."
+  },
+  {
+    "word": "길",
+    "translation": "road / way",
+    "sentence": "길이 길어요.",
+    "sentence_translation": "The road is long."
+  },
+  {
+    "word": "나라",
+    "translation": "country",
+    "sentence": "한국은 작은 나라예요.",
+    "sentence_translation": "Korea is a small country."
+  },
+  {
+    "word": "도시",
+    "translation": "city",
+    "sentence": "서울은 큰 도시예요.",
+    "sentence_translation": "Seoul is a big city."
+  },
+  {
+    "word": "바다",
+    "translation": "sea",
+    "sentence": "바다가 예뻐요.",
+    "sentence_translation": "The sea is pretty."
+  },
+  {
+    "word": "산",
+    "translation": "mountain",
+    "sentence": "주말에 산에 가요.",
+    "sentence_translation": "I go to the mountains on the weekend."
+  },
+  {
+    "word": "강",
+    "translation": "river",
+    "sentence": "강이 길어요.",
+    "sentence_translation": "The river is long."
+  },
+  {
+    "word": "하늘",
+    "translation": "sky",
+    "sentence": "하늘이 예뻐요.",
+    "sentence_translation": "The sky is pretty."
+  },
+  {
+    "word": "비",
+    "translation": "rain",
+    "sentence": "오늘은 비가 와요.",
+    "sentence_translation": "It's raining today."
+  },
+  {
+    "word": "눈",
+    "translation": "snow / eye",
+    "sentence": "눈이 와요.",
+    "sentence_translation": "It's snowing."
+  },
+  {
+    "word": "꽃",
+    "translation": "flower",
+    "sentence": "꽃이 예뻐요.",
+    "sentence_translation": "The flowers are pretty."
+  },
+  {
+    "word": "나무",
+    "translation": "tree",
+    "sentence": "공원에 나무가 많아요.",
+    "sentence_translation": "There are many trees in the park."
+  },
+  {
+    "word": "머리",
+    "translation": "head / hair",
+    "sentence": "머리가 아파요.",
+    "sentence_translation": "I have a headache."
+  },
+  {
+    "word": "손",
+    "translation": "hand",
+    "sentence": "손이 커요.",
+    "sentence_translation": "His hands are big."
+  },
+  {
+    "word": "발",
+    "translation": "foot",
+    "sentence": "발이 아파요.",
+    "sentence_translation": "My foot hurts."
+  },
+  {
+    "word": "얼굴",
+    "translation": "face",
+    "sentence": "얼굴이 예뻐요.",
+    "sentence_translation": "Her face is pretty."
+  },
+  {
+    "word": "이름",
+    "translation": "name",
+    "sentence": "이름이 뭐예요?",
+    "sentence_translation": "What is your name?"
+  },
+  {
+    "word": "나이",
+    "translation": "age",
+    "sentence": "나이가 많아요.",
+    "sentence_translation": "He is old."
+  },
+  {
+    "word": "직업",
+    "translation": "job",
+    "sentence": "직업이 뭐예요?",
+    "sentence_translation": "What is your job?"
+  },
+  {
+    "word": "숙제",
+    "translation": "homework",
+    "sentence": "저녁에 숙제를 해요.",
+    "sentence_translation": "I do my homework in the evening."
+  },
+  {
+    "word": "시험",
+    "translation": "exam",
+    "sentence": "내일 시험이 있어요.",
+    "sentence_translation": "I have an exam tomorrow."
+  },
+  {
+    "word": "수업",
+    "translation": "class / lesson",
+    "sentence": "수업이 재미있어요.",
+    "sentence_translation": "The class is fun."
+  },
+  {
+    "word": "노래",
+    "translation": "song",
+    "sentence": "노래를 들어요.",
+    "sentence_translation": "I listen to a song."
+  },
+  {
+    "word": "사진",
+    "translation": "photo",
+    "sentence": "사진을 봐요.",
+    "sentence_translation": "I look at a photo."
+  },
+  {
+    "word": "선물",
+    "translation": "gift",
+    "sentence": "친구가 선물을 줘요.",
+    "sentence_translation": "A friend gives me a gift."
+  },
+  {
+    "word": "편지",
+    "translation": "letter",
+    "sentence": "편지를 써요.",
+    "sentence_translation": "I write a letter."
+  },
+  {
+    "word": "신문",
+    "translation": "newspaper",
+    "sentence": "아버지가 신문을 읽어요.",
+    "sentence_translation": "My father reads the newspaper."
+  },
+  {
+    "word": "컴퓨터",
+    "translation": "computer",
+    "sentence": "컴퓨터가 있어요.",
+    "sentence_translation": "I have a computer."
+  },
+  {
+    "word": "휴대폰",
+    "translation": "mobile phone",
+    "sentence": "휴대폰이 없어요.",
+    "sentence_translation": "I don't have my mobile phone."
+  },
+  {
+    "word": "옷",
+    "translation": "clothes",
+    "sentence": "옷이 예뻐요.",
+    "sentence_translation": "The clothes are pretty."
+  },
+  {
+    "word": "신발",
+    "translation": "shoes",
+    "sentence": "신발을 사요.",
+    "sentence_translation": "I buy shoes."
+  },
+  {
+    "word": "모자",
+    "translation": "hat",
+    "sentence": "모자가 커요.",
+    "sentence_translation": "The hat is big."
+  },
+  {
+    "word": "시계",
+    "translation": "watch / clock",
+    "sentence": "시계가 비싸요.",
+    "sentence_translation": "The watch is expensive."
+  },
+  {
+    "word": "우산",
+    "translation": "umbrella",
+    "sentence": "우산이 있어요?",
+    "sentence_translation": "Do you have an umbrella?"
+  },
+  {
+    "word": "의자",
+    "translation": "chair",
+    "sentence": "의자에 앉아요.",
+    "sentence_translation": "I sit on the chair."
+  },
+  {
+    "word": "책상",
+    "translation": "desk",
+    "sentence": "책상이 커요.",
+    "sentence_translation": "The desk is big."
+  },
+  {
+    "word": "창문",
+    "translation": "window",
+    "sentence": "창문을 열어요.",
+    "sentence_translation": "I open the window."
+  },
+  {
+    "word": "문",
+    "translation": "door",
+    "sentence": "문이 작아요.",
+    "sentence_translation": "The door is small."
+  },
+  {
+    "word": "침대",
+    "translation": "bed",
+    "sentence": "침대에서 자요.",
+    "sentence_translation": "I sleep in the bed."
+  },
+  {
+    "word": "요리",
+    "translation": "cooking / dish",
+    "sentence": "저는 요리를 좋아해요.",
+    "sentence_translation": "I like cooking."
+  },
+  {
+    "word": "쌀",
+    "translation": "uncooked rice",
+    "sentence": "쌀을 사요.",
+    "sentence_translation": "I buy rice."
+  },
+  {
+    "word": "소금",
+    "translation": "salt",
+    "sentence": "소금 주세요.",
+    "sentence_translation": "Salt, please."
+  },
+  {
+    "word": "설탕",
+    "translation": "sugar",
+    "sentence": "설탕은 필요 없어요.",
+    "sentence_translation": "I don't need sugar."
+  },
+  {
+    "word": "라면",
+    "translation": "instant noodles",
+    "sentence": "라면을 먹어요.",
+    "sentence_translation": "I eat instant noodles."
+  },
+  {
+    "word": "불고기",
+    "translation": "bulgogi (marinated beef)",
+    "sentence": "불고기가 맛있어요.",
+    "sentence_translation": "The bulgogi is tasty."
+  },
+  {
+    "word": "비빔밥",
+    "translation": "bibimbap",
+    "sentence": "비빔밥을 좋아해요.",
+    "sentence_translation": "I like bibimbap."
+  },
+  {
+    "word": "아이스크림",
+    "translation": "ice cream",
+    "sentence": "아이스크림을 먹어요.",
+    "sentence_translation": "I eat ice cream."
+  },
+  {
+    "word": "어른",
+    "translation": "adult",
+    "sentence": "그는 어른이에요.",
+    "sentence_translation": "He is an adult."
+  },
+  {
+    "word": "남자",
+    "translation": "man",
+    "sentence": "그 남자는 의사예요.",
+    "sentence_translation": "That man is a doctor."
+  },
+  {
+    "word": "여자",
+    "translation": "woman",
+    "sentence": "그 여자는 선생님이에요.",
+    "sentence_translation": "That woman is a teacher."
+  },
+  {
+    "word": "형",
+    "translation": "older brother (of a man)",
+    "sentence": "형은 회사에서 일해요.",
+    "sentence_translation": "My older brother works at a company."
+  },
+  {
+    "word": "동생",
+    "translation": "younger brother or sister",
+    "sentence": "동생은 학생이에요.",
+    "sentence_translation": "My younger sibling is a student."
+  },
+  {
+    "word": "할머니",
+    "translation": "grandmother",
+    "sentence": "할머니는 집에 있어요.",
+    "sentence_translation": "My grandmother is at home."
+  },
+  {
+    "word": "할아버지",
+    "translation": "grandfather",
+    "sentence": "할아버지는 공원에서 걸어요.",
+    "sentence_translation": "My grandfather walks in the park."
+  },
+  {
+    "word": "오빠",
+    "translation": "older brother (of a woman)",
+    "sentence": "오빠는 서울에 살아요.",
+    "sentence_translation": "My older brother lives in Seoul."
+  },
+  {
+    "word": "언니",
+    "translation": "older sister (of a woman)",
+    "sentence": "언니는 바빠요.",
+    "sentence_translation": "My older sister is busy."
+  },
+  {
+    "word": "여름",
+    "translation": "summer",
+    "sentence": "한국의 여름은 더워요.",
+    "sentence_translation": "Summer in Korea is hot."
+  },
+  {
+    "word": "겨울",
+    "translation": "winter",
+    "sentence": "겨울은 추워요.",
+    "sentence_translation": "Winter is cold."
+  },
+  {
+    "word": "봄",
+    "translation": "spring",
+    "sentence": "봄에 꽃이 예뻐요.",
+    "sentence_translation": "In spring the flowers are pretty."
+  },
+  {
+    "word": "가을",
+    "translation": "autumn",
+    "sentence": "가을 날씨가 좋아요.",
+    "sentence_translation": "The autumn weather is nice."
+  }
+]

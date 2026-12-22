@@ -1,0 +1,274 @@
+[
+  {
+    "card": "따뜻하다",
+    "adjectives": [
+      {
+        "lemma": "따뜻하다",
+        "type": "adjective",
+        "forms": {
+          "present": "따뜻해요",
+          "formal": "따뜻합니다",
+          "past": "따뜻했어요",
+          "negative": "안 따뜻해요",
+          "modifier": "따뜻한",
+          "adverb": "따뜻하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "시원하다",
+    "adjectives": [
+      {
+        "lemma": "시원하다",
+        "type": "adjective",
+        "forms": {
+          "present": "시원해요",
+          "formal": "시원합니다",
+          "past": "시원했어요",
+          "negative": "안 시원해요",
+          "modifier": "시원한",
+          "adverb": "시원하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "맵다",
+    "adjectives": [
+      {
+        "lemma": "맵다",
+        "type": "adjective",
+        "forms": {
+          "present": "매워요",
+          "formal": "맵습니다",
+          "past": "매웠어요",
+          "negative": "안 매워요",
+          "modifier": "매운",
+          "adverb": "맵게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "짜다",
+    "adjectives": [
+      {
+        "lemma": "짜다",
+        "type": "adjective",
+        "forms": {
+          "present": "짜요",
+          "formal": "짭니다",
+          "past": "짰어요",
+          "negative": "안 짜요",
+          "modifier": "짠",
+          "adverb": "짜게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "달다",
+    "adjectives": [
+      {
+        "lemma": "달다",
+        "type": "adjective",
+        "forms": {
+          "present": "달아요",
+          "formal": "답니다",
+          "past": "달았어요",
+          "negative": "안 달아요",
+          "modifier": "단",
+          "adverb": "달게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "무겁다",
+    "adjectives": [
+      {
+        "lemma": "무겁다",
+        "type": "adjective",
+        "forms": {
+          "present": "무거워요",
+          "formal": "무겁습니다",
+          "past": "무거웠어요",
+          "negative": "안 무거워요",
+          "modifier": "무거운",
+          "adverb": "무겁게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "가볍다",
+    "adjectives": [
+      {
+        "lemma": "가볍다",
+        "type": "adjective",
+        "forms": {
+          "present": "가벼워요",
+          "formal": "가볍습니다",
+          "past": "가벼웠어요",
+          "negative": "안 가벼워요",
+          "modifier": "가벼운",
+          "adverb": "가볍게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "멀다",
+    "adjectives": [
+      {
+        "lemma": "멀다",
+        "type": "adjective",
+        "forms": {
+          "present": "멀어요",
+          "formal": "멉니다",
+          "past": "멀었어요",
+          "negative": "안 멀어요",
+          "modifier": "먼",
+          "adverb": "멀게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "가깝다",
+    "adjectives": [
+      {
+        "lemma": "가깝다",
+        "type": "adjective",
+        "forms": {
+          "present": "가까워요",
+          "formal": "가깝습니다",
+          "past": "가까웠어요",
+          "negative": "안 가까워요",
+          "modifier": "가까운",
+          "adverb": "가깝게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "높다",
+    "adjectives": [
+      {
+        "lemma": "높다",
+        "type": "adjective",
+        "forms": {
+          "present": "높아요",
+          "formal": "높습니다",
+          "past": "높았어요",
+          "negative": "안 높아요",
+          "modifier": "높은",
+          "adverb": "높게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "조용하다",
+    "adjectives": [
+      {
+        "lemma": "조용하다",
+        "type": "adjective",
+        "forms": {
+          "present": "조용해요",
+          "formal": "조용합니다",
+          "past": "조용했어요",
+          "negative": "안 조용해요",
+          "modifier": "조용한",
+          "adverb": "조용하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "유명하다",
+    "adjectives": [
+      {
+        "lemma": "유명하다",
+        "type": "adjective",
+        "forms": {
+          "present": "유명해요",
+          "formal": "유명합니다",
+          "past": "유명했어요",
+          "negative": "안 유명해요",
+          "modifier": "유명한",
+          "adverb": "유명하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "피곤하다",
+    "adjectives": [
+      {
+        "lemma": "피곤하다",
+        "type": "adjective",
+        "forms": {
+          "present": "피곤해요",
+          "formal": "피곤합니다",
+          "past": "피곤했어요",
+          "negative": "안 피곤해요",
+          "modifier": "피곤한",
+          "adverb": "피곤하게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "즐겁다",
+    "adjectives": [
+      {
+        "lemma": "즐겁다",
+        "type": "adjective",
+        "forms": {
+          "present": "즐거워요",
+          "formal": "즐겁습니다",
+          "past": "즐거웠어요",
+          "negative": "안 즐거워요",
+          "modifier": "즐거운",
+          "adverb": "즐겁게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "슬프다",
+    "adjectives": [
+      {
+        "lemma": "슬프다",
+        "type": "adjective",
+        "forms": {
+          "present": "슬퍼요",
+          "formal": "슬픕니다",
+          "past": "슬펐어요",
+          "negative": "안 슬퍼요",
+          "modifier": "슬픈",
+          "adverb": "슬프게"
+        }
+      }
+    ]
+  },
+  {
+    "card": "배고프다",
+    "adjectives": [
+      {
+        "lemma": "배고프다",
+        "type": "adjective",
+        "forms": {
+          "present": "배고파요",
+          "formal": "배고픕니다",
+          "past": "배고팠어요",
+          "negative": "안 배고파요",
+          "modifier": "배고픈",
+          "adverb": "배고프게"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,344 @@
+[
+  {
+    "word": "발표하다",
+    "translation": "to present / to announce",
+    "sentence": "내일 회의에서 발표해요.",
+    "sentence_translation": "I present at the meeting tomorrow."
+  },
+  {
+    "word": "결정하다",
+    "translation": "to decide",
+    "sentence": "여행 계획을 결정해요.",
+    "sentence_translation": "I decide on the travel plan."
+  },
+  {
+    "word": "비교하다",
+    "translation": "to compare",
+    "sentence": "가격을 비교해요.",
+    "sentence_translation": "I compare prices."
+  },
+  {
+    "word": "참가하다",
+    "translation": "to take part",
+    "sentence": "친구와 같이 회의에 참가해요.",
+    "sentence_translation": "I take part in the meeting with a friend."
+  },
+  {
+    "word": "포기하다",
+    "translation": "to give up",
+    "sentence": "저는 포기하지 않아요.",
+    "sentence_translation": "I don't give up."
+  },
+  {
+    "word": "성공하다",
+    "translation": "to succeed",
+    "sentence": "열심히 하면 성공해요.",
+    "sentence_translation": "If you work hard, you succeed."
+  },
+  {
+    "word": "노력하다",
+    "translation": "to make an effort",
+    "sentence": "매일 열심히 노력해요.",
+    "sentence_translation": "I try hard every day."
+  },
+  {
+    "word": "믿다",
+    "translation": "to believe / to trust",
+    "sentence": "저는 친구를 믿어요.",
+    "sentence_translation": "I trust my friend."
+  },
+  {
+    "word": "늘다",
+    "translation": "to increase / to improve",
+    "sentence": "한국어 실력이 늘어요.",
+    "sentence_translation": "My Korean is improving."
+  },
+  {
+    "word": "줄다",
+    "translation": "to decrease",
+    "sentence": "사람이 줄어요.",
+    "sentence_translation": "The number of people decreases."
+  },
+  {
+    "word": "달리다",
+    "translation": "to run",
+    "sentence": "아침에 공원에서 달려요.",
+    "sentence_translation": "I run in the park in the morning."
+  },
+  {
+    "word": "이기다",
+    "translation": "to win",
+    "sentence": "우리 팀이 이겨요.",
+    "sentence_translation": "Our team wins."
+  },
+  {
+    "word": "지다",
+    "translation": "to lose",
+    "sentence": "우리 팀이 져요.",
+    "sentence_translation": "Our team loses."
+  },
+  {
+    "word": "짓다",
+    "translation": "to build / to make",
+    "sentence": "저는 집을 지어요.",
+    "sentence_translation": "I build a house."
+  },
+  {
+    "word": "잡다",
+    "translation": "to hold / to catch",
+    "sentence": "손을 잡아요.",
+    "sentence_translation": "I hold hands."
+  },
+  {
+    "word": "가져오다",
+    "translation": "to bring",
+    "sentence": "내일 여권을 가져와요.",
+    "sentence_translation": "I bring my passport tomorrow."
+  },
+  {
+    "word": "가능하다",
+    "translation": "to be possible",
+    "sentence": "그것은 가능해요.",
+    "sentence_translation": "That is possible."
+  },
+  {
+    "word": "확실하다",
+    "translation": "to be certain",
+    "sentence": "그 결과는 확실해요.",
+    "sentence_translation": "That result is certain."
+  },
+  {
+    "word": "이상하다",
+    "translation": "to be strange",
+    "sentence": "이 맛은 이상해요.",
+    "sentence_translation": "This taste is strange."
+  },
+  {
+    "word": "다양하다",
+    "translation": "to be diverse",
+    "sentence": "한국 음식은 다양해요.",
+    "sentence_translation": "Korean food is diverse."
+  },
+  {
+    "word": "충분하다",
+    "translation": "to be enough",
+    "sentence": "돈이 충분해요.",
+    "sentence_translation": "There is enough money."
+  },
+  {
+    "word": "부족하다",
+    "translation": "to be lacking",
+    "sentence": "시간이 부족해요.",
+    "sentence_translation": "There isn't enough time."
+  },
+  {
+    "word": "젊다",
+    "translation": "to be young",
+    "sentence": "그 선생님은 젊어요.",
+    "sentence_translation": "That teacher is young."
+  },
+  {
+    "word": "외롭다",
+    "translation": "to be lonely",
+    "sentence": "혼자 있으면 외로워요.",
+    "sentence_translation": "I feel lonely when I'm alone."
+  },
+  {
+    "word": "새롭다",
+    "translation": "to be new / fresh",
+    "sentence": "새로운 친구를 만나요.",
+    "sentence_translation": "I meet a new friend."
+  },
+  {
+    "word": "아름답다",
+    "translation": "to be beautiful",
+    "sentence": "한국의 가을은 아름다워요.",
+    "sentence_translation": "Autumn in Korea is beautiful."
+  },
+  {
+    "word": "부드럽다",
+    "translation": "to be soft / gentle",
+    "sentence": "이 빵은 부드러워요.",
+    "sentence_translation": "This bread is soft."
+  },
+  {
+    "word": "사회",
+    "translation": "society",
+    "sentence": "사회가 빨리 변해요.",
+    "sentence_translation": "Society changes quickly."
+  },
+  {
+    "word": "경제",
+    "translation": "economy",
+    "sentence": "한국 경제는 빨리 늘었어요.",
+    "sentence_translation": "The Korean economy grew fast."
+  },
+  {
+    "word": "환경",
+    "translation": "environment",
+    "sentence": "환경이 중요해요.",
+    "sentence_translation": "The environment is important."
+  },
+  {
+    "word": "교육",
+    "translation": "education",
+    "sentence": "교육은 아주 중요해요.",
+    "sentence_translation": "Education is very important."
+  },
+  {
+    "word": "기술",
+    "translation": "technology / skill",
+    "sentence": "새로운 기술을 배워요.",
+    "sentence_translation": "I learn new technology."
+  },
+  {
+    "word": "정보",
+    "translation": "information",
+    "sentence": "인터넷에서 정보를 찾아요.",
+    "sentence_translation": "I look for information on the internet."
+  },
+  {
+    "word": "인터넷",
+    "translation": "the internet",
+    "sentence": "집에 인터넷이 있어요.",
+    "sentence_translation": "I have internet at home."
+  },
+  {
+    "word": "의견",
+    "translation": "opinion",
+    "sentence": "좋은 의견이 있어요.",
+    "sentence_translation": "I have a good opinion."
+  },
+  {
+    "word": "결과",
+    "translation": "result",
+    "sentence": "결과가 좋아요.",
+    "sentence_translation": "The result is good."
+  },
+  {
+    "word": "기회",
+    "translation": "opportunity",
+    "sentence": "좋은 기회가 있어요.",
+    "sentence_translation": "There is a good opportunity."
+  },
+  {
+    "word": "관계",
+    "translation": "relationship",
+    "sentence": "친구와 관계가 좋아요.",
+    "sentence_translation": "I have a good relationship with my friend."
+  },
+  {
+    "word": "대학교",
+    "translation": "university",
+    "sentence": "저는 서울에 있는 대학교에 다녀요.",
+    "sentence_translation": "I attend a university in Seoul."
+  },
+  {
+    "word": "회의",
+    "translation": "meeting",
+    "sentence": "오후에 회의가 있어요.",
+    "sentence_translation": "I have a meeting in the afternoon."
+  },
+  {
+    "word": "직장",
+    "translation": "workplace / job",
+    "sentence": "새 직장은 집에서 가까워요.",
+    "sentence_translation": "My new workplace is near home."
+  },
+  {
+    "word": "월급",
+    "translation": "salary",
+    "sentence": "월급을 받아요.",
+    "sentence_translation": "I receive my salary."
+  },
+  {
+    "word": "전통",
+    "translation": "tradition",
+    "sentence": "한국의 전통 음식을 먹어요.",
+    "sentence_translation": "I eat traditional Korean food."
+  },
+  {
+    "word": "자연",
+    "translation": "nature",
+    "sentence": "저는 자연을 사랑해요.",
+    "sentence_translation": "I love nature."
+  },
+  {
+    "word": "방법",
+    "translation": "method / way",
+    "sentence": "좋은 방법이 있어요.",
+    "sentence_translation": "I have a good method."
+  },
+  {
+    "word": "습관",
+    "translation": "habit",
+    "sentence": "일찍 일어나는 습관이 있어요.",
+    "sentence_translation": "I have a habit of getting up early."
+  },
+  {
+    "word": "성격",
+    "translation": "personality",
+    "sentence": "친구의 성격이 좋아요.",
+    "sentence_translation": "My friend has a good personality."
+  },
+  {
+    "word": "인생",
+    "translation": "life",
+    "sentence": "인생은 길어요.",
+    "sentence_translation": "Life is long."
+  },
+  {
+    "word": "미래",
+    "translation": "future",
+    "sentence": "미래가 궁금해요.",
+    "sentence_translation": "I'm curious about the future."
+  },
+  {
+    "word": "물론",
+    "translation": "of course",
+    "sentence": "물론 가능해요.",
+    "sentence_translation": "Of course it's possible."
+  },
+  {
+    "word": "결국",
+    "translation": "in the end",
+    "sentence": "결국 성공했어요.",
+    "sentence_translation": "In the end I succeeded."
+  },
+  {
+    "word": "마침내",
+    "translation": "finally",
+    "sentence": "마침내 도착했어요.",
+    "sentence_translation": "I finally arrived."
+  },
+  {
+    "word": "혹시",
+    "translation": "by any chance",
+    "sentence": "혹시 시간이 있어요?",
+    "sentence_translation": "Do you have time by any chance?"
+  },
+  {
+    "word": "이미",
+    "translation": "already",
+    "sentence": "이미 결정했어요.",
+    "sentence_translation": "I have already decided."
+  },
+  {
+    "word": "그렇지만",
+    "translation": "however",
+    "sentence": "어려워요. 그렇지만 포기하지 않아요.",
+    "sentence_translation": "It's hard. However, I won't give up."
+  },
+  {
+    "word": "왜냐하면",
+    "translation": "because (starts a reason)",
+    "sentence": "저는 한국어를 배워요. 왜냐하면 한국 문화가 좋기 때문이에요.",
+    "sentence_translation": "I learn Korean. Because I like Korean culture."
+  },
+  {
+    "word": "오히려",
+    "translation": "rather / on the contrary",
+    "sentence": "어렵지 않아요. 오히려 재미있어요.",
+    "sentence_translation": "It's not hard. On the contrary, it's fun."
+  }
+]

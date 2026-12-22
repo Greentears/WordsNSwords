@@ -19,7 +19,7 @@ test("the choice is random but reproducible with a given generator", () => {
   const a = pickCommon(bk, [], [], 5, seq).map((w) => w.word); k = 0;
   assert.deepEqual(a, pickCommon(bk, [], [], 5, seq).map((w) => w.word));
 });
-for (const deck of ["pl-en", "en-pl", "fr-en", "lv-lt", "nl-fr", "en-fr", "ja-fr"]) {
+for (const deck of ["pl-en", "en-pl", "fr-en", "lv-lt", "nl-fr", "en-fr", "ja-fr", "ko-en"]) {
   test(`${deck}: the built-in list passes the same check as an AI answer`, () => {
     const words = bank(deck);
     assert.ok(words.length >= 40);

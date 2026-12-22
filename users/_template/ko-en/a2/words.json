@@ -1,0 +1,470 @@
+[
+  {
+    "word": "타다",
+    "translation": "to ride / to take (transport)",
+    "sentence": "저는 매일 지하철을 타요.",
+    "sentence_translation": "I take the subway every day."
+  },
+  {
+    "word": "내리다",
+    "translation": "to get off / to fall (rain, snow)",
+    "sentence": "다음 역에서 내려요.",
+    "sentence_translation": "I get off at the next station."
+  },
+  {
+    "word": "입다",
+    "translation": "to wear (clothes)",
+    "sentence": "옷을 입어요.",
+    "sentence_translation": "I put on clothes."
+  },
+  {
+    "word": "벗다",
+    "translation": "to take off (clothes, shoes)",
+    "sentence": "집에서 신발을 벗어요.",
+    "sentence_translation": "I take off my shoes at home."
+  },
+  {
+    "word": "씻다",
+    "translation": "to wash",
+    "sentence": "저녁에 손을 씻어요.",
+    "sentence_translation": "I wash my hands in the evening."
+  },
+  {
+    "word": "닫다",
+    "translation": "to close",
+    "sentence": "문을 닫아요.",
+    "sentence_translation": "I close the door."
+  },
+  {
+    "word": "시작하다",
+    "translation": "to start",
+    "sentence": "열 시에 수업을 시작해요.",
+    "sentence_translation": "The class starts at ten o'clock."
+  },
+  {
+    "word": "끝나다",
+    "translation": "to end / to be over",
+    "sentence": "수업이 끝나요.",
+    "sentence_translation": "The class ends."
+  },
+  {
+    "word": "사랑하다",
+    "translation": "to love",
+    "sentence": "저는 가족을 사랑해요.",
+    "sentence_translation": "I love my family."
+  },
+  {
+    "word": "생각하다",
+    "translation": "to think",
+    "sentence": "저는 그렇게 생각해요.",
+    "sentence_translation": "I think so."
+  },
+  {
+    "word": "운동하다",
+    "translation": "to exercise",
+    "sentence": "매일 운동해요.",
+    "sentence_translation": "I exercise every day."
+  },
+  {
+    "word": "요리하다",
+    "translation": "to cook",
+    "sentence": "저녁에 요리해요.",
+    "sentence_translation": "I cook in the evening."
+  },
+  {
+    "word": "청소하다",
+    "translation": "to clean",
+    "sentence": "주말에 방을 청소해요.",
+    "sentence_translation": "I clean my room on the weekend."
+  },
+  {
+    "word": "돕다",
+    "translation": "to help",
+    "sentence": "친구를 도와요.",
+    "sentence_translation": "I help my friend."
+  },
+  {
+    "word": "걸리다",
+    "translation": "to take (time)",
+    "sentence": "집에서 학교까지 한 시간 걸려요.",
+    "sentence_translation": "It takes one hour from home to school."
+  },
+  {
+    "word": "그리다",
+    "translation": "to draw / to paint",
+    "sentence": "저는 그림을 그려요.",
+    "sentence_translation": "I draw a picture."
+  },
+  {
+    "word": "웃다",
+    "translation": "to laugh / to smile",
+    "sentence": "아이가 웃어요.",
+    "sentence_translation": "The child laughs."
+  },
+  {
+    "word": "울다",
+    "translation": "to cry",
+    "sentence": "아이가 울어요.",
+    "sentence_translation": "The child is crying."
+  },
+  {
+    "word": "찾다",
+    "translation": "to look for / to find",
+    "sentence": "열쇠를 찾아요.",
+    "sentence_translation": "I look for my key."
+  },
+  {
+    "word": "쉬다",
+    "translation": "to rest",
+    "sentence": "주말에 집에서 쉬어요.",
+    "sentence_translation": "I rest at home on the weekend."
+  },
+  {
+    "word": "놀다",
+    "translation": "to play / to hang out",
+    "sentence": "친구와 공원에서 놀아요.",
+    "sentence_translation": "I hang out with a friend in the park."
+  },
+  {
+    "word": "따뜻하다",
+    "translation": "to be warm",
+    "sentence": "따뜻한 차가 좋아요.",
+    "sentence_translation": "I like warm tea."
+  },
+  {
+    "word": "시원하다",
+    "translation": "to be cool / refreshing",
+    "sentence": "바람이 시원해요.",
+    "sentence_translation": "The wind is cool."
+  },
+  {
+    "word": "맵다",
+    "translation": "to be spicy",
+    "sentence": "김치는 매워요.",
+    "sentence_translation": "Kimchi is spicy."
+  },
+  {
+    "word": "짜다",
+    "translation": "to be salty",
+    "sentence": "국이 짜요.",
+    "sentence_translation": "The soup is salty."
+  },
+  {
+    "word": "달다",
+    "translation": "to be sweet",
+    "sentence": "아이스크림은 달아요.",
+    "sentence_translation": "Ice cream is sweet."
+  },
+  {
+    "word": "무겁다",
+    "translation": "to be heavy",
+    "sentence": "가방이 무거워요.",
+    "sentence_translation": "The bag is heavy."
+  },
+  {
+    "word": "가볍다",
+    "translation": "to be light (weight)",
+    "sentence": "이 가방은 가벼워요.",
+    "sentence_translation": "This bag is light."
+  },
+  {
+    "word": "멀다",
+    "translation": "to be far",
+    "sentence": "학교가 멀어요.",
+    "sentence_translation": "The school is far."
+  },
+  {
+    "word": "가깝다",
+    "translation": "to be near",
+    "sentence": "역이 가까워요.",
+    "sentence_translation": "The station is near."
+  },
+  {
+    "word": "높다",
+    "translation": "to be high / tall",
+    "sentence": "산이 높아요.",
+    "sentence_translation": "The mountain is high."
+  },
+  {
+    "word": "조용하다",
+    "translation": "to be quiet",
+    "sentence": "도서관은 조용해요.",
+    "sentence_translation": "The library is quiet."
+  },
+  {
+    "word": "유명하다",
+    "translation": "to be famous",
+    "sentence": "이 식당은 유명해요.",
+    "sentence_translation": "This restaurant is famous."
+  },
+  {
+    "word": "피곤하다",
+    "translation": "to be tired",
+    "sentence": "오늘은 피곤해요.",
+    "sentence_translation": "I'm tired today."
+  },
+  {
+    "word": "즐겁다",
+    "translation": "to be enjoyable / fun",
+    "sentence": "여행이 즐거워요.",
+    "sentence_translation": "The trip is enjoyable."
+  },
+  {
+    "word": "슬프다",
+    "translation": "to be sad",
+    "sentence": "그 영화는 슬퍼요.",
+    "sentence_translation": "That movie is sad."
+  },
+  {
+    "word": "배고프다",
+    "translation": "to be hungry",
+    "sentence": "저는 배고파요.",
+    "sentence_translation": "I'm hungry."
+  },
+  {
+    "word": "그림",
+    "translation": "picture / painting",
+    "sentence": "벽에 그림이 있어요.",
+    "sentence_translation": "There is a picture on the wall."
+  },
+  {
+    "word": "바람",
+    "translation": "wind",
+    "sentence": "오늘은 바람이 많이 불어요.",
+    "sentence_translation": "The wind is blowing a lot today."
+  },
+  {
+    "word": "국",
+    "translation": "soup",
+    "sentence": "국이 뜨거워요.",
+    "sentence_translation": "The soup is hot."
+  },
+  {
+    "word": "여행",
+    "translation": "trip / travel",
+    "sentence": "내일 여행을 가요.",
+    "sentence_translation": "I'm going on a trip tomorrow."
+  },
+  {
+    "word": "운동",
+    "translation": "exercise / sport",
+    "sentence": "운동을 좋아해요.",
+    "sentence_translation": "I like sports."
+  },
+  {
+    "word": "취미",
+    "translation": "hobby",
+    "sentence": "제 취미는 음악이에요.",
+    "sentence_translation": "My hobby is music."
+  },
+  {
+    "word": "생일",
+    "translation": "birthday",
+    "sentence": "오늘은 제 생일이에요.",
+    "sentence_translation": "Today is my birthday."
+  },
+  {
+    "word": "이야기",
+    "translation": "story / talk",
+    "sentence": "재미있는 이야기를 읽어요.",
+    "sentence_translation": "I read an interesting story."
+  },
+  {
+    "word": "질문",
+    "translation": "question",
+    "sentence": "질문이 있어요.",
+    "sentence_translation": "I have a question."
+  },
+  {
+    "word": "대답",
+    "translation": "answer",
+    "sentence": "대답을 기다려요.",
+    "sentence_translation": "I wait for an answer."
+  },
+  {
+    "word": "문제",
+    "translation": "problem / exam question",
+    "sentence": "문제가 없어요.",
+    "sentence_translation": "There is no problem."
+  },
+  {
+    "word": "이유",
+    "translation": "reason",
+    "sentence": "이유가 뭐예요?",
+    "sentence_translation": "What is the reason?"
+  },
+  {
+    "word": "약",
+    "translation": "medicine",
+    "sentence": "약을 먹어요.",
+    "sentence_translation": "I take medicine."
+  },
+  {
+    "word": "감기",
+    "translation": "a cold",
+    "sentence": "감기에 걸렸어요.",
+    "sentence_translation": "I caught a cold."
+  },
+  {
+    "word": "열쇠",
+    "translation": "key",
+    "sentence": "열쇠가 없어요.",
+    "sentence_translation": "I don't have my key."
+  },
+  {
+    "word": "표",
+    "translation": "ticket",
+    "sentence": "표를 사요.",
+    "sentence_translation": "I buy a ticket."
+  },
+  {
+    "word": "근처",
+    "translation": "neighborhood / nearby",
+    "sentence": "학교 근처에 식당이 있어요.",
+    "sentence_translation": "There is a restaurant near the school."
+  },
+  {
+    "word": "앞",
+    "translation": "front",
+    "sentence": "역 앞에서 만나요.",
+    "sentence_translation": "Let's meet in front of the station."
+  },
+  {
+    "word": "뒤",
+    "translation": "back / behind",
+    "sentence": "집 뒤에 공원이 있어요.",
+    "sentence_translation": "There is a park behind the house."
+  },
+  {
+    "word": "옆",
+    "translation": "side / next to",
+    "sentence": "은행은 식당 옆에 있어요.",
+    "sentence_translation": "The bank is next to the restaurant."
+  },
+  {
+    "word": "위",
+    "translation": "top / above",
+    "sentence": "책상 위에 책이 있어요.",
+    "sentence_translation": "There is a book on the desk."
+  },
+  {
+    "word": "아래",
+    "translation": "bottom / below",
+    "sentence": "의자 아래에 고양이가 있어요.",
+    "sentence_translation": "There is a cat under the chair."
+  },
+  {
+    "word": "밖",
+    "translation": "outside",
+    "sentence": "밖에 비가 와요.",
+    "sentence_translation": "It's raining outside."
+  },
+  {
+    "word": "월요일",
+    "translation": "Monday",
+    "sentence": "월요일에는 학교에 가요.",
+    "sentence_translation": "On Mondays I go to school."
+  },
+  {
+    "word": "화요일",
+    "translation": "Tuesday",
+    "sentence": "화요일에 친구를 만나요.",
+    "sentence_translation": "I meet a friend on Tuesday."
+  },
+  {
+    "word": "수요일",
+    "translation": "Wednesday",
+    "sentence": "수요일은 바빠요.",
+    "sentence_translation": "Wednesday is busy."
+  },
+  {
+    "word": "목요일",
+    "translation": "Thursday",
+    "sentence": "목요일에 운동해요.",
+    "sentence_translation": "I exercise on Thursday."
+  },
+  {
+    "word": "금요일",
+    "translation": "Friday",
+    "sentence": "금요일 저녁에 영화를 봐요.",
+    "sentence_translation": "I watch a movie on Friday evening."
+  },
+  {
+    "word": "토요일",
+    "translation": "Saturday",
+    "sentence": "토요일에 쉬어요.",
+    "sentence_translation": "I rest on Saturday."
+  },
+  {
+    "word": "일요일",
+    "translation": "Sunday",
+    "sentence": "일요일에는 일 안 해요.",
+    "sentence_translation": "I don't work on Sundays."
+  },
+  {
+    "word": "항상",
+    "translation": "always",
+    "sentence": "저는 항상 아침에 커피를 마셔요.",
+    "sentence_translation": "I always drink coffee in the morning."
+  },
+  {
+    "word": "보통",
+    "translation": "usually",
+    "sentence": "보통 일곱 시에 일어나요.",
+    "sentence_translation": "I usually get up at seven."
+  },
+  {
+    "word": "가끔",
+    "translation": "sometimes",
+    "sentence": "가끔 친구와 영화를 봐요.",
+    "sentence_translation": "Sometimes I watch a movie with a friend."
+  },
+  {
+    "word": "벌써",
+    "translation": "already",
+    "sentence": "벌써 열 시예요.",
+    "sentence_translation": "It's already ten o'clock."
+  },
+  {
+    "word": "아직",
+    "translation": "still / not yet",
+    "sentence": "아직 점심을 안 먹었어요.",
+    "sentence_translation": "I haven't had lunch yet."
+  },
+  {
+    "word": "먼저",
+    "translation": "first / before",
+    "sentence": "먼저 손을 씻어요.",
+    "sentence_translation": "First I wash my hands."
+  },
+  {
+    "word": "다시",
+    "translation": "again",
+    "sentence": "다시 한번 읽어요.",
+    "sentence_translation": "I read it once more."
+  },
+  {
+    "word": "빨리",
+    "translation": "quickly",
+    "sentence": "빨리 가요!",
+    "sentence_translation": "Let's go quickly!"
+  },
+  {
+    "word": "천천히",
+    "translation": "slowly",
+    "sentence": "천천히 말해요.",
+    "sentence_translation": "I speak slowly."
+  },
+  {
+    "word": "그래서",
+    "translation": "so / therefore",
+    "sentence": "비가 와요. 그래서 집에 있어요.",
+    "sentence_translation": "It's raining. So I stay at home."
+  },
+  {
+    "word": "그런데",
+    "translation": "but / by the way",
+    "sentence": "맛있어요. 그런데 비싸요.",
+    "sentence_translation": "It's tasty. But it's expensive."
+  }
+]

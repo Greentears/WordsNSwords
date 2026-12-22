@@ -1,0 +1,320 @@
+[
+  {
+    "word": "준비하다",
+    "translation": "to prepare",
+    "sentence": "내일 시험을 준비해요.",
+    "sentence_translation": "I'm preparing for tomorrow's exam."
+  },
+  {
+    "word": "연락하다",
+    "translation": "to contact",
+    "sentence": "친구에게 연락해요.",
+    "sentence_translation": "I contact my friend."
+  },
+  {
+    "word": "이해하다",
+    "translation": "to understand",
+    "sentence": "저는 한국어를 이해해요.",
+    "sentence_translation": "I understand Korean."
+  },
+  {
+    "word": "설명하다",
+    "translation": "to explain",
+    "sentence": "선생님이 문제를 설명해요.",
+    "sentence_translation": "The teacher explains the problem."
+  },
+  {
+    "word": "도착하다",
+    "translation": "to arrive",
+    "sentence": "공항에 열 시에 도착해요.",
+    "sentence_translation": "I arrive at the airport at ten o'clock."
+  },
+  {
+    "word": "출발하다",
+    "translation": "to depart",
+    "sentence": "기차가 아홉 시에 출발해요.",
+    "sentence_translation": "The train departs at nine o'clock."
+  },
+  {
+    "word": "예약하다",
+    "translation": "to book / to reserve",
+    "sentence": "식당을 예약해요.",
+    "sentence_translation": "I book a restaurant."
+  },
+  {
+    "word": "연습하다",
+    "translation": "to practice",
+    "sentence": "매일 한국어를 연습해요.",
+    "sentence_translation": "I practice Korean every day."
+  },
+  {
+    "word": "바꾸다",
+    "translation": "to change / to exchange",
+    "sentence": "은행에서 돈을 바꿔요.",
+    "sentence_translation": "I exchange money at the bank."
+  },
+  {
+    "word": "빌리다",
+    "translation": "to borrow",
+    "sentence": "도서관에서 책을 빌려요.",
+    "sentence_translation": "I borrow a book from the library."
+  },
+  {
+    "word": "보내다",
+    "translation": "to send / to spend (time)",
+    "sentence": "친구에게 편지를 보내요.",
+    "sentence_translation": "I send a letter to my friend."
+  },
+  {
+    "word": "받다",
+    "translation": "to receive",
+    "sentence": "생일에 선물을 받아요.",
+    "sentence_translation": "I receive a gift on my birthday."
+  },
+  {
+    "word": "고르다",
+    "translation": "to choose",
+    "sentence": "시장에서 과일을 골라요.",
+    "sentence_translation": "I choose fruit at the market."
+  },
+  {
+    "word": "모으다",
+    "translation": "to collect / to save up",
+    "sentence": "돈을 모아요.",
+    "sentence_translation": "I save money."
+  },
+  {
+    "word": "켜다",
+    "translation": "to turn on",
+    "sentence": "텔레비전을 켜요.",
+    "sentence_translation": "I turn on the television."
+  },
+  {
+    "word": "끄다",
+    "translation": "to turn off",
+    "sentence": "불을 꺼요.",
+    "sentence_translation": "I turn off the light."
+  },
+  {
+    "word": "필요하다",
+    "translation": "to be necessary / to need",
+    "sentence": "돈이 필요해요.",
+    "sentence_translation": "I need money."
+  },
+  {
+    "word": "중요하다",
+    "translation": "to be important",
+    "sentence": "건강이 중요해요.",
+    "sentence_translation": "Health is important."
+  },
+  {
+    "word": "위험하다",
+    "translation": "to be dangerous",
+    "sentence": "밤에 걷는 것은 위험해요.",
+    "sentence_translation": "Walking at night is dangerous."
+  },
+  {
+    "word": "편하다",
+    "translation": "to be comfortable / easy",
+    "sentence": "이 의자는 편해요.",
+    "sentence_translation": "This chair is comfortable."
+  },
+  {
+    "word": "복잡하다",
+    "translation": "to be complicated / crowded",
+    "sentence": "이 문제는 복잡해요.",
+    "sentence_translation": "This problem is complicated."
+  },
+  {
+    "word": "간단하다",
+    "translation": "to be simple",
+    "sentence": "방법이 간단해요.",
+    "sentence_translation": "The method is simple."
+  },
+  {
+    "word": "친절하다",
+    "translation": "to be kind",
+    "sentence": "선생님은 친절해요.",
+    "sentence_translation": "The teacher is kind."
+  },
+  {
+    "word": "귀엽다",
+    "translation": "to be cute",
+    "sentence": "고양이가 귀여워요.",
+    "sentence_translation": "The cat is cute."
+  },
+  {
+    "word": "무섭다",
+    "translation": "to be scary / to be afraid",
+    "sentence": "그 영화는 무서워요.",
+    "sentence_translation": "That movie is scary."
+  },
+  {
+    "word": "어둡다",
+    "translation": "to be dark",
+    "sentence": "방이 어두워요.",
+    "sentence_translation": "The room is dark."
+  },
+  {
+    "word": "밝다",
+    "translation": "to be bright",
+    "sentence": "방이 밝아요.",
+    "sentence_translation": "The room is bright."
+  },
+  {
+    "word": "약속",
+    "translation": "appointment / promise",
+    "sentence": "내일 친구와 약속이 있어요.",
+    "sentence_translation": "I have an appointment with a friend tomorrow."
+  },
+  {
+    "word": "계획",
+    "translation": "plan",
+    "sentence": "주말 계획이 있어요?",
+    "sentence_translation": "Do you have plans for the weekend?"
+  },
+  {
+    "word": "경험",
+    "translation": "experience",
+    "sentence": "저는 한국에서 일한 경험이 있어요.",
+    "sentence_translation": "I have experience working in Korea."
+  },
+  {
+    "word": "기분",
+    "translation": "mood / feeling",
+    "sentence": "오늘은 기분이 좋아요.",
+    "sentence_translation": "I'm in a good mood today."
+  },
+  {
+    "word": "건강",
+    "translation": "health",
+    "sentence": "건강이 제일 중요해요.",
+    "sentence_translation": "Health is the most important."
+  },
+  {
+    "word": "소식",
+    "translation": "news",
+    "sentence": "좋은 소식이 있어요.",
+    "sentence_translation": "I have good news."
+  },
+  {
+    "word": "기차",
+    "translation": "train",
+    "sentence": "기차로 부산에 가요.",
+    "sentence_translation": "I go to Busan by train."
+  },
+  {
+    "word": "문화",
+    "translation": "culture",
+    "sentence": "한국 문화가 재미있어요.",
+    "sentence_translation": "Korean culture is interesting."
+  },
+  {
+    "word": "여권",
+    "translation": "passport",
+    "sentence": "여권을 잊었어요.",
+    "sentence_translation": "I forgot my passport."
+  },
+  {
+    "word": "짐",
+    "translation": "luggage",
+    "sentence": "짐이 많아요.",
+    "sentence_translation": "I have a lot of luggage."
+  },
+  {
+    "word": "꿈",
+    "translation": "dream",
+    "sentence": "어젯밤에 이상한 꿈을 꿨어요.",
+    "sentence_translation": "I had a strange dream last night."
+  },
+  {
+    "word": "소리",
+    "translation": "sound / voice",
+    "sentence": "이상한 소리가 나요.",
+    "sentence_translation": "I hear a strange sound."
+  },
+  {
+    "word": "맛",
+    "translation": "taste",
+    "sentence": "이 김치는 맛이 좋아요.",
+    "sentence_translation": "This kimchi tastes good."
+  },
+  {
+    "word": "마음",
+    "translation": "heart / mind",
+    "sentence": "마음이 편해요.",
+    "sentence_translation": "I feel at ease."
+  },
+  {
+    "word": "그러면",
+    "translation": "then / in that case",
+    "sentence": "피곤해요? 그러면 쉬세요.",
+    "sentence_translation": "Are you tired? Then rest."
+  },
+  {
+    "word": "그래도",
+    "translation": "even so / still",
+    "sentence": "비가 와요. 그래도 가요.",
+    "sentence_translation": "It's raining. Even so, I'm going."
+  },
+  {
+    "word": "아마",
+    "translation": "probably",
+    "sentence": "내일은 아마 비가 올 거예요.",
+    "sentence_translation": "It will probably rain tomorrow."
+  },
+  {
+    "word": "꼭",
+    "translation": "without fail / surely",
+    "sentence": "내일 꼭 연락해요.",
+    "sentence_translation": "I will be sure to contact you tomorrow."
+  },
+  {
+    "word": "특히",
+    "translation": "especially",
+    "sentence": "저는 과일을 좋아해요. 특히 사과를 좋아해요.",
+    "sentence_translation": "I like fruit. I especially like apples."
+  },
+  {
+    "word": "거의",
+    "translation": "almost / hardly",
+    "sentence": "거의 다 끝났어요.",
+    "sentence_translation": "It's almost all done."
+  },
+  {
+    "word": "별로",
+    "translation": "not very (with a negative)",
+    "sentence": "김치는 별로 안 매워요.",
+    "sentence_translation": "Kimchi is not very spicy."
+  },
+  {
+    "word": "너무",
+    "translation": "too / very much",
+    "sentence": "이 가방은 너무 비싸요.",
+    "sentence_translation": "This bag is too expensive."
+  },
+  {
+    "word": "계속",
+    "translation": "continuously",
+    "sentence": "비가 계속 와요.",
+    "sentence_translation": "It keeps raining."
+  },
+  {
+    "word": "갑자기",
+    "translation": "suddenly",
+    "sentence": "갑자기 비가 와요.",
+    "sentence_translation": "It suddenly starts raining."
+  },
+  {
+    "word": "곧",
+    "translation": "soon",
+    "sentence": "수업이 곧 시작해요.",
+    "sentence_translation": "The class will start soon."
+  },
+  {
+    "word": "자주",
+    "translation": "often",
+    "sentence": "저는 자주 도서관에 가요.",
+    "sentence_translation": "I often go to the library."
+  }
+]

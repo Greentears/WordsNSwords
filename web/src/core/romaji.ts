@@ -1,5 +1,6 @@
 // Kana → romaji (Hepburn without macrons: "gakkou", "oishii"), for the little line under Japanese text.
 import { toHiragana } from "./japanese";
+import { hasKorean, romanize } from "./korean";
 
 const BASE: Record<string, string> = {
   あ: "a", い: "i", う: "u", え: "e", お: "o", か: "ka", き: "ki", く: "ku", け: "ke", こ: "ko", さ: "sa", し: "shi", す: "su", せ: "se", そ: "so",
@@ -37,6 +38,7 @@ export function kanaToRomaji(text: string): string {
  * The kanji in brackets are dropped (the kana already say the reading); returns "" when there is no kana.
  */
 export function romajiOf(text: string): string {
+  if (hasKorean(text)) return romanize(text.replace(/\s*[(（][^)）]*[)）]/g, ""));   // Korean: Revised Romanization
   if (!/[\u3040-\u30ff]/.test(text)) return "";
   const main = text.replace(/\s*[(（][^)）]*[)）]/g, "").split(" / ")[0];
   const words = main.split(/\s+/).filter(Boolean).map((tok) => {

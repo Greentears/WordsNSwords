@@ -38,7 +38,7 @@ export interface Word {
 }
 
 /** The categories of the Study screen in their default order; the learner can move them (the order is kept in the settings). */
-export const CATEGORY_MODES = ["all", "level0", "level1", "level2", "level3", "new", "level4", "failed"] as const;
+export const CATEGORY_MODES = ["all", "level0", "level1", "level2", "level3", "new", "level4", "failed", "lists"] as const;   // "lists" = the My lists button, which can be moved like the others
 export type Category = (typeof CATEGORY_MODES)[number];
 /** `chosen` (saved order, may be old or partial) completed with the categories it lacks, in default order. */
 export function orderedCategories(chosen: readonly string[] = []): Category[] {

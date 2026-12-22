@@ -1,0 +1,107 @@
+[
+  {
+    "ko": "내일 아침에 기차가 출발해요.",
+    "en": "The train leaves tomorrow morning.",
+    "words": [
+      "기차",
+      "출발하다"
+    ]
+  },
+  {
+    "ko": "여권을 꼭 준비하세요.",
+    "en": "Be sure to prepare your passport.",
+    "words": [
+      "여권",
+      "꼭",
+      "준비하다"
+    ]
+  },
+  {
+    "ko": "호텔을 예약해요. 그리고 계획을 바꿔요.",
+    "en": "I book a hotel. And I change my plan.",
+    "words": [
+      "예약하다",
+      "계획",
+      "바꾸다"
+    ]
+  },
+  {
+    "ko": "친구에게 연락해요. 약속이 중요해요.",
+    "en": "I contact my friend. The appointment is important.",
+    "words": [
+      "연락하다",
+      "약속",
+      "중요하다"
+    ]
+  },
+  {
+    "ko": "이 길은 어두워요. 그래서 위험해요.",
+    "en": "This road is dark. So it's dangerous.",
+    "words": [
+      "어둡다",
+      "위험하다"
+    ]
+  },
+  {
+    "ko": "지하철은 자주 복잡해요. 그래도 편해요.",
+    "en": "The subway is often crowded. Even so, it's convenient.",
+    "words": [
+      "자주",
+      "복잡하다",
+      "그래도",
+      "편하다"
+    ]
+  },
+  {
+    "ko": "짐이 너무 많아요. 곧 도착해요.",
+    "en": "I have too much luggage. I'll arrive soon.",
+    "words": [
+      "짐",
+      "너무",
+      "곧",
+      "도착하다"
+    ]
+  },
+  {
+    "ko": "선생님이 친절하게 설명해요.",
+    "en": "The teacher explains kindly.",
+    "words": [
+      "친절하다",
+      "설명하다"
+    ]
+  },
+  {
+    "ko": "오늘은 기분이 좋아요. 맛이 좋은 음식을 골라요.",
+    "en": "I'm in a good mood today. I choose tasty food.",
+    "words": [
+      "기분",
+      "맛",
+      "고르다"
+    ]
+  },
+  {
+    "ko": "돈을 모아요. 아마 여행을 갈 거예요.",
+    "en": "I save money. I'll probably go on a trip.",
+    "words": [
+      "모으다",
+      "아마"
+    ]
+  },
+  {
+    "ko": "도서관에서 책을 빌려요. 거의 매일 가요.",
+    "en": "I borrow books at the library. I go almost every day.",
+    "words": [
+      "빌리다",
+      "거의"
+    ]
+  },
+  {
+    "ko": "갑자기 불을 꺼요. 방이 어두워요.",
+    "en": "Suddenly I turn off the light. The room is dark.",
+    "words": [
+      "갑자기",
+      "끄다",
+      "어둡다"
+    ]
+  }
+]

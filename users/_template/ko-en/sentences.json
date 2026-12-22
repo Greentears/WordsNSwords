@@ -1,0 +1,186 @@
+[
+  {
+    "ko": "저는 학생이에요.",
+    "en": "I am a student.",
+    "words": [
+      "저",
+      "학생",
+      "이다"
+    ]
+  },
+  {
+    "ko": "저는 한국어를 공부해요.",
+    "en": "I study Korean.",
+    "words": [
+      "저",
+      "한국어",
+      "공부하다"
+    ]
+  },
+  {
+    "ko": "친구와 도서관에서 책을 읽어요.",
+    "en": "I read a book at the library with a friend.",
+    "words": [
+      "친구",
+      "와/과",
+      "도서관",
+      "에서",
+      "책",
+      "읽다"
+    ]
+  },
+  {
+    "ko": "오늘은 날씨가 좋아요.",
+    "en": "The weather is nice today.",
+    "words": [
+      "오늘",
+      "은/는",
+      "날씨",
+      "이/가",
+      "좋다"
+    ]
+  },
+  {
+    "ko": "내일 학교에 가요.",
+    "en": "I'm going to school tomorrow.",
+    "words": [
+      "내일",
+      "학교",
+      "에",
+      "가다"
+    ]
+  },
+  {
+    "ko": "아침에 커피를 마셔요.",
+    "en": "I drink coffee in the morning.",
+    "words": [
+      "아침",
+      "에",
+      "커피",
+      "을/를",
+      "마시다"
+    ]
+  },
+  {
+    "ko": "이것은 얼마예요?",
+    "en": "How much is this?",
+    "words": [
+      "이것",
+      "은/는",
+      "얼마"
+    ]
+  },
+  {
+    "ko": "김치가 아주 맛있어요.",
+    "en": "Kimchi is very tasty.",
+    "words": [
+      "김치",
+      "이/가",
+      "아주",
+      "맛있다"
+    ]
+  },
+  {
+    "ko": "저는 고기를 안 먹어요.",
+    "en": "I don't eat meat.",
+    "words": [
+      "저",
+      "고기",
+      "을/를",
+      "먹다"
+    ]
+  },
+  {
+    "ko": "어제 친구를 만났어요.",
+    "en": "I met a friend yesterday.",
+    "words": [
+      "어제",
+      "친구",
+      "을/를",
+      "만나다"
+    ]
+  },
+  {
+    "ko": "화장실이 어디예요?",
+    "en": "Where is the restroom?",
+    "words": [
+      "화장실",
+      "이/가",
+      "어디"
+    ]
+  },
+  {
+    "ko": "한국어는 어려워요. 하지만 재미있어요.",
+    "en": "Korean is difficult. But it's fun.",
+    "words": [
+      "한국어",
+      "은/는",
+      "어렵다",
+      "하지만",
+      "재미있다"
+    ]
+  },
+  {
+    "ko": "저는 서울에 살아요.",
+    "en": "I live in Seoul.",
+    "words": [
+      "저",
+      "은/는",
+      "서울",
+      "에",
+      "살다"
+    ]
+  },
+  {
+    "ko": "주말에 영화를 봐요.",
+    "en": "I watch a movie on the weekend.",
+    "words": [
+      "주말",
+      "에",
+      "영화",
+      "을/를",
+      "보다"
+    ]
+  },
+  {
+    "ko": "우유 주세요.",
+    "en": "Milk, please.",
+    "words": [
+      "우유",
+      "주세요"
+    ]
+  },
+  {
+    "ko": "저는 일곱 시에 일어나요.",
+    "en": "I get up at seven o'clock.",
+    "words": [
+      "저",
+      "일곱",
+      "에",
+      "일어나다"
+    ]
+  },
+  {
+    "ko": "주말에 친구와 같이 밥을 먹어요.",
+    "en": "On the weekend I eat with a friend.",
+    "words": [
+      "주말",
+      "친구",
+      "와/과",
+      "같이",
+      "밥",
+      "먹다"
+    ]
+  },
+  {
+    "ko": "가게에서 사과를 사요.",
+    "en": "I buy apples at the shop.",
+    "words": [
+      "가게",
+      "에서",
+      "사과",
+      "을/를",
+      "사다"
+    ]
+  }
+]

@@ -8,6 +8,7 @@ import { extras } from "./tables";
 import { moreButton, openCardMenu } from "./cardmenu";
 import { wordListSheet } from "./wordlist";
 import { kanaSheet } from "./kana";
+import { hangulSheet } from "./hangul";
 import { romajiNote } from "./romaji";
 import { pickListSheet } from "./lists";
 import { allLists } from "../core/wordlists";
@@ -75,7 +76,7 @@ export function studyScreen(shell: Shell): HTMLElement {
 
   /** Move the categories up or down; the order is saved and its first one is what opens with the app. */
   function orderSheet() {
-    const byMode = new Map(CHIPS.map((c) => [c.mode, c]));
+    const byMode = new Map<string, { label: string }>([...CHIPS.map((c) => [c.mode, c] as [string, { label: string }]), ["lists", { label: "My lists" }]]);
     const body = h("div", { class: "sheet-body" });
     const close = shell.sheet(body);
     const draw = () => {
@@ -126,16 +127,19 @@ export function studyScreen(shell: Shell): HTMLElement {
     // chips (counters that act as filters)
     const chips = h("div", { class: "chips", role: "tablist" });
     // in the learner's order; "Failed" only shows when there are failed cards
-    const byMode = new Map(CHIPS.map((c) => [c.mode, c]));
-    const list = orderedCategories(app.settings.categoryOrder).map((m) => byMode.get(m)!).filter((c) => c.mode !== "failed" || c.count(deck) > 0);
-    for (const c of list) {
+    const byMode = new Map(CHIPS.map((c) => [c.mode as string, c]));
+    const lists = allLists(deck.words);
+    for (const m of orderedCategories(app.settings.categoryOrder)) {
+      if (m === "lists") {      // the "My lists" button sits among the categories and moves with them
+        if (!lists.length) continue;
+        const on = deck.mode === "list" && !!label;
+        chips.append(h("button", { class: "chip" + (on ? " on" : ""), "aria-pressed": String(on), onclick: () => pickListSheet(shell, "My lists", (n) => shell.studyView(() => { deck.setList(n); }, n)) }, pic("list", "☰"), " My lists", h("b", null, String(lists.length))));
+        continue;
+      }
+      const c = byMode.get(m)!;
+      if (c.mode === "failed" && c.count(deck) === 0) continue;       // "Failed" only shows when there are failed cards
       const on = deck.mode === c.mode && !label;
       chips.append(h("button", { class: "chip" + (on ? " on" : ""), "aria-pressed": String(on), onclick: () => setMode(c.mode) }, c.label, h("b", null, String(c.count(deck)))));
-    }
-    const lists = allLists(deck.words);
-    if (lists.length) {
-      const on = deck.mode === "list" && !!label;
-      chips.append(h("button", { class: "chip" + (on ? " on" : ""), "aria-pressed": String(on), onclick: () => pickListSheet(shell, "My lists", (n) => shell.studyView(() => { deck.setList(n); }, n)) }, pic("list", "☰"), " My lists", h("b", null, String(lists.length))));
     }
     chips.append(h("button", { class: "chip", "aria-label": "Change the order of the categories", title: "Change the order of the categories", onclick: orderSheet }, pic("sort", "⇅")));
     root.append(chips);
@@ -144,6 +148,7 @@ export function studyScreen(shell: Shell): HTMLElement {
     root.append(h("div", { class: "tools" },
       h("button", { class: "tool", onclick: () => { deck.shuffle(); finished = false; resetCard(); render(); } }, pic("tip_shuffle", "⤮"), " Shuffle"),
       app.deckId.startsWith("ja-") && h("button", { class: "tool", "aria-label": t("Hiragana and katakana"), title: t("Hiragana and katakana"), onclick: () => kanaSheet(shell) }, h("span", { lang: "ja" }, "あ ア")),
+      app.deckId.startsWith("ko-") && h("button", { class: "tool", "aria-label": t("Hangul, the Korean alphabet"), title: t("Hangul, the Korean alphabet"), onclick: () => hangulSheet(shell) }, h("span", { lang: "ko" }, "가 ㅎ")),
       h("button", { class: "tool", "aria-label": "All words", title: "All words", onclick: () => wordListSheet(shell) }, pic("list", "☰"), " List"),
       h("button", { class: "tool", "aria-pressed": String(eng), onclick: () => { app.settings.englishFirst = !eng; app.saveSettings(); resetCard(); render(); } }, (() => { const l = app.deckId.split("-")[0].toUpperCase(), m = (app.deckId.split("-")[1] ?? "en").toUpperCase(); return eng ? `${m} → ${l}` : `${l} → ${m}`; })())));
 

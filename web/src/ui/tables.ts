@@ -83,7 +83,7 @@ const frNounTable = (set: GrammarSet) => (n: FrNoun): HTMLElement => {
 const jaText = (text: string): (string | HTMLElement | null)[] => [text, romajiNote(text)];
 
 const frAdjTable = (set: GrammarSet) => (a: FrAdjective): HTMLElement =>
-  set.japanese
+  set.persons === 1
     ? h("div", null, h("div", { class: "cap" }, `${a.lemma ?? ""} · adjective`),   // down the page: the forms are long
         scroll(h("table", { class: "grid" }, set.adj.map(([k, l]) => h("tr", null, h("th", { scope: "row" }, l), h("td", null, jaText(a.forms[k])))))))
   : h("div", null, h("div", { class: "cap" }, `${a.lemma ?? ""} · adjective`),
@@ -134,7 +134,7 @@ export function extras(app: App, word: string): HTMLElement | null {
     if (v) parts.push(details("Verb forms", v.map((x) => x.infinitive).filter(Boolean).join(", "), h("div", null, v.map(lvVerbTable))));
     if (n) parts.push(details(n.every((x) => x.gender === "pron") ? "Pronoun cases" : "Noun cases", n.map((x) => x.lemma).filter(Boolean).join(", "), h("div", null, n.map(lvNounTable))));
     if (a) parts.push(details("Adjective forms", a.map((x) => x.lemma).filter(Boolean).join(", "), h("div", null, a.map(lvAdjTable))));
-  } else if (s.showGrammar && ["fr", "nl", "ja"].includes(languageOf(app.deckId))) {
+  } else if (s.showGrammar && ["fr", "nl", "ja", "ko"].includes(languageOf(app.deckId))) {
     const set = grammarSet(languageOf(app.deckId));
     const v = app.frConj[word], n = app.frDecl[word], a = app.frAdj[word];
     if (v) parts.push(details("Verb forms", v.map((x) => x.infinitive).filter(Boolean).join(", "), h("div", null, v.map(frVerbTable(set)))));

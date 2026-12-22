@@ -18,6 +18,8 @@ import { introSheet } from "./ui/guide";
 import { legacyReminder, signInScreen } from "./ui/account";
 import { userSlug } from "./core/languages";
 import { startSplash } from "./ui/splash";
+import { t } from "./i18n";
+import { startUpdates, onUpdateReady, applyUpdate } from "./pwa/update";
 
 const TABS: [Tab, string, string][] = [["study", "Study", "🗂"], ["review", "Review", "✍️"], ["dungeon", "Dungeon", "⚔️"], ["search", "Search", "🔍"], ["more", "More", "⚙️"]];
 
@@ -164,7 +166,11 @@ async function boot() {
 
   (window as any).__app = app; // handy for tests and debugging
   (window as any).__missing = missingTexts;
-  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  startUpdates();
+  onUpdateReady(() => {
+    // never reload by itself: someone may be in the middle of a quiz or typing a card
+    shell.toast(t("A new version is ready"), { label: t("Update"), run: applyUpdate });
+  });
 }
 
 boot();

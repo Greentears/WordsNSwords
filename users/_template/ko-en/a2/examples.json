@@ -1,0 +1,248 @@
+{
+  "타다": [
+    {
+      "ko": "버스를 타고 학교에 가요.",
+      "en": "I go to school by bus."
+    }
+  ],
+  "내리다": [
+    {
+      "ko": "비가 내려요.",
+      "en": "It's raining."
+    }
+  ],
+  "입다": [
+    {
+      "ko": "겨울에는 따뜻한 옷을 입어요.",
+      "en": "In winter I wear warm clothes."
+    }
+  ],
+  "벗다": [
+    {
+      "ko": "더워서 옷을 벗어요.",
+      "en": "It's hot, so I take off my clothes."
+    }
+  ],
+  "씻다": [
+    {
+      "ko": "아침에 얼굴을 씻어요.",
+      "en": "I wash my face in the morning."
+    }
+  ],
+  "닫다": [
+    {
+      "ko": "가게는 열 시에 문을 닫아요.",
+      "en": "The shop closes at ten o'clock."
+    }
+  ],
+  "시작하다": [
+    {
+      "ko": "오늘부터 운동을 시작해요.",
+      "en": "I start exercising from today."
+    }
+  ],
+  "끝나다": [
+    {
+      "ko": "영화가 아홉 시에 끝나요.",
+      "en": "The movie ends at nine o'clock."
+    }
+  ],
+  "사랑하다": [
+    {
+      "ko": "그는 한국을 사랑해요.",
+      "en": "He loves Korea."
+    }
+  ],
+  "생각하다": [
+    {
+      "ko": "친구를 생각해요.",
+      "en": "I think of my friend."
+    }
+  ],
+  "운동하다": [
+    {
+      "ko": "주말에 공원에서 운동해요.",
+      "en": "On the weekend I exercise in the park."
+    }
+  ],
+  "요리하다": [
+    {
+      "ko": "어머니와 같이 요리해요.",
+      "en": "I cook with my mother."
+    }
+  ],
+  "청소하다": [
+    {
+      "ko": "오늘은 청소 안 해요.",
+      "en": "I'm not cleaning today."
+    }
+  ],
+  "돕다": [
+    {
+      "ko": "어머니를 도와요.",
+      "en": "I help my mother."
+    }
+  ],
+  "걸리다": [
+    {
+      "ko": "시간이 많이 걸려요.",
+      "en": "It takes a lot of time."
+    }
+  ],
+  "그리다": [
+    {
+      "ko": "친구가 고양이를 그려요.",
+      "en": "My friend draws a cat."
+    }
+  ],
+  "웃다": [
+    {
+      "ko": "친구는 자주 웃어요.",
+      "en": "My friend smiles often."
+    }
+  ],
+  "울다": [
+    {
+      "ko": "그 영화를 보고 울어요.",
+      "en": "I cry when I watch that movie."
+    }
+  ],
+  "찾다": [
+    {
+      "ko": "가방에서 돈을 찾아요.",
+      "en": "I look for money in my bag."
+    }
+  ],
+  "쉬다": [
+    {
+      "ko": "피곤해서 집에서 쉬어요.",
+      "en": "I'm tired, so I rest at home."
+    }
+  ],
+  "놀다": [
+    {
+      "ko": "아이들이 놀아요.",
+      "en": "The children play."
+    }
+  ],
+  "따뜻하다": [
+    {
+      "ko": "오늘은 날씨가 따뜻해요.",
+      "en": "The weather is warm today."
+    }
+  ],
+  "시원하다": [
+    {
+      "ko": "시원한 물을 마셔요.",
+      "en": "I drink cool water."
+    }
+  ],
+  "맵다": [
+    {
+      "ko": "저는 매운 음식을 좋아해요.",
+      "en": "I like spicy food."
+    }
+  ],
+  "짜다": [
+    {
+      "ko": "김치가 조금 짜요.",
+      "en": "The kimchi is a little salty."
+    }
+  ],
+  "달다": [
+    {
+      "ko": "단 커피를 안 마셔요.",
+      "en": "I don't drink sweet coffee."
+    }
+  ],
+  "무겁다": [
+    {
+      "ko": "무거운 책을 읽어요.",
+      "en": "I read a heavy book."
+    }
+  ],
+  "가볍다": [
+    {
+      "ko": "가벼운 옷을 입어요.",
+      "en": "I wear light clothes."
+    }
+  ],
+  "멀다": [
+    {
+      "ko": "집에서 회사까지 멀어요.",
+      "en": "It's far from home to the company."
+    }
+  ],
+  "가깝다": [
+    {
+      "ko": "가까운 식당에 가요.",
+      "en": "I go to a nearby restaurant."
+    }
+  ],
+  "높다": [
+    {
+      "ko": "높은 건물이 많아요.",
+      "en": "There are many tall buildings."
+    }
+  ],
+  "조용하다": [
+    {
+      "ko": "조용한 방이 좋아요.",
+      "en": "I like a quiet room."
+    }
+  ],
+  "유명하다": [
+    {
+      "ko": "그 사람은 아주 유명해요.",
+      "en": "That person is very famous."
+    }
+  ],
+  "피곤하다": [
+    {
+      "ko": "어제는 피곤했어요.",
+      "en": "I was tired yesterday."
+    }
+  ],
+  "즐겁다": [
+    {
+      "ko": "즐거운 주말 보내세요.",
+      "en": "Have a fun weekend."
+    }
+  ],
+  "슬프다": [
+    {
+      "ko": "슬픈 노래를 들어요.",
+      "en": "I listen to a sad song."
+    }
+  ],
+  "배고프다": [
+    {
+      "ko": "배고파서 밥을 먹어요.",
+      "en": "I'm hungry, so I eat."
+    }
+  ],
+  "여행": [
+    {
+      "ko": "여행은 재미있어요.",
+      "en": "Travelling is fun."
+    }
+  ],
+  "취미": [
+    {
+      "ko": "취미가 뭐예요?",
+      "en": "What is your hobby?"
+    }
+  ],
+  "생일": [
+    {
+      "ko": "생일 축하해요.",
+      "en": "Happy birthday."
+    }
+  ],
+  "문제": [
+    {
+      "ko": "이 문제는 어려워요.",
+      "en": "This question is difficult."
+    }
+  ]
+}

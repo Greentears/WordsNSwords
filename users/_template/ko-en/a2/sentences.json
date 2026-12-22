@@ -1,0 +1,101 @@
+[
+  {
+    "ko": "저는 매일 버스를 타요.",
+    "en": "I take the bus every day.",
+    "words": [
+      "타다"
+    ]
+  },
+  {
+    "ko": "보통 주말에 운동해요.",
+    "en": "I usually exercise on the weekend.",
+    "words": [
+      "보통",
+      "운동하다"
+    ]
+  },
+  {
+    "ko": "오늘은 피곤해요. 그래서 집에서 쉬어요.",
+    "en": "I'm tired today. So I rest at home.",
+    "words": [
+      "피곤하다",
+      "그래서",
+      "쉬다"
+    ]
+  },
+  {
+    "ko": "김치는 매워요. 그런데 맛있어요.",
+    "en": "Kimchi is spicy. But it's tasty.",
+    "words": [
+      "맵다",
+      "그런데"
+    ]
+  },
+  {
+    "ko": "학교가 멀어요. 그래서 버스를 타요.",
+    "en": "The school is far. So I take the bus.",
+    "words": [
+      "멀다",
+      "그래서",
+      "타다"
+    ]
+  },
+  {
+    "ko": "가끔 친구와 공원에서 놀아요.",
+    "en": "Sometimes I hang out with a friend in the park.",
+    "words": [
+      "가끔",
+      "놀다"
+    ]
+  },
+  {
+    "ko": "월요일에는 열 시에 수업을 시작해요.",
+    "en": "On Mondays I start class at ten.",
+    "words": [
+      "월요일",
+      "시작하다"
+    ]
+  },
+  {
+    "ko": "역 앞에서 열쇠를 찾아요.",
+    "en": "I look for my key in front of the station.",
+    "words": [
+      "앞",
+      "열쇠",
+      "찾다"
+    ]
+  },
+  {
+    "ko": "이 가방은 가벼워요. 하지만 큰 가방은 무거워요.",
+    "en": "This bag is light. But the big bag is heavy.",
+    "words": [
+      "가볍다",
+      "무겁다"
+    ]
+  },
+  {
+    "ko": "천천히 말해요. 질문이 있어요.",
+    "en": "Speak slowly. I have a question.",
+    "words": [
+      "천천히",
+      "질문"
+    ]
+  },
+  {
+    "ko": "저는 배고파요. 빨리 국을 먹어요.",
+    "en": "I'm hungry. Let's eat soup quickly.",
+    "words": [
+      "배고프다",
+      "빨리",
+      "국"
+    ]
+  },
+  {
+    "ko": "토요일에 어머니를 도와요.",
+    "en": "On Saturday I help my mother.",
+    "words": [
+      "토요일",
+      "돕다"
+    ]
+  }
+]

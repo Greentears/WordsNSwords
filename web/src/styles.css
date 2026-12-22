@@ -748,3 +748,7 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .wl-word { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .wl-word .romaji { font-size: 12px; margin-top: 0; }
 .grid td .romaji, .grid th .romaji { font-size: 11px; }
+.kana-grid.dense { gap: 3px; }
+.kana-grid.dense .kana-cell { min-height: 46px; border-radius: 8px; padding: 2px 0; }
+.kana-grid.dense .kana-cell b { font-size: 19px; }
+.kana-grid.dense .kana-cell small { font-size: 9px; }

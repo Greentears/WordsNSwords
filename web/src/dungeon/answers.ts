@@ -1,6 +1,7 @@
 // Forgiving answer checking for the dungeon (both directions): exact port of dungeon/answers.py.
 import { stripAccents } from "../core/text";
 import { hasJapanese, japaneseMatches } from "../core/japanese";
+import { hasKorean, koreanMatches } from "../core/korean";
 
 const SOFT_MODIFIERS = new Set(["little", "small", "big", "large", "great", "very", "really", "quite", "some",
   "certain", "the", "a", "an", "my", "your", "his", "her", "our", "their", "one's", "someone's", "somebody's", "something"]);
@@ -99,6 +100,7 @@ const stems = (text: string): string => words(text).map(stem).join(" ");
 
 /** [correct, exact]. `exact` is false when accents or a small typo were forgiven. */
 export function check(given: string, expected: string, reverse = false): [boolean, boolean] {
+  if (hasKorean(expected)) { const ok = koreanMatches(given, expected); return [ok, ok]; }   // Korean: Hangul or romanization
   if (hasJapanese(expected)) { const ok = japaneseMatches(given, expected); return [ok, ok]; }   // Japanese: kana, kanji or romaji
   if (given.includes("/")) {   // the whole card text typed with its slashes: every part must fit
     const parts = given.split(/\s*\/\s*/).filter((p) => norm(p));

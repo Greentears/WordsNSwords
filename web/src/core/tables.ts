@@ -143,7 +143,7 @@ export interface GrammarSet {
   tenses: readonly string[]; tenseLabels: Record<string, string>; adj: [string, string][]; genders: Record<string, string>;
   subject: RegExp; reflexive: RegExp; article: RegExp;
   /** Forms per tense: six persons (je, tu, il...) in French and Dutch, one in Japanese (no persons). */
-  persons: number; japanese?: boolean;
+  persons: number; japanese?: boolean; korean?: boolean;
 }
 const SUBJECT = /^(?:j'|je |tu |il\/elle |ils\/elles |nous |vous )/i;
 const REFLEXIVE = /^(?:me |m'|te |t'|se |s'|nous |vous )/i;
@@ -168,10 +168,18 @@ export const JA_TENSE_LABELS: Record<string, string> = {
 export const JA_ADJ_LABELS: [string, string][] = [["present", "present"], ["negative", "negative"], ["past", "past"], ["past_negative", "past negative"], ["te", "te-form"], ["adverb", "as an adverb"]];
 const NEVER = /^(?!)/;
 export const JA_SET: GrammarSet = { tenses: JA_TENSES, tenseLabels: JA_TENSE_LABELS, adj: JA_ADJ_LABELS, genders: {}, subject: NEVER, reflexive: NEVER, article: NEVER, persons: 1, japanese: true };
-/** Languages whose tables are written as plain strings (French, Dutch, Japanese). */
-export const hasStringTables = (language: string): boolean => language === "fr" || language === "nl" || language === "ja";
+// ------------------------------------------------------------------ Korean (one form per tense, spoken style 해요 / 합니다)
+export const KO_TENSES = ["present", "formal", "past", "future", "negative", "request"] as const;
+export const KO_TENSE_LABELS: Record<string, string> = {
+  present: "Polite present (-아/어요)", formal: "Formal present (-ㅂ니다)", past: "Polite past (-았/었어요)",
+  future: "Future (-ㄹ 거예요)", negative: "Negative (안 ...)", request: "Polite request (-(으)세요)",
+};
+export const KO_ADJ_LABELS: [string, string][] = [["present", "polite present"], ["formal", "formal present"], ["past", "polite past"], ["negative", "negative"], ["modifier", "before a noun"], ["adverb", "as an adverb"]];
+export const KO_SET: GrammarSet = { tenses: KO_TENSES, tenseLabels: KO_TENSE_LABELS, adj: KO_ADJ_LABELS, genders: {}, subject: NEVER, reflexive: NEVER, article: NEVER, persons: 1, korean: true };
+/** Languages whose tables are written as plain strings (French, Dutch, Japanese, Korean). */
+export const hasStringTables = (language: string): boolean => language === "fr" || language === "nl" || language === "ja" || language === "ko";
 /** The set of a language with string tables ("nl", "ja"), French for everything else. */
-export const grammarSet = (language: string): GrammarSet => (language === "nl" ? NL_SET : language === "ja" ? JA_SET : FR_SET);
+export const grammarSet = (language: string): GrammarSet => (language === "nl" ? NL_SET : language === "ja" ? JA_SET : language === "ko" ? KO_SET : FR_SET);
 
 export const loadFrVerbs = (data: unknown, set: GrammarSet = FR_SET) =>
   byCard<FrVerb>(data, "verbs", (v) => isObj(v) && isObj(v.tenses) && set.tenses.some((t) => Array.isArray(v.tenses[t]) && v.tenses[t].length === set.persons));

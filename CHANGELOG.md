@@ -9,6 +9,25 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.90.0
+- **The app updates itself.** It looks for a new version when it opens, when you come back to it, and when the phone gets a connection again. When one is ready, a small message "A new version is ready – Update" appears; the app never reloads by itself, so a quiz in progress is never lost. (A new version is installed in the background; the Update button only restarts the app to use it.)
+- **More → About → Check for updates** does the same on request and tells you "You have the latest version (v…)" or "Update now". It needs a connection, and the new site files must have been published.
+
+## 1.89.0
+- **"My lists" can be moved like the other categories.** On the Study screen, tap the ⇅ button: "My lists" is now in the list of categories with its own ↑ ↓ arrows, so you can put it first, last or anywhere between. It stays last by default, and the app never opens on it by itself.
+- New list icon (the three bars) on the Study screen.
+
+## 1.88.0
+- **English → Korean now has every level.** What was there before is level A1 (about 175 words). New: **A2** (78 words), **B1** (53) and **B2** (57), each with verb tables (21, 16 and 16 verbs), adjective tables, a sentence for every word, examples and 12 practice sentences. They add the irregular verbs ㅅ (짓다), ㅂ (돕다), 르 (고르다), ㅡ (끄다) and 쉬다-type verbs. The levels are chosen the same way as for the other decks.
+
+## 1.87.0
+- **New starter pack: English → Korean (`ko-en`).** For an English speaker learning Korean: about 175 A1 words (greetings, family, food, places, time, numbers in both systems, question words, particles), 29 verb tables, 19 adjective tables, an example sentence for every word, 44 extra examples and 18 practice sentences. Choose "Korean" on the welcome screen.
+- **Hangul table.** A new **가 ㅎ** button next to Shuffle (and a row in More → Help) opens all the letters: 14 consonants, 5 double consonants, 10 vowels, 11 compound vowels and the 140 syllable blocks, each with its romanization. Tap a letter to hear it. A few notes on silent ㅇ, final consonants and sound changes.
+- **Korean grammar adapted.** Verbs have one form per tense (no persons): polite present (-아/어요), formal (-ㅂ니다), polite past, future (-ㄹ 거예요), negative (안 …) and polite request (-(으)세요). Adjectives: present, formal, past, negative, before a noun and as an adverb. Irregular verbs (ㄷ, ㅂ, ㄹ, 르, ㅡ, 하다, 있다, 이다) are included. The grammar quiz works with them.
+- **Romanization under Korean text.** Under every Korean word, form and sentence, switchable in More → Show romanization. It follows the pronunciation (한국말 → hangungmal).
+- **Typed answers:** Hangul (spaces do not matter) or romanization ("annyeonghaseyo"). Works in quizzes, the grammar quiz and the dungeon.
+- Korean voice, the "add random words" list (68 more words) and the AI prompt for adding words to a Korean deck. New text translated to Polish, Lithuanian and French (my own translations, not checked by native speakers).
+
 ## 1.86.0
 - **Japanese → French now has every level.** What was there before is level A1 (about 125 words). New: **A2** (53 words), **B1** (47) and **B2** (49), each with verb tables (16 verbs: ichidan, godan, する-verbs), adjective tables, two sentences per word and 10 practice sentences. A2 is daily life (transport, giving and receiving, seasons, health, feelings), B1 is opinions and plans (deciding, choosing, problems, reasons, information), B2 is discussion and abstract topics (proposing, opposing, responsibility, influence, culture). Pick your level when you start a Japanese deck. Sentences are written in kana with spaces, with romaji under them.
 

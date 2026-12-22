@@ -1,5 +1,6 @@
 // Grammar quiz: fill in the blank with the right ending, case or tense (Polish and French). Port of desktop/grammar.py.
 import { japaneseMatches } from "./japanese";
+import { koreanMatches } from "./korean";
 import { plPastPersons, FR_SET, grammarSet, hasStringTables, LV_ADJ_KEYS, LV_CASES, LV_CASE_NAMES, LV_IMPERATIVE, LV_PERSONS, LV_TENSES, LV_TENSE_LABELS, expandOptional } from "./tables";
 import type { GrammarSet, Adjective, FrAdjective, FrNoun, FrVerb, LvAdjective, LvNoun, LvVerb, Noun, Verb } from "./tables";
 
@@ -213,6 +214,7 @@ export function pick(pool: Pool, categories: readonly Category[], count: number,
 export type Verdict = "correct" | "accents" | "wrong";
 export function check(question: Question, text: string, language = "pl"): Verdict {
   if (language === "ja") return question.answers.some((a) => japaneseMatches(text, a)) ? "correct" : "wrong";   // kana, kanji, katakana or romaji
+  if (language === "ko") return question.answers.some((a) => koreanMatches(text, a)) ? "correct" : "wrong";   // Hangul or romanization
   const given = [norm(text)];
   if (language === "fr" || language === "nl") given.push(norm(given[0].replace(grammarSet(language).subject, "")));
   const g = given.filter(Boolean);

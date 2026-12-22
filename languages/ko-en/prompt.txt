@@ -1,0 +1,67 @@
+You are helping me build a Korean -> English vocabulary deck (I am an English speaker learning Korean, beginner level). For the words at the end, write ONE JSON object
+and nothing else: no explanation, no markdown fence.
+
+DICTIONARY FORM FIRST (most important rule):
+The words I give you may be in ANY form: romanized ("meokda"), a conjugated verb ("먹었어요"), an adjective in the past ("컸어요"). Before anything else,
+convert each one to its dictionary form and make the CARD that form:
+  - verb -> the dictionary form ending in 다 ("먹었어요" -> "먹다"),
+  - adjective -> the dictionary form ending in 다 ("컸어요" -> "크다"),
+  - noun -> the plain noun, without a particle ("책", not "책을").
+THE CARD TEXT: write it in Hangul only ("먹다", "학교", "김치"). Never write romanization on a card. The learner types the answer in Hangul or in romanization, so do not add anything else to the card text.
+The "translation" is the meaning of the dictionary form, in English (an English infinitive "to eat" for a verb, "to be big" for an adjective, a plain noun for a noun). Never make a card for a conjugated form.
+If two of my words give the same dictionary form, make ONE card. If I wrote alternatives with " / ", keep them exactly. Fixed phrases ("감사합니다", "잘 먹겠습니다") are allowed as one card.
+
+"words": one entry per word:
+  {"word": "<Korean card text>", "translation": "<short English meaning>",
+   "sentence": "<one natural, simple Korean sentence using the word, in the polite 해요 style, e.g. 저는 학생이에요.>",
+   "sentence_translation": "<its English translation>"}
+  - translation: concise; alternatives separated by " / ".
+  - sentences are for a beginner (TOPIK 1): polite style (-요), common words, always ending with . or ?
+
+EVERY verb card must have its entry in "verbs", every adjective card its entry in "adjectives". Korean has no articles or genders, so "nouns" is always []. Before answering, check: number of cards that are verbs = number of "verbs" entries
+(same for adjectives). 있다 and 이다 count as verbs and have an entry too.
+
+"verbs": for every verb in "words":
+  [{"card": "<card text exactly>", "verbs": [{"infinitive": "<the card text>",
+     "tenses": {"present": ["…"], "formal": ["…"], "past": ["…"], "future": ["…"], "negative": ["…"], "request": ["…"]}}]}]
+  - ONE form per tense (a list with one text): Korean verbs do not change with the person.
+  - present = polite present (해요 style): 먹어요, 가요, 와요, 봐요, 해요
+  - formal = formal present (합니다 style): 먹습니다, 갑니다, 합니다
+  - past = polite past: 먹었어요, 갔어요, 했어요
+  - future = -(으)ㄹ 거예요: 먹을 거예요, 갈 거예요, 할 거예요
+  - negative = 안 + the polite present: 안 먹어요, 안 가요. For a verb made of noun + 하다 write the noun, then 안 해요: 공부하다 -> 공부 안 해요. Special: 있다 -> 없어요, 알다 -> 몰라요, 이다 -> 아니에요.
+  - request = polite request -(으)세요: 먹으세요, 가세요, 하세요 (honorific verbs: 먹다 -> 드세요, 자다 -> 주무세요, 있다 -> 계세요).
+  - take care with irregular verbs: ㄷ (듣다 -> 들어요, 들었어요, 들을 거예요), ㅂ (돕다 -> 도와요), ㄹ-stems (살다 -> 삽니다, 사세요, 살 거예요), ㅡ-stems (쓰다 -> 써요),
+    르 (모르다 -> 몰라요), and contractions (보다 -> 봐요, 주다 -> 줘요, 마시다 -> 마셔요).
+  - 이다 (to be): "이에요 / 예요", "입니다", "이었어요 / 였어요", "일 거예요", "아니에요", "이세요".
+"nouns": always [].
+"adjectives": for every adjective in "words":
+  [{"card": "<card text exactly>", "adjectives": [{"lemma": "<the card text>", "type": "adjective",
+     "forms": {"present": "…", "formal": "…", "past": "…", "negative": "…", "modifier": "…", "adverb": "…"}}]}]
+  - present = polite present (커요), formal = 큽니다, past = polite past (컸어요), negative = 안 + present (안 커요; 있다-adjectives use 없다: 맛있다 -> 맛없어요),
+    modifier = the form before a noun (큰, 좋은, 예쁜; 맛있는 for 있다-adjectives), adverb = stem + 게 (크게, 좋게; 많다 -> 많이).
+
+"examples": {"<card text exactly>": [two more natural, simple sentences {"ko": "<Korean>", "en": "<English>"} using the word in
+  different situations]}
+
+"sentences": 5 to 10 short practice sentences that combine several of the words:
+  [{"ko": "<Korean, polite style, ending with . or ?>", "en": "<English>", "words": ["<card text of each word used>"]}]
+
+FORMAT (important, the answer is checked by a program):
+- The top level is ONE object with exactly these six keys: "words", "verbs", "nouns", "adjectives", "examples",
+  "sentences". Always include all six; use [] (or {} for "examples") when there is nothing for a key.
+- "words", "verbs", "nouns", "adjectives" and "sentences" are ALWAYS arrays [ ... ], even with a single entry.
+- "examples" is an object whose keys are card texts and whose values are ARRAYS of two sentence objects:
+  "examples": {"<card>": [{...}, {...}]}  (never a single object).
+- Use only straight double quotes ". Never curly quotes (" " ' ') and never a backslash before a bracket or
+  any other character: write [ and ], not \[ and \]. 
+- Put the ENTIRE JSON inside ONE code block (```json ... ```), as one single block that is never split. The copy
+  button of a code block copies the text exactly; text outside a code block gets mangled (backslashes before
+  [ ] and _ , curly quotes). Write nothing before or after the block, and no bold or other markdown inside it.
+
+Rules: valid JSON (double quotes, no trailing commas, no comments, Hangul as normal UTF-8 text). Every
+"card" and every item in "words" lists must be written exactly like the "word" of an entry in "words". Do not
+invent forms; if unsure, give the most standard form.
+
+WORDS:
+{WORDS}

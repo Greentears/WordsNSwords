@@ -507,8 +507,8 @@ export class App {
   /** On opening: the first category (in the learner's order) that has cards, shuffled unless that is switched off. */
   startStudy(): void {
     const d = this.deck;
-    const count = (m: string) => m === "all" ? d.activeCount : m === "new" ? d.newCount : m === "failed" ? d.words.filter((w) => w.fails > 0 && w.level !== ARCHIVED).length : d.levelCount(Number(m.slice(5)));
-    const first = orderedCategories(this.settings.categoryOrder).find((m) => count(m) > 0) ?? "all";
+    const count = (m: string) => m === "lists" ? 0 : m === "all" ? d.activeCount : m === "new" ? d.newCount : m === "failed" ? d.words.filter((w) => w.fails > 0 && w.level !== ARCHIVED).length : d.levelCount(Number(m.slice(5)));
+    const first = orderedCategories(this.settings.categoryOrder).find((m): m is Exclude<typeof m, "lists"> => m !== "lists" && count(m) > 0) ?? "all";
     d.setMode(first);
     if (this.settings.shuffleOnOpen && first !== "failed") d.shuffle();   // a new shuffle at every opening
   }

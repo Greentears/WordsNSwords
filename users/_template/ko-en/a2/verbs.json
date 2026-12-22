@@ -1,0 +1,590 @@
+[
+  {
+    "card": "타다",
+    "verbs": [
+      {
+        "infinitive": "타다",
+        "tenses": {
+          "present": [
+            "타요"
+          ],
+          "formal": [
+            "탑니다"
+          ],
+          "past": [
+            "탔어요"
+          ],
+          "future": [
+            "탈 거예요"
+          ],
+          "negative": [
+            "안 타요"
+          ],
+          "request": [
+            "타세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "내리다",
+    "verbs": [
+      {
+        "infinitive": "내리다",
+        "tenses": {
+          "present": [
+            "내려요"
+          ],
+          "formal": [
+            "내립니다"
+          ],
+          "past": [
+            "내렸어요"
+          ],
+          "future": [
+            "내릴 거예요"
+          ],
+          "negative": [
+            "안 내려요"
+          ],
+          "request": [
+            "내리세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "입다",
+    "verbs": [
+      {
+        "infinitive": "입다",
+        "tenses": {
+          "present": [
+            "입어요"
+          ],
+          "formal": [
+            "입습니다"
+          ],
+          "past": [
+            "입었어요"
+          ],
+          "future": [
+            "입을 거예요"
+          ],
+          "negative": [
+            "안 입어요"
+          ],
+          "request": [
+            "입으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "벗다",
+    "verbs": [
+      {
+        "infinitive": "벗다",
+        "tenses": {
+          "present": [
+            "벗어요"
+          ],
+          "formal": [
+            "벗습니다"
+          ],
+          "past": [
+            "벗었어요"
+          ],
+          "future": [
+            "벗을 거예요"
+          ],
+          "negative": [
+            "안 벗어요"
+          ],
+          "request": [
+            "벗으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "씻다",
+    "verbs": [
+      {
+        "infinitive": "씻다",
+        "tenses": {
+          "present": [
+            "씻어요"
+          ],
+          "formal": [
+            "씻습니다"
+          ],
+          "past": [
+            "씻었어요"
+          ],
+          "future": [
+            "씻을 거예요"
+          ],
+          "negative": [
+            "안 씻어요"
+          ],
+          "request": [
+            "씻으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "닫다",
+    "verbs": [
+      {
+        "infinitive": "닫다",
+        "tenses": {
+          "present": [
+            "닫아요"
+          ],
+          "formal": [
+            "닫습니다"
+          ],
+          "past": [
+            "닫았어요"
+          ],
+          "future": [
+            "닫을 거예요"
+          ],
+          "negative": [
+            "안 닫아요"
+          ],
+          "request": [
+            "닫으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "시작하다",
+    "verbs": [
+      {
+        "infinitive": "시작하다",
+        "tenses": {
+          "present": [
+            "시작해요"
+          ],
+          "formal": [
+            "시작합니다"
+          ],
+          "past": [
+            "시작했어요"
+          ],
+          "future": [
+            "시작할 거예요"
+          ],
+          "negative": [
+            "시작 안 해요"
+          ],
+          "request": [
+            "시작하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "끝나다",
+    "verbs": [
+      {
+        "infinitive": "끝나다",
+        "tenses": {
+          "present": [
+            "끝나요"
+          ],
+          "formal": [
+            "끝납니다"
+          ],
+          "past": [
+            "끝났어요"
+          ],
+          "future": [
+            "끝날 거예요"
+          ],
+          "negative": [
+            "안 끝나요"
+          ],
+          "request": [
+            "끝나세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "사랑하다",
+    "verbs": [
+      {
+        "infinitive": "사랑하다",
+        "tenses": {
+          "present": [
+            "사랑해요"
+          ],
+          "formal": [
+            "사랑합니다"
+          ],
+          "past": [
+            "사랑했어요"
+          ],
+          "future": [
+            "사랑할 거예요"
+          ],
+          "negative": [
+            "사랑 안 해요"
+          ],
+          "request": [
+            "사랑하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "생각하다",
+    "verbs": [
+      {
+        "infinitive": "생각하다",
+        "tenses": {
+          "present": [
+            "생각해요"
+          ],
+          "formal": [
+            "생각합니다"
+          ],
+          "past": [
+            "생각했어요"
+          ],
+          "future": [
+            "생각할 거예요"
+          ],
+          "negative": [
+            "생각 안 해요"
+          ],
+          "request": [
+            "생각하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "운동하다",
+    "verbs": [
+      {
+        "infinitive": "운동하다",
+        "tenses": {
+          "present": [
+            "운동해요"
+          ],
+          "formal": [
+            "운동합니다"
+          ],
+          "past": [
+            "운동했어요"
+          ],
+          "future": [
+            "운동할 거예요"
+          ],
+          "negative": [
+            "운동 안 해요"
+          ],
+          "request": [
+            "운동하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "요리하다",
+    "verbs": [
+      {
+        "infinitive": "요리하다",
+        "tenses": {
+          "present": [
+            "요리해요"
+          ],
+          "formal": [
+            "요리합니다"
+          ],
+          "past": [
+            "요리했어요"
+          ],
+          "future": [
+            "요리할 거예요"
+          ],
+          "negative": [
+            "요리 안 해요"
+          ],
+          "request": [
+            "요리하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "청소하다",
+    "verbs": [
+      {
+        "infinitive": "청소하다",
+        "tenses": {
+          "present": [
+            "청소해요"
+          ],
+          "formal": [
+            "청소합니다"
+          ],
+          "past": [
+            "청소했어요"
+          ],
+          "future": [
+            "청소할 거예요"
+          ],
+          "negative": [
+            "청소 안 해요"
+          ],
+          "request": [
+            "청소하세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "돕다",
+    "verbs": [
+      {
+        "infinitive": "돕다",
+        "tenses": {
+          "present": [
+            "도와요"
+          ],
+          "formal": [
+            "돕습니다"
+          ],
+          "past": [
+            "도왔어요"
+          ],
+          "future": [
+            "도울 거예요"
+          ],
+          "negative": [
+            "안 도와요"
+          ],
+          "request": [
+            "도우세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "걸리다",
+    "verbs": [
+      {
+        "infinitive": "걸리다",
+        "tenses": {
+          "present": [
+            "걸려요"
+          ],
+          "formal": [
+            "걸립니다"
+          ],
+          "past": [
+            "걸렸어요"
+          ],
+          "future": [
+            "걸릴 거예요"
+          ],
+          "negative": [
+            "안 걸려요"
+          ],
+          "request": [
+            "걸리세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "그리다",
+    "verbs": [
+      {
+        "infinitive": "그리다",
+        "tenses": {
+          "present": [
+            "그려요"
+          ],
+          "formal": [
+            "그립니다"
+          ],
+          "past": [
+            "그렸어요"
+          ],
+          "future": [
+            "그릴 거예요"
+          ],
+          "negative": [
+            "안 그려요"
+          ],
+          "request": [
+            "그리세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "웃다",
+    "verbs": [
+      {
+        "infinitive": "웃다",
+        "tenses": {
+          "present": [
+            "웃어요"
+          ],
+          "formal": [
+            "웃습니다"
+          ],
+          "past": [
+            "웃었어요"
+          ],
+          "future": [
+            "웃을 거예요"
+          ],
+          "negative": [
+            "안 웃어요"
+          ],
+          "request": [
+            "웃으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "울다",
+    "verbs": [
+      {
+        "infinitive": "울다",
+        "tenses": {
+          "present": [
+            "울어요"
+          ],
+          "formal": [
+            "웁니다"
+          ],
+          "past": [
+            "울었어요"
+          ],
+          "future": [
+            "울 거예요"
+          ],
+          "negative": [
+            "안 울어요"
+          ],
+          "request": [
+            "우세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "찾다",
+    "verbs": [
+      {
+        "infinitive": "찾다",
+        "tenses": {
+          "present": [
+            "찾아요"
+          ],
+          "formal": [
+            "찾습니다"
+          ],
+          "past": [
+            "찾았어요"
+          ],
+          "future": [
+            "찾을 거예요"
+          ],
+          "negative": [
+            "안 찾아요"
+          ],
+          "request": [
+            "찾으세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "쉬다",
+    "verbs": [
+      {
+        "infinitive": "쉬다",
+        "tenses": {
+          "present": [
+            "쉬어요"
+          ],
+          "formal": [
+            "쉽니다"
+          ],
+          "past": [
+            "쉬었어요"
+          ],
+          "future": [
+            "쉴 거예요"
+          ],
+          "negative": [
+            "안 쉬어요"
+          ],
+          "request": [
+            "쉬세요"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "card": "놀다",
+    "verbs": [
+      {
+        "infinitive": "놀다",
+        "tenses": {
+          "present": [
+            "놀아요"
+          ],
+          "formal": [
+            "놉니다"
+          ],
+          "past": [
+            "놀았어요"
+          ],
+          "future": [
+            "놀 거예요"
+          ],
+          "negative": [
+            "안 놀아요"
+          ],
+          "request": [
+            "노세요"
+          ]
+        }
+      }
+    ]
+  }
+]
