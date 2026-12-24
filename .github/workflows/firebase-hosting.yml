@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the phone app's tools
-        run: npm install --no-audit --no-fund
+        run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
         working-directory: web
       - name: "Known problems in the tools (informational, it does not stop the build)"
         run: npm audit --audit-level=high || echo "::warning::npm audit found problems in the build tools, see the log"
@@ -53,6 +53,25 @@ jobs:
       - name: Build the site (app + starter decks), the one that is published
         run: npm run build
         working-directory: web
+      # Software bill of materials (CycloneDX): what the build tools and the PC app depend on, saved with the run.
+      # It never stops a deploy: if it fails there is a warning in the log. (The site itself ships no third-party code
+      # except Google's sign-in script, which is loaded from Google at run time.)
+      - name: SBOM of the build tools (web)
+        run: npx --yes @cyclonedx/cyclonedx-npm@^2 --output-format JSON --output-file ../sbom-web.cdx.json || echo "::warning::could not make the web SBOM"
+        working-directory: web
+        continue-on-error: true
+      - name: SBOM of the PC app (Python)
+        run: |
+          python -m pip install cyclonedx-bom
+          cyclonedx-py requirements desktop/requirements.txt --of JSON -o sbom-desktop.cdx.json || echo "::warning::could not make the Python SBOM"
+        continue-on-error: true
+      - name: Keep the SBOMs with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom-*.cdx.json
+          if-no-files-found: warn
+          retention-days: 90
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_WORDSNSWORDS }}

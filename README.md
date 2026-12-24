@@ -523,6 +523,14 @@ WebP) plus `web/src/art.json`. Your originals are never changed. Hero looks: `ma
 `Character_F_1024` (female), plus `_sword`, `_armour`, `_armour_sword` variants. The hero is chosen once,
 the first time a player enters the dungeon, and can't be changed.
 
+## Documentation
+
+* `docs/DATA.md`: where data lives, accounts, Firestore / Realtime Database rules, how devices sync.
+* `docs/STUDY.md`: cards and levels, quizzes, answer checking, grammar tables, word lists, adding words.
+* `docs/DUNGEON.md`: the dungeon (words needed, fights, stats, monsters, items, modes).
+* `docs/DECKS.md`: the deck files and the checklist for adding a language.
+* `docs/RELEASE.md`: version, changelog, tests, zips, publishing the site and the rules.
+
 ## Hearing words
 
 Study cards have a 🔊 button (PC: "Hear", key H) that reads the word being learned aloud with the
@@ -549,6 +557,9 @@ pronouns may be typed or not. Rules: `desktop/grammar.py` (copied in `web/src/co
 Each hero (`m`, `f`) has four full pictures: bare, `_sword`, `_armour`, `_armour_sword`; the game shows the one
 that matches the gear worn. Armour and weapon pictures (`items/`) are only used for inventory icons.
 Import with `python3 tools/import_art.py <folder>`.
+
+The full rules of the dungeon (words required, fights, stats, monsters, items, modes) are in `docs/DUNGEON.md`
+(written by `python3 tools/make_dungeon_doc.py` from the game data).
 
 ## More dungeons and the gate
 
