@@ -1,6 +1,7 @@
 // One name per account. `names/<slug>` says which account owns a name (created once, never changed); `profiles/<uid>` says which
 // name an account has. An existing name (from before accounts) is claimed: its documents are stamped with the uid.
 import { deleteFriendData } from "./friends";
+import { deleteConsent } from "./terms";
 import { claimDocs, deleteDoc, deleteNameDocs, getDoc, putDoc, type CloudConfig, type FetchFn } from "./cloud";
 
 export interface Profile { slug: string; name: string }
@@ -48,5 +49,6 @@ export async function deleteAccountData(c: CloudConfig, uid: string, profile: Pr
     if (owner === "error") return false;
     if (owner && owner.uid === uid && !(await deleteDoc(c, "names", name, fetchFn))) return false;
   }
+  await deleteConsent(c, uid, fetchFn);        // best effort: the record may not exist, or its rules may not be published yet
   return deleteDoc(c, "profiles", uid, fetchFn);
 }

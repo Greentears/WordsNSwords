@@ -18,7 +18,7 @@ The service worker has its own hash (a 10-character hash of all site files, `web
    `sed -i 's/<old>/<new>/' web/tests/sprite_golden.json web/tests/dungeon_golden.json web/tests/golden.json`
 3. From `web/`: `npx tsc --noEmit` and `npm test` (unit tests, TypeScript against Python results).
 4. From the root: `python3 -m pytest -q desktop/tests`.
-5. From `web/`: `npm run e2e` (38 browser tests with an emulated phone; about 3-5 minutes; it builds its own copy with fake names).
+5. From `web/`: `npm run e2e` (39 browser tests with an emulated phone; about 3-5 minutes; it builds its own copy with fake names).
 6. From `web/`: `npm run build` — the real site in `web/dist` (do this **after** e2e, which overwrites `dist` with its fixture build).
 7. Zip the project and the site:
    * `zip -qr WordsNSwords_<v>.zip . -x "local/*" "*/node_modules/*" "node_modules/*" "*__pycache__*" ".git/*" "web/dist/*" ".pytest_cache/*" "*/.pytest_cache/*"`

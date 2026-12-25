@@ -9,7 +9,7 @@ import { NOTE_MAX, reportMailto, type ReportKind } from "../core/reports";
 import { APP_VERSION } from "./more";
 import { addToListSheet } from "./lists";
 
-const SUPPORT_MAIL = "jonathanberrewaerts@hotmail.com";
+const SUPPORT_MAIL = "wordsnswords@yahoo.fr";
 
 export function moreButton(label: string, open: () => void): HTMLElement {
   const stop = (e: Event) => e.stopPropagation();

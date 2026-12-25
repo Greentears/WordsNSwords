@@ -15,7 +15,7 @@ import { searchScreen } from "./ui/search";
 import { moreScreen } from "./ui/more";
 import { welcome } from "./ui/welcome";
 import { introSheet } from "./ui/guide";
-import { legacyReminder, signInScreen } from "./ui/account";
+import { legacyReminder, signInScreen, termsGate } from "./ui/account";
 import { userSlug } from "./core/languages";
 import { startSplash } from "./ui/splash";
 import { t } from "./i18n";
@@ -43,6 +43,10 @@ async function boot() {
     } else if (app.session && !app.profile && app.settings.user) {
       await app.claimOwnName(app.settings.user, false);          // a name from before accounts becomes this account's (tried again at every start until it works)
     }
+  }
+  if (app.cloud && app.session) {            // the terms: asked once, and again when they change
+    const status = await app.termsStatus();
+    if (status !== "ok") await termsGate(root, app, status);
   }
   const returning = !!app.deck;                                                        // opened with a name already: not the first start
   if (!app.deck) await new Promise<void>((done) => welcome(root, app, done));   // first start: ask for a name

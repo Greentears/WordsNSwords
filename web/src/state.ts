@@ -24,6 +24,7 @@ import { AuthError, cleanSession, deleteAuthAccount, isFresh, refreshSession, si
 import type { Live } from "./core/live";
 import { publishCard, type Card, type Me } from "./core/friends";
 import { isRudeName } from "./core/namefilter";
+import { TERMS_VERSION, loadConsent, saveConsent, sameVersion, type LocalConsent } from "./core/terms";
 import { claimName, deleteAccountData, getProfile, type ClaimResult, type Profile } from "./core/account";
 import { setCloudAuth, type CloudConfig } from "./core/cloud";
 import { cloudSharedStore, setSharedStore } from "./core/shared";
@@ -253,9 +254,39 @@ export class App {
       await deleteAuthAccount(this.cloud, token);
     } catch (e) { return e instanceof AuthError && e.code === "login-again" ? "login-again" : "error"; }
     await kvDelete(`profile/${s.uid}`);
+    await kvDelete(`terms/${s.uid}`);
     await this.setSession(null);
     this.settings.user = ""; this.saveSettings();
     return "ok";
+  }
+
+  /** "ok": the current terms were accepted; "new": never accepted; "changed": an older version was accepted (the phone's record, else the online one). */
+  async termsStatus(): Promise<"ok" | "new" | "changed"> {
+    if (!this.cloud || !this.session) return "ok";
+    const uid = this.session.uid;
+    const local = await kvGet<LocalConsent>(`terms/${uid}`);
+    if (sameVersion(local)) { if (!local!.synced) void this.syncConsent(); return "ok"; }
+    const online = await loadConsent(this.cloud, uid);
+    if (online && online !== "error") {
+      if (sameVersion(online)) { await kvSet(`terms/${uid}`, { ...online, synced: true }); return "ok"; }
+      if (online.version) return "changed";
+    }
+    return local?.version ? "changed" : "new";
+  }
+
+  /** The player accepted the current terms and privacy policy: kept on the phone at once, online as soon as it can be sent. */
+  async acceptTerms(): Promise<void> {
+    if (!this.session) return;
+    await kvSet(`terms/${this.session.uid}`, { version: TERMS_VERSION, at: new Date().toISOString(), synced: false } satisfies LocalConsent);
+    await this.syncConsent();
+  }
+
+  /** Send the phone's record to the online storage when that has not worked yet (tried again at every start). */
+  async syncConsent(): Promise<void> {
+    if (!this.cloud || !this.session) return;
+    const uid = this.session.uid, local = await kvGet<LocalConsent>(`terms/${uid}`);
+    if (!local || local.synced) return;
+    if (await saveConsent(this.cloud, uid, { version: local.version, at: local.at })) await kvSet(`terms/${uid}`, { ...local, synced: true });
   }
 
   async signOut(): Promise<void> {

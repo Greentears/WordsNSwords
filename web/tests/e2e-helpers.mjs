@@ -3,6 +3,7 @@ export async function begin(page, name, email = "tester@x.y") {
   await page.waitForSelector(".welcome input");
   if (await page.isVisible("input[type=email]")) {
     await page.fill("input[type=email]", email); await page.fill("input[type=password]", "secret1");
+    await page.check("#accept-terms");
     await page.tap(".btn:text-is('Create account')");
     const next = page.locator(".welcome input[type=text]").or(page.locator(".card")).or(page.getByText("already an account"));
     await next.first().waitFor();

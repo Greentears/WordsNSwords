@@ -70,6 +70,7 @@ Each rules file is published by hand in the Firebase console (Firestore → Rule
 | `additions/<name>__<deck>__p<hash>` | one part = one checked AI answer (immutable, the id is a hash of the content) | same |
 | `names/<slug>` | who owns a name: `{uid, name}`, created once, first come first served | any signed-in account can read one; create by the future owner; delete by the owner |
 | `profiles/<uid>` | which name an account has (**one name per account**) | only that account |
+| `consents/<uid>` | which version of the terms the account accepted and when (`version`, `at`) | owner only (read, write, delete) |
 | `reports/<uid>__…` | "report a mistake" on a card | create-only; read in the Firebase console |
 | `userreports/<uid>__…` | "report this player" | create-only; console |
 | `shared/<kind>__<key>` | what the built-in AI wrote once, for everybody (off: `features.ts`) | read by signed-in accounts; written only from the console |

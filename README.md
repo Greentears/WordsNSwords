@@ -529,6 +529,7 @@ the first time a player enters the dungeon, and can't be changed.
 * `docs/STUDY.md`: cards and levels, quizzes, answer checking, grammar tables, word lists, adding words.
 * `docs/DUNGEON.md`: the dungeon (words needed, fights, stats, monsters, items, modes).
 * `docs/DECKS.md`: the deck files and the checklist for adding a language.
+* `docs/PRIVACY.md`: the personal data the app handles, who sees it, and how it is erased (keep `privacy.html` in step).
 * `docs/RELEASE.md`: version, changelog, tests, zips, publishing the site and the rules.
 
 ## Hearing words

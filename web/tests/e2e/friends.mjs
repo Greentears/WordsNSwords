@@ -23,7 +23,7 @@ async function phone() {
 async function player(email, name, deck = "Polish") {      // a new account with a name, English speaker
   const p = await phone();
   await p.goto("http://localhost:4213/"); await p.waitForSelector("input[type=email]");
-  await p.fill("input[type=email]", email); await p.fill("input[type=password]", "secret1"); await p.tap(".btn:text-is('Create account')");
+  await p.fill("input[type=email]", email); await p.fill("input[type=password]", "secret1"); await (await p.check("#accept-terms"), p.tap(".btn:text-is('Create account')"));
   await p.waitForSelector(".welcome input[type=text]");
   await p.fill(".welcome input[type=text]", name); await p.tap(".welcome .btn.primary");
   await p.waitForSelector(".welcome .btn:text-is('English')"); await p.tap(".welcome .btn:text-is('English')");
@@ -40,7 +40,7 @@ const cy = await player("cy@x.y", "Cy");
 // a rude name is refused at sign-up
 const rude = await phone();
 await rude.goto("http://localhost:4213/"); await rude.waitForSelector("input[type=email]");
-await rude.fill("input[type=email]", "r@x.y"); await rude.fill("input[type=password]", "secret1"); await rude.tap(".btn:text-is('Create account')");
+await rude.fill("input[type=email]", "r@x.y"); await rude.fill("input[type=password]", "secret1"); await (await rude.check("#accept-terms"), rude.tap(".btn:text-is('Create account')"));
 await rude.waitForSelector(".welcome input[type=text]");
 await rude.fill(".welcome input[type=text]", "xX_putain_Xx"); await rude.tap(".welcome .btn.primary");
 await rude.waitForSelector("text=This name is not allowed");

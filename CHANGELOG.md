@@ -9,6 +9,19 @@ Version `x.y.z`, kept in the `VERSION` file (the only place to change it). It sh
 
 Raise the number with every change and add a line here.
 
+## 1.92.1
+- **The browser no longer offers to translate the app.** The app already speaks the player's language by itself, and a page translation (Chrome, Edge, Samsung Internet) rewrote the text on the screen and broke the buttons. The page now says "do not translate" (`translate="no"` and `<meta name="google" content="notranslate">`). The privacy policy and the terms can still be translated.
+
+## 1.92.0
+- **Terms and privacy policy must be accepted.** Creating an account now needs a tick box ("I am at least 13 years old and I accept the terms and the privacy policy"). Everybody else (a new Google account, existing accounts) sees a one-time screen before the app opens, and again whenever the texts change in a way that matters. The app stores which version you accepted and when; it is erased with your account.
+- New contact address in the privacy policy, the terms and the card report: wordsnswords@yahoo.fr.
+- **For the maker:** the Firestore rules gained a `consents` block (`firestore.rules` and `firestore.strict.rules`): publish them, or the record stays on the phone and is sent later.
+
+## 1.91.0
+- **Privacy policy and terms updated** for the Friends features: what friends can see (the card, online status, "Appear offline"), word challenges, duels, reports and blocking, Google Firebase Hosting, and that your e-mail address is never shown to other players. The terms now have a short "Friends and other players" section.
+- **Deleting your account now also erases your live data**: online status, the list of friends allowed to see it and waiting duel invitations (before, only the Firestore data was erased). Reports you sent are kept for moderation, as the policy says.
+- New `docs/PRIVACY.md` for the maker: every piece of personal data, where it lives and how it is erased.
+
 ## 1.90.0
 - **The app updates itself.** It looks for a new version when it opens, when you come back to it, and when the phone gets a connection again. When one is ready, a small message "A new version is ready – Update" appears; the app never reloads by itself, so a quiz in progress is never lost. (A new version is installed in the background; the Update button only restarts the app to use it.)
 - **More → About → Check for updates** does the same on request and tells you "You have the latest version (v…)" or "Update now". It needs a connection, and the new site files must have been published.

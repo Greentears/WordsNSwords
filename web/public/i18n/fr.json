@@ -1561,5 +1561,11 @@
  "You have the latest version": "Vous avez la dernière version",
  "Could not check: no connection": "Vérification impossible : pas de connexion",
  "Updates are not available here": "Les mises à jour ne sont pas disponibles ici",
- "Check for updates": "Rechercher des mises à jour"
+ "Check for updates": "Rechercher des mises à jour",
+ "I am at least 13 years old and I accept the terms and the privacy policy.": "J'ai au moins 13 ans et j'accepte les conditions d'utilisation et la politique de confidentialité.",
+ "Tick the box to create an account.": "Cochez la case pour créer un compte.",
+ "Please read them before you create an account:": "Lisez-les avant de créer un compte :",
+ "Terms and privacy policy": "Conditions et politique de confidentialité",
+ "The terms or the privacy policy changed (last updated: {}). Please read them and accept them to continue.": "Les conditions ou la politique de confidentialité ont changé (dernière mise à jour : {}). Lisez-les et acceptez-les pour continuer.",
+ "Please read the terms and the privacy policy (last updated: {}) and accept them to continue.": "Lisez les conditions et la politique de confidentialité (dernière mise à jour : {}) et acceptez-les pour continuer."
 }

@@ -32,6 +32,19 @@ export function memoryFirestore({ strict = false } = {}) {
     }
     const social = friendsCollections(method, collection, name, key, doc, uid, bodyText, u);
     if (social) return social;
+    if (collection === "consents") {          // like the rules: only the owner, only the fields `version` and `at`
+      if (!uid || uid !== name) return respond(403, {});
+      if (method === "DELETE") { stats.deletes++; docs.delete(key); return respond(200, {}); }
+      if (method === "PATCH") {
+        const incoming = {};
+        for (const [k, v] of Object.entries(JSON.parse(bodyText).fields)) incoming[k] = v.stringValue;
+        if (Object.keys(incoming).some((k) => !["version", "at"].includes(k)) || (incoming.version ?? "").length > 20 || (incoming.at ?? "").length > 40) return respond(403, {});
+        stats.patches++; docs.set(key, incoming); return respond(200, {});
+      }
+      stats.gets++;
+      if (!doc) return respond(404, {});
+      return respond(200, { fields: Object.fromEntries(Object.entries(doc).map(([k, v]) => [k, { stringValue: v }])) });
+    }
     if (collection === "dictionary") {       // read only, signed in; filled from the server side (tests put entries into docs)
       if (method !== "GET" || !uid) return respond(403, {});
       stats.gets++;

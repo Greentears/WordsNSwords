@@ -29,7 +29,7 @@ const startNew = async (page, name) => {     // the usual start for a new name (
   await page.tap(".welcome .btn:has-text('Skip')"); await page.tap(".welcome .aw-review ~ .btn.primary");
   await page.waitForSelector(".card");
 };
-const signUp = async (page, email) => { await page.fill("input[type=email]", email); await page.fill("input[type=password]", "secret1"); await page.tap(".btn:text-is('Create account')"); };
+const signUp = async (page, email) => { await page.fill("input[type=email]", email); await page.fill("input[type=password]", "secret1"); await (await page.check("#accept-terms"), page.tap(".btn:text-is('Create account')")); };
 
 // ---- before accounts: Zed has a phone with cards and a list online
 let a = await phone();
@@ -51,11 +51,11 @@ ok(!(await a.isVisible(".sheet.open input[type=email]")), "and the reminder wait
 await a.tap(".tab:has-text('More')"); await a.tap(".row.link:has-text('Profile')");
 await a.tap(".btn:text-is('Sign in')");
 await a.fill(".sheet.open input[type=email]", "zed@x.y"); await a.fill(".sheet.open input[type=password]", "123");
-await a.tap(".sheet.open .btn:text-is('Create account')");
+await (await a.check("#accept-terms"), a.tap(".sheet.open .btn:text-is('Create account')"));
 await a.waitForSelector("text=at least 6");
 ok(true, "a short password is explained");
 await a.fill(".sheet.open input[type=password]", "secret1");
-await a.tap(".sheet.open .btn:text-is('Create account')");
+await (await a.check("#accept-terms"), a.tap(".sheet.open .btn:text-is('Create account')"));
 await a.waitForFunction(() => window.__app.profile?.slug === "zed");
 ok(fs.docs.get("names/zed")?.uid === "uid1" && fs.docs.get("profiles/uid1")?.slug === "zed", "the name is reserved for the account");
 ok(fs.docs.get("zed__pl-en")?.owner === "uid1", "the list that was already online now has its owner");

@@ -8,6 +8,7 @@
 //  * `userreports/<uid>__<time>`: "report this player"; create-only, read in the Firebase console.
 // Nobody can list people or search them: you find a friend by typing their exact name.
 import { deleteDoc, getDoc, putDoc, queryDocs, type CloudConfig, type FetchFn } from "./cloud";
+import { rtGet, rtRemove, rtdbOn } from "./rtdb";
 export interface Me { uid: string; slug: string; name: string }
 export interface Card {
   name: string; level: number; title: string;
@@ -123,7 +124,7 @@ export function reportPlayer(c: CloudConfig, me: Me, other: Link, reason: Report
 }
 
 /**
- * "Delete my account": the card, my halves of friendships, the halves that point at me and my blocks. Best effort: when the friends
+ * "Delete my account": the card, my halves of friendships, the halves that point at me, my blocks, my word challenges and my live data. Best effort: when the friends
  * rules are not published yet (or a query fails) there is nothing to erase here and the deletion of the account goes on.
  */
 export async function deleteFriendData(c: CloudConfig, uid: string, fetchFn: FetchFn = fetch): Promise<void> {
@@ -135,6 +136,13 @@ export async function deleteFriendData(c: CloudConfig, uid: string, fetchFn: Fet
   const sent = (await queryDocs(c, "challenges", "from", uid, fetchFn)) ?? [], got = (await queryDocs(c, "challenges", "to", uid, fetchFn)) ?? [];
   for (const d of [...sent, ...got]) await deleteDoc(c, "challenges", d.id, fetchFn);
   await deleteDoc(c, "social", uid, fetchFn);
+  // the live part (Realtime Database): who is online, the list of friends allowed to see it, and duel invitations waiting for me
+  if (rtdbOn(c)) {
+    await rtRemove(c, `presence/${uid}`, fetchFn);
+    await rtRemove(c, `friends/${uid}`, fetchFn);
+    const inbox = await rtGet(c, `inbox/${uid}`, fetchFn);
+    if (inbox && typeof inbox === "object") for (const from of Object.keys(inbox)) await rtRemove(c, `inbox/${uid}/${from}`, fetchFn);
+  }
 }
 
 // ---------------------------------------------------------------- word challenges

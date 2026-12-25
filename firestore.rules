@@ -39,6 +39,16 @@ service cloud.firestore {
                     && request.resource.data.slug is string && request.resource.data.name is string;
     }
 
+    // Which version of the terms and the privacy policy an account accepted, and when. Only the owner reads, writes or deletes it.
+    match /consents/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow list: if false;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+                            && request.resource.data.keys().hasOnly(['version', 'at'])
+                            && request.resource.data.version is string && request.resource.data.version.size() <= 20
+                            && request.resource.data.at is string && request.resource.data.at.size() <= 40;
+    }
+
     // Reports of mistakes ("report a mistake" on a card): any signed-in account can create one (its id starts with its uid);
     // nobody can read them from an app, the owner reads them in the Firebase console.
     match /reports/{id} {

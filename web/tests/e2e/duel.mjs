@@ -28,7 +28,7 @@ async function phone() {
 async function player(email, name) {
   const p = await phone();
   await p.goto("http://localhost:4215/"); await p.waitForSelector("input[type=email]");
-  await p.fill("input[type=email]", email); await p.fill("input[type=password]", "secret1"); await p.tap(".btn:text-is('Create account')");
+  await p.fill("input[type=email]", email); await p.fill("input[type=password]", "secret1"); await (await p.check("#accept-terms"), p.tap(".btn:text-is('Create account')"));
   await p.waitForSelector(".welcome input[type=text]");
   await p.fill(".welcome input[type=text]", name); await p.tap(".welcome .btn.primary");
   await p.waitForSelector(".welcome .btn:text-is('English')"); await p.tap(".welcome .btn:text-is('English')");

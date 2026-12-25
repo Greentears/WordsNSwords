@@ -6,6 +6,7 @@ import type { App } from "../state";
 import type { Shell } from "./shell";
 import { AuthError, googleButton, sendPasswordReset, type AuthErrorCode } from "../core/auth";
 import { kvGet, kvSet } from "../store";
+import { TERMS_DATE_TEXT } from "../core/terms";
 
 const MESSAGES: Record<AuthErrorCode, string> = {
   "email-exists": "There is already an account with this e-mail. Sign in instead.",
@@ -34,10 +35,19 @@ export function signInForm(app: App, onDone: () => void): HTMLElement {
     } }, label) as HTMLButtonElement;
     buttons.push(b); return b;
   };
+  const accept = h("input", { type: "checkbox", id: "accept-terms", style: { width: "20px", height: "20px", flex: "none", marginTop: "2px" } }) as HTMLInputElement;
+  const tick = h("label", { class: "muted", for: "accept-terms", style: { display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "14px", textAlign: "left" } },
+    accept, h("span", null, "I am at least 13 years old and I accept the terms and the privacy policy.")) as HTMLElement;
   const check = () => { if (!email.value.trim() || !password.value) throw new AuthError(email.value.trim() ? "bad-credentials" : "bad-email"); };
   const finish = async () => { onDone(); };
   const signIn = btn("btn primary wide", "Sign in", async () => { check(); await app.signIn({ email: email.value, password: password.value }); await finish(); });
-  const create = btn("btn wide", "Create account", async () => { check(); await app.signIn({ email: email.value, password: password.value, create: true }); await finish(); });
+  const create = btn("btn wide", "Create account", async () => {
+    check();
+    if (!accept.checked) { message.textContent = t("Tick the box to create an account."); return; }
+    await app.signIn({ email: email.value, password: password.value, create: true });
+    await app.acceptTerms();                 // the box was ticked: this is the record
+    await finish();
+  });
   const forgot = btn("btn small ghost", "Forgot password?", async () => {
     if (!email.value.trim()) throw new AuthError("bad-email");
     await sendPasswordReset(app.cloud!, email.value);
@@ -45,7 +55,7 @@ export function signInForm(app: App, onDone: () => void): HTMLElement {
   });
   password.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); signIn.click(); } });
   const google = h("div", { class: "google-btn", style: { display: "flex", justifyContent: "center", minHeight: "0" } });
-  const form = h("div", { class: "stack" }, email, password, signIn, create, forgot, message, google);
+  const form = h("div", { class: "stack" }, email, password, tick, signIn, create, forgot, message, google);
   if (app.cloud?.googleClientId) {
     void googleButton(google, app.cloud.googleClientId, (token) => {
       message.textContent = ""; busy(true);
@@ -62,7 +72,7 @@ export function signInScreen(root: HTMLElement, app: App): Promise<void> {
       h("h1", null, "WordsNSwords"),
       h("p", { class: "muted" }, "Sign in to keep your words and progress safe online and use them on any device. Creating an account takes a minute."),
       signInForm(app, () => resolve()),
-      h("p", { class: "muted", style: { fontSize: "13px" } }, "By creating an account you accept the terms and the privacy policy:"),
+      h("p", { class: "muted", style: { fontSize: "13px" } }, "Please read them before you create an account:"),
       h("p", { style: { fontSize: "13px" } }, h("a", { href: "terms.html", target: "_blank", rel: "noopener" }, "Terms"), " · ", h("a", { href: "privacy.html", target: "_blank", rel: "noopener" }, "Privacy policy")),
       h("p", { class: "muted", style: { fontSize: "13px" } }, "Translations and example sentences are made with AI and can contain mistakes.")));
   });
@@ -124,4 +134,24 @@ export async function deleteAccountFlow(shell: Shell): Promise<void> {
     else message.textContent = t(r === "login-again" ? "For safety, sign in again and then try deleting once more." : "Could not delete everything (no connection?). Nothing is lost: try again.");
   };
   body.append(h("h2", null, "Confirm it is you"), h("p", { class: "muted" }, "Sign in once more to delete the account."), signInForm(app, run), message);
+}
+
+/** Shown once to a signed-in player who has not accepted the current terms and privacy policy (a new Google account, an account from before
+ *  this existed, or after the texts changed). Nothing else opens until the box is ticked; "Sign out" is the way out. */
+export function termsGate(root: HTMLElement, app: App, status: "new" | "changed"): Promise<void> {
+  return new Promise((resolve) => {
+    const accept = h("input", { type: "checkbox", id: "gate-accept", style: { width: "20px", height: "20px", flex: "none", marginTop: "2px" } }) as HTMLInputElement;
+    const go = h("button", { class: "btn primary wide", type: "button", disabled: true, onclick: async () => { go.disabled = true; await app.acceptTerms(); resolve(); } }, "Continue") as HTMLButtonElement;
+    accept.addEventListener("change", () => { go.disabled = !accept.checked; });
+    root.replaceChildren(h("div", { class: "welcome" },
+      h("h1", null, "Terms and privacy policy"),
+      h("p", { class: "muted" }, status === "changed"
+        ? t("The terms or the privacy policy changed (last updated: {}). Please read them and accept them to continue.").replace("{}", TERMS_DATE_TEXT)
+        : t("Please read the terms and the privacy policy (last updated: {}) and accept them to continue.").replace("{}", TERMS_DATE_TEXT)),
+      h("p", { style: { fontSize: "14px" } }, h("a", { href: "terms.html", target: "_blank", rel: "noopener" }, "Terms"), " · ", h("a", { href: "privacy.html", target: "_blank", rel: "noopener" }, "Privacy policy")),
+      h("label", { class: "muted", for: "gate-accept", style: { display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "14px", textAlign: "left" } },
+        accept, h("span", null, "I am at least 13 years old and I accept the terms and the privacy policy.")),
+      go,
+      h("button", { class: "btn small ghost", type: "button", onclick: async () => { await app.signOut(); location.reload(); } }, "Sign out")));
+  });
 }

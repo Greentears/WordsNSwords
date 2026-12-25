@@ -183,3 +183,32 @@ test("a challenge goes to a friend only, one at a time, is read by its receiver 
   assert.equal((await loadChallenges(cfg, ann.me, fs.fetchFn))!.length, 0, "the sender does not receive her own");
   setCloudAuth(null);
 });
+
+// @ts-expect-error the fake database is plain JavaScript
+import { memoryRtdb } from "./fakertdb.mjs";
+import { sendPresence, publishFriends } from "../src/core/presence";
+import { rtGet, rtSet, SERVER_TIME } from "../src/core/rtdb";
+
+test("deleting an account also erases the live data: online status, the list of friends allowed to see it and waiting invitations", async () => {
+  const { fs, ann, bob } = await people();
+  const db = memoryRtdb();
+  const url = "https://demo-default-rtdb.europe-west1.firebasedatabase.app";
+  const both = { projectId: "proj", apiKey: "K", databaseURL: url };
+  const route = ((u: string, init?: RequestInit) => (String(u).startsWith(url) ? db.fetchFn(u, init) : fs.fetchFn(u, init))) as typeof fetch;
+  // the fake database knows its users by "t:<uid>"
+  const asLive = (s: { uid: string }) => setCloudAuth({ uid: s.uid, token: async () => "t:" + s.uid });
+  asLive(ann.s);
+  await sendPresence(both, ann.me.uid, "study", 0, route);
+  await publishFriends(both, ann.me.uid, [bob.me.uid], route);
+  asLive(bob.s);
+  await publishFriends(both, bob.me.uid, [ann.me.uid], route);
+  await rtSet(both, `inbox/${ann.me.uid}/${bob.me.uid}`, { id: `${bob.me.uid}__${ann.me.uid}`, name: "Bob", mode: "standard", t: SERVER_TIME }, route);
+  asLive(ann.s);
+  assert.equal(await deleteAccountData(both, ann.me.uid, { slug: "ann", name: "Ann" }, [], route), true);
+  assert.equal(await rtGet(both, `presence/${ann.me.uid}`, route), null);
+  assert.equal(await rtGet(both, `friends/${ann.me.uid}`, route), null);
+  assert.equal(await rtGet(both, `inbox/${ann.me.uid}`, route), null);
+  asLive(bob.s);
+  assert.notEqual(await rtGet(both, `friends/${bob.me.uid}`, route), null, "somebody else's data is untouched");
+  setCloudAuth(null);
+});

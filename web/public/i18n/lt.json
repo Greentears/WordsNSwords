@@ -1559,5 +1559,11 @@
  "You have the latest version": "Turite naujausią versiją",
  "Could not check: no connection": "Nepavyko patikrinti: nėra ryšio",
  "Updates are not available here": "Čia atnaujinimai neprieinami",
- "Check for updates": "Tikrinti, ar yra atnaujinimų"
+ "Check for updates": "Tikrinti, ar yra atnaujinimų",
+ "I am at least 13 years old and I accept the terms and the privacy policy.": "Man bent 13 metų ir sutinku su taisyklėmis bei privatumo politika.",
+ "Tick the box to create an account.": "Pažymėkite langelį, kad sukurtumėte paskyrą.",
+ "Please read them before you create an account:": "Perskaitykite jas prieš kurdami paskyrą:",
+ "Terms and privacy policy": "Taisyklės ir privatumo politika",
+ "The terms or the privacy policy changed (last updated: {}). Please read them and accept them to continue.": "Taisyklės arba privatumo politika pasikeitė (atnaujinta: {}). Perskaitykite jas ir sutikite, kad tęstumėte.",
+ "Please read the terms and the privacy policy (last updated: {}) and accept them to continue.": "Perskaitykite taisykles ir privatumo politiką (atnaujinta: {}) ir sutikite, kad tęstumėte."
 }
