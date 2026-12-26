@@ -11,6 +11,7 @@ import { kanaSheet } from "./kana";
 import { hangulSheet } from "./hangul";
 import { romajiNote } from "./romaji";
 import { pickListSheet } from "./lists";
+import { addWordsSheet } from "./addwords";
 import { allLists } from "../core/wordlists";
 
 type Chip = { mode: Mode; label: string; count: (d: Shell["app"]["deck"]) => number };
@@ -58,10 +59,10 @@ export function studyScreen(shell: Shell): HTMLElement {
   }
 
   function answer(level: number) {
-    if (!deck.total || finished) return;
+    if (!deck.total) return;
     if (level === ARCHIVED && deck.current.level !== TOP_LEVEL) return;
     deck.mark(level);
-    if (deck.isLast) { render(); finish(); return; }
+    if (deck.isLast) { render(); if (!finished) finish(); return; }     // the summary shows once; the cards stay usable after it
     deck.next(); resetCard(); render();
   }
 
@@ -108,7 +109,7 @@ export function studyScreen(shell: Shell): HTMLElement {
   }
 
   function flip() {
-    if (!deck.total || finished) return;
+    if (!deck.total) return;
     revealed = !revealed;
     render();
   }
@@ -121,7 +122,8 @@ export function studyScreen(shell: Shell): HTMLElement {
     // header: counter + progress
     const total = deck.total;
     root.append(h("header", { class: "top" },
-      h("div", { class: "top-row" }, h("h1", null, label || "Study"), h("span", { class: "counter" }, total ? `${deck.currentNumber} / ${total}` : "0 / 0")),
+      h("div", { class: "top-row" }, h("h1", null, label || "Study"), h("div", { class: "top-end" }, h("span", { class: "counter" }, total ? `${deck.currentNumber} / ${total}` : "0 / 0"),
+        h("button", { class: "add-btn", type: "button", "aria-label": "Add words", title: "Add words", onclick: () => addWordsSheet(shell) }, "+"))),
       h("div", { class: "pbar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(deck.currentNumber) }, h("div", { style: { width: total ? `${(deck.currentNumber / total) * 100}%` : "0%" } }))));
 
     // chips (counters that act as filters)
@@ -179,7 +181,7 @@ export function studyScreen(shell: Shell): HTMLElement {
     area.scrollTop = scrollTop && revealed ? scrollTop : 0;
 
     // thumb-zone controls
-    const canAnswer = !!total && !finished;
+    const canAnswer = !!total;
     const cur = total ? deck.current : null;
     const levelRow = h("div", { class: "levels" }, LEVELS.map((l) =>
       h("button", { class: `lvl lv-${l.level}` + (cur?.level === l.level ? " current" : ""), disabled: !canAnswer, onclick: () => answer(l.level) }, h("span", { class: "lvl-ico" }, l.icon), h("span", { class: "lvl-name" }, l.name))));

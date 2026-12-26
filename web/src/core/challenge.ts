@@ -1,5 +1,6 @@
 // A word challenge: you ask your AI for 3 useful words for a friend's level, pick one and send it. Nothing here talks to the network.
 import { isLevel, levelText, withLevel } from "./prompt";
+import { sanitize } from "./newwords";
 
 /** Topics the three words are spread over, so that two challenges do not give the same kind of word. */
 export const TOPICS = ["home and family", "food and drink", "work and study", "travel and places", "feelings and personality", "health and the body", "shopping and money",
@@ -32,7 +33,8 @@ export function previewOf(data: string): { word: string; translation: string; se
   try {
     const w = ((JSON.parse(data) as { words?: unknown[] }).words ?? [])[0] as Record<string, unknown> | undefined;
     if (!w || typeof w.word !== "string" || typeof w.translation !== "string") return null;
-    return { word: w.word, translation: w.translation, sentence: String(w.sentence ?? ""), sentence_translation: String(w.sentence_translation ?? "") };
+    const cut = (x: unknown) => sanitize(String(x ?? "")).slice(0, 300);
+    return { word: cut(w.word), translation: cut(w.translation), sentence: cut(w.sentence), sentence_translation: cut(w.sentence_translation) };
   } catch { return null; }
 }
 

@@ -57,6 +57,43 @@ export function normaliseKeys(data: Json, keys: [string, string]): Json {
   return out;
 }
 
+/** Limits for ONE pasted answer (also an answer from the built-in AI and a word challenge from a friend). */
+export const MAX_ANSWER_WORDS = 300;
+export const MAX_TEXT = 400;
+const MAX_NODES = 40000;
+
+/** Plain text only: control characters and anything that looks like an HTML tag are removed from every text of an answer (the app never builds
+ *  the screen from HTML, so this is a second line of defence). Returns the same object. */
+export function sanitize<T>(data: T): T {
+  const clean = (x: string) => x.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/<\/?[a-zA-Z!][^>]*>/g, "");
+  const walk = (v: unknown, depth: number): unknown => {
+    if (typeof v === "string") return clean(v);
+    if (depth > 8) return v;
+    if (Array.isArray(v)) return v.map((x) => walk(x, depth + 1));
+    if (v && typeof v === "object") { const o = v as Record<string, unknown>; for (const k of Object.keys(o)) o[k] = walk(o[k], depth + 1); return o; }
+    return v;
+  };
+  return walk(data, 0) as T;
+}
+
+/** Too many cards, a text that is far too long, or a huge answer. */
+export function sizeProblems(data: unknown): string[] {
+  const errors: string[] = [];
+  let nodes = 0, longest = 0;
+  const walk = (v: unknown, depth: number): void => {
+    if (++nodes > MAX_NODES || depth > 8) return;
+    if (typeof v === "string") { longest = Math.max(longest, v.length); return; }
+    if (Array.isArray(v)) v.forEach((x) => walk(x, depth + 1));
+    else if (v && typeof v === "object") for (const x of Object.values(v as Record<string, unknown>)) walk(x, depth + 1);
+  };
+  walk(data, 0);
+  if (nodes > MAX_NODES) errors.push("The answer is far too big. Ask the AI for fewer words at a time.");
+  if (longest > MAX_TEXT) errors.push(`A text in the answer is longer than ${MAX_TEXT} characters: a word, a sentence or a form should be short.`);
+  const words = (data as Json | null)?.words;
+  if (Array.isArray(words) && words.length > MAX_ANSWER_WORDS) errors.push(`The answer has ${words.length} words: at most ${MAX_ANSWER_WORDS} at a time.`);
+  return errors;
+}
+
 const PARTS = ["words", "verbs", "nouns", "adjectives", "examples", "sentences"];
 
 const isObj = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -96,7 +133,8 @@ export function validate(data: unknown, existingCards: Iterable<string> = [], la
   const perTense = japanese || korean ? 1 : 6;
   const latvian = language === "lv";
   if (!isObj(data)) return ["The answer must be one JSON object with the keys words, verbs, nouns, adjectives, examples, sentences."];
-  const errors: string[] = [];
+  const errors: string[] = sizeProblems(data);
+  if (errors.length) return errors;
   const known = new Set(existingCards);
   const existing = new Set(known);
   let words = data.words ?? [];
@@ -261,11 +299,11 @@ export function parseAnswer(text: string): { data?: Json; error?: string } {
   text = extractJson(text);
   let first = "";
   try {
-    return { data: repair(JSON.parse(text)) as Json };
+    return { data: sanitize(repair(JSON.parse(text))) as Json };
   } catch (e) { first = (e as Error).message; }
   const cleaned = cleanText(text);        // chat apps often mangle the text: straighten and retry
   try {
-    return { data: repair(JSON.parse(cleaned)) as Json };
+    return { data: sanitize(repair(JSON.parse(cleaned))) as Json };
   } catch (e) {
     if (unbalanced(cleaned)) return { error: "The answer is cut off: it ends before the JSON is complete. Copy the whole answer again, or ask the AI for fewer words at a time." };
     return { error: `The answer is not valid JSON: ${cleaned !== text ? (e as Error).message : first}` };

@@ -36,7 +36,7 @@ import { lookupWord, type DictCache, type DictEntry, type Lookup } from "./core/
 setDictCache({ load: async (lang) => { const k = await kvGet<{ dict: Record<string, string>; name: string }>(`ui-dict:${lang}`); return k?.dict ? { dict: k.dict, name: k.name } : undefined; } });
 const RTL = new Set(["ar", "he", "fa"]);
 
-export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean; friendsHidden: boolean; showRomaji: boolean }
+export interface Settings { theme: "system" | "light" | "dark" | "dungeon" | "parchment" | "forest" | "comic" | "neon" | "castle" | "candy" | "ornate" | "arcane" | "viking"; englishFirst: boolean; showExamples: boolean; showGrammar: boolean; user: string; deck: string; uiLang: UiLang | ""; categoryOrder: string[]; shuffleOnOpen: boolean; introSeen: boolean; audioMode: "off" | "listen" | "auto"; slowSpeech: boolean; friendsHidden: boolean; showRomaji: boolean }
 export const DEFAULT_SETTINGS: Settings = { theme: "system", englishFirst: false, showExamples: true, showGrammar: true, user: "", deck: "", uiLang: "", categoryOrder: [], shuffleOnOpen: true, introSeen: false, audioMode: "off", slowSpeech: false, friendsHidden: false, showRomaji: true };
 /** listScores: per word list (its folded name) the last test: [right, asked, time]. */
 export interface Meta { lastBackup: number | null; changes: number; listScores?: Record<string, [number, number, number]> }
@@ -596,7 +596,7 @@ export class App {
     const t = this.settings.theme;
     if (t === "system") document.documentElement.removeAttribute("data-theme");
     else document.documentElement.setAttribute("data-theme", t);
-    const bar: Record<string, string> = { dark: "#15171c", light: "#f6f4ef", dungeon: "#14121f", parchment: "#efe3c8", forest: "#0f1a14", comic: "#fff4c2", neon: "#07060d", castle: "#2a2a2e", candy: "#fff0f6", ornate: "#140d12" };
+    const bar: Record<string, string> = { dark: "#15171c", light: "#f6f4ef", dungeon: "#14121f", parchment: "#efe3c8", forest: "#0f1a14", comic: "#fff4c2", neon: "#07060d", castle: "#2a2a2e", candy: "#fff0f6", ornate: "#140d12", arcane: "#0a1022", viking: "#15120f" };
     const colour = t === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? bar.dark : bar.light) : bar[t] ?? bar.light;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", colour);
   }

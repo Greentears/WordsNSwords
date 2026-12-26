@@ -4,7 +4,7 @@ import { h, clear } from "./h";
 import { seg } from "./shell";
 import type { Shell } from "./shell";
 import { dropWords, fileNote, type Json, type ReviewWord } from "../core/newwords";
-import { CEFR, THEME_MAX_WORDS, knownSample, themeRequest, withKnownWords, withLevel } from "../core/prompt";
+import { CEFR, THEME_MAX_CHARS, THEME_MAX_WORDS, knownSample, themeRequest, withKnownWords, withLevel } from "../core/prompt";
 import { deckLabel, languageInfo } from "../core/languages";
 import { COMMON_MAX, commonAnswer, commonLeft, pickCommon, type CommonWord } from "../core/common";
 import { LIST_NAME_MAX, addToList, allLists, canonicalName, cleanListName } from "../core/wordlists";
@@ -38,7 +38,7 @@ export function addWordsSheet(shell: Shell, opts: { prefill?: string; list?: str
   let mode: Mode = "mine";
   let fixedList = opts.list ? cleanListName(opts.list) : "";   // words added from "paste the words of a test" join that list
   const list = h("textarea", { class: "field", rows: 5, placeholder: "One word per line, e.g.\nbać się\nbiletomat\nkwaśny / kwaśno", spellcheck: false });
-  const theme = h("input", { class: "text-in", type: "text", placeholder: "Theme: at the doctor, cooking…", "aria-label": "Theme" }) as HTMLInputElement;
+  const theme = h("input", { class: "text-in", type: "text", maxlength: String(THEME_MAX_CHARS), placeholder: "Theme: at the doctor, cooking…", "aria-label": "Theme" }) as HTMLInputElement;
   const count = h("input", { class: "text-in", type: "number", min: "1", max: String(THEME_MAX_WORDS), value: "10", inputmode: "numeric", "aria-label": "How many words" }) as HTMLInputElement;
   const levelNote = h("p", { class: "muted" });
   const answer = h("textarea", { class: "field", rows: 6, placeholder: "Paste the AI's answer here", spellcheck: false });

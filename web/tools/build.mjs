@@ -13,7 +13,7 @@ mkdirSync(dist, { recursive: true });
 
 const appVersion = readFileSync(join(root, "..", "VERSION"), "utf8").trim();
 await build({ define: { __APP_VERSION__: JSON.stringify(appVersion) }, entryPoints: [join(root, "src/main.ts")], bundle: true, minify: true, target: "es2020", format: "iife", outfile: join(dist, "app.js"), legalComments: "none" });
-const css = readFileSync(join(root, "src/styles.css"), "utf8");
+const css = readFileSync(join(root, "src/styles.css"), "utf8") + "\n" + readFileSync(join(root, "src/themes-runes.css"), "utf8");
 writeFileSync(join(dist, "styles.css"), (await transform(css, { loader: "css", minify: true })).code);
 cpSync(join(root, "public"), dist, { recursive: true });
 // whether the big map picture is there (art/map/layout.json), so the app does not ask for a file that does not exist

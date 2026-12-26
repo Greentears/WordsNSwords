@@ -18,11 +18,15 @@ export function withLevel(prompt: string, level: string): string {
 }
 
 export const THEME_MAX_WORDS = 40;
+export const THEME_MAX_CHARS = 60;
+/** The theme as it goes into the prompt: one short line of plain text (no quotes, line breaks, control characters or markup). */
+export const cleanTheme = (theme: string): string =>
+  theme.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/<[^>]*>/g, " ").replace(/["`\\{}[\]]+/g, " ").replace(/\s+/g, " ").trim().slice(0, THEME_MAX_CHARS).trim();
 const HAVE_LIMIT = 500;
 
 /** What replaces the word list in the prompt when the AI chooses the words. */
 export function themeRequest(o: { language: string; theme: string; count: number; level: string; have: string[] }): string {
-  const theme = o.theme.replace(/["\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+  const theme = cleanTheme(o.theme);
   const n = Math.max(1, Math.min(THEME_MAX_WORDS, Math.floor(o.count) || 1));
   const level = isLevel(o.level) ? ` suited to a learner at level ${levelText(o.level)}` : "";
   const have = o.have.slice(0, HAVE_LIMIT);

@@ -752,3 +752,8 @@ textarea.field { width: 100%; min-height: 96px; padding: 10px 12px; border-radiu
 .kana-grid.dense .kana-cell { min-height: 46px; border-radius: 8px; padding: 2px 0; }
 .kana-grid.dense .kana-cell b { font-size: 19px; }
 .kana-grid.dense .kana-cell small { font-size: 9px; }
+
+/* the always-visible "Add words" button in the Study header */
+.top-end { display: flex; align-items: center; }
+.add-btn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 26px; line-height: 1; font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; margin-left: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, .22); }
+.add-btn:active { transform: scale(.94); }

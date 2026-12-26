@@ -22,6 +22,9 @@ const mode = () => page.evaluate(() => window.__app.deck.mode);
 // make a few cards "Learning" so that category has cards
 await page.evaluate(() => { const d = window.__app.deck; for (let i = 0; i < 6; i++) d.words[i].level = 1; d.setMode("all"); window.__app.saveWords(); });
 ok((await chips())[0] === "All", "default order starts with All");
+await page.tap(".add-btn"); await page.waitForSelector(".sheet.open");
+ok((await page.textContent(".sheet.open h2")) === "Add words", "the + button in the Study header opens Add words");
+await page.keyboard.press("Escape"); await page.evaluate(() => document.querySelector(".sheet-backdrop")?.click()); await page.waitForSelector(".sheet.open", { state: "detached" }).catch(() => {});
 await page.tap(".chip[aria-label='Change the order of the categories']");
 for (let i = 0; i < 2; i++) await page.tap(".sheet.open [aria-label='Move Learning up']");
 await page.tap(".sheet.open .btn:has-text('Done')");

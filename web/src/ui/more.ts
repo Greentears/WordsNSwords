@@ -163,7 +163,7 @@ export function moreScreen(shell: Shell): HTMLElement {
 
       h("p", { class: "section-title" }, "Cards"),
       h("div", { class: "group" },
-        h("div", { class: "row" }, h("button", { class: "btn", style: { flex: "1" }, onclick: () => addWordsSheet(shell) }, "Add words")),
+        h("div", { class: "row" }, h("button", { class: "btn primary", style: { flex: "1" }, onclick: () => addWordsSheet(shell) }, "Add words")),
         row("All words", "A small list; filter it and tap a word to open its card", String(d.words.length), () => wordListSheet(shell)),
         row("Word lists", "Groups of words to revise, for example for a test", String(allLists(d.words).length), () => listsSheet(shell)),
         row("Archived", "Known cards you put away", String(d.levelCount(ARCHIVED)), () => shell.studyView(() => d.setMode("level4"))),
@@ -187,7 +187,7 @@ export function moreScreen(shell: Shell): HTMLElement {
       h("p", { class: "section-title" }, "Appearance"),
       h("div", { class: "group" },
         h("div", { class: "row" }, (() => {
-          const s = seg<Settings["theme"]>([["system", "System"], ["light", "Light"], ["dark", "Dark"], ["dungeon", "Dungeon"], ["parchment", "Parchment"], ["forest", "Forest"], ["comic", "Comic"], ["neon", "Neon"], ["castle", "Castle"], ["candy", "Candy"], ["ornate", "Ornate"]], app.settings.theme, (v) => { app.settings.theme = v; app.saveSettings(); });
+          const s = seg<Settings["theme"]>([["system", "System"], ["light", "Light"], ["dark", "Dark"], ["dungeon", "Dungeon"], ["parchment", "Parchment"], ["forest", "Forest"], ["comic", "Comic"], ["neon", "Neon"], ["castle", "Castle"], ["candy", "Candy"], ["ornate", "Ornate"], ["arcane", "Arcane"], ["viking", "Viking"]], app.settings.theme, (v) => { app.settings.theme = v; app.saveSettings(); });
           s.classList.add("wrap"); return s;
         })())),
 
